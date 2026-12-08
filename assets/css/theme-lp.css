@@ -1,0 +1,100 @@
+/* =========================================================
+   מראה "ארגז הכלים" לכל האתר.
+   כל דף מקבל צבע הדגשה משלו (accent בראש הדף).
+   כדי לחזור למראה הקודם: למחוק את השורה שטוענת את הקובץ הזה
+   ב-_layouts/default.html.
+   ========================================================= */
+
+.lp-theme{
+  --lp-ink:#302823; --lp-muted:#62534a; --lp-bg:#f7f1e8; --lp-paper:#fffdf9;
+  --lp-line:#dfd2c5; --lp-art:#e8dacb; --lp-art-line:#d6c0ab; --lp-dark:#342720;
+  --acc:#773e2f; --acc-dark:#5c2b20; --acc-soft:#f3c2a7;
+}
+.accent-wine  {--acc:#773e2f;--acc-dark:#5c2b20;--acc-soft:#f3c2a7}
+.accent-rust  {--acc:#8a4a2c;--acc-dark:#6a3620;--acc-soft:#f2c7a8}
+.accent-green {--acc:#2f5a45;--acc-dark:#21402f;--acc-soft:#bfdccb}
+.accent-royal {--acc:#2b4c9b;--acc-dark:#1f3874;--acc-soft:#c6d3f2}
+.accent-plum  {--acc:#6b3a5e;--acc-dark:#4f2a45;--acc-soft:#e7c3dc}
+.accent-rose  {--acc:#9a4a5e;--acc-dark:#763647;--acc-soft:#f1c6d0}
+
+/* רקע שקט, בלי קרני אור */
+.lp-theme{background:var(--lp-bg);color:var(--lp-ink);font-size:17px;line-height:1.65}
+.lp-theme::before,.lp-theme::after{display:none!important}
+.lp-theme a{color:var(--acc)}
+
+/* כותרות כבדות וצפופות, בצבע הטקסט */
+.lp-theme h1,.lp-theme h2,.lp-theme h3{color:var(--lp-ink);line-height:1.13;text-wrap:balance}
+.lp-theme h1{font-weight:800;font-size:clamp(2.3rem,5.2vw,4.4rem);letter-spacing:-.04em}
+.lp-theme h2{font-weight:800;font-size:clamp(1.75rem,4vw,2.9rem);letter-spacing:-.03em;margin-bottom:16px}
+.lp-theme h3{font-weight:700}
+.lp-theme .eyebrow{color:var(--acc);font-weight:700;letter-spacing:.02em;font-size:.9rem}
+.lp-theme .lead{color:var(--lp-muted)}
+.lp-theme .pull{color:var(--acc)}
+
+/* רוחב ומקצבים */
+.lp-theme .wrap{max-width:1120px}
+.lp-theme main section{padding:clamp(30px,5.5vw,65px) 0;background:transparent}
+.lp-theme main section + section{border-top:1px solid var(--lp-line)}
+.lp-theme .approach{background:transparent}
+
+/* כותרת עליונה */
+.lp-theme .site-header{background:var(--lp-bg);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid var(--lp-line)}
+.lp-theme .brand{font-weight:800;color:var(--lp-ink)}
+.lp-theme nav a{color:var(--lp-ink)}
+.lp-theme nav a:hover{color:var(--acc)}
+
+/* כפתורים */
+.lp-theme .btn{background:var(--acc);color:#fff;border-radius:9px;padding:12px 22px;font-weight:700;min-height:46px;box-shadow:none}
+.lp-theme .btn:hover{background:var(--acc-dark)}
+.lp-theme .btn.light{background:#fff8ed;color:var(--acc)}
+.lp-theme .text-link{color:var(--acc)}
+
+/* כרטיסים: נייר, קו דק, פינות קטנות */
+.lp-theme .path,.lp-theme .route,.lp-theme .said,.lp-theme .chapters li,.lp-theme .soon-inner,
+.lp-theme .how-box,.lp-theme .product.ido{
+  background:var(--lp-paper)!important;border:1px solid var(--lp-line)!important;border-radius:12px!important;
+  box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.lp-theme .path:hover{border-color:var(--acc)!important;transform:translateY(-2px)}
+.lp-theme .path .icon{color:var(--acc)}
+.lp-theme .path-title,.lp-theme .route-title{color:var(--lp-ink);font-weight:800}
+.lp-theme .path-sub,.lp-theme .route-sub{color:var(--lp-muted)}
+.lp-theme .more-path{border-style:dashed!important}
+
+/* שאלות נפוצות כמו בארגז: תיבות נייר עם + */
+.lp-theme details.faq{background:var(--lp-paper);border:1px solid var(--lp-line);border-radius:12px;padding:0;margin-bottom:8px}
+.lp-theme .faq summary{list-style:none;display:flex;align-items:center;gap:9px;min-height:49px;padding:11px 14px;font-weight:700}
+.lp-theme .faq summary::-webkit-details-marker{display:none}
+.lp-theme .faq summary::after{content:'+';margin-inline-start:auto;color:var(--acc);font-size:1.25rem}
+.lp-theme .faq[open] summary::after{content:'−'}
+.lp-theme .faq p{padding:0 14px 15px;margin:0}
+
+/* רשימות */
+.lp-theme .checks li::before{border-color:var(--acc)}
+.lp-theme .distinctions li{border-bottom:1px solid var(--lp-line)}
+.lp-theme .chips li{background:var(--lp-paper);border:1px solid var(--lp-line)}
+
+/* תמונות במסגרת כמו התמונה של הארגז */
+.lp-theme .hero-photo{background:var(--lp-art);border:1px solid var(--lp-art-line);border-radius:22px;padding:14px;box-shadow:0 18px 40px #59413220;aspect-ratio:auto}
+.lp-theme .hero-photo img{border-radius:11px;width:100%;height:auto;display:block}
+.lp-theme .side-photo{border-radius:14px;background:var(--lp-art);border:1px solid var(--lp-art-line);padding:8px;box-shadow:0 12px 30px #59413218}
+.lp-theme .side-photo img{border-radius:9px}
+.lp-theme .scribble-under{background-image:none;border-bottom:4px solid var(--acc-soft)}
+
+/* בלוקים כהים: כמו בלוק המחיר בארגז */
+.lp-theme .dark,.lp-theme .hero.dark,.lp-theme .dark-green{background:var(--lp-dark)!important;color:#fff8ed}
+.lp-theme .dark h1,.lp-theme .dark h2,.lp-theme .dark-green h1,.lp-theme .dark-green h2{color:#fff8ed}
+.lp-theme .dark .eyebrow,.lp-theme .dark-green .eyebrow{color:var(--acc-soft)}
+.lp-theme .dark .lead,.lp-theme .dark-green .lead{color:#eadfd3}
+.lp-theme .product{border-radius:20px}
+.lp-theme .product.dark-green,.lp-theme .product.rt-wine{background:var(--lp-dark)!important}
+
+/* טפסים */
+.lp-theme .stack-form input,.lp-theme .stack-form select,.lp-theme .signup input{background:var(--lp-paper);border:1px solid var(--lp-line);border-radius:9px}
+
+/* תחתית */
+.lp-theme .site-footer{background:var(--lp-bg);border-top:1px solid var(--lp-line);color:var(--lp-muted)}
+.lp-theme .social-icons a{border-color:var(--lp-line);color:var(--acc)}
+
+/* מוקד מקלדת */
+.lp-theme a:focus-visible,.lp-theme button:focus-visible,.lp-theme summary:focus-visible{outline:3px solid #986023;outline-offset:3px}
+.lp-theme .hero-photo img{position:static;inset:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
