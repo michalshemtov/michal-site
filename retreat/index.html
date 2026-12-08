@@ -70,6 +70,15 @@ description: "מפגש אינטימי לנשים, ערב במהדורה מוגב
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <h2>רגעים מהריטריטון</h2>
+    <div class="video-grid">
+      {% for v in site.data.settings.videos.retreat %}{% include video.html id=v.id title=v.title shape=v.shape %}{% endfor %}
+    </div>
+  </div>
+</section>
+
 <section class="rt-dusk">
   <div class="wrap narrow poem rt-poem">
     <h2>אז מה קבענו?</h2>

@@ -119,3 +119,9 @@
 .rt-art img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:11px}
 @media (max-width:760px){.rt-grid{grid-template-columns:1fr}.rt-art{max-width:420px}}
 .lp-theme .rt-hero2 .retreat-logo{float:none;position:static;display:block;margin:0 0 14px;width:96px}
+
+/* סרטונים */
+.video-frame.vertical{aspect-ratio:9/16;max-width:300px;margin-inline:auto}
+.lp-theme .video-frame{border-radius:12px;background:#e9d6c6}
+.lp-theme .video figcaption{text-align:center;color:var(--lp-muted);font-size:.95rem;margin-top:8px}
+.lp-theme .video-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start}
