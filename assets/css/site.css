@@ -354,3 +354,6 @@ a.path:hover .icon{transform:rotate(-4deg) scale(1.06)}
 .more-path{border-style:dashed;border-color:rgba(185,150,135,.45)}
 .more-path .icon{color:var(--sage)}
 .more-list{list-style:none;padding:0;margin:4px 0 0;color:#7a6a64;font-size:.98rem;line-height:1.8}
+.site-header .wrap{max-width:1240px}
+@media (min-width:821px){nav{gap:18px}nav a{font-size:.97rem;white-space:nowrap}}
+@media (min-width:821px) and (max-width:1180px){.brand span{display:none}nav{gap:14px}}
