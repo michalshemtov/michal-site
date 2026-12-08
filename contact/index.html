@@ -21,14 +21,18 @@ description: "יצירת קשר עם מיכל שם טוב בוואטסאפ או 
 <section>
   <div class="wrap narrow">
     <h2>להשאיר פרטים</h2>
-    <form class="stack-form" action="#" method="post" onsubmit="return false;">
+    <form class="stack-form" action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8" onsubmit="var n=this.querySelector('#c-name'),t=this.querySelector('#c-topic').value;if(n.value.indexOf(' | ')<0)n.value=n.value+' | '+t;">
+      <input type="hidden" name="form_id" value="{{ site.data.settings.forms.contact }}">
+      <input type="hidden" name="encoding" value="utf-8">
       <label for="c-name">שם</label>
-      <input id="c-name" name="name" type="text" autocomplete="name" required>
+      <input id="c-name" name="fields[subscribers_name]" type="text" autocomplete="name" required>
       <label for="c-phone">מספר וואטסאפ</label>
-      <input id="c-phone" name="phone" type="tel" autocomplete="tel" required>
+      <input id="c-phone" name="fields[subscribers_phone]" type="tel" autocomplete="tel" required>
+      <label for="c-email">מייל</label>
+      <input id="c-email" name="fields[subscribers_email]" type="email" autocomplete="email" dir="ltr" required>
       <label for="c-topic">במה מדובר?</label>
-      <select id="c-topic" name="topic">
-        <option>טיפול אישי</option><option>ייעוץ זוגי</option><option>I DO | ערכת הנישואים</option><option>ארגז הכלים לקליניקה</option><option>ריטריטון</option><option>הרצאה או סדנה</option><option>אחר</option>
+      <select id="c-topic" name="topic_display">
+        <option>טיפול אישי</option><option>ייעוץ זוגי</option><option>הדרכת הורים</option><option>I DO | ערכת הנישואים</option><option>ארגז הכלים לקליניקה</option><option>ריטריטון</option><option>הרצאה או סדנה</option><option>אחר</option>
       </select>
       <button class="btn" type="submit">שליחה</button>
     </form>

@@ -113,11 +113,15 @@ description: "מיכל שם טוב, מטפלת רגשית ויועצת זוגי�
   <div class="wrap narrow">
     <h2>כל תהליך מתחיל עם החלטה</h2>
     <p>השאירו פרטים ואחזור אליכם בוואטסאפ.</p>
-    <form class="stack-form" action="#" method="post" onsubmit="return false;">
+    <form class="stack-form" action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8">
+      <input type="hidden" name="form_id" value="{{ site.data.settings.forms.therapy }}">
+      <input type="hidden" name="encoding" value="utf-8">
       <label for="t-name">שם</label>
-      <input id="t-name" name="name" type="text" autocomplete="name" required>
+      <input id="t-name" name="fields[subscribers_name]" type="text" autocomplete="name" required>
       <label for="t-phone">מספר וואטסאפ</label>
-      <input id="t-phone" name="phone" type="tel" autocomplete="tel" required>
+      <input id="t-phone" name="fields[subscribers_phone]" type="tel" autocomplete="tel" required>
+      <label for="t-email">מייל</label>
+      <input id="t-email" name="fields[subscribers_email]" type="email" autocomplete="email" dir="ltr" required>
       <button class="btn light" type="submit">שליחה</button>
     </form>
     <p>אפשר גם ישירות <a href="{{ wa }}">בוואטסאפ</a>{% if c.email != "" %} או <a href="mailto:{{ c.email }}">במייל</a>{% endif %}.</p>

@@ -104,11 +104,13 @@ layout: default
   <div class="wrap">
     <h2>להצטרף לקהילה</h2>
     <p>תוכן, כלים ועדכונים על מה שחדש, כולל ערכות ומפגשים חדשים.</p>
-    <form class="signup" action="#" method="post" onsubmit="return false;">
+    <form class="signup" action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8">
+      <input type="hidden" name="form_id" value="{{ site.data.settings.forms.community }}">
+      <input type="hidden" name="encoding" value="utf-8">
       <label for="nl-name">שם</label>
-      <input id="nl-name" name="name" type="text" autocomplete="name" placeholder="שם" required>
+      <input id="nl-name" name="fields[subscribers_name]" type="text" autocomplete="name" placeholder="שם" required>
       <label for="nl-email">מייל</label>
-      <input id="nl-email" name="email" type="email" autocomplete="email" placeholder="מייל" required>
+      <input id="nl-email" name="fields[subscribers_email]" type="email" dir="ltr" autocomplete="email" placeholder="מייל" required>
       <button class="btn" type="submit">הרשמה</button>
     </form>
     {% include social.html %}

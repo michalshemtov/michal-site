@@ -59,13 +59,17 @@ description: "מיכל שם טוב: הרצאות, סדנאות ומופע לאר
   <div class="wrap narrow">
     <h2>לפנייה בנושא הרצאה</h2>
     <p>השאירו פרטים, ואחזור אליכם בוואטסאפ.</p>
-    <form class="stack-form" action="#" method="post" onsubmit="return false;">
+    <form class="stack-form" action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8" onsubmit="var n=this.querySelector('#l-name'),o=this.querySelector('#l-org').value.trim();if(o&&n.value.indexOf(o)<0)n.value=n.value+' ('+o+')';">
+      <input type="hidden" name="form_id" value="{{ site.data.settings.forms.lectures }}">
+      <input type="hidden" name="encoding" value="utf-8">
       <label for="l-name">שם</label>
-      <input id="l-name" name="name" type="text" autocomplete="name" required>
+      <input id="l-name" name="fields[subscribers_name]" type="text" autocomplete="name" required>
       <label for="l-phone">מספר וואטסאפ</label>
-      <input id="l-phone" name="phone" type="tel" autocomplete="tel" required>
+      <input id="l-phone" name="fields[subscribers_phone]" type="tel" autocomplete="tel" required>
+      <label for="l-email">מייל</label>
+      <input id="l-email" name="fields[subscribers_email]" type="email" autocomplete="email" dir="ltr" required>
       <label for="l-org">ארגון או אירוע</label>
-      <input id="l-org" name="organization" type="text">
+      <input id="l-org" name="org_display" type="text">
       <button class="btn" type="submit">שליחה</button>
     </form>
     <p>אפשר גם ישירות <a href="https://wa.me/{{ c.whatsapp }}">בוואטסאפ</a> או <a href="mailto:{{ c.email }}">במייל</a>.</p>

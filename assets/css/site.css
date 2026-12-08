@@ -159,7 +159,7 @@ h3{font-size:1.25rem;margin:1.6em 0 .5em}
 /* therapy page */
 .distinctions.single{grid-template-columns:1fr;font-size:1.05rem}
 .stack-form{display:grid;gap:8px;max-width:460px;margin:18px 0}
-.stack-form input[type=text],.stack-form input[type=tel]{font:inherit;padding:11px 16px;border-radius:12px;border:1.5px solid var(--nude-3);background:var(--nude);color:var(--ink)}
+.stack-form input[type=text],.stack-form input[type=tel],.stack-form input[type=email]{font:inherit;padding:11px 16px;border-radius:12px;border:1.5px solid var(--nude-3);background:var(--nude);color:var(--ink)}
 .stack-form fieldset{border:0;padding:0;margin:10px 0;display:flex;gap:22px;flex-wrap:wrap}
 .stack-form legend{font-weight:600;margin-bottom:6px}
 .stack-form button{justify-self:start;margin-top:8px}
@@ -250,7 +250,7 @@ nav a{font-weight:400}
 .doodle{color:var(--accent-soft)}
 
 /* forms on light background */
-.signup input,.stack-form input[type=text],.stack-form input[type=tel]{background:rgba(255,255,255,.75);border:1px solid rgba(185,150,135,.45)}
+.signup input,.stack-form input[type=text],.stack-form input[type=tel],.stack-form input[type=email]{background:rgba(255,255,255,.75);border:1px solid rgba(185,150,135,.45)}
 .social span{color:#9a8781}
 
 /* gentle fade-in as you scroll */
