@@ -147,3 +147,7 @@
 .eyebrow.topics a:hover,.eyebrow.topics a:focus{border-bottom-style:solid}
 .site-footer .mast-line{margin:-6px 0 10px;font-size:.95rem;opacity:.85}
 .site-footer .mast-line a{color:inherit;font-weight:700;text-decoration:none;letter-spacing:.06em}
+.signup .consent{flex-basis:100%;display:flex;gap:8px;align-items:flex-start;font-size:.92rem;line-height:1.5}
+.signup .consent label{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+.signup .consent input{min-width:0;flex:0 0 auto;width:18px;height:18px;margin-top:3px;accent-color:#3a6420}
+.form-note{font-size:.88rem;opacity:.85;margin:4px 0 10px}

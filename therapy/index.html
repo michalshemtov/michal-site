@@ -123,6 +123,7 @@ description: "מיכל שם טוב, מטפלת רגשית ויועצת זוגי�
       <input id="t-phone" name="fields[subscribers_phone]" type="tel" autocomplete="tel" required>
       <label for="t-email">מייל</label>
       <input id="t-email" name="fields[subscribers_email]" type="email" autocomplete="email" dir="ltr" required>
+      <p class="form-note">הפרטים ישמשו רק כדי לחזור אליכם, ולא יועברו לאף אחד. <a href="{{ '/privacy/' | relative_url }}">מדיניות פרטיות</a></p>
       <button class="btn light" type="submit">שליחה</button>
     </form>
     <p>אפשר גם ישירות <a href="{{ wa }}">בוואטסאפ</a>{% if c.email != "" %} או <a href="mailto:{{ c.email }}">במייל</a>{% endif %}.</p>
