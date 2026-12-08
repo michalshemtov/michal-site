@@ -3,3 +3,5 @@ description: "טיפול רגשי, זוגי והתמכרויות. I DO ערכת 
 lang: he
 url: "https://michalshemtov.com"
 exclude: [CLAUDE.md, README.md, Gemfile, Gemfile.lock, assets/img/logo-original.png]
+plugins:
+  - jekyll-sitemap
