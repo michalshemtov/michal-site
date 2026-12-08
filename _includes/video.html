@@ -1,0 +1,4 @@
+<figure class="video">
+  <div class="video-frame{% if include.shape %} {{ include.shape }}{% endif %}"><iframe src="https://www.youtube-nocookie.com/embed/{{ include.id }}" title="{{ include.title }}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+  <figcaption>{{ include.title }}</figcaption>
+</figure>

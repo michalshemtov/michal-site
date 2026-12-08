@@ -1,0 +1,14 @@
+{% comment %} קטע "בבנייה". שימוש: {% include under-construction.html text="..." %} {% endcomment %}
+<div class="building" role="note">
+  <svg class="building-art" viewBox="0 0 120 90" aria-hidden="true">
+    <path class="b-ground" d="M6 80 C30 77 60 82 114 79"/>
+    <path class="b-block b1" d="M30 78 L30 62 L52 62 L52 78"/>
+    <path class="b-block b2" d="M54 78 L54 62 L76 62 L76 78"/>
+    <path class="b-block b3" d="M42 60 L42 44 L64 44 L64 60"/>
+    <path class="b-crane" d="M92 79 L92 14 M92 14 L60 14 M92 22 L70 14 M68 14 L68 30"/>
+    <path class="b-hook" d="M68 30 C64 30 64 36 68 36"/>
+    <path class="b-sprout" d="M100 79 C100 72 100 68 100 64 M100 68 C96 63 92 63 90 65 C93 69 97 69 100 68 M100 64 C103 58 108 57 111 59 C108 64 104 65 100 64"/>
+  </svg>
+  <p class="building-title">בבנייה</p>
+  <p class="building-text">{{ include.text | default: "עוד רגע זה כאן." }}</p>
+</div>

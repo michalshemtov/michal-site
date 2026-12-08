@@ -1,0 +1,37 @@
+---
+layout: default
+title: "צור קשר"
+description: "יצירת קשר עם מיכל שם טוב בוואטסאפ או במייל."
+---
+{% assign c = site.data.settings.contact %}
+{% assign so = site.data.settings.social %}
+<section class="hero">
+  <div class="wrap narrow">
+    <p class="eyebrow">צור קשר</p>
+    <h1>כל תהליך מתחיל בהודעה אחת</h1>
+    <p class="lead">הדרך הכי מהירה היא וואטסאפ. אפשר גם במייל, או להשאיר פרטים כאן.</p>
+    <p><a class="btn" href="https://wa.me/{{ c.whatsapp }}">לשלוח הודעה בוואטסאפ</a></p>
+    <p>מייל: <a href="mailto:{{ c.email }}">{{ c.email }}</a></p>
+    <p class="social">
+      {% if so.instagram != "" %}<a href="{{ so.instagram }}">אינסטגרם</a>{% else %}<span>[להשלים: אינסטגרם]</span>{% endif %}
+      {% if so.tiktok != "" %}<a href="{{ so.tiktok }}">טיקטוק</a>{% else %}<span>[להשלים: טיקטוק]</span>{% endif %}
+    </p>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>להשאיר פרטים</h2>
+    <form class="stack-form" action="#" method="post" onsubmit="return false;">
+      <label for="c-name">שם</label>
+      <input id="c-name" name="name" type="text" autocomplete="name" required>
+      <label for="c-phone">מספר וואטסאפ</label>
+      <input id="c-phone" name="phone" type="tel" autocomplete="tel" required>
+      <label for="c-topic">במה מדובר?</label>
+      <select id="c-topic" name="topic">
+        <option>טיפול אישי</option><option>ייעוץ זוגי</option><option>I DO | ערכת הנישואים</option><option>ארגז הכלים לקליניקה</option><option>ריטריטון</option><option>הרצאה או סדנה</option><option>אחר</option>
+      </select>
+      <button class="btn" type="submit">שליחה</button>
+    </form>
+    <p class="note">אחזור אליכם בוואטסאפ.</p>
+  </div>
+</section>

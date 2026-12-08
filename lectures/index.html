@@ -1,0 +1,73 @@
+---
+layout: default
+title: "הרצאות, סדנאות ומופע"
+description: "מיכל שם טוב: הרצאות, סדנאות ומופע לארגונים, כנסים וקבוצות. חוויה מצחיקה, עמוקה ומלאת תובנות, עם כלים מחדר הטיפולים."
+---
+{% assign c = site.data.settings.contact %}
+{% assign s = site.data.settings.products %}
+
+<section class="hero">
+  <div class="wrap narrow">
+    <p class="eyebrow">הרצאה | סדנה | מופע | קבוצות</p>
+    <h1>מיכל שם טוב: על השפעה מתמשכת</h1>
+    <p class="lead">מיכל ידועה ביכולתה להעניק לקהל את החוויה האולטימטיבית לכל אירוע. הקהל ייהנה מחוויה מצחיקה, עמוקה, תוססת, מלאת תובנות והרבה הומור עצמי. מיכל מגיעה מעולם התקשורת, ומופיעה כבר יותר מעשור בהרצאות, בכנסים ועל במות הסטנדאפ הגדולות בישראל.</p>
+    <a class="btn" href="#lecture-form">לפנייה בנושא הרצאה</a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <figure class="side-photo"><img src="{{ '/assets/img/michal-portrait.jpg' | relative_url }}" alt="מיכל שם טוב" loading="lazy"></figure>
+    <p>מיכל מביאה את התובנות מעולמה הפנימי: אמא לחייל קרבי, לנערה מתבגרת ולילד בן 11 שאומץ, עם קריירה, נישואים של יותר מ־20 שנה, 30 ק"ג עודפים, והרבה טכניקות וכלים מהחיים ומהקליניקה.</p>
+    <h2>נושאי ההרצאות</h2>
+    <ul class="chips">
+      <li>שכחתי כמה אני שווה</li>
+      <li>שימוש במודעות וברגשות ככלי להצלחה</li>
+      <li>שימור וניהול המשאב האנרגטי</li>
+      <li>איך להפסיק לפחד מהפחד</li>
+      <li>להיות המבוגר שחלמתי להיות</li>
+      <li>איזון רגשי בעולם לא מאוזן</li>
+      <li>צמיחה ממשברים ואובדן</li>
+      <li>החיים האמיתיים: גרסת החוסן</li>
+      <li>הסיפור שמאחורי עולם המכירות</li>
+      <li>מה עוצר אותנו, ומה משחרר</li>
+      <li>יצירת הרמוניה במשפחה</li>
+      <li>הכול זה יחסים</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <p class="pull">מיכל היא הדור החדש של המרצים בישראל, שמשלבים אותנטיות ייחודית, חוש הומור וכלים מקצועיים מחדר הטיפולים, ומאפשרים באומץ הצצה לנושאים מורכבים, מפורקים ומוצגים בהומור ובחן רב.</p>
+    <p>מיכל היא מטפלת רגשית, יועצת זוגית, מטפלת בהתמכרויות, מדריכת הורים ומטפלת רגשית לא שגרתית. המפגש מתאים לצעירים, למבוגרים, לדתיים, לחילונים, לנשים, לגברים, לזוגות ולקבוצות.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>מחירון</h2>
+    <div class="route-grid three">
+      <div class="route"><span class="route-title">הרצאה</span><span class="route-sub">מתאימה גם לגברים ולנוער. החל מ־{{ s.lectures.lecture_price_from }} ש"ח.</span></div>
+      <a class="route" href="{{ '/retreat/' | relative_url }}"><span class="route-title">ריטריטון נשים</span><span class="route-sub">החל מ־{{ s.retreat.single_price }} ש"ח למשתתפת, בין 10 ל־15 משתתפות בלבד.</span></a>
+      <a class="route" href="{{ '/therapy/' | relative_url }}"><span class="route-title">טיפולים רגשיים</span><span class="route-sub">התמכרויות, מערכות יחסים, תפקוד אפקטיבי בשגרה, ניהול משאבים רגשיים, הדרכת הורים ועוד.</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="lecture-form">
+  <div class="wrap narrow">
+    <h2>לפנייה בנושא הרצאה</h2>
+    <p>השאירו פרטים, ואחזור אליכם בוואטסאפ.</p>
+    <form class="stack-form" action="#" method="post" onsubmit="return false;">
+      <label for="l-name">שם</label>
+      <input id="l-name" name="name" type="text" autocomplete="name" required>
+      <label for="l-phone">מספר וואטסאפ</label>
+      <input id="l-phone" name="phone" type="tel" autocomplete="tel" required>
+      <label for="l-org">ארגון או אירוע</label>
+      <input id="l-org" name="organization" type="text">
+      <button class="btn" type="submit">שליחה</button>
+    </form>
+    <p>אפשר גם ישירות <a href="https://wa.me/{{ c.whatsapp }}">בוואטסאפ</a> או <a href="mailto:{{ c.email }}">במייל</a>.</p>
+  </div>
+</section>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:title" content="{{ page.title | default: site.title }}">
+  <meta property="og:description" content="{{ page.description | default: site.description }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
+  <meta property="og:image" content="{{ '/assets/img/logo.png' | absolute_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip" href="#main">דילוג לתוכן</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/logo-icon.png' | relative_url }}" alt="" width="40" height="34">מיכל שם טוב <span>| מטפלת רגשית</span></a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">תפריט</button>
+      <nav id="nav" aria-label="ניווט ראשי">
+        <a href="{{ '/therapy/' | relative_url }}">טיפול</a>
+        <a href="{{ '/ido/' | relative_url }}">I DO</a>
+        <a href="{{ '/toolkit/' | relative_url }}">ארגז הכלים</a>
+        <a href="{{ '/parenting/' | relative_url }}">הדרכת הורים</a>
+        <a href="{{ '/lectures/' | relative_url }}">הרצאות</a>
+        <a href="{{ '/retreat/' | relative_url }}">ריטריטון</a>
+        <a href="{{ '/about/' | relative_url }}">אודות</a>
+        <a href="{{ '/contact/' | relative_url }}">צור קשר</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <img class="footer-logo" src="{{ '/assets/img/logo.png' | relative_url }}" alt="מיכל שם טוב, טיפול בשיטה משולבת" width="160">
+      <p class="signature">מיכל שם טוב | מטפלת רגשית</p>
+      <p class="footer-links">
+        <a href="{{ '/accessibility/' | relative_url }}">הצהרת נגישות</a>
+        <a href="{{ '/privacy/' | relative_url }}">מדיניות פרטיות</a>
+        <a href="{{ '/contact/' | relative_url }}">צור קשר</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

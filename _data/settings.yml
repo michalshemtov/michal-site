@@ -1,0 +1,62 @@
+# ===================================================
+#  קובץ ההגדרות של האתר
+#  כאן משנים מחירים, קישורים ופרטי קשר.
+#  כללים: לשנות רק את מה שאחרי הנקודתיים.
+#  טקסט שמכיל נקודתיים או מתחיל במספר: לשים בין מירכאות " ".
+#  לא למחוק את המירכאות ולא לשנות את המילים באנגלית משמאל.
+# ===================================================
+
+contact:
+  phone: "058-7877611"
+  whatsapp: "972587877611"   # אותו מספר, בפורמט בינלאומי: 972 במקום ה-0 הראשון, בלי מקפים
+  email: "mic.shem.tov@gmail.com"
+
+social:
+  instagram: "https://www.instagram.com/michalstov/"
+  tiktok: "https://www.tiktok.com/@micshemtov"
+
+products:
+  ido:
+    name: "I DO | ערכת הנישואים"
+    launch_price: 390          # מחיר השקה בש"ח. כרגע לא מוצג באתר (מוצג רק המחיר המלא)
+    regular_price: 550         # מחיר רגיל בש"ח
+    launch_price_until: ""     # תאריך סיום מחיר ההשקה. ריק = לא מציגים תאריך. כשיהיה: "2027-01-31"
+    buy_link: "https://mic.ravpage.co.il/ido"   # דף הנחיתה של I DO ברב מסר
+    cardcom_link: "https://secure.cardcom.solutions/EA/EA5/iMNMxySW1Uu40GCTlHh3g/PaymentSP"   # דף התשלום. שמור לעתיד, לא בשימוש כרגע
+  toolkit:
+    name: "ארגז הכלים לקליניקה"
+    price: 350
+    buy_link: "https://mic.ravpage.co.il/clinic-toolkit"   # לאן מוביל כפתור הרכישה באתר (כרגע: דף הנחיתה ברב מסר)
+    schooler_link: "https://my.schooler.biz/s/124622/clinic-toolkit?tid=21113&utm_source=2026"   # שמור לעתיד, לא בשימוש כרגע
+    team_link: "https://secure.cardcom.solutions/EA/EA5/yqybnf1bJk26CnOwU8dVqQ/PaymentSP"   # רכישה לצוות. שמור לעתיד, לא בשימוש כרגע
+  retreat:
+    name: "ריטריטון | לפגוש אותך"
+    single_price: 350          # מפגש בודד, בש"ח
+    pack_price: 900            # חבילה של 3 מפגשים, בש"ח
+    next_date: ""              # התאריך הבא, כמו שיופיע באתר. ריק = "התאריך הפנוי הבא יתעדכן בקרוב". לדוגמה: "יום ראשון, 18.1.2027, 18:00-22:00"
+    location: "אשכולות"
+    waze: "https://waze.com/ul?ll=31.391171,34.904856&navigate=yes"
+    buy_link: "https://secure.cardcom.solutions/EA/EA5/3O4NLV3LOkqTZqY2Qn5tAA/PaymentSP"
+  lectures:
+    lecture_price_from: 3500   # הרצאה, "החל מ", בש"ח
+
+# ---------- סרטונים ----------
+# כדי להוסיף סרטון: מעתיקים שורה של id ו-title, ומחליפים.
+# ה-id הוא מה שבא אחרי watch?v= בקישור של יוטיוב. למשל: youtube.com/watch?v=OiTTQJ8f0mo  ->  OiTTQJ8f0mo
+videos:
+  parenting:
+    - id: "OiTTQJ8f0mo"
+      title: "איזה הורים אנחנו"
+    - id: "zHXTgEj7YGE"
+      title: "להיות חברים של הילדים"
+    - id: "ZN8OPHBm8FM"
+      title: "להיות מתבגר"
+  toolkit:
+    - id: "MxZHHUCdtFs"
+      title: "השיחה נעצרת"
+    - id: "HKVBDBRhmD8"
+      title: "150 כלים ב־15 קטגוריות"
+    - id: "uyEuXPwOiJ4"
+      title: "מה יש בתוך כל כלי?"
+    - id: "uCcG01pJEy0"
+      title: "לפני, בתוך ובין הפגישות"

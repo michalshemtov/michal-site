@@ -1,0 +1,24 @@
+---
+layout: default
+title: "הדרכת הורים"
+description: "הדרכת הורים עם מיכל שם טוב, מטפלת רגשית ויועצת זוגית."
+---
+{% assign c = site.data.settings.contact %}
+<section class="hero">
+  <div class="wrap narrow">
+    <p class="eyebrow">הדרכת הורים</p>
+    <h1>הדרכת הורים</h1>
+    {% include under-construction.html text="הדף הזה בבנייה. בהמשך יהיה כאן גם קורס דיגיטלי להדרכת הורים." %}
+    <p>בינתיים, אפשר לפנות בנושא הדרכת הורים בוואטסאפ.</p>
+    <a class="btn" href="https://wa.me/{{ c.whatsapp }}">לשלוח הודעה בוואטסאפ</a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>סרטונים על הורות</h2>
+    <div class="video-grid">
+      {% for v in site.data.settings.videos.parenting %}{% include video.html id=v.id title=v.title %}{% endfor %}
+    </div>
+  </div>
+</section>
