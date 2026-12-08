@@ -80,13 +80,18 @@
 .lp-theme .side-photo img{border-radius:9px}
 .lp-theme .scribble-under{background-image:none;border-bottom:4px solid var(--acc-soft)}
 
-/* בלוקים כהים: כמו בלוק המחיר בארגז */
-.lp-theme .dark,.lp-theme .hero.dark,.lp-theme .dark-green{background:var(--lp-dark)!important;color:#fff8ed}
-.lp-theme .dark h1,.lp-theme .dark h2,.lp-theme .dark-green h1,.lp-theme .dark-green h2{color:#fff8ed}
-.lp-theme .dark .eyebrow,.lp-theme .dark-green .eyebrow{color:var(--acc-soft)}
-.lp-theme .dark .lead,.lp-theme .dark-green .lead{color:#eadfd3}
+/* בלי רצועות כהות: גם אזורים שהיו כהים נשארים בהירים */
+.lp-theme section.dark,.lp-theme section.hero.dark,.lp-theme section.dark-green{background:transparent!important;color:var(--lp-ink)}
+.lp-theme section.dark h1,.lp-theme section.dark h2,.lp-theme section.dark-green h2{color:var(--lp-ink)}
+.lp-theme section.dark .eyebrow,.lp-theme section.dark-green .eyebrow{color:var(--acc)}
+.lp-theme section.dark .lead,.lp-theme section.dark-green .lead,.lp-theme section.dark .note,.lp-theme section.dark-green .note{color:var(--lp-muted)}
+.lp-theme section.dark .btn.light,.lp-theme section.dark-green .btn.light{background:var(--acc);color:#fff}
+.lp-theme section.dark-green .wrap{background:var(--lp-paper);border:1px solid var(--lp-line);border-radius:20px;padding:clamp(22px,4vw,44px)}
+.lp-theme .h-sub{color:var(--lp-ink)}
+.lp-theme .stages li strong{color:var(--acc)}
 .lp-theme .product{border-radius:20px}
-.lp-theme .product.dark-green,.lp-theme .product.rt-wine{background:var(--lp-dark)!important}
+.lp-theme .product.dark-green,.lp-theme .product.rt-wine{background:var(--lp-dark)!important;color:#fff8ed}
+.lp-theme .product.dark-green .eyebrow,.lp-theme .product.rt-wine .eyebrow{color:var(--acc-soft)}
 
 /* טפסים */
 .lp-theme .stack-form input,.lp-theme .stack-form select,.lp-theme .signup input{background:var(--lp-paper);border:1px solid var(--lp-line);border-radius:9px}
