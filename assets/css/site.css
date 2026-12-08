@@ -340,3 +340,17 @@ a.path:hover .icon{transform:rotate(-4deg) scale(1.06)}
 .chapters-x{margin:12px 0 20px}
 .video-frame.square{aspect-ratio:1/1}
 .video-grid .video-frame.square{max-width:420px;margin-inline:auto}
+
+/* 8.12.2026: footer centered, social icons, "more products" card */
+.footer-inner{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.footer-inner .footer-logo{margin:0 auto 8px}
+.footer-links{justify-content:center}
+.social-icons{display:flex;justify-content:center;gap:14px;margin:6px 0 10px}
+.social-icons a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(185,150,135,.45);color:var(--accent-soft);transition:background .3s,color .3s}
+.social-icons a:hover,.social-icons a:focus-visible{background:rgba(255,255,255,.8);color:var(--accent)}
+.social-icons svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.social-icons .dot{fill:currentColor;stroke:none}
+.newsletter .social-icons{justify-content:flex-start}
+.more-path{border-style:dashed;border-color:rgba(185,150,135,.45)}
+.more-path .icon{color:var(--sage)}
+.more-list{list-style:none;padding:0;margin:4px 0 0;color:#7a6a64;font-size:.98rem;line-height:1.8}
