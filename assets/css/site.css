@@ -357,3 +357,41 @@ a.path:hover .icon{transform:rotate(-4deg) scale(1.06)}
 .site-header .wrap{max-width:1240px}
 @media (min-width:821px){nav{gap:18px}nav a{font-size:.97rem;white-space:nowrap}}
 @media (min-width:821px) and (max-width:1180px){.brand span{display:none}nav{gap:14px}}
+
+/* ---------- ריטריטון: מראה וולנס אקסקלוסיבי ---------- */
+.retreat-page{--rt-wine:#5e2433;--rt-dusk:#7b3f4a;--rt-sand:#f6ece1;--rt-cream:#fffaf4;--rt-clay:#b8735e;background:var(--rt-sand)}
+.retreat-page section{padding:84px 0}
+.retreat-page h2{color:var(--rt-wine);font-weight:300;font-size:clamp(1.8rem,3.6vw,2.6rem);letter-spacing:.01em}
+.retreat-page .eyebrow{letter-spacing:.22em;font-size:.82rem;font-weight:600;color:var(--rt-clay)}
+.retreat-page .approach{background:var(--rt-cream)}
+.rt-hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:110px 0 190px;background:linear-gradient(180deg,#c98a74 0%,#a9645e 35%,#8a4652 65%,#5e2433 100%)}
+.rt-hero .wrap{position:relative;z-index:1}
+.retreat-page .rt-hero h1{color:#fff;font-weight:300;font-size:clamp(2.4rem,6vw,4.2rem);letter-spacing:.01em;text-shadow:0 2px 24px rgba(94,36,51,.25)}
+.rt-hero .eyebrow{color:#fff7ef}
+.rt-hero .lead{color:#fff7ef;margin-inline:auto}
+.rt-hero .checks{display:inline-block;text-align:right;color:#fff7ef}
+.rt-hero .pull{color:#fff;font-weight:600}
+.rt-hero .btn.light{background:#fffaf4;color:var(--rt-wine);padding:14px 34px;letter-spacing:.04em;box-shadow:0 10px 30px rgba(94,36,51,.3)}
+.rt-badge{display:inline-block;margin-bottom:18px;filter:drop-shadow(0 12px 30px rgba(60,20,30,.35))}
+.rt-badge .retreat-logo{width:110px;height:auto}
+.rt-scene{position:absolute;inset:auto 0 0 0;width:100%;height:60%;z-index:0}
+.rt-sun{fill:#fff1dc;opacity:.85;filter:blur(1px)}
+.rt-dune3{fill:#c27d6c;opacity:.55}
+.rt-dune2{fill:#8e4a55;opacity:.75}
+.rt-dune1{fill:#5e2433}
+@media (prefers-reduced-motion:no-preference){.rt-sun{animation:rtSun 14s ease-in-out infinite alternate}}
+@keyframes rtSun{from{transform:translateY(0)}to{transform:translateY(14px)}}
+.retreat-page .route{background:transparent!important;box-shadow:none!important;border:0;border-top:1px solid rgba(94,36,51,.25);border-radius:0;padding:20px 4px}
+.retreat-page .route-title{color:var(--rt-wine);font-weight:600}
+.rt-dusk{background:linear-gradient(180deg,#5e2433,#3f1a24)!important;color:#f6ece1}
+.rt-dusk h2{color:#fff1dc}
+.rt-dusk .pull{color:#f2c3a8}
+.rt-dusk a{color:#fff1dc}
+.rt-dusk .note{color:#e6cbbd}
+.retreat-page .product{border-radius:4px;padding:44px 34px}
+.retreat-page .product.ido{background:var(--rt-cream);border:1px solid rgba(94,36,51,.18)}
+.retreat-page .product.rt-wine{background:var(--rt-wine);color:#f6ece1}
+.retreat-page .product.rt-wine .eyebrow{color:#f2c3a8}
+.retreat-page .price{font-weight:300}
+.retreat-page .btn{background:var(--rt-wine);letter-spacing:.03em}
+.retreat-page .rt-wine .btn.light{background:#fffaf4;color:var(--rt-wine)}
