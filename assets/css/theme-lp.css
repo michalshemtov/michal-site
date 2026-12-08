@@ -8,14 +8,14 @@
 .lp-theme{
   --lp-ink:#302823; --lp-muted:#62534a; --lp-bg:#f7f1e8; --lp-paper:#fffdf9;
   --lp-line:#dfd2c5; --lp-art:#e8dacb; --lp-art-line:#d6c0ab; --lp-dark:#342720;
-  --acc:#773e2f; --acc-dark:#5c2b20; --acc-soft:#f3c2a7;
+  --acc:#773e2f; --acc-dark:#5c2b20; --acc-soft:#f3c2a7; --acc-head:#5e3328;
 }
-.accent-wine  {--acc:#773e2f;--acc-dark:#5c2b20;--acc-soft:#f3c2a7}
-.accent-rust  {--acc:#8a4a2c;--acc-dark:#6a3620;--acc-soft:#f2c7a8}
-.accent-green {--acc:#2f5a45;--acc-dark:#21402f;--acc-soft:#bfdccb}
-.accent-royal {--acc:#2b4c9b;--acc-dark:#1f3874;--acc-soft:#c6d3f2}
-.accent-plum  {--acc:#6b3a5e;--acc-dark:#4f2a45;--acc-soft:#e7c3dc}
-.accent-rose  {--acc:#9a4a5e;--acc-dark:#763647;--acc-soft:#f1c6d0}
+.accent-wine  {--acc-head:#5e3328;--acc:#773e2f;--acc-dark:#5c2b20;--acc-soft:#f3c2a7}
+.accent-rust  {--acc-head:#6a3a24;--acc:#8a4a2c;--acc-dark:#6a3620;--acc-soft:#f2c7a8}
+.accent-green {--acc-head:#2a4d3c;--acc:#2f5a45;--acc-dark:#21402f;--acc-soft:#bfdccb}
+.accent-royal {--acc-head:#243f7a;--acc:#2b4c9b;--acc-dark:#1f3874;--acc-soft:#c6d3f2}
+.accent-plum  {--acc-head:#57304d;--acc:#6b3a5e;--acc-dark:#4f2a45;--acc-soft:#e7c3dc}
+.accent-rose  {--acc-head:#7a3a4b;--acc:#9a4a5e;--acc-dark:#763647;--acc-soft:#f1c6d0}
 
 /* רקע שקט, בלי קרני אור */
 .lp-theme{background:var(--lp-bg);color:var(--lp-ink);font-size:17px;line-height:1.65}
@@ -23,9 +23,9 @@
 .lp-theme a{color:var(--acc)}
 
 /* כותרות כבדות וצפופות, בצבע הטקסט */
-.lp-theme h1,.lp-theme h2,.lp-theme h3{color:var(--lp-ink);line-height:1.13;text-wrap:balance}
-.lp-theme h1{font-weight:800;font-size:clamp(2.3rem,5.2vw,4.4rem);letter-spacing:-.04em}
-.lp-theme h2{font-weight:800;font-size:clamp(1.75rem,4vw,2.9rem);letter-spacing:-.03em;margin-bottom:16px}
+.lp-theme h1,.lp-theme h2,.lp-theme h3{color:var(--acc-head);line-height:1.15;text-wrap:balance}
+.lp-theme h1{font-weight:700;font-size:clamp(2.1rem,4.6vw,3.8rem);letter-spacing:-.03em}
+.lp-theme h2{font-weight:700;font-size:clamp(1.6rem,3.4vw,2.5rem);letter-spacing:-.02em;margin-bottom:16px}
 .lp-theme h3{font-weight:700}
 .lp-theme .eyebrow{color:var(--acc);font-weight:700;letter-spacing:.02em;font-size:.9rem}
 .lp-theme .lead{color:var(--lp-muted)}
@@ -56,7 +56,7 @@
   box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .lp-theme .path:hover{border-color:var(--acc)!important;transform:translateY(-2px)}
 .lp-theme .path .icon{color:var(--acc)}
-.lp-theme .path-title,.lp-theme .route-title{color:var(--lp-ink);font-weight:800}
+.lp-theme .path-title,.lp-theme .route-title{color:var(--acc-head);font-weight:700}
 .lp-theme .path-sub,.lp-theme .route-sub{color:var(--lp-muted)}
 .lp-theme .more-path{border-style:dashed!important}
 
@@ -82,12 +82,12 @@
 
 /* בלי רצועות כהות: גם אזורים שהיו כהים נשארים בהירים */
 .lp-theme section.dark,.lp-theme section.hero.dark,.lp-theme section.dark-green{background:transparent!important;color:var(--lp-ink)}
-.lp-theme section.dark h1,.lp-theme section.dark h2,.lp-theme section.dark-green h2{color:var(--lp-ink)}
+.lp-theme section.dark h1,.lp-theme section.dark h2,.lp-theme section.dark-green h2{color:var(--acc-head)}
 .lp-theme section.dark .eyebrow,.lp-theme section.dark-green .eyebrow{color:var(--acc)}
 .lp-theme section.dark .lead,.lp-theme section.dark-green .lead,.lp-theme section.dark .note,.lp-theme section.dark-green .note{color:var(--lp-muted)}
 .lp-theme section.dark .btn.light,.lp-theme section.dark-green .btn.light{background:var(--acc);color:#fff}
 .lp-theme section.dark-green .wrap{background:var(--lp-paper);border:1px solid var(--lp-line);border-radius:20px;padding:clamp(22px,4vw,44px)}
-.lp-theme .h-sub{color:var(--lp-ink)}
+.lp-theme .h-sub{color:var(--acc-head)}
 .lp-theme .stages li strong{color:var(--acc)}
 .lp-theme .product{border-radius:20px}
 .lp-theme .product.dark-green,.lp-theme .product.rt-wine{background:var(--lp-dark)!important;color:#fff8ed}
@@ -104,3 +104,4 @@
 .lp-theme a:focus-visible,.lp-theme button:focus-visible,.lp-theme summary:focus-visible{outline:3px solid #986023;outline-offset:3px}
 .lp-theme .hero-photo img{position:static;inset:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
 .lp-theme .hero-photo .leaf{display:none}
+.lp-theme .said-a{color:var(--acc)}.lp-theme .said-label{color:var(--lp-muted)}.lp-theme .center-line{color:var(--acc-head)}
