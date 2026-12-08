@@ -11,6 +11,7 @@ contact:
   whatsapp: "972587877611"   # אותו מספר, בפורמט בינלאומי: 972 במקום ה-0 הראשון, בלי מקפים
   email: "mic.shem.tov@gmail.com"
   google_review: "https://g.page/r/CTh8eW0JIqAuEBM/review"   # קישור לכתיבת ביקורת בפרופיל העסק בגוגל
+  show_reviews: false   # true = מציגים באתר את קופסת "לכתיבת ביקורת בגוגל" (בריטריטון ובהרצאות). כרגע כבוי, כי הביקורות בגוגל מושהות
 
 social:
   instagram: "https://www.instagram.com/michalstov/"

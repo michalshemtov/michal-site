@@ -1,3 +1,4 @@
+{% if site.data.settings.contact.show_reviews %}
 <section class="review-cta">
   <div class="wrap narrow">
     <h2>{{ include.title }}</h2>
@@ -5,3 +6,4 @@
     <a class="btn light" href="{{ site.data.settings.contact.google_review }}" target="_blank" rel="noopener">לכתיבת ביקורת בגוגל</a>
   </div>
 </section>
+{% endif %}
