@@ -5,20 +5,17 @@ description: "יצירת קשר עם מיכל שם טוב בוואטסאפ או 
 ---
 {% assign c = site.data.settings.contact %}
 {% assign so = site.data.settings.social %}
-<section class="hero">
+<section class="hero contact-center">
   <div class="wrap narrow">
     <p class="eyebrow">צור קשר</p>
     <h1>כל תהליך מתחיל בהודעה אחת</h1>
     <p class="lead">הדרך הכי מהירה היא וואטסאפ. אפשר גם במייל, או להשאיר פרטים כאן.</p>
     <p><a class="btn" href="https://wa.me/{{ c.whatsapp }}">לשלוח הודעה בוואטסאפ</a></p>
     <p>מייל: <a href="mailto:{{ c.email }}">{{ c.email }}</a></p>
-    <p class="social">
-      {% if so.instagram != "" %}<a href="{{ so.instagram }}">אינסטגרם</a>{% else %}<span>[להשלים: אינסטגרם]</span>{% endif %}
-      {% if so.tiktok != "" %}<a href="{{ so.tiktok }}">טיקטוק</a>{% else %}<span>[להשלים: טיקטוק]</span>{% endif %}
-    </p>
+    {% include social.html %}
   </div>
 </section>
-<section>
+<section class="contact-center">
   <div class="wrap narrow">
     <h2>להשאיר פרטים</h2>
     <form class="stack-form" action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8" onsubmit="var n=this.querySelector('#c-name'),t=this.querySelector('#c-topic').value;if(n.value.indexOf(' | ')<0)n.value=n.value+' | '+t;">
