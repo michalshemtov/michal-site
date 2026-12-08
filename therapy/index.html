@@ -169,6 +169,12 @@ description: "מיכל שם טוב, מטפלת רגשית ויועצת זוגי�
     <div class="video-grid">
       {% for v in site.data.settings.videos.therapy %}{% include video.html id=v.id title=v.title shape=v.shape %}{% endfor %}
     </div>
+    {% if site.data.settings.podcast.therapy %}
+    <h3 class="podcast-h">מתוך הפודקאסט</h3>
+    <div class="video-grid podcast-grid">
+      {% for v in site.data.settings.podcast.therapy %}{% include video.html drive=v.drive title=v.title %}{% endfor %}
+    </div>
+    {% endif %}
   </div>
 </section>
 

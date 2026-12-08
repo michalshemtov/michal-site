@@ -65,6 +65,12 @@ description: "ייעוץ זוגי עם מיכל שם טוב, מטפלת רגשי
     <div class="video-grid">
       {% for v in site.data.settings.videos.couples %}{% include video.html id=v.id title=v.title shape=v.shape %}{% endfor %}
     </div>
+    {% if site.data.settings.podcast.couples %}
+    <h3 class="podcast-h">מתוך הפודקאסט</h3>
+    <div class="video-grid podcast-grid">
+      {% for v in site.data.settings.podcast.couples %}{% include video.html drive=v.drive title=v.title %}{% endfor %}
+    </div>
+    {% endif %}
   </div>
 </section>
 

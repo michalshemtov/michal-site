@@ -93,6 +93,28 @@ videos:
     - id: "uCcG01pJEy0"
       title: "לפני, בתוך ובין הפגישות"
 
+# קטעים מהפודקאסט (קבצים בדרייב, בתיקייה "לאתר", משותפים לכל מי שיש לו קישור). drive = מזהה הקובץ בדרייב
+podcast:
+  therapy:
+    - drive: "1Y6F0e13DJwLfWPdHYa8mp8RFWJM7LJtz"
+      title: "היתרונות של טיפול בזום"
+    - drive: "1kJogzXf5uAN7GoVs9nU7AeiBSlq2FkMA"
+      title: "שינוי התסריט"
+    - drive: "15eYPZ3FvhUUxuaXcWX9oiJNWspmCSPgm"
+      title: "פחד כמנוע לשינוי"
+    - drive: "1le3fM19deePMs0V6G6yHDCrewpPwpKqQ"
+      title: "הטראומה לא תלך"
+    - drive: "1dPFtDLfHOX8VuoL-XO8vG2GkyBdWVnjf"
+      title: "התמכרות היא בריחה"
+  couples:
+    - drive: "1OjRelkO-vdlsYNvVfoIGKYXpoZO7PR3N"
+      title: "מודל אפרת"
+    - drive: "1NSYSxRWY_3WolETmsiIoEy_KBsVIVUAc"
+      title: "מפחדים לחשוב על פרק ב׳"
+  parenting:
+    - drive: "1M113gx6jaemmitsVGtC1OgG_aP3ZIuiR"
+      title: "מה אתה רוצה להיות כשתהיה גדול?"
+
 # ---------- טפסים (רב מסר) ----------
 # כל טופס באתר שולח לרשימה ברב מסר. המספר הוא מספר הטופס ברב מסר (רשימות > טופס הרשמה).
 forms:

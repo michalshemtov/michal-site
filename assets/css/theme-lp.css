@@ -136,3 +136,10 @@
 /* review call to action */
 .lp-theme .review-cta .wrap{text-align:center;border:1px solid var(--acc-soft);border-radius:16px;padding:28px 22px;background:#fffaf4}
 .lp-theme .review-cta .btn.light{border:1.5px solid var(--acc)}
+.lp-theme .podcast-h{margin:34px 0 4px;font-size:1.15rem;color:var(--acc-head)}
+.lp-theme .podcast-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+/* דף הבית: פתיחה במרכז, התמונה מתחת */
+.hero-stack{grid-template-columns:1fr!important;justify-items:center;text-align:center;max-width:760px;margin-inline:auto}
+.hero-stack .hero-text{display:flex;flex-direction:column;align-items:center}
+.hero-stack .questions{display:inline-block;text-align:right;margin-inline:auto}
+.hero-stack .hero-photo{max-width:360px;width:100%;margin:8px auto 0}
