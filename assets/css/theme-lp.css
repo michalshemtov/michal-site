@@ -15,11 +15,8 @@
 .accent-green {--acc-head:#2b4a17;--acc:#3a6420;--acc-dark:#2a4a15;--acc-soft:#cfe0bf}
 .accent-teal  {--acc-head:#0a4652;--acc:#005a6b;--acc-dark:#00434f;--acc-soft:#bfe0e5}
 .accent-brown {--acc-head:#4a3a14;--acc:#6b5420;--acc-dark:#4a3a14;--acc-soft:#e6d7b0}
-/* אייקונים בכרטיסים בדף הבית: מתחלפים בין צבעי הלוגו והבורדו */
-.lp-theme .path:nth-child(4n+1) .icon{color:#3a6420}
-.lp-theme .path:nth-child(4n+2) .icon{color:#005a6b}
-.lp-theme .path:nth-child(4n+3) .icon{color:#6b5420}
-.lp-theme .path:nth-child(4n+4) .icon{color:#773e2f}
+/* אייקונים בכרטיסים בדף הבית: כולם בירוק של הלוגו */
+.lp-theme .path .icon{color:#3a6420!important}
 
 /* רקע שקט, בלי קרני אור */
 .lp-theme{background:var(--lp-bg);color:var(--lp-ink);font-size:17px;line-height:1.65}
