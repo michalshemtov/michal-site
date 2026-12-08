@@ -98,3 +98,4 @@
 /* מוקד מקלדת */
 .lp-theme a:focus-visible,.lp-theme button:focus-visible,.lp-theme summary:focus-visible{outline:3px solid #986023;outline-offset:3px}
 .lp-theme .hero-photo img{position:static;inset:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+.lp-theme .hero-photo .leaf{display:none}
