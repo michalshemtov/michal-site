@@ -2,7 +2,7 @@
 layout: default
 accent: wine
 title: "ריטריטון | לפגוש אותך"
-description: "מפגש אינטימי לנשים, ערב במהדורה מוגבלת. ארבע שעות של שיחה, עומק, צחוק, כלים מעשיים ונוף מדברי. עד 15 משתתפות."
+description: "מפגש אינטימי לנשים, אירוע קפסולה: ערב בודד במהדורה מוגבלת. ארבע שעות של שיחה, עומק, צחוק, כלים מעשיים ונוף מדברי. עד 15 משתתפות."
 ---
 {% assign r = site.data.settings.products.retreat %}
 
@@ -11,11 +11,11 @@ description: "מפגש אינטימי לנשים, ערב במהדורה מוגב
   <div class="wrap rt-grid">
     <div class="rt-text">
     <img class="retreat-logo rt-logo-sm" src="{{ '/assets/img/retreat-logo.png' | relative_url }}" alt="ריטריטון, מיכל שם טוב" width="96">
-    <p class="eyebrow">ריטריטון לנשים | ערב במהדורה מוגבלת</p>
+    <p class="eyebrow">ריטריטון לנשים | אירוע קפסולה</p>
     <h1>הגיע הזמן לפגוש אותך</h1>
     <p class="lead">ה"ריטריטון" הוא מפגש אינטימי לנשים, שמשלב חוויה מוקפדת מאוד. מרחב של שיחה, עומק, צחוק, כלים מעשיים ונוף יוצא דופן.</p>
     <ul class="checks">
-      <li>ערב במהדורה מוגבלת, שנפתח מדי פעם. כל הקודמת זוכה</li>
+      <li>אירוע קפסולה: ערב בודד במהדורה מוגבלת, שקורה כשהוא קורה. כל הקודמת זוכה</li>
       <li>4 שעות של מפגש איכותי ומהנה</li>
       <li>10 עד 15 משתתפות בלבד</li>
       <li>אווירה אינטימית ומושקעת, וגם יין ואוכל</li>
@@ -47,7 +47,7 @@ description: "מפגש אינטימי לנשים, ערב במהדורה מוגב
 
 <section>
   <div class="wrap narrow">
-    <h2>בכל מפגש נושא אחר</h2>
+    <h2>הנושא נשאר סוד עד הרגע האחרון</h2>
     <p>הרעיון שמאחורי הסודיות די פשוט: את מקבלת מראש את רשימת הנושאים האפשריים, אבל נושא המפגש עצמו נחשף ממש לפני המפגש.</p>
     <p>כי חשוב לנו לרגש אותך, להתעדכן ולא להסתמך על משהו שבלוני. אנחנו רוקמים עבורך תכנים מגוונים שיפתיעו אותך.</p>
     <p>בחלק מהמפגשים נשלב גם "אירוח בהפתעה": סטנדאפ, סטיילינג, צילומי תדמית ועוד הפתעות. הכול כדי שתחווי חוויה שתישאר איתך.</p>
@@ -73,6 +73,14 @@ description: "מפגש אינטימי לנשים, ערב במהדורה מוגב
 <section>
   <div class="wrap">
     <h2>רגעים מהריטריטון</h2>
+    <div class="rt-gallery">
+      <figure class="g-wide"><img src="{{ '/assets/img/retreat-view.jpg' | relative_url }}" alt="שולחן ערוך מול נוף מדברי בשקיעה" width="1400" height="812" loading="lazy"></figure>
+      <figure><img src="{{ '/assets/img/retreat-circle.jpg' | relative_url }}" alt="משתתפות יושבות במעגל שיחה" width="1400" height="933" loading="lazy"></figure>
+      <figure><img src="{{ '/assets/img/retreat-writing.jpg' | relative_url }}" alt="משתתפות כותבות במהלך תרגול" width="1400" height="933" loading="lazy"></figure>
+      <figure class="g-tall"><img src="{{ '/assets/img/retreat-glasses.jpg' | relative_url }}" alt="כוסות יין עם לוגו הריטריטון" width="933" height="1400" loading="lazy"></figure>
+      <figure class="g-tall"><img src="{{ '/assets/img/retreat-food.jpg' | relative_url }}" alt="שולחן אוכל ונשנושים" width="933" height="1400" loading="lazy"></figure>
+      <figure class="g-wide"><img src="{{ '/assets/img/retreat-group.jpg' | relative_url }}" alt="תמונה קבוצתית של משתתפות הריטריטון" width="1400" height="728" loading="lazy"></figure>
+    </div>
     <div class="video-grid">
       {% for v in site.data.settings.videos.retreat %}{% include video.html id=v.id title=v.title shape=v.shape %}{% endfor %}
     </div>

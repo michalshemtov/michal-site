@@ -125,3 +125,12 @@
 .lp-theme .video-frame{border-radius:12px;background:#e9d6c6}
 .lp-theme .video figcaption{text-align:center;color:var(--lp-muted);font-size:.95rem;margin-top:8px}
 .lp-theme .video-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start}
+/* retreat photo gallery */
+.lp-theme .rt-gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 32px}
+.lp-theme .rt-gallery figure{margin:0;border-radius:14px;overflow:hidden;background:#efe6dc;border:6px solid #f4ece2;box-shadow:0 6px 18px rgba(60,40,30,.08)}
+.lp-theme .rt-gallery img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
+.lp-theme .rt-gallery .g-wide{grid-column:1/-1}
+.lp-theme .rt-gallery .g-wide img{aspect-ratio:16/8}
+.lp-theme .rt-gallery .g-tall img{aspect-ratio:2/3}
+@media(min-width:900px){.lp-theme .rt-gallery{grid-template-columns:repeat(4,1fr)}.lp-theme .rt-gallery figure{grid-column:span 2}.lp-theme .rt-gallery .g-tall{grid-column:span 1}.lp-theme .rt-gallery .g-tall img{aspect-ratio:auto;height:100%}}
+@media(min-width:900px){.lp-theme .rt-gallery figure.g-wide:last-child{grid-column:span 2}.lp-theme .rt-gallery figure.g-wide:last-child img{aspect-ratio:auto;height:100%}}
