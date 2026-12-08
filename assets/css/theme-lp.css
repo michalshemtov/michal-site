@@ -109,3 +109,16 @@
 .lp-theme .hero-photo img{position:static;inset:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
 .lp-theme .hero-photo .leaf{display:none}
 .lp-theme .said-a{color:var(--acc)}.lp-theme .said-label{color:var(--lp-muted)}.lp-theme .center-line{color:var(--acc-head)}
+
+/* ריטריטון: פתיחה בהירה כמו בארגז הכלים */
+.lp-theme .rt-hero2{background:transparent;color:var(--lp-ink);text-align:right;padding:clamp(30px,6vw,76px) 0 40px}
+.rt-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(20px,5vw,66px);align-items:center}
+.rt-logo-sm{width:96px;height:auto;display:block;margin-bottom:14px}
+.lp-theme .rt-hero2 h1{color:var(--acc-head)}
+.lp-theme .rt-hero2 .lead{color:var(--lp-muted)}
+.lp-theme .rt-hero2 .checks{color:var(--lp-ink)}
+.lp-theme .rt-hero2 .pull{color:var(--acc)}
+.rt-art{margin:0;background:var(--lp-art);border:1px solid var(--lp-art-line);border-radius:22px;padding:14px;box-shadow:0 18px 40px #59413220}
+.rt-art img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:11px}
+@media (max-width:760px){.rt-grid{grid-template-columns:1fr}.rt-art{max-width:420px}}
+.lp-theme .rt-hero2 .retreat-logo{float:none;position:static;display:block;margin:0 0 14px;width:96px}

@@ -7,15 +7,10 @@ description: "מפגש אינטימי לנשים, ערב במהדורה מוגב
 {% assign r = site.data.settings.products.retreat %}
 
 <div class="retreat-page">
-<section class="hero rt-hero">
-  <svg class="rt-scene" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <circle class="rt-sun" cx="1060" cy="318" r="64"/>
-    <path class="rt-dune3" d="M0 300 C220 250 420 270 640 300 C860 330 1080 250 1440 270 L1440 420 L0 420 Z"/>
-    <path class="rt-dune2" d="M0 340 C260 300 520 330 760 350 C1000 370 1220 320 1440 330 L1440 420 L0 420 Z"/>
-    <path class="rt-dune1" d="M0 380 C300 350 600 375 900 385 C1150 393 1300 370 1440 372 L1440 420 L0 420 Z"/>
-  </svg>
-  <div class="wrap narrow">
-    <span class="rt-badge"><img class="retreat-logo" src="{{ '/assets/img/retreat-logo.png' | relative_url }}" alt="ריטריטון, מיכל שם טוב" width="180"></span>
+<section class="hero rt-hero2">
+  <div class="wrap rt-grid">
+    <div class="rt-text">
+    <img class="retreat-logo rt-logo-sm" src="{{ '/assets/img/retreat-logo.png' | relative_url }}" alt="ריטריטון, מיכל שם טוב" width="96">
     <p class="eyebrow">ריטריטון לנשים | ערב במהדורה מוגבלת</p>
     <h1>הגיע הזמן לפגוש אותך</h1>
     <p class="lead">ה"ריטריטון" הוא מפגש אינטימי לנשים, שמשלב חוויה מוקפדת מאוד. מרחב של שיחה, עומק, צחוק, כלים מעשיים ונוף יוצא דופן.</p>
@@ -26,7 +21,9 @@ description: "מפגש אינטימי לנשים, ערב במהדורה מוגב
       <li>אווירה אינטימית ומושקעת, וגם יין ואוכל</li>
     </ul>
     <p class="pull">{% if r.next_date != "" %}המפגש הבא: {{ r.next_date }}, {{ r.location }}{% else %}התאריך הפנוי הבא יתעדכן בקרוב.{% endif %} מספר המקומות מוגבל.</p>
-    <a class="btn light" href="{{ r.buy_link }}">לרכישה מאובטחת</a>
+    <a class="btn" href="{{ r.buy_link }}">לרכישה מאובטחת</a>
+    </div>
+    <figure class="rt-art"><img src="{{ '/assets/img/michal-retreat.jpg' | relative_url }}" alt="מיכל שם טוב מנחה מפגש ריטריטון" width="900" height="1125" fetchpriority="high"></figure>
   </div>
 </section>
 
@@ -119,7 +116,6 @@ description: "מפגש אינטימי לנשים, ערב במהדורה מוגב
 <section>
   <div class="wrap narrow">
     <h2>מי אני?</h2>
-    <figure class="side-photo"><img src="{{ '/assets/img/michal-retreat.jpg' | relative_url }}" alt="מיכל שם טוב מנחה מפגש ריטריטון" loading="lazy"></figure>
     <p class="eyebrow">מיכל שם טוב</p>
     <p>מטפלת רגשית ויועצת זוגית, אמא לשלושה, ואשת תקשורת בנשמה. שנים שאני מלווה נשים בתהליכים של צמיחה, גבולות, זוגיות, הורות ועצמי.</p>
     <p>הקמתי את "לפגוש אותך" כי ראיתי שוב ושוב כמה אנחנו מוותרות על עצמנו. לא מתוך אנוכיות, אלא מתוך הרגל.</p>
