@@ -10,12 +10,16 @@
   --lp-line:#dfd2c5; --lp-art:#e8dacb; --lp-art-line:#d6c0ab; --lp-dark:#342720;
   --acc:#773e2f; --acc-dark:#5c2b20; --acc-soft:#f3c2a7; --acc-head:#5e3328;
 }
+/* הצבעים מהלוגו + הבורדו */
 .accent-wine  {--acc-head:#5e3328;--acc:#773e2f;--acc-dark:#5c2b20;--acc-soft:#f3c2a7}
-.accent-rust  {--acc-head:#6a3a24;--acc:#8a4a2c;--acc-dark:#6a3620;--acc-soft:#f2c7a8}
-.accent-green {--acc-head:#2a4d3c;--acc:#2f5a45;--acc-dark:#21402f;--acc-soft:#bfdccb}
-.accent-royal {--acc-head:#243f7a;--acc:#2b4c9b;--acc-dark:#1f3874;--acc-soft:#c6d3f2}
-.accent-plum  {--acc-head:#57304d;--acc:#6b3a5e;--acc-dark:#4f2a45;--acc-soft:#e7c3dc}
-.accent-rose  {--acc-head:#7a3a4b;--acc:#9a4a5e;--acc-dark:#763647;--acc-soft:#f1c6d0}
+.accent-green {--acc-head:#2b4a17;--acc:#3a6420;--acc-dark:#2a4a15;--acc-soft:#cfe0bf}
+.accent-teal  {--acc-head:#0a4652;--acc:#005a6b;--acc-dark:#00434f;--acc-soft:#bfe0e5}
+.accent-brown {--acc-head:#4a3a14;--acc:#6b5420;--acc-dark:#4a3a14;--acc-soft:#e6d7b0}
+/* אייקונים בכרטיסים בדף הבית: מתחלפים בין צבעי הלוגו והבורדו */
+.lp-theme .path:nth-child(4n+1) .icon{color:#3a6420}
+.lp-theme .path:nth-child(4n+2) .icon{color:#005a6b}
+.lp-theme .path:nth-child(4n+3) .icon{color:#6b5420}
+.lp-theme .path:nth-child(4n+4) .icon{color:#773e2f}
 
 /* רקע שקט, בלי קרני אור */
 .lp-theme{background:var(--lp-bg);color:var(--lp-ink);font-size:17px;line-height:1.65}
@@ -78,7 +82,7 @@
 .lp-theme .hero-photo img{border-radius:11px;width:100%;height:auto;display:block}
 .lp-theme .side-photo{border-radius:14px;background:var(--lp-art);border:1px solid var(--lp-art-line);padding:8px;box-shadow:0 12px 30px #59413218}
 .lp-theme .side-photo img{border-radius:9px}
-.lp-theme .scribble-under{background-image:none;border-bottom:4px solid var(--acc-soft)}
+.lp-theme .scribble-under{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14'%3E%3Cpath d='M2 9 C40 3 80 12 120 6 S180 4 198 8' fill='none' stroke='%23a0614f' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") bottom/100% 12px no-repeat;padding-bottom:8px;border:0}
 
 /* בלי רצועות כהות: גם אזורים שהיו כהים נשארים בהירים */
 .lp-theme section.dark,.lp-theme section.hero.dark,.lp-theme section.dark-green{background:transparent!important;color:var(--lp-ink)}
