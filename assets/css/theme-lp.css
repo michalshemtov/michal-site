@@ -134,3 +134,6 @@
 .lp-theme .rt-gallery .g-tall img{aspect-ratio:2/3}
 @media(min-width:900px){.lp-theme .rt-gallery{grid-template-columns:repeat(4,1fr)}.lp-theme .rt-gallery figure{grid-column:span 2}.lp-theme .rt-gallery .g-tall{grid-column:span 1}.lp-theme .rt-gallery .g-tall img{aspect-ratio:auto;height:100%}}
 @media(min-width:900px){.lp-theme .rt-gallery figure.g-wide:last-child{grid-column:span 2}.lp-theme .rt-gallery figure.g-wide:last-child img{aspect-ratio:auto;height:100%}}
+/* review call to action */
+.lp-theme .review-cta .wrap{text-align:center;border:1px solid var(--acc-soft);border-radius:16px;padding:28px 22px;background:#fffaf4}
+.lp-theme .review-cta .btn.light{border:1.5px solid var(--acc)}
