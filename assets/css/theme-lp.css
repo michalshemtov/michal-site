@@ -163,7 +163,7 @@
 /* ---------- הקפסולה: כפתור הצטרפות בכל העמודים ---------- */
 .capsule-band{background:#f4ece2!important;border-top:1px solid var(--lp-line,#e2d3c4)}
 .capsule-inner{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,4vw,48px);align-items:center}
-.capsule-logo{width:clamp(150px,22vw,240px);height:auto}
+.capsule-logo{width:clamp(130px,18vw,200px);height:auto}
 .capsule-text h2{margin:0 0 8px}
 .capsule-text p{margin:0 0 12px;max-width:52ch}
 .lp-theme .capsule-btn{font-size:1.1rem;padding:14px 28px}
