@@ -1,0 +1,282 @@
+---
+layout: null
+sitemap: false
+---
+{% raw %}<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I DO · כלים לזוג | מיכל שם טוב</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="I DO · כלים לזוג"><meta property="og:image" content="https://michalshemtov.com/assets/img/og-share.jpg"><link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<meta name="claude:search" content="ארבעה כלים אינטראקטיביים לזוגות לפני חתונה: שאלון מוכנות לשני בני הזוג, בדיקת עומס הבית, הפסקה מוסכמת עם טיימר, וקלפי שאלות לשיחה. עמוד בגוונים חמים של פשתן וירוק בקבוק, מותאם לטלפון.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, private, a couple's evening at home
+   IDEA: the I DO workbook come alive on a phone: linen pages, sunlight and leaf shadow
+   PICTURE: each tool is the picture; the card deck and the timer ring are drawn large
+   COLOUR and TYPE: linen #f6eee6, bottle green, muted rose; Assistant
+   LAYOUT: tab row, one tool at a time in a calm single column up to 760px */
+:root{color-scheme:light dark;--bg:light-dark(#f6eee6,#1d2520);--paper:light-dark(#fbf7f2,#26302a);--ink:light-dark(#3b2f29,#efe6dc);--soft:light-dark(#7d6b60,#b5a89b);--green:light-dark(#2f4a3a,#9cc3a9);--rose:light-dark(#a8645e,#e0a39b);--line:light-dark(#dccbbb,#3d4a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Assistant,Arial,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+</style>
+</head>
+<body>
+<style>
+header{position:relative;overflow:hidden;padding:28px max(5vw,18px) 18px;background:radial-gradient(600px 300px at 85% 0%,light-dark(#ffe9c9,#3a3a2c),transparent 70%)}
+header svg{position:absolute;left:-40px;top:-30px;width:300px;opacity:.12;pointer-events:none}
+.brand{font-weight:700;color:var(--green);font-size:14px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:6px 0 4px;color:var(--green);font-weight:800;text-wrap:balance}
+.sub{color:var(--soft);margin:0;max-width:60ch}
+nav{display:flex;gap:8px;overflow-x:auto;padding:14px max(5vw,18px) 4px;position:sticky;top:0;background:var(--bg);z-index:5}
+nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--green);color:var(--bg);border-color:var(--green)}
+main{max-width:760px;margin:0 auto;padding:18px max(5vw,18px) 40px}
+section[data-view]{display:none}section[data-view].on{display:block}
+h2{font-size:26px;line-height:1.15;color:var(--green);margin:6px 0 6px}
+.lead{margin:0 0 16px;color:var(--soft)}
+.panel{background:var(--paper);border-radius:16px;padding:18px;box-shadow:0 1px 4px rgba(80,50,30,.08);margin-bottom:14px}
+.btn{border:0;border-radius:999px;background:var(--green);color:var(--bg);font-weight:800;padding:12px 22px;min-height:48px}
+.btn.alt{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:14px;color:var(--soft)}
+.foot{text-align:center;font-size:13px;color:var(--soft);padding:24px 18px 34px;border-top:1px solid var(--line);margin-top:20px}
+</style>
+<header>
+<svg viewBox="0 0 400 360" aria-hidden="true"><g fill="currentColor" style="filter:blur(6px)"><path d="M40 20C120 40 170 110 150 190 90 170 40 100 40 20Z"/><path d="M160 0C230 30 260 90 240 150 190 120 160 60 160 0Z"/><path d="M250 60C330 70 380 130 370 200 310 190 260 130 250 60Z"/><path d="M90 200C170 210 220 270 210 340 140 320 95 270 90 200Z"/></g></svg>
+<div class="brand">I DO · ערכת הנישואים</div>
+<h1>הכלים שלנו לבית</h1>
+<p class="sub">כלים קטנים לערב של שניים. אין פה ציונים ואין תשובות נכונות, רק דרך להתחיל שיחה.</p>
+</header>
+<nav aria-label="כלים">
+<a href="#ready">כמה אנחנו מוכנים</a><a href="#home">עומס הבית</a><a href="#pause">הפסקה מוסכמת</a><a href="#deck">קלפים זוגיים</a><a href="#watch">השראה</a>
+</nav>
+<main>
+
+<style>
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border:0}
+.q p{margin:0 0 10px;font-weight:700}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale button{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-weight:800}
+.scale button.sel{background:var(--rose);border-color:var(--rose);color:#fff}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:4px}
+.who{display:flex;gap:8px;margin-bottom:12px}
+.who span{flex:1;text-align:center;padding:10px;border-radius:12px;background:var(--bg);font-weight:700;color:var(--soft)}
+.who span.on{background:var(--green);color:var(--bg)}
+.res{display:grid;gap:10px}
+.ri{background:var(--bg);border-radius:12px;padding:12px 14px}
+.ri b{display:block;margin-bottom:6px}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;font-size:14px}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+.bar.b i{background:var(--rose)}
+.tag{display:inline-block;margin-top:8px;font-size:14px;font-weight:700;color:var(--rose)}
+</style>
+<section data-view="ready">
+<h2>כמה אנחנו מוכנים?</h2>
+<p class="lead">כל אחד עונה לבד, בלי להציץ. בסוף תראו איפה אתם קרובים, איפה יש פער, ואיזה שיעור כדאי לראות קודם.</p>
+<div class="panel" id="rq"></div>
+</section>
+
+<style>
+.task{display:grid;grid-template-columns:1fr;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}
+.task b{font-size:16px}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.seg label{font-size:14px;color:var(--soft)}
+.seg select{width:100%;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.big{font-size:40px;font-weight:800;line-height:1;color:var(--green)}
+.big.r{color:var(--rose)}
+.add{display:flex;gap:8px;margin-top:10px}.add input{flex:1;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+</style>
+<section data-view="home">
+<h2>עומס הבית</h2>
+<p class="lead">ליד כל משימה: מי עושה אותה בפועל, ומי זוכר ומתכנן שהיא תקרה. העבודה השנייה היא העומס שלא רואים.</p>
+<div class="panel"><div class="row" style="margin-bottom:6px"><label style="flex:1">השם שלי <input id="n1" style="width:100%;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px"></label><label style="flex:1">השם שלך <input id="n2" style="width:100%;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px"></label></div>
+<div id="tasks"></div>
+<div class="add"><input id="newTask" placeholder="להוסיף משימה שלנו"><button class="btn" id="addTask">הוספה</button></div></div>
+<div class="panel"><b>התמונה שלנו</b><div class="sum" id="hsum"></div><p class="note" id="hnote"></p></div>
+</section>
+
+<style>
+.ring{position:relative;width:min(280px,72vw);aspect-ratio:1;margin:8px auto 14px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .t{font-size:54px;font-weight:800;color:var(--green);line-height:1}
+.ring .s{font-size:14px;color:var(--soft);max-width:62%;margin:6px auto 0;line-height:1.35}
+.breath{text-align:center;font-weight:700;color:var(--rose);min-height:1.6em}
+.durs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.durs button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:700}
+.durs button.sel{background:var(--green);color:var(--bg);border-color:var(--green)}
+.steps{margin:0;padding-inline-start:20px}.steps li{margin-bottom:6px}
+</style>
+<section data-view="pause">
+<h2>הפסקה מוסכמת</h2>
+<p class="lead">כשאחד מכם מוצף, עוצרים. לפחות 20 דקות, כדי שהגוף יירגע, ולא יותר מ־24 שעות. ובזמן ההפסקה לא ממשיכים לריב בראש.</p>
+<div class="panel">
+<div class="durs" id="durs"></div>
+<div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--line)" stroke-width="6"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="var(--green)" stroke-width="6" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg>
+<div class="c"><div><div class="t" id="clock">20:00</div><div class="s" id="cs">מוכנים כשאתם מוכנים</div></div></div></div>
+<div class="breath" id="breath"></div>
+<div class="row" style="justify-content:center"><button class="btn" id="go">מתחילים הפסקה</button><button class="btn alt" id="reset">איפוס</button></div>
+</div>
+<div class="panel"><b>בזמן ההפסקה</b><ol class="steps"><li>עושים משהו שמרגיע באמת: הליכה, מקלחת, מוזיקה.</li><li>כשהמחשבות חוזרות לריב, שמים לב ("אני שוב בריב") וחוזרים לנשימה.</li><li>מי שביקש את ההפסקה מחזיר את השיחה, כמו שסיכמתם.</li></ol>
+<p class="note">ואם יש פחד, איומים או אלימות, זו כבר לא הפסקה מריב: מוקד 118 של משרד הרווחה (24 שעות, חינם), ובסכנה מיידית משטרה 100.</p></div>
+</section>
+
+<style>
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.cats button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;font-size:15px}
+.cats button.sel{color:#fff}
+.dcard{position:relative;max-width:380px;aspect-ratio:63/88;margin:0 auto 14px;background:var(--paper);border-radius:18px;box-shadow:0 6px 20px rgba(80,50,30,.14);padding:34px 26px 20px;display:flex;flex-direction:column;overflow:hidden}
+.dcard .band{position:absolute;top:0;inset-inline:0;height:14px}
+.dcard .ct{font-weight:800;font-size:15px}
+.dcard .qq{flex:1;display:flex;align-items:center;font-size:clamp(22px,5.5vw,28px);line-height:1.3;font-weight:800;text-wrap:balance}
+.dcard .bb{text-align:center;font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:8px}
+.flip{animation:fl .35s ease}
+@keyframes fl{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<section data-view="deck">
+<h2>קלפים זוגיים</h2>
+<p class="lead">שולפים קלף, עונים בכנות, והשני רק מקשיב ושואל "ספר/י לי עוד". מותר להעביר קלף.</p>
+<div class="cats" id="cats"></div>
+<div class="dcard" id="dcard"></div>
+<div class="row" style="justify-content:center"><button class="btn" id="draw">עוד קלף</button></div>
+<p class="note" style="text-align:center" id="left"></p>
+</section>
+<style>
+.vid{display:grid;gap:6px}
+.vid .meta{font-size:14px;color:var(--soft)}
+.vid h3{margin:0;font-size:20px;line-height:1.25;color:var(--green)}
+.vid .ask{background:var(--bg);border-radius:12px;padding:10px 12px;font-weight:700}
+.vid .ask span{display:block;font-size:13px;color:var(--rose);font-weight:800;margin-bottom:2px}
+.vid a.go{justify-self:start;text-decoration:none;margin-top:4px}
+</style>
+<section data-view="watch">
+<h2>השראה מהעולם</h2>
+<p class="lead">הרצאות קצרות של חוקרים ומטפלים מובילים, באנגלית עם כתוביות. כל אחת מתחברת לשיעור בערכה, ואחריה יש שאלה אחת לשיחה ביניכם.</p>
+<div id="vids"></div>
+<p class="note">ההרצאות שייכות ליוצריהן ומתפרסמות באתר TED. הן מוצעות כהשראה, והשאלות לשיחה הן שלנו.</p>
+</section>
+</main>
+<div class="foot">מיכל שם טוב · מטפלת רגשית ויועצת זוגית<br>הערכה היא הכנה לנישואים, לא טיפול זוגי ולא תחליף לו.</div>
+
+<script>
+{
+const DECK = [["לפתוח את הערב", "#c98a5e", ["מה הרגע הראשון שבו הבנת שזה רציני בינינו?", "איזה הרגל קטן שלי מצחיק אותך, גם כשאת/ה לא מודה בזה?", "אם היינו מקבלים יום חופש מחר בלי שום התחייבות, איך היית רוצה שייראה?", "מה דבר אחד שעשיתי השבוע ושמחת שעשיתי?", "איזה שיר היית בוחר/ת לפסקול של הזוגיות שלנו, ולמה?", "מה היית רוצה שאשאל אותך יותר?", "מה הזיכרון הכי מצחיק שלנו ביחד?", "באיזה רגע את/ה הכי מרגיש/ה בבית לידי?"]], ["מה מחכה לנו", "#2f4a3a", ["מה את/ה מצפה שישתנה ביום שאחרי החתונה? ומה את/ה מקווה שלא ישתנה?", "איך נראה אצלך יום רגיל בעוד חמש שנים?", "מה הדבר שהכי מלחיץ אותך בחיים המשותפים?", "מה הציפייה הכי קטנה שלך, זו שמביך להגיד?", "איפה אתה/את רואה אותנו גרים בעוד עשר שנים?", "על מה את/ה מוכן/ה להתפשר, ועל מה לא?", "מה הייתה ההחלטה הכי גדולה שקיבלנו יחד עד עכשיו, ומה למדת ממנה?", "מה את/ה צריך/ה ממני כשמשהו בחיים שלך לא מצליח?"]], ["מאיפה באנו", "#8a5a6e", ["מה אהבת בבית שבו גדלת, ורוצה שיהיה גם אצלנו?", "מה ההורים שלך עשו כשהם רבו? ומה הרגשת כשראית את זה?", "איזה משפט שמעת הרבה בבית, ועד היום הוא מהדהד לך?", "איך חגגו אצלכם ימי הולדת? מה זה אמר עליכם כמשפחה?", "מה הכי קשה לך במשפחה שלי? ומה אתה/את הכי אוהב/ת בה?", "איזה חג או מסורת חשוב לך לשמור, גם אם אצלי עשו אחרת?", "מה היה אסור להגיד או להרגיש בבית שלך?", "במה את/ה דומה להורים שלך יותר ממה שהיית רוצה?"]], ["איך אנחנו מדברים", "#a8645e", ["מה אני עושה בריב שהכי קשה לך?", "מה עוזר לך להירגע כשאת/ה כועס/ת?", "מה הדרך הכי טובה לבקש ממך משהו?", "מתי לאחרונה הרגשת שלא שמעתי אותך? מה היית צריך/ה באותו רגע?", "איך את/ה יודע/ת שהשלמנו באמת אחרי ריב?", "מה משפט קטן שאם אגיד באמצע ריב, יעזור לך לרכך?", "על מה קל לך לדבר איתי, ועל מה פחות?", "מה למדת על עצמך מהריב האחרון שלנו?"]], ["כסף ובית", "#b08a3e", ["מה כסף אומר לך: ביטחון, חופש, הנאה, או משהו אחר?", "על מה את/ה מוכן/ה להוציא כסף בלי לחשוב פעמיים?", "מה ההחלטה הכלכלית שהכי מפחידה אותך?", "איך דיברו על כסף בבית שבו גדלת?", "איזו משימה בבית את/ה הכי שונא/ת, ואיזו לא אכפת לך לקחת?", "מה הדבר בבית שרק את/ה שם/ה לב אליו, ואני כנראה לא?", "איך תיראה בעינייך חלוקה הוגנת בבית?", "על מה היית רוצה שנחסוך יחד?"]], ["קרבה", "#7a3e48", ["מתי את/ה הכי מרגיש/ה שאני רואה אותך?", "איזה מגע קטן ביום יום עושה לך טוב?", "מה גורם לך להרגיש נחשק/ת?", "מה היית רוצה שנעשה יותר ביחד, רק שנינו?", "על מה קשה לך לבקש ממני?", "מה עוזר לך להרגיש בטוח/ה לדבר על דברים מביכים?", "מה הרגע האחרון שבו הרגשת ממש קרוב/ה אליי?", "איך היית רוצה שנשמור על הקרבה כשיהיה עמוס?"]], ["משימה לזוג", "#5e7a6a", ["כל אחד אומר שלושה דברים שהוא מעריך בשני. בלי \"אבל\".", "בוחרים יחד טקס קטן אחד שיתחיל השבוע.", "כל אחד מספר על רגע אחד מהשבוע שבו השני עזר לו, גם אם לא שם לב.", "מתכננים דייט שאף אחד מכם עוד לא עשה.", "כל אחד כותב פתק אחד של הערכה ומחביא אותו איפשהו בבית.", "בוחרים משפט תיקון משלכם לריבים הבאים.", "כל אחד אומר בקשה אחת קטנה לשבוע הקרוב. השני עונה רק \"שמעתי\".", "מסתכלים זה לזה בעיניים דקה שלמה, בלי לדבר. אחר כך מספרים מה הרגשתם."]]];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const st = {get(k,d){try{const v=localStorage.getItem("ido-tools-"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("ido-tools-"+k,JSON.stringify(v))}catch(e){}}};
+
+/* routing */
+const views = ["ready","home","pause","deck","watch"];
+function route(){ const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "ready";
+  document.querySelectorAll("section[data-view]").forEach(s => s.classList.toggle("on", s.dataset.view === v));
+  document.querySelectorAll("nav a").forEach(a => { if(a.getAttribute("href")==="#"+v){ a.setAttribute("aria-current","page"); try{a.scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){} } else a.removeAttribute("aria-current"); }); }
+addEventListener("hashchange", route); route();
+
+/* readiness */
+const RQ = [
+ ["אני יודע/ת לדבר עם בן/בת הזוג על כסף בלי שזה הופך לריב.","4.1 כסף"],
+ ["אנחנו יודעים מה כל אחד מאיתנו מצפה שיקרה בשנים הקרובות.","1.1 ציפיות מול מציאות"],
+ ["אני מבין/ה מה הבאתי מהבית שלי לזוגיות שלנו.","2.2 מה הבאנו מהבית"],
+ ["יש לנו הסכמות ברורות איך מתנהלים מול ההורים של שנינו.","2.3 המשפחה המורחבת"],
+ ["כשאנחנו רבים, אני יודע/ת לעצור לפני שזה מתלקח.","3.5 ויסות רגשי בריב"],
+ ["אני יודע/ת לבקש מה שאני צריך/ה, במקום לחכות שינחשו.","3.2 לבקש במקום לבקר"],
+ ["קל לי לדבר עם בן/בת הזוג על מיניות ואינטימיות.","4.4 מיניות ואינטימיות"],
+ ["חלוקת העבודה בבית מרגישה לי הוגנת.","4.3 חלוקת תפקידים"],
+ ["אני יודע/ת להבחין בין ספק טבעי לבין משהו שצריך לבדוק.","1.4 נורות אזהרה"],
+ ["אחרי ריב, אנחנו יודעים לחזור זה לזה.","3.4 איך רבים נכון"]
+];
+let rs = st.get("ready", {p:0, a:[[],[]]});
+function renderReady(){
+  const box = $("rq");
+  if(rs.p < 2){
+    const who = `<div class="who"><span class="${rs.p===0?"on":""}">בן/בת זוג א׳</span><span class="${rs.p===1?"on":""}">בן/בת זוג ב׳</span></div>`;
+    box.innerHTML = who + (rs.p===1 && !rs.a[1].length ? `<p class="note">עכשיו התור של השני. אל תציצו בתשובות הקודמות.</p>` : "") +
+      RQ.map((q,i) => `<div class="q"><p>${i+1}. ${esc(q[0])}</p><div class="scale">${[1,2,3,4,5].map(v=>`<button data-i="${i}" data-v="${v}" class="${rs.a[rs.p][i]===v?"sel":""}" aria-label="${v}">${v}</button>`).join("")}</div><div class="ends"><span>בכלל לא</span><span>מאוד</span></div></div>`).join("") +
+      `<div class="row" style="margin-top:14px"><button class="btn" id="rnext">${rs.p===0?"סיימתי, עכשיו התור של השני":"סיימנו, לתוצאות"}</button><span class="note" id="rmiss"></span></div>`;
+    box.querySelectorAll(".scale button").forEach(b => b.onclick = () => { rs.a[rs.p][+b.dataset.i] = +b.dataset.v; st.set("ready", rs); renderReady(); });
+    $("rnext").onclick = () => { const miss = RQ.filter((_,i)=>!rs.a[rs.p][i]).length; if(miss){ $("rmiss").textContent = `נשארו ${miss} שאלות`; return; } rs.p++; st.set("ready", rs); renderReady(); scrollTo({top:0}); };
+  } else {
+    const items = RQ.map((q,i) => ({q, a:rs.a[0][i], b:rs.a[1][i], gap:Math.abs(rs.a[0][i]-rs.a[1][i]), low:Math.min(rs.a[0][i],rs.a[1][i])}));
+    const pick = items.filter(x => x.gap>=2 || x.low<=2).sort((x,y)=>(y.gap+(3-y.low))-(x.gap+(3-x.low)));
+    box.innerHTML = `<b>איפה כדאי להתחיל</b><p class="note">פער של 2 ומעלה, או ציון נמוך אצל אחד מכם, הם הזמנה לשיחה. לא סימן שמשהו לא בסדר.</p><div class="res">` +
+      (pick.length ? pick : items.slice(0,3)).map(x => `<div class="ri"><b>${esc(x.q[0])}</b><div class="bars"><span>א׳</span><div class="bar"><i style="width:${x.a*20}%"></i></div><span>${x.a}</span><span>ב׳</span><div class="bar b"><i style="width:${x.b*20}%"></i></div><span>${x.b}</span></div><span class="tag">שיעור ${esc(x.q[1])}</span></div>`).join("") +
+      `</div>${pick.length?"":`<p class="note">אין אצלכם פערים גדולים. הנה שלושה נושאים שבכל זאת שווה לדבר עליהם.</p>`}<p class="note">שווה לענות שוב בסוף הערכה, ולראות מה השתנה.</p><div class="row"><button class="btn alt" id="rreset">להתחיל מחדש</button></div>`;
+    $("rreset").onclick = () => { rs = {p:0, a:[[],[]]}; st.set("ready", rs); renderReady(); };
+  }
+}
+renderReady();
+
+/* home load */
+const BASE = ["קניות בסופר","בישול","כביסה","ניקיון","כלים","חשבונות ותשלומים","תיקונים בבית","ימי הולדת ומתנות","אירועים משפחתיים","תורים לרופאים","תכנון חופשות","קשר עם ההורים","הזמנות ומשלוחים","זבל ומחזור","חיות מחמד או צמחים","שגרה עם ילדים (אם יש)"];
+let hs = st.get("home", {n1:"", n2:"", extra:[], v:{}});
+const WHO = [["","לבחור"],["1","אני"],["2","את/ה"],["b","שנינו"]];
+function nm(k){ return k==="1" ? (hs.n1||"אני") : k==="2" ? (hs.n2||"את/ה") : "שנינו"; }
+function renderHome(){
+  $("n1").value = hs.n1; $("n2").value = hs.n2;
+  const all = BASE.concat(hs.extra);
+  $("tasks").innerHTML = all.map((t,i) => { const v = hs.v[t]||{}; return `<div class="task"><b>${esc(t)}</b><div class="seg">${[["do","מי עושה"],["th","מי זוכר ומתכנן"]].map(([k,l])=>`<label>${l}<select data-t="${i}" data-k="${k}">${WHO.map(([wv,wl])=>`<option value="${wv}" ${v[k]===wv?"selected":""}>${wv?esc(nm(wv)):wl}</option>`).join("")}</select></label>`).join("")}</div></div>`; }).join("");
+  $("tasks").querySelectorAll("select").forEach(s => s.onchange = () => { const t = all[+s.dataset.t]; hs.v[t] = hs.v[t]||{}; hs.v[t][s.dataset.k] = s.value; st.set("home", hs); sumHome(); });
+  sumHome();
+}
+function sumHome(){
+  const c = {do:{"1":0,"2":0,"b":0}, th:{"1":0,"2":0,"b":0}};
+  Object.values(hs.v).forEach(v => { ["do","th"].forEach(k => { if(v[k]) c[k][v[k]]++; }); });
+  $("hsum").innerHTML = ["1","2"].map((p,i) => `<div class="ri"><div>${esc(nm(p))}</div><div class="big ${i?"r":""}">${c.th[p]}</div><div class="note">משימות שזוכר/ת ומתכנן/ת לבד</div><div style="margin-top:6px;font-weight:700">${c.do[p]} <span class="note">שעושה לבד</span></div></div>`).join("");
+  const d = c.th["1"] - c.th["2"]; const tot = c.th["1"]+c.th["2"]+c.th["b"];
+  $("hnote").textContent = tot < 5 ? "סמנו לפחות כמה משימות כדי לראות תמונה." :
+    Math.abs(d) >= 4 ? `עיקר העבודה המחשבתית אצל ${nm(d>0?"1":"2")}. בחרו שלוש משימות שיעברו לבעלות מלאה של ${nm(d>0?"2":"1")}: מלשים לב ועד לבדוק שזה קרה.` :
+    "החלוקה של העבודה המחשבתית אצלכם קרובה. שווה לבדוק אם היא גם מרגישה הוגנת לשניכם.";
+}
+$("n1").oninput = e => { hs.n1 = e.target.value.slice(0,20); st.set("home", hs); renderHome(); $("n1").focus(); };
+$("n2").oninput = e => { hs.n2 = e.target.value.slice(0,20); st.set("home", hs); renderHome(); $("n2").focus(); };
+$("addTask").onclick = () => { const v = $("newTask").value.trim().slice(0,40); if(!v || BASE.concat(hs.extra).includes(v)) return; hs.extra.push(v); $("newTask").value=""; st.set("home", hs); renderHome(); };
+renderHome();
+
+/* pause timer */
+let dur = 20*60, left = dur, tmr = null, t0 = 0;
+const DUR = [[20,"20 דקות"],[30,"חצי שעה"],[60,"שעה"]];
+function renderDurs(){ $("durs").innerHTML = DUR.map(([m,l])=>`<button data-m="${m}" class="${dur===m*60?"sel":""}">${l}</button>`).join(""); $("durs").querySelectorAll("button").forEach(b=>b.onclick=()=>{ if(tmr) return; dur=+b.dataset.m*60; left=dur; renderDurs(); drawClock(); }); }
+function drawClock(){ const m=Math.floor(left/60), s=Math.floor(left%60); $("clock").textContent=`${m}:${String(s).padStart(2,"0")}`; $("arc").setAttribute("stroke-dashoffset", (276.5*(1-left/dur)).toFixed(1)); }
+const BR = ["שאיפה... 4","החזקה... 4","נשיפה... 6"];
+function tick(){ left = Math.max(0, dur - (Date.now()-t0)/1000); drawClock(); const ph = Math.floor((Date.now()-t0)/1000) % 14; $("breath").textContent = ph<4?BR[0]:ph<8?BR[1]:BR[2];
+  if(left<=0){ clearInterval(tmr); tmr=null; $("cs").textContent="ההפסקה נגמרה. מי שביקש אותה, מחזיר את השיחה."; $("breath").textContent=""; $("go").textContent="מתחילים הפסקה"; } }
+$("go").onclick = () => { if(tmr){ clearInterval(tmr); tmr=null; dur=left; $("go").textContent="ממשיכים"; $("cs").textContent="בהשהיה"; return; } t0=Date.now()-(dur-left)*1000; dur=dur; tmr=setInterval(tick,250); $("go").textContent="השהיה"; $("cs").textContent="נושמים. לא ממשיכים את הריב בראש."; };
+$("reset").onclick = () => { clearInterval(tmr); tmr=null; const sel=$("durs").querySelector(".sel"); dur=(sel?+sel.dataset.m:20)*60; left=dur; drawClock(); $("breath").textContent=""; $("cs").textContent="מוכנים כשאתם מוכנים"; $("go").textContent="מתחילים הפסקה"; };
+renderDurs(); drawClock();
+
+/* deck */
+let cat = -1, seen = new Set(st.get("seen", []));
+function pool(){ const out=[]; DECK.forEach((c,ci)=>{ if(cat===-1||cat===ci) c[2].forEach((q,qi)=>out.push([ci,qi])); }); return out; }
+function renderCats(){ $("cats").innerHTML = `<button data-c="-1" class="${cat===-1?"sel":""}" style="${cat===-1?"background:var(--green);border-color:var(--green)":""}">הכל</button>` + DECK.map((c,i)=>`<button data-c="${i}" class="${cat===i?"sel":""}" style="${cat===i?`background:${c[1]};border-color:${c[1]}`:`color:${c[1]}`}">${esc(c[0])}</button>`).join(""); $("cats").querySelectorAll("button").forEach(b=>b.onclick=()=>{cat=+b.dataset.c; renderCats(); draw();}); }
+function draw(){ let p = pool(); let fresh = p.filter(([c,q])=>!seen.has(c+"-"+q)); if(!fresh.length){ p.forEach(([c,q])=>seen.delete(c+"-"+q)); fresh=p; }
+  const [c,q] = fresh[Math.floor(Math.random()*fresh.length)]; seen.add(c+"-"+q); st.set("seen",[...seen]);
+  const d=$("dcard"); d.classList.remove("flip"); void d.offsetWidth; d.classList.add("flip");
+  d.innerHTML = `<div class="band" style="background:${DECK[c][1]}"></div><div class="ct" style="color:${DECK[c][1]}">${esc(DECK[c][0])}</div><div class="qq">${esc(DECK[c][2][q])}</div><div class="bb"><b>I DO</b> · קלפים זוגיים</div>`;
+  $("left").textContent = `נשארו ${fresh.length-1} קלפים שעוד לא יצאו`; }
+$("draw").onclick = draw; renderCats(); draw();
+/* videos */
+const VIDS = [
+ ["למה זוגות בריאים גם רבים, ומה ההבדל","ג׳ולי וג׳ון גוטמן · TED 2024 · 17 דקות","3.4 איך רבים נכון","https://www.ted.com/talks/julie_and_john_gottman_even_healthy_couples_fight_the_difference_is_how","באיזה רגע בריב האחרון שלנו יכולנו לעצור ולתקן?"],
+ ["הכוח של פגיעות","ברנה בראון · TEDxHouston · 20 דקות","3.3 פגיעות, אומץ וקרבה","https://www.ted.com/talks/brene_brown_the_power_of_vulnerability","מה הדבר שהכי קשה לי להראות לך?"],
+ ["הסוד לתשוקה בקשר ארוך","אסתר פרל · TED · 19 דקות","4.4 מיניות ואינטימיות","https://www.ted.com/talks/esther_perel_the_secret_to_desire_in_a_long_term_relationship","מתי אני רואה אותך באור חדש, ומה זה עושה לי?"],
+ ["להתאהב זה החלק הקל","מנדי לן קטרון · TEDx · 14 דקות","1.1 ציפיות מול מציאות","https://www.ted.com/talks/mandy_len_catron_falling_in_love_is_the_easy_part","מה ההבדל אצלנו בין להתאהב לבין להישאר מאוהבים?"],
+ ["מה עושה חיים טובים","רוברט וולדינגר · TEDx · 13 דקות","5.1 אחרי ירח הדבש","https://www.ted.com/talks/robert_waldinger_what_makes_a_good_life_lessons_from_the_longest_study_on_happiness","מה הקשרים בחיים שלנו שאנחנו רוצים לשמור עליהם, ואיך?"],
+ ["רשימת הרצאות לזוגות לפני חתונה","פלייליסט של TED","לכל הערכה","https://www.ted.com/playlists/913/ted_talks_for_when_you_re_planning_your_wedding","איזו הרצאה מהרשימה הכי דיברה אליך, ולמה?"]
+];
+$("vids").innerHTML = VIDS.map(v => `<div class="panel vid"><div class="meta">${esc(v[1])}</div><h3>${esc(v[0])}</h3><div class="meta">מתחבר לשיעור ${esc(v[2])}</div><div class="ask"><span>אחרי הצפייה</span>${esc(v[4])}</div><a class="btn go" href="${esc(v[3])}" target="_blank" rel="noopener">לצפייה באתר TED</a></div>`).join("");
+}
+</script>
+</body>
+</html>
+{% endraw %}
