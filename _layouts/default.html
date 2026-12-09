@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:site_name" content="מיכל שם טוב">
-  <meta property="og:image" content="{{ '/assets/img/og-share.jpg' | absolute_url }}">
+  <meta property="og:image" content="{{ page.og_image | default: '/assets/img/og-share.jpg' | absolute_url }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
