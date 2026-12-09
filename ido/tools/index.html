@@ -57,7 +57,7 @@ h2{font-size:26px;line-height:1.15;color:var(--green);margin:6px 0 6px}
 <p class="sub">כלים קטנים לערב של שניים. אין פה ציונים ואין תשובות נכונות, רק דרך להתחיל שיחה.</p>
 </header>
 <nav aria-label="כלים">
-<a href="#ready">כמה אנחנו מוכנים</a><a href="#home">עומס הבית</a><a href="#pause">הפסקה מוסכמת</a><a href="#deck">קלפים זוגיים</a><a href="#watch">השראה</a>
+<a href="#ready">כמה אנחנו מוכנים</a><a href="#home">עומס הבית</a><a href="#pause">הפסקה מוסכמת</a><a href="#deck">על השולחן</a><a href="#watch">השראה</a>
 </nav>
 <main>
 
@@ -145,7 +145,7 @@ h2{font-size:26px;line-height:1.15;color:var(--green);margin:6px 0 6px}
 @keyframes fl{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 </style>
 <section data-view="deck">
-<h2>קלפים זוגיים</h2>
+<h2>על השולחן</h2>
 <p class="lead">שולפים קלף, עונים בכנות, והשני רק מקשיב ושואל "ספר/י לי עוד". מותר להעביר קלף.</p>
 <div class="cats" id="cats"></div>
 <div class="dcard" id="dcard"></div>
@@ -262,7 +262,7 @@ function renderCats(){ $("cats").innerHTML = `<button data-c="-1" class="${cat==
 function draw(){ let p = pool(); let fresh = p.filter(([c,q])=>!seen.has(c+"-"+q)); if(!fresh.length){ p.forEach(([c,q])=>seen.delete(c+"-"+q)); fresh=p; }
   const [c,q] = fresh[Math.floor(Math.random()*fresh.length)]; seen.add(c+"-"+q); st.set("seen",[...seen]);
   const d=$("dcard"); d.classList.remove("flip"); void d.offsetWidth; d.classList.add("flip");
-  d.innerHTML = `<div class="band" style="background:${DECK[c][1]}"></div><div class="ct" style="color:${DECK[c][1]}">${esc(DECK[c][0])}</div><div class="qq">${esc(DECK[c][2][q])}</div><div class="bb"><b>I DO</b> · קלפים זוגיים</div>`;
+  d.innerHTML = `<div class="band" style="background:${DECK[c][1]}"></div><div class="ct" style="color:${DECK[c][1]}">${esc(DECK[c][0])}</div><div class="qq">${esc(DECK[c][2][q])}</div><div class="bb"><b>על השולחן</b> · רגע לשניים</div>`;
   $("left").textContent = `נשארו ${fresh.length-1} קלפים שעוד לא יצאו`; }
 $("draw").onclick = draw; renderCats(); draw();
 /* videos */

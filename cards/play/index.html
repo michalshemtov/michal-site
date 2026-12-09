@@ -4,9 +4,9 @@ sitemap: false
 ---
 {% raw %}<!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>קלפים זוגיים | מיכל שם טוב</title>
+<title>על השולחן · רגע לשניים | מיכל שם טוב</title>
 <meta name="robots" content="noindex">
-<meta property="og:title" content="קלפים זוגיים | מיכל שם טוב"><meta property="og:description" content="56 שאלות ומשימות לערב של שניים. שולפים קלף, עונים בכנות, והשני רק מקשיב."><meta property="og:image" content="https://michalshemtov.com/assets/img/og-share.jpg"><meta property="og:site_name" content="מיכל שם טוב"><link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<meta property="og:title" content="על השולחן · רגע לשניים | מיכל שם טוב"><meta property="og:description" content="56 שאלות ומשימות לערב של שניים. שולפים קלף, עונים בכנות, והשני רק מקשיב."><meta property="og:image" content="https://michalshemtov.com/assets/img/og-share.jpg"><meta property="og:site_name" content="מיכל שם טוב"><link rel="icon" type="image/png" href="/assets/img/favicon.png">
 <meta name="claude:search" content="משחק קלפי שאלות דיגיטלי לזוגות: שולפים קלף, עונים ומקשיבים. 56 קלפים בשבעה צבעים, מסננים לפי נושא. עמוד חמים בגווני פשתן וירוק בקבוק, מותאם לטלפון.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -56,7 +56,8 @@ details p{margin:8px 0 0}
 <header>
 <svg viewBox="0 0 400 360" aria-hidden="true"><g fill="currentColor" style="filter:blur(6px)"><path d="M40 20C120 40 170 110 150 190 90 170 40 100 40 20Z"/><path d="M160 0C230 30 260 90 240 150 190 120 160 60 160 0Z"/><path d="M250 60C330 70 380 130 370 200 310 190 260 130 250 60Z"/></g></svg>
 <div class="brand">I DO · מיכל שם טוב</div>
-<h1>קלפים זוגיים</h1>
+<h1>על השולחן</h1>
+<p style="margin:-2px 0 6px;color:#7a2e3a;font-weight:800;font-size:18px">רגע לשניים</p>
 <p class="sub" id="sub">באיזה שלב אתם? לכל שלב יש חפיסה משלו.</p>
 </header>
 <main>
@@ -95,7 +96,7 @@ const st = {get(k,d){try{const v=localStorage.getItem("ido-cards-"+k);return v==
 let T=null, DECK=null, cat=-1, seen=new Set(), hist=[];
 function pool(){const o=[];DECK.forEach((c,ci)=>{if(cat===-1||cat===ci)c[2].forEach((q,qi)=>o.push([ci,qi]));});return o;}
 function renderCats(){$("cats").innerHTML=`<button data-c="-1" class="${cat===-1?"sel":""}" style="${cat===-1?"background:var(--green);border-color:var(--green)":""}">הכל</button>`+DECK.map((c,i)=>`<button data-c="${i}" class="${cat===i?"sel":""}" style="${cat===i?`background:${c[1]};border-color:${c[1]}`:`color:${c[1]}`}">${esc(c[0])}</button>`).join("");$("cats").querySelectorAll("button").forEach(b=>b.onclick=()=>{cat=+b.dataset.c;renderCats();draw();});}
-function show(c,q){const d=$("dcard");d.classList.remove("flip");void d.offsetWidth;d.classList.add("flip");d.innerHTML=`<div class="band" style="background:${DECK[c][1]}"></div><div class="ct" style="color:${DECK[c][1]}">${esc(DECK[c][0])}</div><div class="qq">${esc(DECK[c][2][q])}</div><div class="bb"><b>I DO</b> · קלפים זוגיים</div>`;}
+function show(c,q){const d=$("dcard");d.classList.remove("flip");void d.offsetWidth;d.classList.add("flip");d.innerHTML=`<div class="band" style="background:${DECK[c][1]}"></div><div class="ct" style="color:${DECK[c][1]}">${esc(DECK[c][0])}</div><div class="qq">${esc(DECK[c][2][q])}</div><div class="bb"><b>על השולחן</b> · רגע לשניים</div>`;}
 function draw(){let p=pool();let fresh=p.filter(([c,q])=>!seen.has(c+"-"+q));if(!fresh.length){p.forEach(([c,q])=>seen.delete(c+"-"+q));fresh=p;}const [c,q]=fresh[Math.floor(Math.random()*fresh.length)];seen.add(c+"-"+q);st.set("seen-"+T,[...seen]);hist.push([c,q]);show(c,q);$("left").textContent=`נשארו ${fresh.length-1} קלפים שעוד לא יצאו`;$("back").disabled=hist.length<2;}
 function start(t){T=t;DECK=DECKS[t].d;cat=-1;hist=[];seen=new Set(st.get("seen-"+t,[]));$("choose").hidden=true;$("game").hidden=false;$("tname").textContent=DECKS[t].n;$("sub").textContent="שולפים קלף, עונים בכנות, והשני רק מקשיב.";if(location.hash!=="#"+t)history.replaceState(null,"","#"+t);renderCats();draw();}
 function choose(){$("choose").hidden=false;$("game").hidden=true;$("sub").textContent="באיזה שלב אתם? לכל שלב יש חפיסה משלו.";history.replaceState(null,"",location.pathname);}
