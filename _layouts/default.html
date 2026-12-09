@@ -38,12 +38,14 @@
         <a href="{{ '/lectures/' | relative_url }}">הרצאות</a>
         <a href="{{ '/about/' | relative_url }}">אודות</a>
         <a href="{{ '/contact/' | relative_url }}">צור קשר</a>
+        {% if site.data.settings.capsule.join_link and site.data.settings.capsule.join_link != "" %}<a class="nav-capsule" href="#capsule">הקפסולה</a>{% endif %}
       </nav>
     </div>
   </header>
 
   <main id="main">
     {{ content }}
+    {% include capsule-join.html %}
   </main>
 
   <footer class="site-footer">

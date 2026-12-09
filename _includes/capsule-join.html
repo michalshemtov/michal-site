@@ -1,0 +1,14 @@
+{% assign cap = site.data.settings.capsule %}
+{% if cap.join_link and cap.join_link != "" %}
+<section class="capsule-band" id="capsule" aria-labelledby="capsule-title">
+  <div class="wrap capsule-inner">
+    <img class="capsule-logo" src="{{ '/assets/img/capsule-logo.png' | relative_url }}" alt="הקפסולה, מיכל שם טוב" width="260" height="221" loading="lazy">
+    <div class="capsule-text">
+      <h2 id="capsule-title">הקפסולה · נשים בהתפתחות</h2>
+      <p>קבוצת וואטסאפ שקטה: רק אני כותבת, בלי הודעות מאחרות. מי שבפנים מקבלת ראשונה, ובחינם, כלים, ידע ומתנות שאני מפתחת.</p>
+      <p><a class="btn capsule-btn" href="{{ cap.join_link }}" target="_blank" rel="noopener">להצטרפות לקפסולה</a></p>
+      <p class="capsule-fine">אפשר לצאת בכל רגע, בלי דרמות.</p>
+    </div>
+  </div>
+</section>
+{% endif %}

@@ -78,6 +78,22 @@ sitemap: false
 </div>
 </section>
 </div>
+{% assign cap = site.data.settings.capsule %}
+{% if cap.join_link and cap.join_link != "" %}
+<div class="w">
+<section class="b" style="border-top:0;padding-top:0">
+<div class="gift" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+<img src="{{ '/assets/img/capsule-logo.png' | relative_url }}" alt="" width="120" height="102" style="flex:none">
+<div style="flex:1;min-width:220px">
+<h2>את המשחק הזה קיבלו קודם הנשים בקפסולה</h2>
+<p style="margin:0">רוצה להיות הראשונה לקבל את המתנה הבאה?</p>
+<a class="btn" style="margin-top:14px" href="{{ cap.join_link }}" target="_blank" rel="noopener">להצטרפות לקפסולה</a>
+</div>
+</div>
+</section>
+</div>
+{% endif %}
+
 <div class="w">
 <section class="b">
 <h2>למה בכלל קלפים</h2>
@@ -99,12 +115,6 @@ sitemap: false
 </div>
 <div class="acts"><a class="btn" href="{{ '/cards/play/' | relative_url }}">פותחות את המשחק</a></div>
 </section>
-{% comment %}JOIN-BLOCK <section class="b">
-<div class="gift">
-<h2>קיבלת את זה מחברה?</h2>
-<p>הקלפים יצאו קודם כמתנה לקבוצה "נשים בהתפתחות". זו קבוצה שקטה בוואטסאפ, שבה אני משתפת ראשונה כלים, ידע ומוצרים בחינם.</p>
-<a class="join" id="join" href="JOIN_LINK">להצטרפות לקבוצה</a>
-</div>
-</section> {% endcomment %}
+
 </div>
 </div>
