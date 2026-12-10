@@ -1,0 +1,276 @@
+---
+layout: null
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>לוח החזון שלי ל-2027 | מיכל שם טוב</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="עונים על כמה שאלות עם תמונות, ומקבלים לוח חזון אישי ל-2027 להורדה, לסטורי או לפוסט. חינם.">
+<meta property="og:title" content="לוח החזון שלי ל-2027"><meta property="og:description" content="כמה שאלות, והלוח שלך מוכן. חינם, ממיכל שם טוב."><meta property="og:image" content="https://michalshemtov.com/assets/img/og-share.jpg">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7efe8;--paper:#fffaf5;--ink:#3a2d29;--soft:#7b6a61;--wine:#7a2e3a;--nude:#e8d5c6;--line:#e6d6c9;--tint:#f3e6dc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Assistant,Arial,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--wine);outline-offset:2px}[hidden]{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding:18px max(5vw,16px) 40px}
+.brand{font-weight:700;color:var(--wine);font-size:14px;text-align:center}
+.hero{text-align:center;padding:26px 0 8px}
+.hero .yr{font-size:clamp(84px,24vw,150px);font-weight:800;line-height:.9;letter-spacing:-4px;background:linear-gradient(135deg,#7a2e3a,#c48a7a 60%,#e3c3a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-size:clamp(30px,7vw,46px);margin:4px 0 8px;line-height:1.1}
+.hero p{color:var(--soft);max-width:44ch;margin:0 auto}
+.btn{display:inline-block;border:0;border-radius:999px;background:var(--wine);color:#fff;font-weight:800;padding:14px 28px;min-height:52px;font-size:18px;text-decoration:none}
+.btn.alt{background:transparent;color:var(--wine);border:1.5px solid var(--wine)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
+.prog{display:flex;gap:5px;margin:6px 0 16px}.prog i{flex:1;height:5px;border-radius:3px;background:var(--line);transition:background .3s}.prog i.on{background:var(--wine)}
+.q h2{font-size:clamp(24px,5.5vw,32px);line-height:1.2;margin:4px 0 4px;text-align:center}
+.q .hint{text-align:center;color:var(--soft);margin:0 0 14px;font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile{position:relative;border:0;border-radius:20px;background:var(--paper);box-shadow:0 4px 16px rgba(90,55,40,.08);padding:14px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:800;font-size:16px;line-height:1.25;transition:transform .15s,box-shadow .15s;min-height:150px}
+.tile:hover{transform:translateY(-2px)}
+.tile .pic{width:100%;aspect-ratio:4/3;border-radius:14px;display:grid;place-items:center;background:var(--c,#f1ddd0)}
+.tile .pic svg{width:62%;height:62%;stroke:#5a2a30;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tile small{font-weight:600;color:var(--soft);font-size:13px}
+.tile.sel{box-shadow:0 0 0 3px var(--wine),0 6px 18px rgba(122,46,58,.2)}
+.tile.sel::after{content:'';position:absolute;top:10px;inset-inline-start:10px;width:26px;height:26px;border-radius:50%;background:var(--wine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat}
+.word .tile{min-height:auto;padding:18px 10px;font-size:22px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pal .tile .sw{display:flex;width:100%;height:70px;border-radius:12px;overflow:hidden}.pal .tile .sw i{flex:1}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.nav .count{color:var(--soft);font-size:14px}
+input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;min-height:52px;font-size:18px}
+.lab{font-weight:800;margin:14px 0 6px;display:block}
+.seg{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.seg button{min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-weight:800}
+.seg button.sel{background:var(--wine);border-color:var(--wine);color:#fff}
+.load{text-align:center;padding:60px 0}
+.load .dot{width:120px;height:120px;border-radius:50%;margin:0 auto 18px;background:conic-gradient(var(--wine),#e3c3a8,var(--wine));animation:spin 1.6s linear infinite;mask:radial-gradient(circle,transparent 52%,#000 53%);-webkit-mask:radial-gradient(circle,transparent 52%,#000 53%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* ===== the board (1080 wide, scaled for preview) ===== */
+.stage{width:100%;overflow:hidden;border-radius:18px;box-shadow:0 16px 40px rgba(90,55,40,.18);margin:6px 0 14px}
+.board{width:1080px;transform-origin:top right;font-family:Assistant,Arial,sans-serif;color:var(--bi);background:var(--bb);position:relative;overflow:hidden}
+.board.story{height:1920px}.board.post{height:1350px}
+.board .glow{position:absolute;inset:0;background:radial-gradient(700px 500px at 85% 8%,var(--b2),transparent 70%),radial-gradient(600px 600px at 10% 95%,var(--b3),transparent 70%);opacity:.9}
+.board .in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:80px 76px 60px;gap:30px}
+.board .t1{font-size:34px;font-weight:700;letter-spacing:1px;color:var(--ba)}
+.board .yr{font-size:230px;font-weight:800;line-height:.82;letter-spacing:-8px;color:var(--ba)}
+.board .nm{font-size:44px;font-weight:300;margin-top:6px}
+.board .wd{display:inline-block;align-self:flex-start;background:var(--ba);color:var(--bb);font-size:64px;font-weight:800;padding:10px 38px 16px;border-radius:999px}
+.board .wd small{display:block;font-size:24px;font-weight:600;opacity:.85;margin-bottom:-4px}
+.board .pics{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.board .pics div{aspect-ratio:1;border-radius:28px;display:grid;place-items:center;background:var(--bc)}
+.board .pics svg{width:58%;height:58%;stroke:var(--ba);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.board .areas{display:grid;gap:18px}
+.board .area{background:var(--bc);border-radius:26px;padding:22px 30px}
+.board .area b{display:block;font-size:30px;color:var(--ba)}
+.board .area span{font-size:31px;line-height:1.35}
+.board .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.board .two div{border:2px solid var(--ba);border-radius:26px;padding:20px 28px;font-size:28px;line-height:1.35}
+.board .two b{display:block;font-size:24px;color:var(--ba);margin-bottom:4px}
+.board .dream{font-size:40px;font-weight:700;line-height:1.3;border-inline-start:8px solid var(--ba);padding-inline-start:24px}
+.board .ft{display:flex;justify-content:space-between;align-items:flex-end;font-size:24px;opacity:.85}
+.board .ft b{font-size:28px}
+.board.post .in{padding:60px 64px 44px;gap:24px}
+.board.post .yr{font-size:170px}.board.post .areas{grid-template-columns:1fr 1fr}.board.post .area span{font-size:26px}.board.post .area{padding:18px 24px}
+.board.post .pics div{border-radius:22px}.board.post .dream{font-size:32px}.board.post .two div{font-size:24px}
+.out .box{background:var(--paper);border-radius:18px;padding:18px 20px;box-shadow:0 4px 16px rgba(90,55,40,.08);margin:14px 0}
+.out h3{color:var(--wine);margin:4px 0}
+.note{font-size:14px;color:var(--soft)}
+.mail{border:1.5px dashed var(--wine);border-radius:16px;padding:16px 18px;background:#fff;margin-top:14px}
+.mail input{margin:6px 0}
+.foot{text-align:center;font-size:13px;color:var(--soft);padding:20px 18px 30px}
+</style>
+</head><body>
+<div class="wrap">
+<div class="brand">מיכל שם טוב · מטפלת רגשית</div>
+
+<!-- ===== פתיחה ===== -->
+<section id="start">
+<div class="hero">
+<div class="yr">2027</div>
+<h1>לוח החזון שלי</h1>
+<p>שמונה שאלות עם תמונות, שלוש דקות, ובסוף לוח חזון אישי שלך לשנה החדשה, מוכן להורדה לסטורי או לפוסט.</p>
+</div>
+<div style="max-width:460px;margin:18px auto 0">
+<span class="lab" style="text-align:center">אני</span>
+<div class="seg" id="sg"><button data-v="f">אישה</button><button data-v="m">גבר</button></div>
+<span class="lab" style="text-align:center">בגיל</span>
+<div class="seg" id="sa"><button data-v="a">18-25</button><button data-v="b">26-35</button><button data-v="c">36-50</button><button data-v="d">51 ומעלה</button></div>
+<label class="lab" for="nm" style="text-align:center">איך לכתוב את השם שלך על הלוח? (לא חובה)</label>
+<input type="text" id="nm" maxlength="24" placeholder="למשל: נועה">
+<div class="row" style="margin-top:20px"><button class="btn" id="go" disabled>יוצאים לדרך</button></div>
+<p class="note" style="text-align:center;margin-top:10px">שום דבר לא נשמר ולא נשלח. הכל נשאר אצלך בטלפון.</p>
+</div>
+</section>
+
+<!-- ===== שאלות ===== -->
+<section id="quiz" hidden>
+<div class="prog" id="prog"></div>
+<div class="q"><h2 id="qh"></h2><p class="hint" id="qhint"></p><div id="qbody"></div></div>
+<div class="nav"><button class="btn alt" id="back">חזרה</button><span class="count" id="qcount"></span><button class="btn" id="next">הלאה</button></div>
+</section>
+
+<section id="loading" hidden><div class="load"><div class="dot"></div><h2 id="lt">מרכיבים את הלוח שלך...</h2></div></section>
+
+<!-- ===== תוצאה ===== -->
+<section id="out" class="out" hidden>
+<div class="seg" style="margin:6px 0 12px"><button data-f="story" class="sel">סטורי</button><button data-f="post">פוסט</button></div>
+<div class="stage" id="stage"><div class="board story" id="board"></div></div>
+<div class="row"><button class="btn" id="dl">להוריד את הלוח</button><button class="btn alt" id="share">לשתף</button></div>
+<p class="note" style="text-align:center">אם ההורדה לא עובדת בטלפון: צילום מסך של הלוח עובד מצוין.</p>
+<div class="box" id="explain"></div>
+<div class="box"><h3 id="hmeet">ומה עכשיו?</h3><p id="pmeet"></p>
+<p>אם בא לך להכיר את עצמך עוד קצת, יש לי <a href="/self/">כלים חינמיים להכיר את עצמי</a>: דחיינות, חרדה, מצב רוח ורגשות.</p></div>
+<div class="mail"><b>רוצה תזכורת ללוח פעם ברבעון?</b><p class="note">ארבעה מיילים בשנה: איפה אני עומדת מול הלוח, ומה הצעד הקטן לרבעון הבא.</p>
+<input type="text" placeholder="כתובת המייל שלך" aria-label="כתובת מייל" disabled><button class="btn" disabled>כן, תזכירו לי</button><p class="note">בתצוגה המקדימה הטופס עדיין לא מחובר. הוא יחובר לרב מסר.</p></div>
+<div class="row" style="margin-top:16px"><button class="btn alt" id="again">להתחיל מחדש</button></div>
+</section>
+</div>
+<div class="foot">מיכל שם טוב · מטפלת רגשית ויועצת זוגית · <a href="/">michalshemtov.com</a></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var S={g:null,age:null,name:'',ans:{}};
+function G(s){var p=String(s).split('|');return S.g==='m'&&p.length>1?p[1]:p[0]}
+
+/* ---------- illustrations (original line art) ---------- */
+var I={
+coffee:'<path d="M14 22h26v12a10 10 0 0 1-10 10h-6a10 10 0 0 1-10-10z"/><path d="M40 26h3a5 5 0 0 1 0 10h-3M20 10c0 3 3 3 3 6M28 8c0 3 3 3 3 6"/>',
+travel:'<path d="M8 44l14-22 9 13 6-8 11 17z"/><circle cx="42" cy="14" r="5"/>',
+table:'<path d="M8 30h48M14 30v14M50 30v14"/><circle cx="20" cy="18" r="5"/><circle cx="32" cy="15" r="5"/><circle cx="44" cy="18" r="5"/>',
+work:'<rect x="10" y="20" width="44" height="26" rx="4"/><path d="M24 20v-5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v5M10 31h44"/>',
+run:'<circle cx="38" cy="12" r="5"/><path d="M28 24l8-4 6 8 8 2M34 22l-6 12-10 2M30 34l6 8-4 10"/>',
+home:'<path d="M10 30L32 12l22 18"/><path d="M16 26v22h32V26"/><path d="M27 48V36h10v12"/>',
+art:'<path d="M32 10a22 22 0 1 0 0 44c4 0 5-3 3-6s0-6 4-6h6a9 9 0 0 0 9-9c0-13-10-23-22-23z"/><circle cx="22" cy="26" r="3"/><circle cx="30" cy="18" r="3"/><circle cx="42" cy="20" r="3"/>',
+love:'<path d="M32 50S12 38 12 24a10 10 0 0 1 20-3 10 10 0 0 1 20 3c0 14-20 26-20 26z"/>',
+money:'<path d="M32 52V28"/><path d="M32 30c-12 0-16-8-16-14 8 0 16 4 16 14zM32 36c10 0 14-6 14-12-7 0-14 3-14 12z"/><path d="M20 52h24"/>',
+book:'<path d="M32 18c-6-4-14-5-22-4v32c8-1 16 0 22 4 6-4 14-5 22-4V14c-8-1-16 0-22 4zM32 18v32"/>',
+sun:'<circle cx="32" cy="32" r="10"/><path d="M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4 4M45 45l4 4M15 49l4-4M45 19l4-4"/>',
+sea:'<path d="M6 30c6-6 12-6 18 0s12 6 18 0 12-6 18 0M6 42c6-6 12-6 18 0s12 6 18 0 12-6 18 0"/><circle cx="44" cy="14" r="5"/>',
+kids:'<circle cx="22" cy="18" r="6"/><circle cx="42" cy="22" r="4"/><path d="M12 50c0-10 4-16 10-16s10 6 10 16M34 50c0-7 3-12 8-12s8 5 8 12"/>',
+plant:'<path d="M32 54V30"/><path d="M32 34c-10 0-14-8-14-16 8 0 14 6 14 16zM32 28c8 0 12-6 12-14-6 0-12 4-12 14z"/><path d="M22 54h20"/>',
+music:'<path d="M24 46V16l24-6v30"/><circle cx="18" cy="46" r="6"/><circle cx="42" cy="40" r="6"/>',
+mind:'<circle cx="32" cy="32" r="20"/><path d="M32 12v40M12 32h40" opacity=".4"/><circle cx="32" cy="32" r="6"/>',
+key:'<circle cx="22" cy="32" r="9"/><path d="M31 32h22M46 32v7M52 32v5"/>',
+star:'<path d="M32 10l6 14 15 1-11 10 4 15-14-8-14 8 4-15-11-10 15-1z"/>'
+};
+function svg(k){return '<svg viewBox="0 0 64 64" aria-hidden="true">'+I[k]+'</svg>'}
+var COL=['#f1ddd0','#ead7c9','#efe1d6','#f3d9d2','#e6dccf','#f0e2d0','#e9d4cf','#efe6dd'];
+
+/* ---------- content ---------- */
+var WORDS=['שקט','אומץ','צמיחה','חופש','שפע','חיבור','בריאות','יצירה','ביטחון','קלילות','אהבה','דיוק'];
+var AREAS={
+ love:{n:'זוגיות ואהבה',i:'love',y:'להכניס לחיים קשר שבו מותר לי להיות אני, ולהגיד מה אני צריכה.|להכניס לחיים קשר שבו מותר לי להיות אני, ולהגיד מה אני צריך.',o:'לחזור לבחור אחד בשנייה, גם ביום רגיל: ערב קבוע רק שלנו.'},
+ family:{n:'משפחה',i:'kids',y:'לבנות קשר בוגר עם ההורים והאחים, עם גבולות ובלי ריחוק.',o:'יותר נוכחות ופחות ניהול: זמן עם הילדים שלא סובב סביב מטלות.'},
+ career:{n:'קריירה ועבודה',i:'work',y:'לבחור כיוון אחד ולהתמיד בו שנה, בלי לחכות שיהיה מושלם.',o:'לעשות יותר ממה שאני טובה בו ופחות ממה שגוזל ממני.|לעשות יותר ממה שאני טוב בו ופחות ממה שגוזל ממני.'},
+ health:{n:'בריאות וגוף',i:'run',y:'לבנות הרגל תנועה אחד שמחזיק גם בשבועות עמוסים.',o:'להקשיב לגוף לפני שהוא צועק: שינה, תנועה ובדיקות בזמן.'},
+ money:{n:'כסף ושפע',i:'money',y:'לדעת לאן הכסף שלי הולך, ולהתחיל לחסוך משהו קבוע.',o:'לעבור מהישרדות לבחירה: תוכנית כסף פשוטה, ולבקש את מה ששווה לי.'},
+ self:{n:'ערך עצמי',i:'star',y:'להפסיק להשוות, ולהתחיל לדבר אל עצמי כמו אל חברה טובה.|להפסיק להשוות, ולהתחיל לדבר אל עצמי כמו אל חבר טוב.',o:'להחליף את הקול הביקורתי בקול הוגן: לראות גם מה כן עשיתי.'},
+ friends:{n:'חברים ושייכות',i:'table',y:'למצוא את האנשים שלי ולהשקיע בהם, גם כשאין זמן.',o:'לחדש קשר עם מי שחשוב לי, ולהיות חלק ממשהו גדול ממני.'},
+ create:{n:'יצירה ותחביבים',i:'art',y:'לתת מקום קבוע למשהו שהוא רק בשביל ההנאה.',o:'לחזור למשהו שאהבתי פעם ונשכח בדרך.'},
+ learn:{n:'למידה והתפתחות',i:'book',y:'ללמוד משהו חדש עד הסוף, ולא רק להתחיל.',o:'להישאר סקרנית: קורס, ספר או מיומנות אחת שמרחיבה אותי.|להישאר סקרן: קורס, ספר או מיומנות אחת שמרחיבה אותי.'},
+ meaning:{n:'משמעות ושקט פנימי',i:'mind',y:'לגלות מה באמת חשוב לי, ולא מה אמורים לרצות.',o:'יותר רגעים של שקט, ופחות ריצה אוטומטית.'}
+};
+var SCENES=[['coffee','בוקר שקט עם קפה'],['travel','טיול למקום חדש'],['table','שולחן מלא אנשים שאני אוהבת|שולחן מלא אנשים שאני אוהב'],['work','פרויקט שאני גאה בו'],['run','גוף חזק וזז'],['home','בית שנעים לחזור אליו'],['sea','ים ושקיעה'],['love','רגע של אהבה'],['plant','משהו שגדל'],['music','מוזיקה ושמחה'],['book','ספר טוב ושעה לעצמי'],['kids','זמן איכות עם הילדים']];
+var LEAVE=[['ביקורת עצמית','הקול שאומר שזה לא מספיק'],['דחיינות','לחכות לרגע המושלם'],['ריצוי','להגיד כן כשאני רוצה להגיד לא'],['השוואה','למדוד את עצמי מול אחרים'],['עומס','לסחוב הכל לבד'],['חרדה','הדאגה שמנהלת אותי'],['מסכים','הגלילה שלוקחת לי את הערב'],['פחד מכישלון','לא לנסות כדי לא להיכשל']];
+var LEAVE_I=['mind','key','love','star','home','sun','book','plant'];
+var STEPS=[['coffee','5 דקות שקט בבוקר, לפני הטלפון'],['run','הליכה של 20 דקות'],['book','10 עמודים ביום'],['love','משפט תודה אחד ביום למישהו'],['plant','לכתוב דבר אחד טוב שקרה היום'],['key','גבול אחד קטן ביום'],['money','לרשום כל הוצאה'],['sun','לישון חצי שעה מוקדם יותר']];
+var PALS=[
+ {n:'ניוד ובורדו',bb:'#f7efe8',b2:'#f0d3c3',b3:'#ead7c9',bc:'rgba(255,250,245,.78)',ba:'#7a2e3a',bi:'#3a2d29'},
+ {n:'חול וזית',bb:'#f3efe4',b2:'#dfe3cc',b3:'#efe2c8',bc:'rgba(255,253,246,.8)',ba:'#4f5d3a',bi:'#2f3326'},
+ {n:'ורוד שקיעה',bb:'#fbefec',b2:'#f6cfc6',b3:'#f3dfd2',bc:'rgba(255,250,248,.8)',ba:'#a2474e',bi:'#3d2a2a'},
+ {n:'לבן ופחם',bb:'#f6f4f1',b2:'#e6e1db',b3:'#ece7e1',bc:'rgba(255,255,255,.85)',ba:'#2f2b2a',bi:'#2f2b2a'},
+ {n:'ים ושמש',bb:'#f2f1ea',b2:'#cfe2dc',b3:'#f2dfc3',bc:'rgba(255,255,252,.8)',ba:'#2e6460',bi:'#24302f'},
+ {n:'לילה חם',bb:'#2c2324',b2:'#5a2f35',b3:'#3d3230',bc:'rgba(255,255,255,.08)',ba:'#e8c6a8',bi:'#f6ece4'}];
+
+var Q=[
+ {k:'word',h:'מה המילה שלך ל-2027?',hint:'מילה אחת שתלווה אותך כל השנה.',type:'word',max:1},
+ {k:'areas',h:'איפה הכי חשוב לך לצמוח השנה?|איפה הכי חשוב לך לצמוח השנה?',hint:'עד שלושה תחומים.',type:'area',max:3},
+ {k:'scenes',h:'איזה רגעים את רוצה שיהיו ב-2027?|איזה רגעים אתה רוצה שיהיו ב-2027?',hint:'בחרי עד ארבע תמונות.|בחר עד ארבע תמונות.',type:'scene',max:4},
+ {k:'leave',h:'מה את משאירה ב-2026?|מה אתה משאיר ב-2026?',hint:'עד שניים. מה שלא נכנס איתך לשנה הבאה.',type:'leave',max:2},
+ {k:'step',h:'מה הצעד הקטן היומי שלך?',hint:'הרגל אחד קטן. חזון גדול נבנה מצעדים קטנים.',type:'step',max:1},
+ {k:'pal',h:'באיזה צבעים הלוח שלך?',hint:'האווירה של השנה.',type:'pal',max:1},
+ {k:'dream',h:'ואם הכל מצליח, מה קורה בדצמבר 2027?',hint:'משפט אחד, בזמן הווה. למשל: "אני גרה בבית עם גינה וקמה בשקט". אפשר גם לדלג.|משפט אחד, בזמן הווה. למשל: "אני גר בבית עם גינה וקם בשקט". אפשר גם לדלג.',type:'text'}
+];
+
+/* ---------- start ---------- */
+function seg(id,key){document.querySelectorAll('#'+id+' button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#'+id+' button').forEach(function(x){x.classList.toggle('sel',x===b)});S[key]=b.dataset.v;$('go').disabled=!(S.g&&S.age)}})}
+seg('sg','g');seg('sa','age');
+$('go').onclick=function(){S.name=$('nm').value.trim();$('start').hidden=true;$('quiz').hidden=false;qi=0;drawQ()};
+var qi=0;
+$('prog').innerHTML=Q.map(function(){return '<i></i>'}).join('');
+
+function tile(pic,label,sub,col,on){var b=document.createElement('button');b.type='button';b.className='tile'+(on?' sel':'');
+ if(pic){var d=document.createElement('div');d.className='pic';d.style.setProperty('--c',col);d.innerHTML=svg(pic);b.appendChild(d)}
+ var t=document.createElement('span');t.textContent=label;b.appendChild(t);if(sub){var s=document.createElement('small');s.textContent=sub;b.appendChild(s)}return b}
+function drawQ(){var q=Q[qi];[].forEach.call($('prog').children,function(x,j){x.classList.toggle('on',j<=qi)});
+ $('qh').textContent=G(q.h);$('qhint').textContent=G(q.hint);$('qcount').textContent=(qi+1)+' / '+Q.length;$('back').style.visibility=qi?'visible':'hidden';
+ var body=$('qbody');body.innerHTML='';var cur=S.ans[q.k]||[];
+ function pick(val,b,grid){var a=(S.ans[q.k]||[]).slice();var i=a.indexOf(val);
+  if(i>=0)a.splice(i,1);else{if(q.max===1)a=[val];else if(a.length<q.max)a.push(val);else return}
+  S.ans[q.k]=a;[].forEach.call(grid.children,function(x){x.classList.toggle('sel',a.indexOf(x.dataset.v)>=0)});
+  if(q.max===1)setTimeout(next,260)}
+ var grid=document.createElement('div');
+ if(q.type==='word'){grid.className='tiles word';WORDS.forEach(function(w){var b=tile(null,w,null,null,cur.indexOf(w)>=0);b.dataset.v=w;b.onclick=function(){pick(w,b,grid)};grid.appendChild(b)})}
+ if(q.type==='area'){grid.className='tiles';Object.keys(AREAS).forEach(function(k,j){var b=tile(AREAS[k].i,AREAS[k].n,null,COL[j%8],cur.indexOf(k)>=0);b.dataset.v=k;b.onclick=function(){pick(k,b,grid)};grid.appendChild(b)})}
+ if(q.type==='scene'){grid.className='tiles';SCENES.forEach(function(s,j){var b=tile(s[0],G(s[1]),null,COL[j%8],cur.indexOf(s[0])>=0);b.dataset.v=s[0];b.onclick=function(){pick(s[0],b,grid)};grid.appendChild(b)})}
+ if(q.type==='leave'){grid.className='tiles';LEAVE.forEach(function(s,j){var b=tile(null,s[0],s[1],null,cur.indexOf(s[0])>=0);b.style.minHeight='96px';b.dataset.v=s[0];b.onclick=function(){pick(s[0],b,grid)};grid.appendChild(b)})}
+ if(q.type==='step'){grid.className='tiles';STEPS.forEach(function(s,j){var b=tile(s[0],s[1],null,COL[j%8],cur.indexOf(s[1])>=0);b.dataset.v=s[1];b.onclick=function(){pick(s[1],b,grid)};grid.appendChild(b)})}
+ if(q.type==='pal'){grid.className='pal';PALS.forEach(function(p,j){var b=document.createElement('button');b.type='button';b.className='tile'+(cur.indexOf(String(j))>=0?' sel':'');b.style.minHeight='auto';var sw=document.createElement('div');sw.className='sw';[p.bb,p.b2,p.ba].forEach(function(c){var i=document.createElement('i');i.style.background=c;sw.appendChild(i)});var t=document.createElement('span');t.textContent=p.n;b.append(sw,t);b.dataset.v=String(j);b.onclick=function(){pick(String(j),b,grid)};grid.appendChild(b)})}
+ if(q.type==='text'){var inp=document.createElement('input');inp.type='text';inp.maxLength=90;inp.value=S.ans.dream||'';inp.placeholder=G('אני ...|אני ...');inp.oninput=function(){S.ans.dream=inp.value};body.appendChild(inp);$('next').textContent='ליצור את הלוח';return}
+ $('next').textContent='הלאה';body.appendChild(grid)}
+function next(){var q=Q[qi];if(q.type!=='text'&&!(S.ans[q.k]||[]).length){$('qhint').textContent='בחרי לפחות אחד :)';if(S.g==='m')$('qhint').textContent='בחר לפחות אחד :)';return}
+ if(qi<Q.length-1){qi++;drawQ();window.scrollTo({top:0})}else build()}
+$('next').onclick=next;$('back').onclick=function(){if(qi>0){qi--;drawQ()}};
+
+/* ---------- board ---------- */
+var fmt='story';
+function build(){$('quiz').hidden=true;$('loading').hidden=false;window.scrollTo({top:0});
+ var msgs=['מרכיבים את הלוח שלך...','בוחרים צבעים...','כמעט מוכן...'],m=0;var iv=setInterval(function(){m++;if(m<msgs.length)$('lt').textContent=msgs[m]},700);
+ setTimeout(function(){clearInterval(iv);$('loading').hidden=true;$('out').hidden=false;render();explain();window.scrollTo({top:0})},2100)}
+function render(){var p=PALS[+((S.ans.pal||['0'])[0])],bd=$('board');bd.className='board '+fmt;
+ ['bb','b2','b3','bc','ba','bi'].forEach(function(k){bd.style.setProperty('--'+k,p[k])});
+ var young=S.age==='a'||S.age==='b';var areas=(S.ans.areas||[]).slice(0,fmt==='post'?2:3);
+ var h='<div class="glow"></div><div class="in">';
+ h+='<div><div class="t1">'+esc(G('לוח החזון שלי|לוח החזון שלי'))+'</div><div class="yr">2027</div>'+(S.name?'<div class="nm">'+esc(S.name)+'</div>':'')+'</div>';
+ h+='<div class="wd"><small>המילה שלי</small>'+esc((S.ans.word||['צמיחה'])[0])+'</div>';
+ var sc=(S.ans.scenes||[]).slice(0,4);while(sc.length<4){var c=['sun','plant','coffee','star'][sc.length];if(sc.indexOf(c)<0)sc.push(c);else sc.push('star')}
+ h+='<div class="pics">'+sc.map(function(k){return '<div>'+svg(k)+'</div>'}).join('')+'</div>';
+ h+='<div class="areas">'+areas.map(function(k){var a=AREAS[k];return '<div class="area"><b>'+esc(a.n)+'</b><span>'+esc(G(young?a.y:a.o))+'</span></div>'}).join('')+'</div>';
+ var lv=(S.ans.leave||[]).join(' ו');
+ h+='<div class="two"><div><b>'+esc(G('משאירה ב-2026|משאיר ב-2026'))+'</b>'+esc(lv||'את מה שכבר לא משרת')+'</div><div><b>הצעד הקטן היומי</b>'+esc((S.ans.step||['5 דקות שקט בבוקר'])[0])+'</div></div>';
+ if(S.ans.dream&&S.ans.dream.trim())h+='<div class="dream">'+esc(S.ans.dream.trim())+'</div>';
+ h+='<div class="ft"><div><b>מנצח הזאב שמאכילים.</b><br>'+esc(G('השנה אני מאכילה את הנכון.|השנה אני מאכיל את הנכון.'))+'</div><div style="text-align:left">מיכל שם טוב · מטפלת רגשית<br>michalshemtov.com</div></div>';
+ h+='</div>';bd.innerHTML=h;fit()}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fit(){var st=$('stage'),bd=$('board');var sc=st.clientWidth/1080;bd.style.transform='scale('+sc+')';st.style.height=(bd.offsetHeight*sc)+'px'}
+window.addEventListener('resize',function(){if(!$('out').hidden)fit()});
+document.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){fmt=b.dataset.f;document.querySelectorAll('[data-f]').forEach(function(x){x.classList.toggle('sel',x===b)});render()}});
+
+function explain(){var e=$('explain');e.innerHTML='';var areas=S.ans.areas||[];
+ var h=document.createElement('h3');h.textContent='למה זה עובד, ואיך לא לשכוח את הלוח בפברואר';e.appendChild(h);
+ [ 'מחקרים של הפסיכולוג פיטר גולוויצר מראים שכוונה כללית כמו "אני רוצה להיות בריאה" כמעט לא משנה התנהגות. מה שעובד זה כוונת יישום: מתי, איפה ומה בדיוק. בגלל זה יש בלוח צעד קטן יומי ולא רק חלומות.|מחקרים של הפסיכולוג פיטר גולוויצר מראים שכוונה כללית כמו "אני רוצה להיות בריא" כמעט לא משנה התנהגות. מה שעובד זה כוונת יישום: מתי, איפה ומה בדיוק. בגלל זה יש בלוח צעד קטן יומי ולא רק חלומות.',
+   'החוקרת גבריאלה אטינגן מצאה שלחלום בלבד יכול אפילו להוריד מוטיבציה. מה שעוזר זה לחשוב גם על המכשול: מה הכי סביר שיעצור אותך, ומה תעשי כשזה יקרה. לכן יש בלוח גם את מה שאת משאירה מאחור.|החוקרת גבריאלה אטינגן מצאה שלחלום בלבד יכול אפילו להוריד מוטיבציה. מה שעוזר זה לחשוב גם על המכשול: מה הכי סביר שיעצור אותך, ומה תעשה כשזה יקרה. לכן יש בלוח גם את מה שאתה משאיר מאחור.'
+ ].forEach(function(t){var p=document.createElement('p');p.textContent=G(t);e.appendChild(p)});
+ var two=document.createElement('div');two.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px';
+ [['השאיפה','לשים את הלוח כרקע בטלפון, ופעם בחודש לשאול: מה עשיתי השבוע בשביל כל אחד מהתחומים?'],['צעד קטן','רק הצעד היומי. אם הוא קורה ארבעה ימים בשבוע, זו כבר שנה אחרת.']].forEach(function(x){var d=document.createElement('div');d.style.cssText='border-radius:12px;padding:12px 14px;background:var(--tint)';var b=document.createElement('b');b.style.cssText='display:block;font-size:14px;color:var(--wine)';b.textContent=x[0];d.append(b,document.createTextNode(x[1]));two.appendChild(d)});e.appendChild(two);
+ var pm=$('pmeet');pm.textContent=G('אם בלוח שלך יש משהו שמרגיש רחוק מדי, או שכבר שנים הוא על הלוח ולא זז, אולי זה לא עניין של כוח רצון. לפעמים יש משהו שעוצר מבפנים, וששווה לפגוש אותו.|אם בלוח שלך יש משהו שמרגיש רחוק מדי, או שכבר שנים הוא על הלוח ולא זז, אולי זה לא עניין של כוח רצון. לפעמים יש משהו שעוצר מבפנים, וששווה לפגוש אותו.')}
+
+/* ---------- export ---------- */
+function snap(cb){var bd=$('board');var t=bd.style.transform;bd.style.transform='none';
+ html2canvas(bd,{scale:1,backgroundColor:null,useCORS:true}).then(function(c){bd.style.transform=t;cb(c)}).catch(function(){bd.style.transform=t;alert('לא הצלחתי ליצור תמונה. אפשר לצלם מסך.')})}
+$('dl').onclick=function(){var b=this;b.textContent='מכינה...';snap(function(c){var a=document.createElement('a');a.download='לוח-חזון-2027.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();b.textContent='להוריד את הלוח'})};
+$('share').onclick=function(){snap(function(c){c.toBlob(function(bl){var f=new File([bl],'vision-2027.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'לוח החזון שלי ל-2027',text:'עשיתי לוח חזון ל-2027. רוצים גם? michalshemtov.com/vision-2027'}).catch(function(){})}
+ else if(navigator.share){navigator.share({title:'לוח החזון שלי ל-2027',url:location.href}).catch(function(){})}
+ else{try{navigator.clipboard.writeText(location.href)}catch(e){}$('share').textContent='הקישור הועתק'}})})};
+$('again').onclick=function(){S.ans={};$('out').hidden=true;$('start').hidden=false;window.scrollTo({top:0})};
+})();
+</script>
+</body></html>
