@@ -1,0 +1,82 @@
+---
+layout: default
+title: "גם אני כאן · ערכה לבני משפחה מטפלים"
+description: "ערכה דיגיטלית למי שמחזיקה מישהו שהיא אוהבת: בן משפחה מכור, הורה מזדקן, הפרעת אכילה. גבולות, אשמה, שחיקה, ומה אומרים. 49 ₪."
+accent: wine
+---
+<style>
+.fx{--ink:#3a2d29;--soft:#7b6a61;--bg:#f7efe8;--paper:#fffaf5;--wine:#7a2e3a;--nude:#e8d5c6;--line:#e6d6c9;background:var(--bg);color:var(--ink)}
+.fx *{box-sizing:border-box}
+.fx .w{width:min(1080px,calc(100% - 36px));margin:auto}
+.fx .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,5vw,60px);align-items:center;padding:clamp(30px,6vw,72px) 0 clamp(24px,4vw,48px)}
+.fx .eb{color:var(--wine);font-weight:700;font-size:.95rem}
+.fx h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;margin:6px 0 10px}
+.fx .lead{font-size:1.2rem;color:var(--soft);max-width:46ch}
+.fx .acts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:22px}
+.fx .btn{display:inline-block;background:var(--wine);color:#fff;font-weight:800;text-decoration:none;padding:13px 24px;border-radius:999px;min-height:48px}
+.fx .btn:hover{background:#5e2230}
+.fx .price{font-weight:800;font-size:1.15rem}
+.fx .phone{justify-self:center;width:min(300px,80vw);aspect-ratio:9/16;background:var(--paper);border-radius:34px;box-shadow:0 16px 40px rgba(90,55,40,.18);border:8px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
+.fx .phone .ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff 0 40%,#f1ddd0 41%);border:2px solid var(--nude);animation:br 10s ease-in-out infinite}
+.fx .phone .ring b{color:var(--wine);font-size:1.3rem}
+@keyframes br{0%,100%{transform:scale(.75)}40%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.fx .phone .ring{animation:none}}
+.fx section.b{padding:clamp(26px,5vw,56px) 0;border-top:1px solid var(--line)}
+.fx h2{font-size:clamp(1.6rem,3.6vw,2.4rem);margin:0 0 14px}
+.fx .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.fx .grid li{background:var(--paper);border-radius:14px;padding:16px 18px;border-inline-start:5px solid var(--wine)}
+.fx .grid b{display:block;color:var(--wine);margin-bottom:4px}
+.fx .offer{background:var(--wine);color:#fffaf5;border-radius:20px;padding:clamp(22px,5vw,46px);display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.fx .offer h2{color:#fffaf5}
+.fx .offer .big{font-size:clamp(2.6rem,7vw,3.8rem);font-weight:800;line-height:1}
+.fx .offer .btn{background:#fffaf5;color:var(--wine)}
+.fx .fine{font-size:.92rem;color:var(--soft)}
+.fx .offer .fine{color:#f1d9dc}
+@media(max-width:760px){.fx .hero,.fx .offer{grid-template-columns:1fr}}
+</style>
+<style>.fx .mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.fx .mods div{background:var(--paper);border-radius:16px;padding:18px 20px;box-shadow:0 4px 16px rgba(90,55,40,.07)}.fx .mods b{display:block;font-size:1.25rem;color:var(--wine)}</style>
+<div class="fx">
+<div class="w">
+<section class="hero">
+<div>
+<p class="eb">ערכה דיגיטלית · מיכל שם טוב</p>
+<h1>גם אני כאן</h1>
+<p class="eb" style="font-size:1.25rem;margin:-2px 0 12px">ערכה לבני משפחה מטפלים</p>
+<p class="lead">כשמישהו שאת אוהבת מתמודד עם התמכרות, עם הזדקנות או עם הפרעת אכילה, כל המערכת מסתובבת סביבו. אף אחד לא שואל מה איתך, ואף אחד לא מסביר לך מה להגיד. הערכה הזו בשבילך.</p>
+<div class="acts"><a class="btn" href="{{ site.data.settings.products.family.buy_link }}">לרכישה</a><span class="price">49 ₪ · תשלום חד־פעמי</span></div>
+<p class="fine" style="margin-top:10px">כלי לטלפון, עם כל המודולים, ותוכנית שבועית להדפסה.</p>
+</div>
+<div class="phone" aria-hidden="true"><div class="ring"><b>גם אני</b></div><p style="margin:0;color:var(--soft)">גבול אחד<br>עזרה אחת<br>דבר אחד שלי</p></div>
+</section>
+</div>
+<div class="w">
+<section class="b">
+<h2>מה יש בערכה</h2>
+<ul class="grid">
+<li><b>איפה אני</b>בדיקת מצב קצרה של העומס שלך. לא מבחן, תמונת מצב שאפשר לחזור אליה כל חודש.</li>
+<li><b>הליבה</b>מה שמשותף לכל מי שמטפלת: אשמה, גבולות, לבקש עזרה, שחיקה, במקום ביקורת, והבדידות.</li>
+<li><b>המצב שלי</b>מודול לכל מצב: מה חשוב לדעת, מה אומרים ומה פחות, מה לא תפקידך, ולאן פונים.</li>
+<li><b>התוכנית שלי</b>שלושה דברים לשבוע: גבול אחד, עזרה אחת, ודבר אחד שהוא רק שלך. להדפסה.</li>
+</ul>
+</section>
+<section class="b">
+<h2>המודולים</h2>
+<div class="mods">
+<div><b>בן משפחה מכור</b>על בסיס CRAFT, הגישה הנחקרת ביותר לבני משפחה של מכורים: איך להפסיק לרפד בלי לנתק, ואיך מדברים על טיפול.</div>
+<div><b>הורה מזדקן</b>שינוי התפקידים, חלוקה בין האחים, איך מדברים עם הורה עם דמנציה, וזכויות.</div>
+<div><b>הפרעת אכילה</b>על בסיס הדרכת ההורים של מודסלי: מה אומרים ליד השולחן, מה לא, ואיך שומרים על הקשר.</div>
+</div>
+<p class="fine" style="margin-top:12px">מודולים נוספים בדרך.</p>
+</section>
+<section class="b">
+<h2>שתי רמות לכל דבר</h2>
+<p class="lead">לכל כלי יש <b>השאיפה</b>, מה שעושים כשיש כוח, ו<b>צעד קטן</b>, מה שעושים כשאין. בערכה הזו הצעד הקטן הוא לפעמים כל מה שאפשר, וזה בסדר.</p>
+</section>
+<section class="b">
+<div class="offer">
+<div><h2>גם אני כאן · ערכה לבני משפחה מטפלים</h2><p>גישה מיידית לכל המודולים, בלי הגבלת זמן.</p><p class="fine">הערכה היא הדרכה לבני משפחה, לא טיפול ולא תחליף לטיפול. במצב חירום: ער"ן 1201, מד"א 101, משטרה 100.</p></div>
+<div><div class="big">49 ₪</div><a class="btn" style="margin-top:12px" href="{{ site.data.settings.products.family.buy_link }}">לרכישה</a></div>
+</div>
+</section>
+</div>
+</div>

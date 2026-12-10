@@ -35,6 +35,10 @@ products:
     name: "רגע לנשום · עזרה ראשונה לחרדה"
     price: 39
     buy_link: "https://my.schooler.biz/s/124865/anxiety-sos?tid=21113"   # קישור הרכישה בסקולר
+  family:
+    name: "גם אני כאן · ערכה לבני משפחה מטפלים"
+    price: 49
+    buy_link: "https://my.schooler.biz/s/124866/family-kit?tid=21113"   # קישור הרכישה בסקולר
   retreat:
     name: "ריטריטון | לפגוש אותך"
     single_price: 350          # מפגש בודד, בש"ח
