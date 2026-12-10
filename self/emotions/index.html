@@ -146,7 +146,7 @@ $('wback').onclick=function(){show(from)};
 $('wnext').onclick=function(){var f=F[cur],nb=$('needbox');nb.innerHTML='';
  [['מה הרגש הזה אולי מבקש',f.need],['שאלה לשאול את עצמך',f.ask]].forEach(function(x){var h=document.createElement('h3');h.textContent=x[0];var p=document.createElement('p');p.textContent=G(x[1]);nb.append(h,p)});
  SelfCheck.two(nb,'להגיד את המשפט שלמטה בקול, לעצמך או למישהו, ולשאול מה הצעד שמתאים לצורך.','רק לכתוב את המשפט. עצם השם כבר מוריד קצת מהעוצמה.');
- sentence();show('sname');$('lcslot').hidden=false;LeadCapsule.offer('אם לתת שם לרגש עשה לך משהו, בקפסולה את מקבלת ראשונה תרגולים כאלה, ישר לוואטסאפ.')};
+ sentence();show('sname');$('lcslot').hidden=false;LeadCapsule.offer('אם לתת שם לרגש עשה לך משהו, בקפסולה את מקבלת ראשונה תרגולים כאלה, ישר לוואטסאפ.',$('sent').nextElementSibling)};
 $('nback').onclick=function(){show('swords')};
 $('int').oninput=function(){$('intv').textContent=this.value;sentence()};$('why').oninput=sentence;
 function sentence(){var w=picked.join(' ו'),why=$('why').value.trim();$('sent').textContent=G('אני מרגישה |אני מרגיש ')+w+', בעוצמה '+$('int').value+' מתוך 10'+(why?', כי '+why:'')+'.'}

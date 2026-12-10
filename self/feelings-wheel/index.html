@@ -124,7 +124,7 @@ main{max-width:760px}
 (function(){
 var $=function(id){return document.getElementById(id)};
 var offered=false;
-function offer(word){if(!window.LeadCapsule)return;offered=true;LeadCapsule.offer(word?'היום נתת שם ל"'+word+'". בקפסולה את מקבלת ראשונה תרגולים כאלה לעבודה עם רגשות, ישר לוואטסאפ.':'אם עבודה עם רגשות מדברת אלייך, בקפסולה את מקבלת ראשונה תרגולים כאלה, ישר לוואטסאפ.')}
+function offer(word,anchor){if(!window.LeadCapsule)return;offered=true;LeadCapsule.offer(word?'היום נתת שם ל"'+word+'". בקפסולה את מקבלת ראשונה תרגולים כאלה לעבודה עם רגשות, ישר לוואטסאפ.':'אם עבודה עם רגשות מדברת אלייך, בקפסולה את מקבלת ראשונה תרגולים כאלה, ישר לוואטסאפ.',anchor)}
 document.querySelectorAll('[data-start]').forEach(function(b){b.onclick=function(){SelfGender.set(b.getAttribute('data-start'));if(cur)showCard(cur,lastTarget);readout()}});
 /* tabs */
 var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
@@ -201,7 +201,7 @@ function showCard(id,target){cur=id;lastTarget=target;var nd=getNode(id),f=nd.fa
 
  var pid=COUS[nd.name]||COUS[nd.path[1]]||COUS[nd.path[0]];if(pid){var pr=PAIRS.filter(function(x){return x.id===pid})[0];var a=document.createElement('p');a.style.marginTop='12px';var bt=document.createElement('button');bt.className='btn alt';bt.style.cssText='min-height:42px;padding:6px 16px;font-size:15px';bt.textContent='לא בטוחה? '+pr.t;if(SelfGender.get()==='m')bt.textContent='לא בטוח? '+pr.t;bt.onclick=function(){tabs[0].click();openPair(pid)};a.appendChild(bt);box.appendChild(a)}
  var gw=document.createElement('div');box.appendChild(gw);var gb=document.createElement('button');gb.className='btn';gb.style.marginTop='12px';gb.textContent='ומה עושים עם זה עכשיו? 4 צעדים';gb.onclick=function(){gb.remove();guide(nd,gw)};box.appendChild(gb);
- offer(nd.name)}
+ offer(nd.name,box)}
 
 /* ================= check-in: לוח אנרגיה/נעימות ================= */
 /* [מילה, נעימות -5..5, אנרגיה -5..5, מזהה בגלגל] */
@@ -289,7 +289,7 @@ function openPair(id){var p=PAIRS.filter(function(x){return x.id===id})[0],box=$
  p.qs.forEach(function(q,i){var d=document.createElement('p');d.className='qq';d.textContent=G(q[0]);box.appendChild(d);var yn=document.createElement('div');yn.className='yn';[['כן',1],['לא',0]].forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[0];b.onclick=function(){ans[i]=o[1];[].forEach.call(yn.children,function(y){y.classList.toggle('sel',y===b)});res()};yn.appendChild(b)});box.appendChild(yn)});
  var out=document.createElement('div');box.appendChild(out);
  function res(){if(Object.keys(ans).length<p.qs.length)return;var sa=0,sb=0;p.qs.forEach(function(q,i){if(ans[i]){if(q[1]==='a')sa++;else sb++}else{if(q[1]==='a')sb+=.5;else sa+=.5}});
-  out.innerHTML='';offer(sa===sb?'':(sa>sb?p.a:p.b));var r=document.createElement('h3');r.textContent=sa===sb?'נשמע שיש כאן משהו משניהם':'נשמע יותר כמו '+(sa>sb?p.a:p.b);out.appendChild(r);
+  out.innerHTML='';offer(sa===sb?'':(sa>sb?p.a:p.b),box);var r=document.createElement('h3');r.textContent=sa===sb?'נשמע שיש כאן משהו משניהם':'נשמע יותר כמו '+(sa>sb?p.a:p.b);out.appendChild(r);
   var cmp=document.createElement('div');cmp.className='cmp';[[p.a,p.A],[p.b,p.B]].forEach(function(x){var d=document.createElement('div');var b=document.createElement('b');b.textContent=x[0];d.append(b,document.createTextNode(G(x[1])));cmp.appendChild(d)});out.appendChild(cmp);
   var nt=document.createElement('p');nt.className='note';nt.textContent='זה כיוון למחשבה, לא אבחון. לפעמים שני הרגשות נמצאים יחד, וזה בסדר.';out.appendChild(nt);
   if(p.link){var a=document.createElement('p');a.innerHTML='אפשר להמשיך ל<a href="'+p.link[0]+'">'+p.link[1]+'</a>.';out.appendChild(a)}}

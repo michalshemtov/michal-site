@@ -38,6 +38,7 @@ LeadCapsule.block() מסתיר את ההזמנה (למשל בציון גבוה �
 </div>
 <style>
 .lc-wrap{display:grid;gap:14px;margin:18px 0}
+.lc-cap,.lc-age{order:-1}
 .lc-box,.lc-cap{background:#fffaf5;border-radius:18px;padding:18px 20px;box-shadow:0 4px 16px rgba(90,55,40,.08)}
 .lc-box{border:1.5px dashed #7a2e3a}
 .lc-cap{display:flex;gap:16px;align-items:flex-start;background:linear-gradient(135deg,#fffaf5,#f3e3d8);border-inline-start:6px solid #7a2e3a}
@@ -65,7 +66,7 @@ function refresh(){var ab=el('lc-age');if(ab)ab.hidden=true;
   if(!a){put(false);if(ab)ab.hidden=false;return}
   put(['a','b','c'].indexOf(a)>=0)}
 window.LeadCapsule={
-  offer:function(text){offered=true;blocked=false;txt=text||'';refresh()},
+  offer:function(text,after){offered=true;blocked=false;txt=text||'';var w=el('lc');if(after&&w&&after.nextElementSibling!==w)after.insertAdjacentElement('afterend',w);refresh()},
   block:function(){blocked=true;refresh()},
   refresh:refresh,
   capsule:function(show,text){txt=text||'';put(show)}};

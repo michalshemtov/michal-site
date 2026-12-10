@@ -85,7 +85,7 @@ SelfCheck({questions:Q,options:O,onDone:function(a,g){
  P.forEach(function(t){var p=document.createElement('p');p.textContent=t;r.appendChild(p)});
  SelfCheck.two(r,b>=2?'לקבוע תור לבירור עם רופא המשפחה או איש מקצוע בשבוע הקרוב.':'לתכנן כל יום פעולה אחת שנותנת הנאה ופעולה אחת שנותנת תחושת הישג.',b>=2?'לספר למישהו אחד קרוב איך את באמת מרגישה בתקופה הזו.|לספר למישהו אחד קרוב איך אתה באמת מרגיש בתקופה הזו.':'עשר דקות של משהו שפעם אהבת, גם בלי חשק: הליכה, מוזיקה, שיחה.');
  var p2=document.createElement('p');p2.style.marginTop='12px';p2.innerHTML='לפרטים על <a href="/therapy/">טיפול רגשי</a>.';r.appendChild(p2);
- if(b<=1)LeadCapsule.offer('בקפסולה אני שולחת פעולות קטנות כאלה, שמזיזות את מצב הרוח צעד אחרי צעד.');else LeadCapsule.block();
+ if(b<=1)LeadCapsule.offer('בקפסולה אני שולחת פעולות קטנות כאלה, שמזיזות את מצב הרוח צעד אחרי צעד.',document.querySelector('#result .box'));else LeadCapsule.block();
 }});
 })();
 </script>

@@ -83,7 +83,7 @@ SelfCheck({questions:Q,options:O,onDone:function(a,g){
  P.forEach(function(t){var p=document.createElement('p');p.textContent=t;r.appendChild(p)});
  SelfCheck.two(r,b>=2?'לקבוע פגישת בירור עם איש מקצוע בשבועיים הקרובים.':'לתרגל נשימה של נשיפה ארוכה כמה דקות ביום, גם כשרגוע.|לתרגל נשימה של נשיפה ארוכה כמה דקות ביום, גם כשרגוע.',b>=2?'לכתוב לעצמך מתי החרדה הכי חזקה ומה קורה אז, כדי שיהיה לך מה לספר.':'בפעם הבאה שזה עולה: שאיפה 4 שניות, נשיפה 6 שניות, שלוש פעמים.');
  var p2=document.createElement('p');p2.style.marginTop='12px';p2.innerHTML='לרגעים שבהם זה עולה: <a href="/anxiety/">רגע לנשום · עזרה ראשונה לחרדה</a>. לפרטים על <a href="/therapy/">טיפול רגשי</a>.';r.appendChild(p2);
- if(b<=1)LeadCapsule.offer('לרגעים של מתח, בקפסולה אני שולחת תרגילי נשימה וכלים קצרים להרגעה, ישר לוואטסאפ.');else LeadCapsule.block();
+ if(b<=1)LeadCapsule.offer('לרגעים של מתח, בקפסולה אני שולחת תרגילי נשימה וכלים קצרים להרגעה, ישר לוואטסאפ.',document.querySelector('#result .box'));else LeadCapsule.block();
 }});
 })();
 </script>
