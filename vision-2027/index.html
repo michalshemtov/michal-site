@@ -54,7 +54,7 @@ input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:14px;pa
 .stage{width:100%;overflow:hidden;border-radius:18px;box-shadow:0 16px 40px rgba(90,55,40,.18);margin:6px 0 14px}
 .board{width:1080px;transform-origin:top right;font-family:Assistant,Arial,sans-serif;color:var(--bi);background:var(--bb);position:relative;overflow:hidden}
 .board.story{height:1920px}.board.post{height:1350px}
-.board .glow{position:absolute;inset:0;background:radial-gradient(700px 500px at 85% 8%,var(--b2),transparent 70%),radial-gradient(600px 600px at 10% 95%,var(--b3),transparent 70%);opacity:.9}
+.board .glow{position:absolute;inset:0;background:radial-gradient(700px 500px at 85% 8%,var(--b2),var(--b2t) 70%),radial-gradient(600px 600px at 10% 95%,var(--b3),var(--b3t) 70%);opacity:.9}
 .board .in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:80px 76px 60px;gap:30px}
 .board .t1{font-size:34px;font-weight:700;letter-spacing:1px;color:var(--ba)}
 .board .yr{font-size:230px;font-weight:800;line-height:.82;letter-spacing:-8px;color:var(--ba)}
@@ -235,7 +235,7 @@ function build(){$('quiz').hidden=true;$('loading').hidden=false;window.scrollTo
  var msgs=['מרכיבים את הלוח שלך...','בוחרים צבעים...','כמעט מוכן...'],m=0;var iv=setInterval(function(){m++;if(m<msgs.length)$('lt').textContent=msgs[m]},700);
  setTimeout(function(){clearInterval(iv);$('loading').hidden=true;$('out').hidden=false;render();explain();window.scrollTo({top:0})},2100)}
 function render(){var p=PALS[+((S.ans.pal||['0'])[0])],bd=$('board');bd.className='board '+fmt;
- ['bb','b2','b3','bc','ba','bi'].forEach(function(k){bd.style.setProperty('--'+k,p[k])});
+ ['bb','b2','b3','bc','ba','bi'].forEach(function(k){bd.style.setProperty('--'+k,p[k])});['b2','b3'].forEach(function(k){var h=p[k].replace('#','');bd.style.setProperty('--'+k+'t','rgba('+parseInt(h.substr(0,2),16)+','+parseInt(h.substr(2,2),16)+','+parseInt(h.substr(4,2),16)+',0)')});
  var young=S.age==='a'||S.age==='b';var areas=(S.ans.areas||[]).slice(0,fmt==='post'?2:3);
  var h='<div class="glow"></div><div class="in">';
  h+='<div><div class="t1">'+esc(G('לוח החזון שלי|לוח החזון שלי'))+'</div><div class="yr">2027</div>'+(S.name?'<div class="nm">'+esc(S.name)+'</div>':'')+'</div>';
