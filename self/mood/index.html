@@ -1,0 +1,90 @@
+---
+layout: null
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>איך מצב הרוח שלי? שאלון PHQ-8 | מיכל שם טוב</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="שאלון PHQ-8, כלי מקובל לבדיקה ראשונית של מצב רוח ודיכאון, בעברית. 8 שאלות, תוצאה מיידית, ומה עושים איתה.">
+<meta property="og:title" content="איך מצב הרוח שלי? שאלון PHQ-8"><meta property="og:image" content="https://michalshemtov.com/assets/img/og-share.jpg">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/js/selfcheck.css">
+</head><body>
+<header>
+<div class="top"><a href="/self/">← כל הכלים</a><span class="brand">מיכל שם טוב · מטפלת רגשית</span></div>
+<h1>איך מצב הרוח שלי?</h1>
+<p class="sub">שמונה שאלות על השבועיים האחרונים. שאלון מקובל בעולם לבדיקה ראשונית של מצב רוח ירוד ודיכאון.</p>
+</header>
+<main>
+<section id="intro">
+<div class="box">
+<p>השאלון נקרא PHQ-8. הוא גרסה של אחד השאלונים הנפוצים בעולם לבדיקת דיכאון, ומשמש במרפאות ובמחקרים גדולים. הוא בודק עד כמה סימנים של מצב רוח ירוד הפריעו לך בשבועיים האחרונים.</p><p>עצב ועייפות הם חלק מהחיים. השאלון עוזר להבחין מתי זה כבר יותר מתקופה קשה.</p>
+<p data-g="חשוב: השאלון הוא בדיקה ראשונית, לא אבחנה. רק איש מקצוע יכול לאבחן. אבל הוא נותן תמונה טובה של איפה את עומדת, ואם כדאי לפנות לבירור.|חשוב: השאלון הוא בדיקה ראשונית, לא אבחנה. רק איש מקצוע יכול לאבחן. אבל הוא נותן תמונה טובה של איפה אתה עומד, ואם כדאי לפנות לבירור."></p>
+<div class="row" style="margin-top:12px"><button class="btn" data-start="f">שאלון לנשים</button><button class="btn" data-start="m">שאלון לגברים</button></div><p class="note">השאלות זהות, רק הניסוח מותאם.</p>
+</div>
+</section>
+<section id="quiz" hidden>
+<div class="box">
+<div class="note" id="qn"></div><div class="prog"><i id="pbar"></i></div>
+<p class="note" style="margin:0">בשבועיים האחרונים, כמה פעמים הפריע לך:</p>
+<div class="qt" id="qt"></div>
+<div class="ans" id="ans"></div>
+<div class="row" style="margin-top:12px"><button class="btn alt" id="qback">חזרה</button></div>
+</div>
+</section>
+<section id="result" hidden>
+<div class="box">
+<h2 id="rtitle"></h2>
+<div class="gauge"><i id="needle"></i></div>
+<div class="scale"><span>0</span><span>מינימלי</span><span>קל</span><span>בינוני</span><span>משמעותי</span><span>24</span></div>
+<p id="rscore" style="font-weight:800;margin-top:10px"></p>
+<p id="rlead"></p>
+</div>
+<div class="box" id="reco"></div>
+<div class="mail">
+<b>רוצה כלים לימים קשים במייל?</b>
+<p class="note">הסבר על מצב רוח ירוד, ורעיונות קטנים שעוזרים לזוז גם כשאין כוח.</p>
+<input type="email" placeholder="כתובת המייל שלך" aria-label="כתובת מייל" disabled>
+<button class="btn" disabled data-g="שלחי לי|שלח לי">שלחי לי</button>
+<p class="note">בתצוגה המקדימה הטופס עדיין לא מחובר. הוא יחובר לרב מסר.</p>
+</div>
+<div class="row" style="margin-top:14px"><button class="btn alt" id="again">למלא שוב</button><a class="btn alt" href="/self/">לכלים נוספים</a></div>
+</section>
+<div class="help" style="margin-top:20px">
+<b>חשוב לדעת:</b> זו בדיקה ראשונית בלבד, לא אבחנה ולא תחליף לטיפול. אם קשה לך עכשיו, אפשר לדבר עם ער"ן בכל שעה: <a href="tel:1201">1201</a>.<br>
+<span class="note">השאלון PHQ-8 פותח על ידי ד"ר קורט קרונקה, רוברט שפיצר, ג'נט וויליאמס ועמיתיהם, מתוך שאלוני PHQ שפותחו במענק לימודי של חברת פייזר, ומותר לשימוש ולתרגום ללא צורך באישור.</span>
+</div>
+</main>
+<div class="foot">מיכל שם טוב · מטפלת רגשית ויועצת זוגית · <a href="/">לאתר</a></div>
+<script src="/assets/js/selfcheck.js"></script>
+<script>
+(function(){
+var Q=[{t:'מעט עניין או הנאה מדברים שאת עושה|מעט עניין או הנאה מדברים שאתה עושה'},{t:'הרגשה של דכדוך, עצבות או חוסר תקווה'},{t:'קושי להירדם, להישאר ישנה, או שינה רבה מדי|קושי להירדם, להישאר ישן, או שינה רבה מדי'},{t:'עייפות או מעט אנרגיה'},{t:'תיאבון ירוד או אכילת יתר'},{t:'הרגשה רעה לגבי עצמך, שאת כישלון, או שאכזבת את עצמך או את המשפחה|הרגשה רעה לגבי עצמך, שאתה כישלון, או שאכזבת את עצמך או את המשפחה'},{t:'קושי להתרכז, למשל בקריאה או בצפייה בטלוויזיה'},{t:'תנועה או דיבור איטיים עד שאחרים יכלו לשים לב, או להפך: חוסר שקט ותזוזה הרבה יותר מהרגיל'}];
+var O=['בכלל לא','כמה ימים','יותר ממחצית הימים','כמעט כל יום'];
+SelfCheck({questions:Q,options:O,onDone:function(a,g){
+ var s=a.reduce(function(x,y){return x+y},0);
+ var b=s<=4?0:s<=9?1:s<=14?2:s<=19?3:4;
+ var T=['מצב רוח תקין','סימנים קלים של מצב רוח ירוד','מצב רוח ירוד ברמה בינונית','מצב רוח ירוד ברמה משמעותית','מצב רוח ירוד ברמה גבוהה'];
+ var L=['הסימנים של מצב רוח ירוד כמעט לא מופיעים אצלך כרגע.',
+  'יש סימנים קלים, כמו שהרבה אנשים חווים בתקופה עמוסה או קשה. שווה לשים לב אם זה נמשך.',
+  'מצב הרוח מפריע לך במידה ניכרת. בתוצאה כזו מקובל להמליץ על בירור עם איש מקצוע.',
+  'מצב הרוח מפריע לך מאוד ביומיום. בתוצאה כזו מומלץ לפנות לבירור מקצועי בקרוב.',
+  'מצב הרוח מכביד עלייך מאוד, ומומלץ לא לחכות עם זה: לפנות בימים הקרובים לרופא המשפחה או לאיש מקצוע.|מצב הרוח מכביד עליך מאוד, ומומלץ לא לחכות עם זה: לפנות בימים הקרובים לרופא המשפחה או לאיש מקצוע.'];
+ document.getElementById('rtitle').textContent=T[b];
+ document.getElementById('rscore').textContent='הציון שלך: '+s+' מתוך 24';
+ document.getElementById('rlead').textContent=G(L[b]);
+ setTimeout(function(){document.getElementById('needle').style.right='calc('+(s/24*100)+'% - 2px)'},60);
+ var r=document.getElementById('reco');r.innerHTML='';var h=document.createElement('h3');h.textContent='מה עכשיו';r.appendChild(h);
+ var P=[];
+ if(b>=2){P.push('ציון 10 ומעלה בשאלון הזה הוא הסף שבו מקובל להמליץ על בירור. זה לא אומר שיש דיכאון, זה אומר שכדאי שמישהו מקצועי יסתכל: רופא משפחה, פסיכולוג או מטפל. דיכאון הוא מצב שמגיב טוב לטיפול, ולא צריך להחזיק אותו לבד.')}
+ else{P.push('בימים שבהם מצב הרוח יורד, הדבר שהכי עוזר הוא דווקא לא לחכות למוטיבציה. פעולה קטנה קודמת להרגשה, לא להפך.')}
+ if(b>=3){P.push('ואם קשה עכשיו, ער"ן זמינים בכל שעה: 1201.')}
+ P.forEach(function(t){var p=document.createElement('p');p.textContent=t;r.appendChild(p)});
+ SelfCheck.two(r,b>=2?'לקבוע תור לבירור עם רופא המשפחה או איש מקצוע בשבוע הקרוב.':'לתכנן כל יום פעולה אחת שנותנת הנאה ופעולה אחת שנותנת תחושת הישג.',b>=2?'לספר למישהו אחד קרוב איך את באמת מרגישה בתקופה הזו.|לספר למישהו אחד קרוב איך אתה באמת מרגיש בתקופה הזו.':'עשר דקות של משהו שפעם אהבת, גם בלי חשק: הליכה, מוזיקה, שיחה.');
+ var p2=document.createElement('p');p2.style.marginTop='12px';p2.innerHTML='לפרטים על <a href="/therapy/">טיפול רגשי</a>.';r.appendChild(p2);
+}});
+})();
+</script>
+</body></html>
