@@ -31,6 +31,10 @@ products:
     buy_link: "https://mic.ravpage.co.il/clinic-toolkit"   # לאן מוביל כפתור הרכישה באתר (כרגע: דף הנחיתה ברב מסר)
     schooler_link: "https://my.schooler.biz/s/124622/clinic-toolkit?tid=21113&utm_source=2026"   # שמור לעתיד, לא בשימוש כרגע
     team_link: "https://secure.cardcom.solutions/EA/EA5/yqybnf1bJk26CnOwU8dVqQ/PaymentSP"   # רכישה לצוות. שמור לעתיד, לא בשימוש כרגע
+  anxiety:
+    name: "רגע לנשום · עזרה ראשונה לחרדה"
+    price: 39
+    buy_link: "https://my.schooler.biz/s/124865/anxiety-sos?tid=21113"   # קישור הרכישה בסקולר
   retreat:
     name: "ריטריטון | לפגוש אותך"
     single_price: 350          # מפגש בודד, בש"ח
