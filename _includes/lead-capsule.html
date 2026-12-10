@@ -1,11 +1,15 @@
-{% comment %} טופס "לשמוע ממני" (נכנס לרשימה הראשית ברב מסר) + הזמנה לקפסולה למי שמתאימה. שימוש: include, ואז מ-JS: LeadCapsule.capsule(true/false, 'משפט אישי') {% endcomment %}
+{% comment %} טופס "לשמוע ממני" (רשימת "כלים חינמיים" ברב מסר, ואם עוד לא הוגדרה: הרשימה הראשית) + הזמנה לקפסולה.
+שימוש: include, ואז מ-JS אחרי שיש תוצאה: LeadCapsule.offer('משפט אישי').
+הקפסולה מוצגת רק לנשים בגילאי 18-50 (לפי SelfGender ו-SelfAge מ-selfcheck.js). אם הגיל לא ידוע, נשאלת שאלת גיל קצרה.
+LeadCapsule.block() מסתיר את ההזמנה (למשל בציון גבוה בשאלון). LeadCapsule.capsule(true/false,'טקסט') כופה מבחוץ. {% endcomment %}
 {% assign cap = site.data.settings.capsule %}
+{% assign lc_form = site.data.settings.forms.freetools | default: site.data.settings.forms.community %}
 <div class="lc-wrap" id="lc">
   <div class="lc-box">
     <h3 class="lc-h">רוצה לשמוע ממני?</h3>
     <p class="lc-p" data-g="פעם בכמה זמן אני שולחת כלים, תרגילים ומתנות כמו זו, ישר למייל. בלי ספאם, ואפשר לצאת בכל רגע.|פעם בכמה זמן אני שולחת כלים, תרגילים ומתנות כמו זו, ישר למייל. בלי ספאם, ואפשר לצאת בכל רגע.">פעם בכמה זמן אני שולחת כלים, תרגילים ומתנות כמו זו, ישר למייל. בלי ספאם, ואפשר לצאת בכל רגע.</p>
     <form class="lc-form" action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8" target="lc-frame">
-      <input type="hidden" name="form_id" value="{{ site.data.settings.forms.community }}">
+      <input type="hidden" name="form_id" value="{{ lc_form }}">
       <input type="hidden" name="encoding" value="utf-8">
       <input name="fields[subscribers_name]" type="text" autocomplete="name" placeholder="שם" required aria-label="שם">
       <input name="fields[subscribers_email]" type="email" dir="ltr" autocomplete="email" placeholder="מייל" required aria-label="מייל">
@@ -16,6 +20,10 @@
     <iframe name="lc-frame" title="הרשמה" hidden></iframe>
   </div>
   {% if cap.join_link and cap.join_link != "" %}
+  <div class="lc-box lc-age" id="lc-age" hidden>
+    <p class="age-q">ועוד שאלה קטנה, כדי שאדע מה להציע לך: באיזה טווח גילאים את?</p>
+    <div class="age-seg"></div>
+  </div>
   <div class="lc-cap" id="lc-cap" hidden>
     <img src="/assets/img/capsule-logo.png" alt="הקפסולה" width="110" height="142" loading="lazy">
     <div>
@@ -47,6 +55,19 @@
 (function(){
 var f=document.querySelector('#lc .lc-form');
 if(f)f.addEventListener('submit',function(){setTimeout(function(){f.hidden=true;document.querySelector('#lc .lc-thanks').hidden=false},400)});
-window.LeadCapsule={capsule:function(show,text){var c=document.getElementById('lc-cap');if(!c)return;c.hidden=!show;var p=document.getElementById('lc-personal');if(p)p.textContent=text||''}};
+var offered=false,blocked=false,txt='';
+function el(id){return document.getElementById(id)}
+function put(show){var c=el('lc-cap');if(!c)return;c.hidden=!show;var p=el('lc-personal');if(p)p.textContent=txt}
+function refresh(){var ab=el('lc-age');if(ab)ab.hidden=true;
+  if(!offered||blocked||!window.SelfGender){put(false);return}
+  if(SelfGender.get()!=='f'){put(false);return}
+  var a=window.SelfAge&&SelfAge.get();
+  if(!a){put(false);if(ab)ab.hidden=false;return}
+  put(['a','b','c'].indexOf(a)>=0)}
+window.LeadCapsule={
+  offer:function(text){offered=true;blocked=false;txt=text||'';refresh()},
+  block:function(){blocked=true;refresh()},
+  refresh:refresh,
+  capsule:function(show,text){txt=text||'';put(show)}};
 })();
 </script>

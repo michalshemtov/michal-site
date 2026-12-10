@@ -38,3 +38,8 @@ h2{font-size:24px;margin:6px 0 8px;line-height:1.2}h3{font-size:19px;margin:12px
 .chips button{min-height:42px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;font-size:15px}
 .chips button.sel{background:var(--wine);border-color:var(--wine);color:#fff}
 .foot{text-align:center;font-size:13px;color:var(--soft);padding:20px 18px 30px;border-top:1px solid var(--line)}
+
+.age-q{margin:12px 0 4px;font-weight:700}
+.age-seg{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.age-seg button{flex:1 1 70px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-weight:800;font-size:15.5px}
+.age-seg button.sel{background:var(--wine);border-color:var(--wine);color:#fff}

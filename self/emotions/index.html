@@ -40,7 +40,7 @@ textarea,input[type=text]{width:100%;border:1.5px solid var(--line);border-radiu
 <p>חוקרת הרגשות ליסה פלדמן בארט קוראת ליכולת הזו "גרנולריות רגשית": להבחין בין רגשות קרובים, כמו תסכול ועלבון, או דאגה ובושה. מחקרים שלה ושל עמיתיה מצאו שאנשים שמבחינים בין רגשות בצורה עדינה יותר מתמודדים טוב יותר עם לחץ, ופחות נוטים לפתרונות כמו שתייה או התפרצות. זו מיומנות, ואפשר לתרגל אותה.</p>
 <p class="note">כלי לתרגול ולהיכרות עצמית, לא אבחון ולא טיפול.</p>
 </div>
-<div class="row" style="margin:14px 0 4px"><b>התרגול מנוסח בנפרד:</b><button class="btn" data-start="f" style="padding:8px 18px;min-height:42px;font-size:16px">לנשים</button><button class="btn" data-start="m" style="padding:8px 18px;min-height:42px;font-size:16px">לגברים</button></div>
+<p class="age-q">טווח גילאים:</p><div class="age-seg"></div><div class="row" style="margin:14px 0 4px"><b>התרגול מנוסח בנפרד:</b><button class="btn" data-start="f" style="padding:8px 18px;min-height:42px;font-size:16px">לנשים</button><button class="btn" data-start="m" style="padding:8px 18px;min-height:42px;font-size:16px">לגברים</button></div>
 <h2>מאיפה מתחילים?</h2>
 <div class="paths">
 <button class="path" data-go="body" style="--c:#a8645e"><b>מהגוף</b><span data-g="לא יודעת מה אני מרגישה, אבל משהו קורה לי בגוף.|לא יודע מה אני מרגיש, אבל משהו קורה לי בגוף."></span></button>
@@ -96,6 +96,7 @@ textarea,input[type=text]{width:100%;border:1.5px solid var(--line);border-radiu
 <ul class="log" id="loglist"></ul>
 </section>
 
+<div id="lcslot" hidden>{% include lead-capsule.html %}</div>
 <div class="help" style="margin-top:22px">
 <b>חשוב לדעת:</b> זה כלי לתרגול ולהיכרות עצמית, לא אבחון ולא תחליף לטיפול. אם רגש מסוים מציף אותך לאורך זמן, כדאי לדבר עם איש מקצוע. ער"ן, בכל שעה: <a href="tel:1201">1201</a>.
 </div>
@@ -145,7 +146,7 @@ $('wback').onclick=function(){show(from)};
 $('wnext').onclick=function(){var f=F[cur],nb=$('needbox');nb.innerHTML='';
  [['מה הרגש הזה אולי מבקש',f.need],['שאלה לשאול את עצמך',f.ask]].forEach(function(x){var h=document.createElement('h3');h.textContent=x[0];var p=document.createElement('p');p.textContent=G(x[1]);nb.append(h,p)});
  SelfCheck.two(nb,'להגיד את המשפט שלמטה בקול, לעצמך או למישהו, ולשאול מה הצעד שמתאים לצורך.','רק לכתוב את המשפט. עצם השם כבר מוריד קצת מהעוצמה.');
- sentence();show('sname')};
+ sentence();show('sname');$('lcslot').hidden=false;LeadCapsule.offer('אם לתת שם לרגש עשה לך משהו, בקפסולה את מקבלת ראשונה תרגולים כאלה, ישר לוואטסאפ.')};
 $('nback').onclick=function(){show('swords')};
 $('int').oninput=function(){$('intv').textContent=this.value;sentence()};$('why').oninput=sentence;
 function sentence(){var w=picked.join(' ו'),why=$('why').value.trim();$('sent').textContent=G('אני מרגישה |אני מרגיש ')+w+', בעוצמה '+$('int').value+' מתוך 10'+(why?', כי '+why:'')+'.'}

@@ -11,7 +11,17 @@ function G(s){if(s==null)return '';var p=String(s).split('|');return gender==='m
 function apply(){document.querySelectorAll('[data-g]').forEach(function(el){el.textContent=G(el.getAttribute('data-g'))});
   document.querySelectorAll('[data-start]').forEach(function(b){b.classList.toggle('alt',b.getAttribute('data-start')!==gender)})}
 window.G=G;
-window.SelfGender={get:function(){return gender},set:function(g){gender=g;save(g);apply()},apply:apply};
+/* גיל: a=18-25 b=26-35 c=36-50 d=51+ (נשמר בין הכלים) */
+var AKEY='self_age';var age=null;try{age=localStorage.getItem(AKEY)}catch(e){}
+window.SelfAge={get:function(){return age},set:function(a){age=a;try{localStorage.setItem(AKEY,a)}catch(e){}
+  document.querySelectorAll('.age-seg button').forEach(function(b){b.classList.toggle('sel',b.dataset.v===age)});
+  if(window.LeadCapsule&&LeadCapsule.refresh)LeadCapsule.refresh()},
+  labels:{a:'18-25',b:'26-35',c:'36-50',d:'51+'}};
+/* שורת גיל: כל אלמנט עם class="age-seg" מקבל ארבעה כפתורים */
+function ageRows(){document.querySelectorAll('.age-seg').forEach(function(box){if(box.dataset.done)return;box.dataset.done=1;
+  ['a','b','c','d'].forEach(function(v){var b=document.createElement('button');b.type='button';b.dataset.v=v;b.textContent=SelfAge.labels[v];if(v===age)b.classList.add('sel');b.onclick=function(){SelfAge.set(v)};box.appendChild(b)})})}
+document.addEventListener('DOMContentLoaded',ageRows);
+window.SelfGender={get:function(){return gender},set:function(g){gender=g;save(g);apply();if(window.LeadCapsule&&LeadCapsule.refresh)LeadCapsule.refresh()},apply:apply};
 document.addEventListener('DOMContentLoaded',apply);
 
 window.SelfCheck=function(cfg){

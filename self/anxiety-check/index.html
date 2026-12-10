@@ -22,7 +22,7 @@ sitemap: false
 <div class="box">
 <p>השאלון נקרא GAD-7. הוא פותח בשנת 2006 ונמצא בשימוש נרחב במרפאות, במחקר ובאפליקציות בריאות. הוא בודק עד כמה סימנים של חרדה הפריעו לך בשבועיים האחרונים.</p>
 <p data-g="חשוב: השאלון הוא בדיקה ראשונית, לא אבחנה. רק איש מקצוע יכול לאבחן. אבל הוא נותן תמונה טובה של איפה את עומדת, ואם כדאי לפנות לבירור.|חשוב: השאלון הוא בדיקה ראשונית, לא אבחנה. רק איש מקצוע יכול לאבחן. אבל הוא נותן תמונה טובה של איפה אתה עומד, ואם כדאי לפנות לבירור."></p>
-<div class="row" style="margin-top:12px"><button class="btn" data-start="f">שאלון לנשים</button><button class="btn" data-start="m">שאלון לגברים</button></div><p class="note">השאלות זהות, רק הניסוח מותאם.</p>
+<p class="age-q">טווח גילאים:</p><div class="age-seg"></div><div class="row" style="margin-top:12px"><button class="btn" data-start="f">שאלון לנשים</button><button class="btn" data-start="m">שאלון לגברים</button></div><p class="note">השאלות זהות, רק הניסוח מותאם.</p>
 </div>
 </section>
 <section id="quiz" hidden>
@@ -51,6 +51,7 @@ sitemap: false
 <p class="note">בתצוגה המקדימה הטופס עדיין לא מחובר. הוא יחובר לרב מסר.</p>
 </div>
 <div class="row" style="margin-top:14px"><button class="btn alt" id="again">למלא שוב</button><a class="btn alt" href="/self/">לכלים נוספים</a></div>
+{% include lead-capsule.html %}
 </section>
 <div class="help" style="margin-top:20px">
 <b>חשוב לדעת:</b> זו בדיקה ראשונית בלבד, לא אבחנה ולא תחליף לטיפול. אם קשה לך עכשיו, אפשר לדבר עם ער"ן בכל שעה: <a href="tel:1201">1201</a>.<br>
@@ -82,6 +83,7 @@ SelfCheck({questions:Q,options:O,onDone:function(a,g){
  P.forEach(function(t){var p=document.createElement('p');p.textContent=t;r.appendChild(p)});
  SelfCheck.two(r,b>=2?'לקבוע פגישת בירור עם איש מקצוע בשבועיים הקרובים.':'לתרגל נשימה של נשיפה ארוכה כמה דקות ביום, גם כשרגוע.|לתרגל נשימה של נשיפה ארוכה כמה דקות ביום, גם כשרגוע.',b>=2?'לכתוב לעצמך מתי החרדה הכי חזקה ומה קורה אז, כדי שיהיה לך מה לספר.':'בפעם הבאה שזה עולה: שאיפה 4 שניות, נשיפה 6 שניות, שלוש פעמים.');
  var p2=document.createElement('p');p2.style.marginTop='12px';p2.innerHTML='לרגעים שבהם זה עולה: <a href="/anxiety/">רגע לנשום · עזרה ראשונה לחרדה</a>. לפרטים על <a href="/therapy/">טיפול רגשי</a>.';r.appendChild(p2);
+ if(b<=1)LeadCapsule.offer('לרגעים של מתח, בקפסולה אני שולחת תרגילי נשימה וכלים קצרים להרגעה, ישר לוואטסאפ.');else LeadCapsule.block();
 }});
 })();
 </script>

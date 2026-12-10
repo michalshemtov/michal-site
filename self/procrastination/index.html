@@ -23,7 +23,7 @@ sitemap: false
 <p>בדרך כלל מסבירים דחיינות כבעיה של ניהול זמן. המחקר מראה תמונה אחרת: חוקרים כמו פושיה סירואה וטים פיקל מתארים דחיינות כניסיון לברוח מתחושה לא נעימה עכשיו, במחיר של בעיה גדולה יותר אחר כך. פירס סטיל, שסיכם מאות מחקרים על דחיינות, מצא שהיא קשורה במיוחד לתגמול רחוק, לחוסר ביטחון ביכולת להצליח ולאימפולסיביות.</p>
 <p>לכן לכל אחד יש "מנוע" אחר של דחייה, וגם הפתרון שונה.</p>
 <p class="note">זה שאלון להיכרות עצמית, לא כלי אבחון ולא תחליף לטיפול. לוקח שתי דקות.</p>
-<p style="margin-top:12px"><b>השאלון מנוסח בנפרד לנשים ולגברים:</b></p><div class="row"><button class="btn" data-start="f">שאלון לנשים</button><button class="btn" data-start="m">שאלון לגברים</button></div>
+<p class="age-q">טווח גילאים:</p><div class="age-seg"></div><p style="margin-top:12px"><b>השאלון מנוסח בנפרד לנשים ולגברים:</b></p><div class="row"><button class="btn" data-start="f">שאלון לנשים</button><button class="btn" data-start="m">שאלון לגברים</button></div>
 </div>
 </section>
 <section id="quiz" hidden>
@@ -51,6 +51,7 @@ sitemap: false
 <p class="note">בתצוגה המקדימה הטופס עדיין לא מחובר. הוא יחובר לרב מסר.</p>
 </div>
 <div class="row" style="margin-top:14px"><button class="btn alt" id="again">למלא שוב</button><a class="btn alt" href="/self/">לכלים נוספים</a></div>
+{% include lead-capsule.html %}
 </section>
 <div class="help" style="margin-top:20px">
 <b>חשוב לדעת:</b> השאלון נכתב להיכרות עצמית. הוא לא מחליף אבחון ולא מחליף טיפול. אם הדחייה פוגעת בעבודה, בלימודים או ביחסים לאורך זמן, כדאי לדבר עם איש מקצוע.
@@ -108,6 +109,7 @@ SelfCheck({questions:Q,options:O,onDone:function(a,g){
  r.append(h2,p3);
  if(keys[0]==='avoid'||s.avoid>=6){var p4=document.createElement('p');p4.innerHTML='כשהמנוע הוא הימנעות, הוא קרוב מאוד לחרדה. אולי יעזור לך גם הכלי <a href="/anxiety/">רגע לנשום · עזרה ראשונה לחרדה</a>.';r.appendChild(p4)}
  var p5=document.createElement('p');p5.innerHTML='<a href="/therapy/">לפרטים על טיפול רגשי</a>';r.appendChild(p5);
+ LeadCapsule.offer('המנוע שלך הוא "'+m.n+'". בקפסולה אני שולחת בדיוק צעדים קטנים כאלה, אחד בכל פעם, בלי להעמיס.');
 }});
 })();
 </script>

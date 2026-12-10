@@ -39,36 +39,47 @@ main{max-width:760px}
 .qq{font-weight:700;margin-top:10px}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.cmp div{border-radius:12px;padding:12px 14px;background:var(--tint)}.cmp b{display:block;color:var(--wine);font-size:17px}
 @media (max-width:440px){.cmp{grid-template-columns:1fr}}
+.who{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:520px;margin:10px auto 0}
+.who .btn{padding:8px 18px;min-height:42px;font-size:16px}
+.mm{position:relative;width:min(100%,380px);aspect-ratio:1;margin:12px auto;border-radius:20px;touch-action:none;cursor:crosshair;overflow:hidden;box-shadow:inset 0 0 0 1.5px var(--line);
+ background:radial-gradient(circle at 0 0,#efb69c,transparent 70%),radial-gradient(circle at 100% 0,#f1d48c,transparent 70%),radial-gradient(circle at 0 100%,#b8c4da,transparent 70%),radial-gradient(circle at 100% 100%,#bcd8bc,transparent 70%),#f6eee6}
+.mmc{position:absolute;font-size:12.5px;font-weight:800;color:#5d4a44;line-height:1.2;pointer-events:none;direction:rtl}
+.tl{top:10px;left:12px;text-align:left}.tr{top:10px;right:12px}.bl{bottom:10px;left:12px;text-align:left}.br{bottom:10px;right:12px}
+.mmx,.mmy{position:absolute;background:rgba(90,55,40,.18);pointer-events:none}.mmx{left:0;right:0;top:50%;height:1.5px}.mmy{top:0;bottom:0;left:50%;width:1.5px}
+.dot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--wine);border:4px solid #fff;box-shadow:0 3px 12px rgba(122,46,58,.45);left:50%;top:50%;transition:left .18s,top .18s;pointer-events:none}
+.dot.pulse{animation:pl 1.8s ease-in-out infinite}@keyframes pl{50%{transform:scale(1.18)}}
+.sl{display:block;margin:10px 0;font-weight:700}
+.slr{display:flex;align-items:center;gap:10px;margin-top:4px}.slr small{flex:none;font-size:13px;color:var(--soft);width:58px;text-align:center}
+.slr input{flex:1;accent-color:var(--wine);height:32px}
+.mmread{text-align:center;font-weight:800;color:var(--wine);min-height:1.6em}
+.guide{margin-top:14px;border-top:1.5px dashed var(--line);padding-top:12px}
+.gsteps{display:flex;gap:6px;margin-bottom:8px}.gsteps i{flex:1;height:6px;border-radius:9px;background:var(--line)}.gsteps i.on{background:var(--wine)}
+.gstep h3{margin:4px 0 6px;color:var(--wine)}
+.breath{width:130px;height:130px;margin:12px auto;border-radius:50%;background:radial-gradient(circle,#fff 0,#f3e3d8 60%,#e8cfc0 100%);display:grid;place-items:center;font-weight:800;color:var(--wine);transform:scale(.7);transition:transform 4s ease-in-out}
+.breath.in{transform:scale(1)}.breath.out{transform:scale(.7);transition-duration:6s}
+.beforeafter{display:flex;gap:10px;justify-content:center;margin:10px 0}.beforeafter div{background:var(--tint);border-radius:14px;padding:8px 16px;text-align:center;font-weight:800;font-size:22px;color:var(--wine)}.beforeafter small{display:block;font-size:12.5px;color:var(--soft)}
 </style>
 </head><body>
 <header>
 <div class="top"><a href="/self/">← כל הכלים</a><span class="brand">מיכל שם טוב · מטפלת רגשית</span></div>
 <h1>גלגל הרגשות</h1>
 <p class="sub" data-g="מה אני מרגישה עכשיו? מהרגש הכללי אל המילה המדויקת, ומהמילה אל מה שהרגש מבקש.|מה אני מרגיש עכשיו? מהרגש הכללי אל המילה המדויקת, ומהמילה אל מה שהרגש מבקש.">מה אני מרגישה עכשיו? מהרגש הכללי אל המילה המדויקת, ומהמילה אל מה שהרגש מבקש.</p>
-<div class="row" style="justify-content:center;margin-top:10px"><button class="btn" data-start="f" style="padding:8px 18px;min-height:42px;font-size:16px">לנשים</button><button class="btn" data-start="m" style="padding:8px 18px;min-height:42px;font-size:16px">לגברים</button></div>
+<div class="who"><span class="age-q" style="margin:0">הניסוח:</span><button class="btn" data-start="f">לנשים</button><button class="btn" data-start="m">לגברים</button></div>
+<div class="who"><span class="age-q" style="margin:0">גיל:</span><div class="age-seg" style="margin:0;flex:1"></div></div>
 </header>
 <main>
 <nav class="tabs" role="tablist">
-<button role="tab" data-t="check" aria-selected="true" data-g="מה אני מרגישה?|מה אני מרגיש?">מה אני מרגישה?</button>
-<button role="tab" data-t="wheel" aria-selected="false">הגלגל</button>
-<button role="tab" data-t="pairs" aria-selected="false">זה או זה?</button>
+<button role="tab" data-t="pairs" aria-selected="true">1. זה או זה?</button>
+<button role="tab" data-t="wheel" aria-selected="false">2. הגלגל</button>
+<button role="tab" data-t="check" aria-selected="false" data-g="3. מה אני מרגישה עכשיו?|3. מה אני מרגיש עכשיו?">3. מה אני מרגישה עכשיו?</button>
 </nav>
 
-<section id="t-check">
-<div class="box">
-<p><b>שלב 1:</b> <span data-g="לא צריך לדעת עדיין את השם. רק שתי שאלות על הגוף: כמה אנרגיה יש בך עכשיו, וכמה נעים או לא נעים לך.|לא צריך לדעת עדיין את השם. רק שתי שאלות על הגוף: כמה אנרגיה יש בך עכשיו, וכמה נעים או לא נעים לך."></span></p>
-<p class="note">זו השיטה של "מד מצב הרוח" שפיתחו מארק ברקט ועמיתיו במרכז לאינטליגנציה רגשית של אוניברסיטת ייל, על בסיס המודל של ג'יימס ראסל: כל רגש הוא שילוב של אנרגיה ונעימות.</p>
-</div>
-<div class="axis"><span>נעים ←</span><span>אנרגיה גבוהה ↑</span><span>→ לא נעים</span></div>
-<div class="quad" id="quad">
-<button data-q="hu" style="background:#f3c9b0">אנרגיה גבוהה, לא נעים<small>לב דופק, דרוכות, רצון לפעול או לברוח|לב דופק, דריכות, רצון לפעול או לברוח</small></button>
-<button data-q="hp" style="background:#f3dca0">אנרגיה גבוהה, נעים<small>קלילות, חיוך, רצון לשתף</small></button>
-<button data-q="lu" style="background:#c9d1e0">אנרגיה נמוכה, לא נעים<small>כבדות, עייפות, רצון להתכנס</small></button>
-<button data-q="lp" style="background:#cfe0cf">אנרגיה נמוכה, נעים<small>רוגע, נשימה איטית, גוף רפוי</small></button>
-</div>
-<div class="axis"><span></span><span>↓ אנרגיה נמוכה</span><span></span></div>
-<div class="box" id="qwords" hidden></div>
-<div class="box card" id="ccard" hidden></div>
+
+
+<section id="t-pairs">
+<div class="box"><p data-g="יש רגשות שקל לבלבל ביניהם, והבלבול משנה את מה שעושים. פחד צריך הגנה, חרדה צריכה הרגעה. אשמה מבקשת תיקון, בושה מבקשת קבלה. בחרי זוג, ענִי על שלוש שאלות, ותראי לאיזה צד זה נוטה.|יש רגשות שקל לבלבל ביניהם, והבלבול משנה את מה שעושים. פחד צריך הגנה, חרדה צריכה הרגעה. אשמה מבקשת תיקון, בושה מבקשת קבלה. בחר זוג, ענה על שלוש שאלות, ותראה לאיזה צד זה נוטה."></p></div>
+<div class="pairs" id="pairlist"></div>
+<div class="box" id="pairbox" hidden></div>
 </section>
 
 <section id="t-wheel" hidden>
@@ -77,10 +88,29 @@ main{max-width:760px}
 <div class="box card" id="wcard"><p class="note">בחרו רגש בגלגל, ויופיע כאן מה הוא אומר, איך הוא מרגיש בגוף ומה הוא מבקש.</p></div>
 </section>
 
-<section id="t-pairs" hidden>
-<div class="box"><p data-g="יש רגשות שקל לבלבל ביניהם, והבלבול משנה את מה שעושים. פחד צריך הגנה, חרדה צריכה הרגעה. אשמה מבקשת תיקון, בושה מבקשת קבלה. בחרי זוג, ענִי על שלוש שאלות, ותראי לאיזה צד זה נוטה.|יש רגשות שקל לבלבל ביניהם, והבלבול משנה את מה שעושים. פחד צריך הגנה, חרדה צריכה הרגעה. אשמה מבקשת תיקון, בושה מבקשת קבלה. בחר זוג, ענה על שלוש שאלות, ותראה לאיזה צד זה נוטה."></p></div>
-<div class="pairs" id="pairlist"></div>
-<div class="box" id="pairbox" hidden></div>
+
+
+<section id="t-check" hidden>
+<div class="box">
+<h2 style="margin:0 0 6px">רגש הוא מידע, לא פקודה</h2>
+<p data-g="כל רגש מספר משהו: מה חשוב לך, מה חסר, מה מאיים. הבעיה מתחילה כשמתעלמים ממנו, או כשהוא מחליט במקומך. הדרך באמצע נראית כך: לזהות, לתת שם, להרגיע את הגוף, ורק אז לבחור מה לעשות.|כל רגש מספר משהו: מה חשוב לך, מה חסר, מה מאיים. הבעיה מתחילה כשמתעלמים ממנו, או כשהוא מחליט במקומך. הדרך באמצע נראית כך: לזהות, לתת שם, להרגיע את הגוף, ורק אז לבחור מה לעשות."></p>
+<p class="note">המבנה כאן נשען על "מד מצב הרוח" ושיטת RULER של מארק ברקט ומרכז ייל לאינטליגנציה רגשית, ועל המודל של ג'יימס ראסל: כל רגש הוא שילוב של אנרגיה ושל נעימות.</p>
+</div>
+<div class="box">
+<p><b>שלב 1:</b> <span data-g="הזיזי את הנקודה למקום שמתאר אותך עכשיו. אפשר לגעת בלוח, או להשתמש בסרגלים.|הזז את הנקודה למקום שמתאר אותך עכשיו. אפשר לגעת בלוח, או להשתמש בסרגלים."></span></p>
+<div class="mm" id="mm" dir="ltr" aria-label="לוח אנרגיה ונעימות">
+<span class="mmc tl">אנרגיה גבוהה<br>לא נעים</span><span class="mmc tr">אנרגיה גבוהה<br>נעים</span><span class="mmc bl">אנרגיה נמוכה<br>לא נעים</span><span class="mmc br">אנרגיה נמוכה<br>נעים</span>
+<i class="mmx"></i><i class="mmy"></i><b class="dot" id="dot"></b>
+</div>
+<label class="sl"><span data-g="כמה אנרגיה יש בך עכשיו?|כמה אנרגיה יש בך עכשיו?"></span>
+<span class="slr" dir="ltr"><small>מעט</small><input type="range" id="en" min="-5" max="5" step="1" value="0"><small>הרבה</small></span></label>
+<label class="sl"><span>כמה נעים לך?</span>
+<span class="slr" dir="ltr"><small>לא נעים</small><input type="range" id="pl" min="-5" max="5" step="1" value="0"><small>נעים</small></span></label>
+<p class="mmread" id="mmread"></p>
+<div id="near" hidden><p><b>שלב 2:</b> <span data-g="איזו מילה הכי קרובה? המילים מתחלפות לפי המקום של הנקודה.|איזו מילה הכי קרובה? המילים מתחלפות לפי המקום של הנקודה."></span></p><div class="chips" id="nearchips"></div>
+<p class="note">אף מילה לא מתאימה? אפשר לחפש ב"הגלגל".</p></div>
+</div>
+<div class="box card" id="ccard" hidden></div>
 </section>
 
 {% include lead-capsule.html %}
@@ -93,11 +123,12 @@ main{max-width:760px}
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
-function capCheck(){if(window.LeadCapsule)LeadCapsule.capsule(SelfGender.get()==='f','אם עבודה עם רגשות מדברת אלייך, בקפסולה את מקבלת ראשונה תרגולים כאלה, ישר לוואטסאפ.')}
-document.querySelectorAll('[data-start]').forEach(function(b){b.onclick=function(){SelfGender.set(b.getAttribute('data-start'));capCheck();if(cur)showCard(cur,lastTarget)}});setTimeout(capCheck,0);
+var offered=false;
+function offer(word){if(!window.LeadCapsule)return;offered=true;LeadCapsule.offer(word?'היום נתת שם ל"'+word+'". בקפסולה את מקבלת ראשונה תרגולים כאלה לעבודה עם רגשות, ישר לוואטסאפ.':'אם עבודה עם רגשות מדברת אלייך, בקפסולה את מקבלת ראשונה תרגולים כאלה, ישר לוואטסאפ.')}
+document.querySelectorAll('[data-start]').forEach(function(b){b.onclick=function(){SelfGender.set(b.getAttribute('data-start'));if(cur)showCard(cur,lastTarget);readout()}});
 /* tabs */
 var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
-tabs.forEach(function(b){b.onclick=function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===b)});['check','wheel','pairs'].forEach(function(t){$('t-'+t).hidden=t!==b.dataset.t})}});
+tabs.forEach(function(b){b.onclick=function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===b)});['check','wheel','pairs'].forEach(function(t){$('t-'+t).hidden=t!==b.dataset.t});var tb=document.querySelector('.tabs');if(tb.getBoundingClientRect().top<0)tb.scrollIntoView({block:'start'})}});
 
 /* ================= data =================
    family: [name, colour, body, need, meaning, [ [middle, meaning, [[outer, meaning],[outer, meaning]] ], ... ] ] */
@@ -167,14 +198,58 @@ function showCard(id,target){cur=id;lastTarget=target;var nd=getNode(id),f=nd.fa
  var cr=document.createElement('div');cr.className='crumb';cr.textContent=nd.path.join(' ← ');var h=document.createElement('h2');h.textContent=nd.name;var p=document.createElement('p');p.textContent=G(nd.mean);box.append(cr,h,p);
  if(nd.kids){var p2=document.createElement('p');p2.className='note';p2.textContent='ואולי, יותר מדויק: '+nd.kids.map(function(k){return k[0]}).join(' או ')+'?';box.appendChild(p2)}
  var mini=document.createElement('div');mini.className='mini';[['איך זה מרגיש בגוף',f[2]],['מה '+f[0].split(' ')[0]+' מבקש',G(f[3])]].forEach(function(x){var d=document.createElement('div');var b=document.createElement('b');b.textContent=x[0];d.append(b,document.createTextNode(x[1]));mini.appendChild(d)});box.appendChild(mini);
- var two=document.createElement('div');two.className='two';[['השאיפה',G('להגיד בקול: "אני מרגישה '+nd.name+'", ולשאול מה הצעד שמתאים למה שהרגש מבקש.|להגיד בקול: "אני מרגיש '+nd.name+'", ולשאול מה הצעד שמתאים למה שהרגש מבקש.')],['צעד קטן','רק לתת שם. מחקרים של מתיו ליברמן מאוניברסיטת UCLA מראים שעצם התיוג במילים מוריד את עוצמת התגובה הרגשית.']].forEach(function(x){var d=document.createElement('div');var b=document.createElement('b');b.textContent=x[0];d.append(b,document.createTextNode(x[1]));two.appendChild(d)});box.appendChild(two);
- var pid=COUS[nd.name]||COUS[nd.path[1]]||COUS[nd.path[0]];if(pid){var pr=PAIRS.filter(function(x){return x.id===pid})[0];var a=document.createElement('p');a.style.marginTop='12px';var bt=document.createElement('button');bt.className='btn alt';bt.style.cssText='min-height:42px;padding:6px 16px;font-size:15px';bt.textContent='לא בטוחה? '+pr.t;if(SelfGender.get()==='m')bt.textContent='לא בטוח? '+pr.t;bt.onclick=function(){tabs[2].click();openPair(pid)};a.appendChild(bt);box.appendChild(a)}}
 
-/* ================= check-in ================= */
-document.querySelectorAll('#quad button').forEach(function(b){var sm=b.querySelector('small');sm.setAttribute('data-g',sm.textContent);sm.textContent=G(sm.textContent);
- b.onclick=function(){var box=$('qwords');box.hidden=false;box.innerHTML='';var h=document.createElement('p');h.innerHTML='<b>שלב 2:</b> ';h.appendChild(document.createTextNode(G('איזו מילה הכי קרובה למה שקורה בך?|איזו מילה הכי קרובה למה שקורה בך?')));box.appendChild(h);
-  var ch=document.createElement('div');ch.className='chips';QW[b.dataset.q].forEach(function(w){var x=document.createElement('button');x.type='button';x.textContent=w[0];x.onclick=function(){[].forEach.call(ch.children,function(y){y.classList.toggle('sel',y===x)});var id=w[1]+(w[2]>=0?'.'+w[2]:'')+(w[3]>=0?'.'+w[3]:'');showCard(id,'ccard');$('ccard').scrollIntoView({behavior:'smooth',block:'nearest'})};ch.appendChild(x)});box.appendChild(ch);
-  var nt=document.createElement('p');nt.className='note';nt.textContent='אף מילה לא מתאימה? עברו ל"הגלגל" וחפשו שם.';box.appendChild(nt);box.scrollIntoView({behavior:'smooth',block:'nearest'})}});
+ var pid=COUS[nd.name]||COUS[nd.path[1]]||COUS[nd.path[0]];if(pid){var pr=PAIRS.filter(function(x){return x.id===pid})[0];var a=document.createElement('p');a.style.marginTop='12px';var bt=document.createElement('button');bt.className='btn alt';bt.style.cssText='min-height:42px;padding:6px 16px;font-size:15px';bt.textContent='לא בטוחה? '+pr.t;if(SelfGender.get()==='m')bt.textContent='לא בטוח? '+pr.t;bt.onclick=function(){tabs[0].click();openPair(pid)};a.appendChild(bt);box.appendChild(a)}
+ var gw=document.createElement('div');box.appendChild(gw);var gb=document.createElement('button');gb.className='btn';gb.style.marginTop='12px';gb.textContent='ומה עושים עם זה עכשיו? 4 צעדים';gb.onclick=function(){gb.remove();guide(nd,gw)};box.appendChild(gb);
+ offer(nd.name)}
+
+/* ================= check-in: לוח אנרגיה/נעימות ================= */
+/* [מילה, נעימות -5..5, אנרגיה -5..5, מזהה בגלגל] */
+var W=[['בהלה',-4,5,'2.1.0'],['חרדה',-4,3.5,'2.1'],['לחץ',-3,4,'2.1.1'],['כעס',-5,4,'3'],['תסכול',-3,2,'3.0'],['עלבון',-4,2,'3.1'],['קנאה',-3,3,'3.2'],['דאגה',-2,2.5,'2.0'],['מבוכה',-2,1,'5.0'],['הלם',-1,5,'6.1.0'],['בלבול',-1,1.5,'6.0'],
+ ['התרגשות',4,5,'0.1.0'],['השראה',3,4,'0.1.1'],['שמחה',4,3,'0'],['גאווה',3,2,'0.0.0'],['תשוקה',5,4,'1.2'],['סקרנות',2,2,'6.2'],['פליאה',2,4,'6.1.1'],['הישג',4,1.5,'0.0.1'],['עניין',1.5,1,'6.2.0'],
+ ['עצב',-4,-3,'4'],['אכזבה',-3,-2,'4.0'],['בדידות',-4,-2,'4.1'],['ייאוש',-5,-4,'4.0.1'],['אשמה',-3,-1,'5.1'],['בושה',-4,-0.5,'5'],['חוסר אונים',-4,-5,'2.2.1'],['געגוע',-2,-3,'4.2.1'],['חוסר ערך',-5,-2,'5.2'],['ריחוק',-2,-1.5,'4.1.0'],
+ ['שלווה',3,-3,'0.2'],['רוגע',4,-4,'0.2.0'],['הכרת תודה',4,-2,'0.2.1'],['סיפוק',3,-1,'0.0'],['חיבה',2,-1,'1.0.0'],['ביטחון בקשר',2,-2,'1.1'],['שייכות',3,-1.5,'1.1.1'],['אמון',1,-3,'1.1.0']];
+var EN=0,PL=0,moved=false,mm=$('mm'),dot=$('dot');dot.classList.add('pulse');
+function lvl(v,arr){return v<=-3?arr[0]:v<=-1?arr[1]:v<1?arr[2]:v<3?arr[3]:arr[4]}
+function readout(){if(!moved){$('mmread').textContent='';return}
+ $('mmread').textContent=lvl(EN,['מעט מאוד אנרגיה','מעט אנרגיה','אנרגיה בינונית','די הרבה אנרגיה','הרבה אנרגיה'])+', '+lvl(PL,['ממש לא נעים','די לא נעים','לא נעים ולא לא נעים','די נעים','נעים מאוד'])}
+function place(){dot.style.left=((PL+5)/10*100)+'%';dot.style.top=((5-EN)/10*100)+'%';$('en').value=Math.round(EN);$('pl').value=Math.round(PL);readout();
+ if(!moved)return;dot.classList.remove('pulse');
+ var near=W.map(function(w){return[w,Math.pow(w[1]-PL,2)+Math.pow(w[2]-EN,2)]}).sort(function(a,b){return a[1]-b[1]}).slice(0,6);
+ $('near').hidden=false;var ch=$('nearchips');ch.innerHTML='';near.forEach(function(n){var x=document.createElement('button');x.type='button';x.textContent=n[0][0];x.onclick=function(){[].forEach.call(ch.children,function(y){y.classList.toggle('sel',y===x)});showCard(n[0][3],'ccard');$('ccard').scrollIntoView({behavior:'smooth',block:'start'})};ch.appendChild(x)})}
+var drag=false;
+function fromEvent(e){var r=mm.getBoundingClientRect();var x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;x=Math.max(0,Math.min(1,x));y=Math.max(0,Math.min(1,y));PL=Math.round((x*10-5)*2)/2;EN=Math.round((5-y*10)*2)/2;moved=true;place()}
+mm.addEventListener('pointerdown',function(e){drag=true;try{mm.setPointerCapture(e.pointerId)}catch(x){}fromEvent(e)});
+mm.addEventListener('pointermove',function(e){if(drag)fromEvent(e)});
+mm.addEventListener('pointerup',function(){drag=false});mm.addEventListener('pointercancel',function(){drag=false});
+$('en').oninput=function(){EN=+this.value;moved=true;place()};$('pl').oninput=function(){PL=+this.value;moved=true;place()};
+place();
+
+/* ================= 4 צעדים: מה עושים עם רגש ================= */
+function guide(nd,wrap){var f=nd.fam,step=0,before=5,where='';wrap.className='guide';
+ var S=[
+  function(b){h(b,'1. לעצור ולמצוא אותו בגוף');t(b,G('רגש מתחיל בגוף, לפעמים לפני שיש לו מילים. איפה את מרגישה אותו עכשיו?|רגש מתחיל בגוף, לפעמים לפני שיש לו מילים. איפה אתה מרגיש אותו עכשיו?'));
+   var ch=document.createElement('div');ch.className='chips';['ראש','גרון','חזה','בטן','כתפיים','ידיים','בכל הגוף','לא בטוח/ה'].forEach(function(w){var x=document.createElement('button');x.type='button';x.textContent=w==='לא בטוח/ה'?G('לא בטוחה|לא בטוח'):w;x.onclick=function(){where=x.textContent;[].forEach.call(ch.children,function(y){y.classList.toggle('sel',y===x)});nx.disabled=false};ch.appendChild(x)});b.appendChild(ch);
+   t(b,'בדרך כלל, '+f[0].split(' ')[0]+' מורגש כך: '+f[2]+'.','note');var nx=next(b);nx.disabled=true},
+  function(b){h(b,'2. לתת לו שם');var se=document.createElement('p');se.style.cssText='font-size:20px;font-weight:800;color:var(--wine)';se.textContent=G('"אני מרגישה '+nd.name+(where&&where.indexOf('לא בטוח')<0?', ואני מרגישה את זה ב'+(where==='בכל הגוף'?'כל הגוף':where):'')+'."|"אני מרגיש '+nd.name+(where&&where.indexOf('לא בטוח')<0?', ואני מרגיש את זה ב'+(where==='בכל הגוף'?'כל הגוף':where):'')+'."');b.appendChild(se);
+   t(b,G('אפשר להגיד את זה בקול או בלב. עצם התיוג במילים מוריד את עוצמת התגובה הרגשית (מתיו ליברמן, UCLA). כמה חזק זה עכשיו?|אפשר להגיד את זה בקול או בלב. עצם התיוג במילים מוריד את עוצמת התגובה הרגשית (מתיו ליברמן, UCLA). כמה חזק זה עכשיו?'));
+   var r=rng(b,before,function(v){before=v});next(b)},
+  function(b){h(b,'3. להרגיע את הגוף');t(b,G('לא צריך להיפטר מהרגש. רק לתת לגוף לרדת הילוך, כדי שתוכלי לבחור ולא רק להגיב. שלוש נשימות: שאיפה כשהעיגול גדל, נשיפה ארוכה כשהוא קטן.|לא צריך להיפטר מהרגש. רק לתת לגוף לרדת הילוך, כדי שתוכל לבחור ולא רק להגיב. שלוש נשימות: שאיפה כשהעיגול גדל, נשיפה ארוכה כשהוא קטן.'));
+   var c=document.createElement('div');c.className='breath';c.textContent='מוכנים?';b.appendChild(c);var go=document.createElement('button');go.className='btn alt';go.textContent='להתחיל לנשום';b.appendChild(go);var nx=next(b);nx.disabled=true;
+   go.onclick=function(){go.disabled=true;var k=0;(function cyc(){if(k>=3){c.textContent='יפה';c.className='breath';nx.disabled=false;go.remove();return}k++;c.className='breath in';c.textContent='שאיפה';setTimeout(function(){c.className='breath out';c.textContent='נשיפה';setTimeout(cyc,6000)},4000)})()}},
+  function(b){h(b,'4. לבחור צעד');t(b,'מה '+f[0].split(' ')[0]+' מבקש: '+G(f[3]));
+   var two=document.createElement('div');two.className='two';[['השאיפה',G('לשאול: מה הדבר שהרגש הזה מבקש, ומה אני יכולה לתת לו היום? אולי שיחה, גבול, מנוחה, או תיקון.|לשאול: מה הדבר שהרגש הזה מבקש, ומה אני יכול לתת לו היום? אולי שיחה, גבול, מנוחה, או תיקון.')],['צעד קטן',G('לבחור פעולה אחת של חמש דקות, ולעשות אותה לפני שממשיכים ביום.|לבחור פעולה אחת של חמש דקות, ולעשות אותה לפני שממשיכים ביום.')]].forEach(function(x){var d=document.createElement('div');var bb=document.createElement('b');bb.textContent=x[0];d.append(bb,document.createTextNode(x[1]));two.appendChild(d)});b.appendChild(two);
+   t(b,'ועכשיו, אחרי הכל: כמה חזק זה?');var out=document.createElement('div');var after=before;
+   rng(b,before,function(v){after=v;show()});b.appendChild(out);
+   function show(){out.innerHTML='';var ba=document.createElement('div');ba.className='beforeafter';[['בהתחלה',before],['עכשיו',after]].forEach(function(x){var d=document.createElement('div');var sm=document.createElement('small');sm.textContent=x[0];d.append(sm,document.createTextNode(x[1]));ba.appendChild(d)});out.appendChild(ba);
+    var p=document.createElement('p');p.className='note';p.textContent=after<before?G('ירד. זה מה שקורה כשנותנים לרגש מקום במקום להילחם בו.|ירד. זה מה שקורה כשנותנים לרגש מקום במקום להילחם בו.'):G('לא ירד, וגם זה בסדר. לפעמים רגש צריך יותר זמן, או מישהו לדבר איתו. אם זה נמשך ומציף, כדאי לפנות לאיש מקצוע.|לא ירד, וגם זה בסדר. לפעמים רגש צריך יותר זמן, או מישהו לדבר איתו. אם זה נמשך ומציף, כדאי לפנות לאיש מקצוע.');out.appendChild(p)}
+   show();var again=document.createElement('button');again.className='btn alt';again.style.marginTop='10px';again.textContent='עוד רגש';again.onclick=function(){tabs[2].click();window.scrollTo({top:$('t-check').offsetTop-60,behavior:'smooth'})};b.appendChild(again)}];
+ function h(b,x){var e=document.createElement('h3');e.textContent=x;b.appendChild(e)}
+ function t(b,x,cls){var e=document.createElement('p');if(cls)e.className=cls;e.textContent=x;b.appendChild(e)}
+ function rng(b,v,cb){var l=document.createElement('div');l.className='slr';l.dir='ltr';var a=document.createElement('small');a.textContent='1 · חלש';var i=document.createElement('input');i.type='range';i.min=1;i.max=10;i.value=v;var z=document.createElement('small');z.textContent='10 · חזק';var n=document.createElement('b');n.style.cssText='width:30px;text-align:center;color:var(--wine)';n.textContent=v;i.oninput=function(){n.textContent=i.value;cb(+i.value)};l.append(a,i,z,n);b.appendChild(l);return i}
+ function next(b){var x=document.createElement('button');x.className='btn';x.style.marginTop='10px';x.textContent='הבא';x.onclick=function(){step++;draw()};b.appendChild(x);return x}
+ function draw(){wrap.innerHTML='';var bar=document.createElement('div');bar.className='gsteps';for(var k=0;k<4;k++){var i=document.createElement('i');if(k<=step)i.className='on';bar.appendChild(i)}wrap.appendChild(bar);var b=document.createElement('div');b.className='gstep';wrap.appendChild(b);S[step](b);wrap.scrollIntoView({behavior:'smooth',block:'start'})}
+ draw()}
 
 /* ================= pairs ================= */
 var PAIRS=[
@@ -214,7 +289,7 @@ function openPair(id){var p=PAIRS.filter(function(x){return x.id===id})[0],box=$
  p.qs.forEach(function(q,i){var d=document.createElement('p');d.className='qq';d.textContent=G(q[0]);box.appendChild(d);var yn=document.createElement('div');yn.className='yn';[['כן',1],['לא',0]].forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[0];b.onclick=function(){ans[i]=o[1];[].forEach.call(yn.children,function(y){y.classList.toggle('sel',y===b)});res()};yn.appendChild(b)});box.appendChild(yn)});
  var out=document.createElement('div');box.appendChild(out);
  function res(){if(Object.keys(ans).length<p.qs.length)return;var sa=0,sb=0;p.qs.forEach(function(q,i){if(ans[i]){if(q[1]==='a')sa++;else sb++}else{if(q[1]==='a')sb+=.5;else sa+=.5}});
-  out.innerHTML='';var r=document.createElement('h3');r.textContent=sa===sb?'נשמע שיש כאן משהו משניהם':'נשמע יותר כמו '+(sa>sb?p.a:p.b);out.appendChild(r);
+  out.innerHTML='';offer(sa===sb?'':(sa>sb?p.a:p.b));var r=document.createElement('h3');r.textContent=sa===sb?'נשמע שיש כאן משהו משניהם':'נשמע יותר כמו '+(sa>sb?p.a:p.b);out.appendChild(r);
   var cmp=document.createElement('div');cmp.className='cmp';[[p.a,p.A],[p.b,p.B]].forEach(function(x){var d=document.createElement('div');var b=document.createElement('b');b.textContent=x[0];d.append(b,document.createTextNode(G(x[1])));cmp.appendChild(d)});out.appendChild(cmp);
   var nt=document.createElement('p');nt.className='note';nt.textContent='זה כיוון למחשבה, לא אבחון. לפעמים שני הרגשות נמצאים יחד, וזה בסדר.';out.appendChild(nt);
   if(p.link){var a=document.createElement('p');a.innerHTML='אפשר להמשיך ל<a href="'+p.link[0]+'">'+p.link[1]+'</a>.';out.appendChild(a)}}
