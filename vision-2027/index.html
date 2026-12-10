@@ -210,15 +210,15 @@ var OBST=['עייפות','חוסר זמן','פחד','מה יגידו','לחכו�
 var SYMBOLS=[['bird','ציפור','חופש לעוף'],['butterfly','פרפר','שינוי והתחדשות'],['wolf','זאב','הזאב שאני מאכילה|הזאב שאני מאכיל'],['tree','עץ','שורשים וצמיחה'],['lighthouse','מגדלור','אור לעצמי ולאחרים'],['star','כוכב','חלום רחוק וקרוב'],['dolphin','דולפין','קלילות ושמחה'],['lion','אריה','אומץ ועוצמה']];
 var STEPS=[['coffee','5 דקות שקט בבוקר'],['run','הליכה של 20 דקות'],['book','10 עמודים ביום'],['love','תודה אחת ביום'],['plant','דבר טוב אחד שקרה'],['star','גבול אחד קטן ביום'],['sun','לישון חצי שעה מוקדם'],['yoga','3 נשימות לפני שיחה קשה'],['music','שיר אחד שאני אוהבת בבוקר|שיר אחד שאני אוהב בבוקר'],['table','הודעה אחת למישהו קרוב'],['work','משימה חשובה אחת לפני 12'],['flowers','לצאת החוצה כל יום']];
 var Q=[
- {k:'word',h:'מה המילה שלך ל-2027?',hint:'מילה אחת שתלווה אותך כל השנה.',type:'word',max:1},
- {k:'place',h:'איפה הלב שלך מרגיש בבית?',hint:'זה יהיה הנוף של הסקיצה.',type:'place',max:1},
- {k:'time',h:'אם 2027 הייתה שעה ביום, איזו שעה היא?',hint:'זה יקבע את האור והצבעים של הסקיצה.',type:'time',max:1},
+ {k:'word',h:'מה המילה שלך ל-2027?',hint:'מילה אחת שתלווה אותך כל השנה.',type:'word',max:1,auto:1},
+ {k:'place',h:'איפה הלב שלך מרגיש בבית?',hint:'זה יהיה הנוף של הסקיצה.',type:'place',max:1,auto:1},
+ {k:'time',h:'אם 2027 הייתה שעה ביום, איזו שעה היא?',hint:'זה יקבע את האור והצבעים של הסקיצה.',type:'time',max:1,auto:1},
  {k:'areas',h:'איפה הכי חשוב לך לצמוח?',hint:'עד שלושה. הם יהיו הכוכבים מעל הסקיצה.',type:'area',max:3},
  {k:'moments',h:'אילו רגעים את רוצה שיהיו בשנה הזו?|אילו רגעים אתה רוצה שיהיו בשנה הזו?',hint:'עד חמישה. הם יצוירו בנוף שלך.',type:'moment',max:5},
- {k:'feel',h:'איזה רגש את רוצה להרגיש יותר?|איזה רגש אתה רוצה להרגיש יותר?',hint:'אחד. לא מה שצריך, מה שבא לך.',type:'feel',max:1},
+ {k:'feel',h:'איזה רגש את רוצה להרגיש יותר?|איזה רגש אתה רוצה להרגיש יותר?',hint:'עד שלושה. לא מה שצריך, מה שבא לך.',type:'feel',max:3},
  {k:'leave',h:'מה את משאירה ב-2026?|מה אתה משאיר ב-2026?',hint:'עד שלושה. בסקיצה הם עפים ברוח, החוצה מהדף.',type:'leave',max:3},
  {k:'symbol',h:'מה הסמל שלך לשנה?',hint:'הדמות שתשמור עלייך בסקיצה.|הדמות שתשמור עליך בסקיצה.',type:'symbol',max:1},
- {k:'step',h:'מה הצעד הקטן היומי שלך?',hint:'חזון גדול נבנה מצעדים קטנים.',type:'step',max:1},
+ {k:'step',h:'מה הצעד הקטן היומי שלך?',hint:'עד שלושה. חזון גדול נבנה מצעדים קטנים.',type:'step',max:3},
  {k:'dream',h:'ואם הכל מצליח, מה קורה בדצמבר 2027?',hint:'משפט קצר, בזמן הווה. אפשר לדלג.',type:'text'}
 ];
 
@@ -239,7 +239,7 @@ function drawQ(){var q=Q[qi];[].forEach.call($('prog').children,function(x,j){x.
  var body=$('qbody');body.innerHTML='';var cur=S.ans[q.k]||[];var grid=document.createElement('div');grid.className='tiles';
  function add(val,b){b.dataset.v=val;b.onclick=function(){var a=(S.ans[q.k]||[]).slice();var i=a.indexOf(val);
    if(i>=0)a.splice(i,1);else{if(q.max===1)a=[val];else if(a.length<q.max)a.push(val);else{$('qhint').textContent='אפשר עד '+q.max+'. להוריד אחד כדי לבחור אחר.';return}}
-   S.ans[q.k]=a;[].forEach.call(grid.children,function(x){x.classList.toggle('sel',a.indexOf(x.dataset.v)>=0)});if(q.max===1)setTimeout(next,260)};grid.appendChild(b)}
+   S.ans[q.k]=a;[].forEach.call(grid.children,function(x){x.classList.toggle('sel',a.indexOf(x.dataset.v)>=0)});if(q.auto)setTimeout(next,260)};grid.appendChild(b)}
  if(q.type==='word'){grid.className='tiles word';WORDS.forEach(function(w){add(w,tile(null,w,null,null,cur.indexOf(w)>=0))})}
  if(q.type==='place'){PLACES.forEach(function(p){add(p[0],tile(null,p[1],null,null,cur.indexOf(p[0])>=0,placeThumb(p[0])))})}
  if(q.type==='time'){TIMES.forEach(function(p){add(p[0],tile(null,p[1],p[2],null,cur.indexOf(p[0])>=0,timeThumb(p[0])))})}
@@ -289,14 +289,15 @@ function circ(x,y,r,fill,stroke,w){var p=circP(x,y,r);wash(p,fill);if(stroke)pen
 function ell(x,y,rx,ry,rot,fill,stroke,w){var p=circP(x,y,rx,ry,rot);wash(p,fill);if(stroke)pen(p,true,w)}
 function rect(x,y,w,h,r,fill,stroke,lw){var p=rectP(x,y,w,h,r);wash(p,fill);if(stroke)pen(p,true,lw)}
 function line(pts,w,col){pen(pts,false,w,col)}
-function text(t,x,y,size,col,opts){opts=opts||{};OPS.push({k:'text',t:t,x:x,y:y,size:size,c:col||INK,font:opts.font||'"Amatic SC"',weight:opts.weight||'700',rot:opts.rot||0,d:opts.d||(.4+t.length*.05),align:opts.align||'center'})}
+function text(t,x,y,size,col,opts){opts=opts||{};OPS.push({k:'text',t:t,x:x,y:y,size:size,c:col||INK,font:opts.font||'"Amatic SC"',weight:opts.weight||'700',rot:opts.rot||0,d:opts.d||(.4+t.length*.05),align:opts.align||'center',mw:opts.mw||0})}
+function hj(a){a=(a||[]).filter(Boolean);return a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' ו'+a[a.length-1]}
 function dots(x,y,n,r,col){for(var i=0;i<n;i++)OPS.push({k:'dot',x:x+rr(-r,r),y:y+rr(-r,r),r:rr(1.5,4),c:col,d:.02})}
 
 /* ---- renderers ---- */
 function drawOp(op,t,c){c=c||ctx;
  if(op.k==='pen'){[[op.a,op.la,1],[op.b,op.lb,.55]].forEach(function(pp){var pts=pp[0],L=pp[1],tot=L[L.length-1]*t;c.save();c.globalAlpha=pp[2];c.strokeStyle=op.c;c.lineWidth=op.w*(pp[2]<1?.7:1);c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(var i=1;i<pts.length&&L[i]<=tot;i++)c.lineTo(pts[i][0],pts[i][1]);c.stroke();c.restore()})}
  if(op.k==='wash'){c.save();c.globalCompositeOperation=op.light?'source-over':'multiply';c.fillStyle=op.c;c.globalAlpha=op.a*t;fillP(c,op.p);c.globalAlpha=op.a*.35*t;c.translate(op.off[0],op.off[1]);fillP(c,op.q);c.restore()}
- if(op.k==='text'){c.save();c.font=op.weight+' '+op.size+'px '+op.font+', Assistant, sans-serif';c.direction='rtl';c.textAlign='center';var w=c.measureText(op.t).width;var x0=op.align==='right'?op.x-w/2:op.align==='left'?op.x+w/2:op.x;c.translate(x0,op.y);c.rotate(op.rot);c.beginPath();c.rect(w/2-w*t-6,-op.size,w*t+12,op.size*1.5);c.clip();c.fillStyle=op.c;c.fillText(op.t,0,0);c.restore()}
+ if(op.k==='text'){c.save();c.font=op.weight+' '+op.size+'px '+op.font+', Assistant, sans-serif';c.direction='rtl';c.textAlign='center';var w=c.measureText(op.t).width;if(op.mw&&w>op.mw){c.font=op.weight+' '+Math.floor(op.size*op.mw/w)+'px '+op.font+', Assistant, sans-serif';w=c.measureText(op.t).width}var x0=op.align==='right'?op.x-w/2:op.align==='left'?op.x+w/2:op.x;c.translate(x0,op.y);c.rotate(op.rot);c.beginPath();c.rect(w/2-w*t-6,-op.size,w*t+12,op.size*1.5);c.clip();c.fillStyle=op.c;c.fillText(op.t,0,0);c.restore()}
  if(op.k==='dot'){c.save();c.globalAlpha=t*.9;c.fillStyle=op.c;c.beginPath();c.arc(op.x,op.y,op.r,0,Math.PI*2);c.fill();c.restore()}
  if(op.k==='tape'){c.save();c.translate(op.x,op.y);c.rotate(op.r);c.globalAlpha=.62*t;c.fillStyle=op.c;c.fillRect(-op.w/2,-op.h/2,op.w,op.h);c.globalAlpha=.25*t;c.strokeStyle='#fff';c.lineWidth=3;for(var z=-op.w/2+10;z<op.w/2;z+=18){c.beginPath();c.moveTo(z,-op.h/2);c.lineTo(z+10,op.h/2);c.stroke()}c.restore()}
 }
@@ -374,10 +375,9 @@ function compose(){OPS=[];T={x:0,y:0,s:1,r:0};TS=[];
  if(lv.length){text(G('נשאר ב-2026|נשאר ב-2026'),VX0+150,VY0+bh*.4-62,36,'rgba(58,45,45,.75)',{weight:'400',d:.3});line([[VX0+110,VY0+bh*.4-50],[VX0+80,VY0+bh*.4-30]],2.2,'rgba(58,45,45,.6)')}
  /* ---------- bottom notes ---------- */
  var ny=VY1+(wall?70:60);
- if(S.ans.feel)text(G('להרגיש יותר: ')+S.ans.feel[0],540,ny,64,'#7a2e3a',{d:.5,rot:rr(-.03,.03)});
+ if(S.ans.feel&&S.ans.feel.length)text(G('להרגיש יותר: ')+S.ans.feel.join(' · '),540,ny,64,'#7a2e3a',{d:.5,rot:rr(-.03,.03),mw:880});
  /* checkbox step */
- var cy2=ny+(wall?86:72);push(860,cy2-18,1);rect(-22,-22,44,44,4,null,true,3);line([[-14,0],[-4,12],[18,-18]],4.5,'#7a2e3a');pop();
- text(S.ans.step[0],520,cy2,60,INK,{d:.5});
+ var cy2=ny+(wall?86:72),stp=S.ans.step||[],sgap=wall?70:62;stp.forEach(function(st,j){var yy=cy2+j*sgap;push(860,yy-18,1);rect(-22,-22,44,44,4,null,true,3);line([[-14,0],[-4,12],[18,-18]],4.5,'#7a2e3a');pop();text(st,520,yy,stp.length>1?54:60,INK,{d:.5,mw:640})});if(stp.length>1)cy2+=(stp.length-1)*sgap;
  if(S.ans.dream&&S.ans.dream.trim())text('"'+S.ans.dream.trim()+'"',540,cy2+(wall?84:70),56,INK,{weight:'400',d:.7,rot:rr(-.02,.02)});
  /* ---------- doodles ---------- */
  var spots=wall?[[110,H*.17],[960,H*.19],[90,H*.86],[985,H*.84]]:[[110,H*.05],[970,H*.07],[90,H*.93],[985,H*.92]];
@@ -459,8 +459,8 @@ function reading(){var r=$('read');r.innerHTML='';var y=young();
  var lv=S.ans.leave||[];if(lv.length){var h3=document.createElement('h3');h3.style.marginTop='16px';h3.textContent='ומה נכנס במקום מה שמשאירים';r.appendChild(h3);
   p(G('אי אפשר רק להפסיק משהו. כשמוציאים הרגל, צריך לדעת מה נכנס במקומו, אחרת הוא חוזר בדלת האחורית.|אי אפשר רק להפסיק משהו. כשמוציאים הרגל, צריך לדעת מה נכנס במקומו, אחרת הוא חוזר בדלת האחורית.'));
   lv.forEach(function(n){var al=ALT[n];if(!al)return;var d=document.createElement('div');d.className='alt';var b=document.createElement('b');b.textContent='במקום '+n+': ';d.appendChild(b);d.appendChild(document.createTextNode(G(al[0])));var q=document.createElement('p');q.style.margin='6px 0 0';var bb=document.createElement('b');bb.textContent='תרגול קטן: ';q.append(bb,document.createTextNode(G(al[1])));d.appendChild(q);r.appendChild(d)});
-  if(S.ans.feel&&S.ans.feel[0])p(G('ושימי לב לקשר: בחרת להרגיש יותר '+S.ans.feel[0]+'. כל פעם שתבחרי בתחליף במקום ב'+lv[0]+', את מפנה לזה מקום. זה לא קורה ביום אחד, זה קורה בבחירות קטנות.|ושים לב לקשר: בחרת להרגיש יותר '+S.ans.feel[0]+'. כל פעם שתבחר בתחליף במקום ב'+lv[0]+', אתה מפנה לזה מקום. זה לא קורה ביום אחד, זה קורה בבחירות קטנות.'))}
- var two=document.createElement('div');two.className='two';[['השאיפה',G('פעם בחודש להסתכל על הסקיצה ולשאול: מה עשיתי בשביל כל כוכב?')],['צעד קטן',S.ans.step[0]+'. גם ארבעה ימים בשבוע זו כבר שנה אחרת.']].forEach(function(x){var d=document.createElement('div');var b=document.createElement('b');b.textContent=x[0];d.append(b,document.createTextNode(x[1]));two.appendChild(d)});r.appendChild(two);
+  if(S.ans.feel&&S.ans.feel[0])p(G('ושימי לב לקשר: בחרת להרגיש יותר '+hj(S.ans.feel)+'. כל פעם שתבחרי בתחליף במקום ב'+lv[0]+', את מפנה לזה מקום. זה לא קורה ביום אחד, זה קורה בבחירות קטנות.|ושים לב לקשר: בחרת להרגיש יותר '+hj(S.ans.feel)+'. כל פעם שתבחר בתחליף במקום ב'+lv[0]+', אתה מפנה לזה מקום. זה לא קורה ביום אחד, זה קורה בבחירות קטנות.'))}
+ var two=document.createElement('div');two.className='two';[['השאיפה',G('פעם בחודש להסתכל על הסקיצה ולשאול: מה עשיתי בשביל כל כוכב?')],['צעד קטן',hj(S.ans.step)+'. גם ארבעה ימים בשבוע זו כבר שנה אחרת.']].forEach(function(x){var d=document.createElement('div');var b=document.createElement('b');b.textContent=x[0];d.append(b,document.createTextNode(x[1]));two.appendChild(d)});r.appendChild(two);
  stopWork();
  var e=$('explain');e.innerHTML='';var h2=document.createElement('h3');h2.textContent='למה זה עובד, ואיך לא לשכוח את זה בפברואר';e.appendChild(h2);
  [G('מחקרים של הפסיכולוג פיטר גולוויצר מראים שכוונה כללית, כמו "אני רוצה להיות בריאה", כמעט לא משנה התנהגות. מה שעובד זה כוונת יישום: מתי, איפה ומה בדיוק. בגלל זה יש בסקיצה צעד קטן יומי ולא רק חלומות.|מחקרים של הפסיכולוג פיטר גולוויצר מראים שכוונה כללית, כמו "אני רוצה להיות בריא", כמעט לא משנה התנהגות. מה שעובד זה כוונת יישום: מתי, איפה ומה בדיוק. בגלל זה יש בסקיצה צעד קטן יומי ולא רק חלומות.'),
@@ -503,7 +503,7 @@ function stopWork(){var box=$('stop');box.innerHTML='';var areas=S.ans.areas||[]
  function drawPlan(){planBox.innerHTML='';var any=areas.some(function(k){return PLAN[k]&&(PLAN[k].want||PLAN[k].plan)});if(!any)return;
   var d=document.createElement('div');d.className='plan';var hh=document.createElement('h3');hh.textContent='התוכנית שלי ל-2027';d.appendChild(hh);
   var txt=['התוכנית שלי ל-2027'];function line(lbl,v,el){if(!v)return;var pp=document.createElement('p');var b=document.createElement('b');b.textContent=lbl+' ';pp.append(b,document.createTextNode(v));el.appendChild(pp);txt.push(lbl+' '+v)}
-  line('המילה:',S.ans.word&&S.ans.word[0],d);line('הרגש שאני מזמינה:|הרגש שאני מזמין:'.split('|')[S.g==='m'?1:0],S.ans.feel&&S.ans.feel[0],d);line('הצעד היומי:',S.ans.step&&S.ans.step[0],d);
+  line('המילה:',S.ans.word&&S.ans.word[0],d);line('הרגש שאני מזמינה:|הרגש שאני מזמין:'.split('|')[S.g==='m'?1:0],hj(S.ans.feel),d);line((S.ans.step||[]).length>1?'הצעדים היומיים:':'הצעד היומי:',hj(S.ans.step),d);
   areas.forEach(function(k){var w=PLAN[k];if(!w||!(w.want||w.why||w.sign||w.plan))return;var sec=document.createElement('div');sec.className='pa';var t=document.createElement('p');var b=document.createElement('b');b.textContent=AREAS[k].n;t.appendChild(b);sec.appendChild(t);txt.push('','· '+AREAS[k].n);
    line('מה:',w.want,sec);line('למה:',w.why,sec);line('אדע שזה קרה כי:',w.sign,sec);var ob=w.obst||w.obstx;if(ob||w.plan)line('כש'+(ob||'משהו')+' יופיע:',w.plan,sec);d.appendChild(sec)});
   var nt=document.createElement('p');nt.className='note';nt.style.marginTop='10px';nt.textContent=G('השאיפה: פעם בחודש לקרוא את זה ולשאול מה עשיתי בשביל כל תחום. צעד קטן: לשים תזכורת ליום הראשון בכל חודש.|השאיפה: פעם בחודש לקרוא את זה ולשאול מה עשיתי בשביל כל תחום. צעד קטן: לשים תזכורת ליום הראשון בכל חודש.');d.appendChild(nt);
