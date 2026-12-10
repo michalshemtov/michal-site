@@ -4,10 +4,10 @@ sitemap: false
 ---
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>השנה שלי 2027 · סקיצה אישית | מיכל שם טוב</title>
+<title>לוח חזון ל-2027 | מיכל שם טוב</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="עונים על עשר שאלות עם תמונות, ומקבלים סקיצה אישית מצוירת של השנה שלך ל-2027, שמצטיירת מול העיניים. לרקע בטלפון או לסטורי. חינם.">
-<meta property="og:title" content="השנה שלי 2027 · סקיצה אישית"><meta property="og:description" content="עשר שאלות, והשנה שלך מצטיירת בספר סקיצות. חינם, ממיכל שם טוב."><meta property="og:image" content="https://michalshemtov.com/assets/img/og-share.jpg">
+<meta property="og:title" content="השנה שלי 2027 · סקיצה אישית"><meta property="og:description" content="לוח חזון ל-2027: מה אנחנו רוצים, מה אנחנו צריכים, ומה הגיע הזמן להשאיר מאחור. חינם, ממיכל שם טוב."><meta property="og:image" content="https://michalshemtov.com/assets/img/og-share.jpg">
 <link rel="icon" type="image/png" href="/assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Assistant:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -22,7 +22,8 @@ a{color:var(--wine)}
 .brand{font-weight:700;color:var(--wine);font-size:14px;text-align:center}
 .hero{text-align:center;padding:18px 0 6px}
 .hero .yr{font-family:'Amatic SC',Assistant,sans-serif;font-size:clamp(96px,26vw,170px);font-weight:700;line-height:.85;color:var(--wine)}
-.hero h1{font-size:clamp(28px,7vw,44px);margin:4px 0 8px;line-height:1.1}
+.hero h1{font-size:clamp(28px,7vw,44px);margin:4px 0 0;line-height:1.1}
+.hero .tag{font-family:'Amatic SC',Assistant,sans-serif;font-weight:700;font-size:clamp(28px,7.4vw,38px);line-height:1.15;color:var(--wine);max-width:22ch;margin:10px auto 12px}
 .hero p{color:var(--soft);max-width:46ch;margin:0 auto}
 .btn{display:inline-block;border:0;border-radius:999px;background:var(--wine);color:#fff;font-weight:800;padding:14px 28px;min-height:52px;font-size:18px;text-decoration:none}
 .btn.alt{background:transparent;color:var(--wine);border:1.5px solid var(--wine)}
@@ -30,15 +31,16 @@ a{color:var(--wine)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
 .prog{display:flex;gap:4px;margin:6px 0 16px}.prog i{flex:1;height:5px;border-radius:3px;background:var(--line);transition:background .3s}.prog i.on{background:var(--wine)}
 .q h2{font-size:clamp(24px,5.5vw,32px);line-height:1.2;margin:4px 0 4px;text-align:center}
-.q .hint{text-align:center;color:var(--soft);margin:0 0 14px;font-size:15px}
+.q .hint{text-align:center;color:var(--wine);margin:2px 0 0;font-family:'Amatic SC',Assistant,sans-serif;font-weight:700;font-size:clamp(28px,7vw,34px);line-height:1.15}
+.q .lim{text-align:center;color:var(--soft);margin:4px 0 14px;font-size:14px;min-height:1em}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
-.tile{position:relative;border:0;border-radius:18px;background:var(--paper);box-shadow:0 4px 14px rgba(90,55,40,.08);padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:15.5px;line-height:1.25;transition:transform .15s}
+.tile{position:relative;border:0;border-radius:18px;background:var(--paper);box-shadow:0 4px 14px rgba(90,55,40,.08);padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:18px;line-height:1.25;transition:transform .15s}
 .tile:hover{transform:translateY(-2px)}
-.tile .pic{width:100%;aspect-ratio:4/3;border-radius:12px;display:grid;place-items:center;background:var(--c,#f1ddd0);overflow:hidden}
+.tile .pic{width:100%;aspect-ratio:16/11;border-radius:12px;display:grid;place-items:center;background:var(--c,#f1ddd0);overflow:hidden}
 .tile .pic svg{width:64%;height:64%;stroke:#5a2a30;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .tile .pic.scene svg{width:100%;height:100%;stroke:none}
-.tile small{font-weight:600;color:var(--soft);font-size:12.5px}
-.tile.sel{box-shadow:0 0 0 3px var(--wine),0 6px 18px rgba(122,46,58,.2)}
+.tile small{font-weight:600;color:#5e4e47;font-size:14.5px}
+.tile.sel{box-shadow:0 0 0 3.5px var(--wine),0 6px 18px rgba(122,46,58,.2)}
 .tile.sel::after{content:'';position:absolute;top:8px;inset-inline-start:8px;width:24px;height:24px;border-radius:50%;background:var(--wine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat}
 .word .tile{padding:14px 8px;font-size:30px;font-family:'Amatic SC',Assistant,sans-serif;font-weight:700}
 .txt .tile{min-height:84px;justify-content:center}
@@ -85,8 +87,9 @@ input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:14px;pa
 
 <section id="start">
 <div class="hero">
+<h1>לוח חזון ל-</h1>
 <div class="yr">2027</div>
-<h1>השנה שלי, בספר סקיצות</h1>
+<p class="tag">מה אנחנו רוצים, מה אנחנו צריכים, ומה הגיע הזמן להשאיר מאחור</p>
 <p>עשר שאלות עם תמונות, חמש דקות, ואז השנה שלך מצטיירת מול העיניים: הנוף, האור, הרגעים, הסמל והמילה. כל סקיצה נוצרת מחדש ואין שתיים זהות. מוכן לרקע בטלפון, לסטורי, וגם כסרטון.</p>
 </div>
 <div style="max-width:460px;margin:12px auto 0">
@@ -103,7 +106,7 @@ input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:14px;pa
 
 <section id="quiz" hidden>
 <div class="prog" id="prog"></div>
-<div class="q"><h2 id="qh"></h2><p class="hint" id="qhint"></p><div id="qbody"></div></div>
+<div class="q"><h2 id="qh"></h2><p class="hint" id="qhint"></p><p class="lim" id="qlim"></p><div id="qbody"></div></div>
 <div class="nav"><button class="btn alt" id="back">חזרה</button><span class="count" id="qcount"></span><button class="btn" id="next">הלאה</button></div>
 </section>
 
@@ -167,7 +170,8 @@ lion:'<circle cx="32" cy="30" r="18"/><circle cx="32" cy="32" r="9"/><path d="M2
 sun:'<circle cx="32" cy="32" r="10"/><path d="M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4 4M45 45l4 4M15 49l4-4M45 19l4-4"/>'
 };
 function svg(k){return '<svg viewBox="0 0 64 64" aria-hidden="true">'+(I[k]||I.star)+'</svg>'}
-var COL=['#f1ddd0','#ead7c9','#efe1d6','#f3d9d2','#e6dccf','#f0e2d0','#e9d4cf','#efe6dd'];
+var COL=['#dfe6d6','#f1e3c8','#f3d9d6','#e6e0da','#f0d3c2','#e7e5cc','#ead9e0','#f6e6d6'];
+var COLL=['#eef2ea','#f8f1e3','#f9ecea','#f2efec','#f7e9e0','#f3f2e5','#f4ecef','#fbf3ea'];
 
 /* ================= content ================= */
 var WORDS=['שקט','אומץ','צמיחה','חופש','שפע','חיבור','בריאות','יצירה','ביטחון','קלילות','אהבה','דיוק','נוכחות','שמחה','איזון','התחדשות','עוצמה','רכות','סקרנות','אמונה','הרפתקה','שייכות','בהירות','נדיבות'];
@@ -210,16 +214,16 @@ var OBST=['עייפות','חוסר זמן','פחד','מה יגידו','לחכו�
 var SYMBOLS=[['bird','ציפור','חופש לעוף'],['butterfly','פרפר','שינוי והתחדשות'],['wolf','זאב','הזאב שאני מאכילה|הזאב שאני מאכיל'],['tree','עץ','שורשים וצמיחה'],['lighthouse','מגדלור','אור לעצמי ולאחרים'],['star','כוכב','חלום רחוק וקרוב'],['dolphin','דולפין','קלילות ושמחה'],['lion','אריה','אומץ ועוצמה']];
 var STEPS=[['coffee','5 דקות שקט בבוקר'],['run','הליכה של 20 דקות'],['book','10 עמודים ביום'],['love','תודה אחת ביום'],['plant','דבר טוב אחד שקרה'],['star','גבול אחד קטן ביום'],['sun','לישון חצי שעה מוקדם'],['yoga','3 נשימות לפני שיחה קשה'],['music','שיר אחד שאני אוהבת בבוקר|שיר אחד שאני אוהב בבוקר'],['table','הודעה אחת למישהו קרוב'],['work','משימה חשובה אחת לפני 12'],['flowers','לצאת החוצה כל יום']];
 var Q=[
- {k:'word',h:'מה המילה שלך ל-2027?',hint:'מילה אחת שתלווה אותך כל השנה.',type:'word',max:1,auto:1},
- {k:'place',h:'איפה הלב שלך מרגיש בבית?',hint:'זה יהיה הנוף של הסקיצה.',type:'place',max:1,auto:1},
- {k:'time',h:'אם 2027 הייתה שעה ביום, איזו שעה היא?',hint:'זה יקבע את האור והצבעים של הסקיצה.',type:'time',max:1,auto:1},
- {k:'areas',h:'איפה הכי חשוב לך לצמוח?',hint:'עד שלושה. הם יהיו הכוכבים מעל הסקיצה.',type:'area',max:3},
- {k:'moments',h:'אילו רגעים את רוצה שיהיו בשנה הזו?|אילו רגעים אתה רוצה שיהיו בשנה הזו?',hint:'עד חמישה. הם יצוירו בנוף שלך.',type:'moment',max:5},
- {k:'feel',h:'איזה רגש את רוצה להרגיש יותר?|איזה רגש אתה רוצה להרגיש יותר?',hint:'עד שלושה. לא מה שצריך, מה שבא לך.',type:'feel',max:3},
- {k:'leave',h:'מה את משאירה ב-2026?|מה אתה משאיר ב-2026?',hint:'עד שלושה. בסקיצה הם עפים ברוח, החוצה מהדף.',type:'leave',max:3},
- {k:'symbol',h:'מה הסמל שלך לשנה?',hint:'הדמות שתשמור עלייך בסקיצה.|הדמות שתשמור עליך בסקיצה.',type:'symbol',max:1},
- {k:'step',h:'מה הצעד הקטן היומי שלך?',hint:'עד שלושה. חזון גדול נבנה מצעדים קטנים.',type:'step',max:3},
- {k:'dream',h:'ואם הכל מצליח, מה קורה בדצמבר 2027?',hint:'משפט קצר, בזמן הווה. אפשר לדלג.',type:'text'}
+ {k:'word',h:'מה המילה שלך ל-2027?',hint:'מילה אחת שתלווה אותך כל השנה.',lim:'',type:'word',max:1,auto:1},
+ {k:'place',h:'איפה הלב שלך מרגיש בבית?',hint:'זה יהיה הנוף של הלוח שלך.',lim:'',type:'place',max:1,auto:1},
+ {k:'time',h:'אם 2027 הייתה שעה ביום, איזו שעה היא?',hint:'זה יקבע את האור והצבעים.',lim:'',type:'time',max:1,auto:1},
+ {k:'areas',h:'איפה הכי חשוב לך לצמוח?',hint:'הם יהיו הכוכבים מעל הנוף.',lim:'אפשר לבחור עד שלושה',type:'area',max:3},
+ {k:'moments',h:'אילו רגעים את רוצה שיהיו בשנה הזו?|אילו רגעים אתה רוצה שיהיו בשנה הזו?',hint:'הם יצוירו בנוף שלך.',lim:'אפשר לבחור עד חמישה',type:'moment',max:5},
+ {k:'feel',h:'איזה רגש את רוצה להרגיש יותר?|איזה רגש אתה רוצה להרגיש יותר?',hint:'לא מה שצריך. מה שבא לך.',lim:'אפשר לבחור עד שלושה',type:'feel',max:3},
+ {k:'leave',h:'מה את משאירה ב-2026?|מה אתה משאיר ב-2026?',hint:'הם יעופו ברוח, החוצה מהדף.',lim:'אפשר לבחור עד שלושה',type:'leave',max:3},
+ {k:'symbol',h:'מה הסמל שלך לשנה?',hint:'הדמות שתשמור עלייך כל השנה.|הדמות שתשמור עליך כל השנה.',lim:'בוחרים אחד',type:'symbol',max:1},
+ {k:'step',h:'מה הצעד הקטן היומי שלך?',hint:'חזון גדול נבנה מצעדים קטנים.',lim:'אפשר לבחור עד שלושה',type:'step',max:3},
+ {k:'dream',h:'ואם הכל מצליח, מה קורה בדצמבר 2027?',hint:'משפט קצר, בזמן הווה.',lim:'אפשר גם לדלג',type:'text'}
 ];
 
 /* ================= start & quiz ================= */
@@ -235,10 +239,10 @@ function placeThumb(k){var c={sea:['#cfe1e4','#9fc3c4','#e9d6bf'],mount:['#e3e3e
  return '<svg viewBox="0 0 100 75"><rect width="100" height="75" fill="'+c[0]+'"/><circle cx="72" cy="22" r="9" fill="#f6d3b0"/>'+g+'</svg>'}
 function timeThumb(k){var P=PAL[k];return '<svg viewBox="0 0 100 75"><defs><linearGradient id="g'+k+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+P.sky[0]+'"/><stop offset="1" stop-color="'+P.sky[1]+'"/></linearGradient></defs><rect width="100" height="75" fill="url(#g'+k+')"/><circle cx="'+(k==='day'||k==='night'?72:50)+'" cy="'+(k==='day'||k==='night'?18:46)+'" r="10" fill="'+P.sun+'"/><path d="M0 52c30-8 60-6 100 2v21H0z" fill="'+P.land[0]+'"/><path d="M0 62c40-6 70-4 100 4v9H0z" fill="'+P.land[2]+'"/></svg>'}
 function drawQ(){var q=Q[qi];[].forEach.call($('prog').children,function(x,j){x.classList.toggle('on',j<=qi)});
- $('qh').textContent=G(q.h);$('qhint').textContent=G(q.hint);$('qcount').textContent=(qi+1)+' / '+Q.length;$('back').style.visibility=qi?'visible':'hidden';
+ $('qh').textContent=G(q.h);$('qhint').textContent=G(q.hint);$('qlim').textContent=G(q.lim||'');$('qcount').textContent=(qi+1)+' / '+Q.length;$('back').style.visibility=qi?'visible':'hidden';
  var body=$('qbody');body.innerHTML='';var cur=S.ans[q.k]||[];var grid=document.createElement('div');grid.className='tiles';
- function add(val,b){b.dataset.v=val;b.onclick=function(){var a=(S.ans[q.k]||[]).slice();var i=a.indexOf(val);
-   if(i>=0)a.splice(i,1);else{if(q.max===1)a=[val];else if(a.length<q.max)a.push(val);else{$('qhint').textContent='אפשר עד '+q.max+'. להוריד אחד כדי לבחור אחר.';return}}
+ function add(val,b){b.dataset.v=val;if(!b.querySelector('.pic'))b.style.background=COLL[grid.children.length%8];b.onclick=function(){var a=(S.ans[q.k]||[]).slice();var i=a.indexOf(val);
+   if(i>=0)a.splice(i,1);else{if(q.max===1)a=[val];else if(a.length<q.max)a.push(val);else{$('qlim').textContent='אפשר עד '+q.max+'. להוריד אחד כדי לבחור אחר.';return}}
    S.ans[q.k]=a;[].forEach.call(grid.children,function(x){x.classList.toggle('sel',a.indexOf(x.dataset.v)>=0)});if(q.auto)setTimeout(next,260)};grid.appendChild(b)}
  if(q.type==='word'){grid.className='tiles word';WORDS.forEach(function(w){add(w,tile(null,w,null,null,cur.indexOf(w)>=0))})}
  if(q.type==='place'){PLACES.forEach(function(p){add(p[0],tile(null,p[1],null,null,cur.indexOf(p[0])>=0,placeThumb(p[0])))})}
@@ -251,7 +255,7 @@ function drawQ(){var q=Q[qi];[].forEach.call($('prog').children,function(x,j){x.
  if(q.type==='step'){STEPS.forEach(function(s,j){add(G(s[1]),tile(s[0],G(s[1]),null,COL[j%8],cur.indexOf(G(s[1]))>=0))})}
  if(q.type==='text'){var inp=document.createElement('input');inp.type='text';inp.maxLength=44;inp.value=S.ans.dream||'';inp.placeholder=G('למשל: אני קמה בשקט בבית עם גינה|למשל: אני קם בשקט בבית עם גינה');inp.oninput=function(){S.ans.dream=inp.value};body.appendChild(inp);$('next').textContent='לצייר את השנה שלי';return}
  $('next').textContent='הלאה';body.appendChild(grid)}
-function next(){var q=Q[qi];if(q.type!=='text'&&!(S.ans[q.k]||[]).length){$('qhint').textContent=G('בחרי לפחות אחד|בחר לפחות אחד');return}
+function next(){var q=Q[qi];if(q.type!=='text'&&!(S.ans[q.k]||[]).length){$('qlim').textContent=G('בחרי לפחות אחד|בחר לפחות אחד');return}
  if(qi<Q.length-1){qi++;drawQ();window.scrollTo({top:0})}else build()}
 $('next').onclick=next;$('back').onclick=function(){if(qi>0){qi--;drawQ()}};
 
