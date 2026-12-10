@@ -1,0 +1,88 @@
+---
+layout: null
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כמה חרדה יש לי? שאלון GAD-7 | מיכל שם טוב</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="שאלון GAD-7, הכלי המקובל בעולם לבדיקה ראשונית של חרדה, בעברית. 7 שאלות, תוצאה מיידית, ומה עושים איתה.">
+<meta property="og:title" content="כמה חרדה יש לי? שאלון GAD-7"><meta property="og:image" content="https://michalshemtov.com/assets/img/og-share.jpg">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/js/selfcheck.css">
+</head><body>
+<header>
+<div class="top"><a href="/self/">← כל הכלים</a><span class="brand">מיכל שם טוב · מטפלת רגשית</span></div>
+<h1>כמה חרדה יש לי?</h1>
+<p class="sub">שבע שאלות על השבועיים האחרונים. השאלון שרופאים ומטפלים בכל העולם משתמשים בו לבדיקה ראשונית של חרדה.</p>
+</header>
+<main>
+<section id="intro">
+<div class="box">
+<p>השאלון נקרא GAD-7. הוא פותח בשנת 2006 ונמצא בשימוש נרחב במרפאות, במחקר ובאפליקציות בריאות. הוא בודק עד כמה סימנים של חרדה הפריעו לך בשבועיים האחרונים.</p>
+<p>חשוב: השאלון הוא בדיקה ראשונית, לא אבחנה. רק איש מקצוע יכול לאבחן. אבל הוא נותן תמונה טובה של איפה את עומדת, ואם כדאי לפנות לבירור.</p>
+<div class="row" style="margin-top:12px"><button class="btn" id="start">להתחיל</button></div>
+</div>
+</section>
+<section id="quiz" hidden>
+<div class="box">
+<div class="note" id="qn"></div><div class="prog"><i id="pbar"></i></div>
+<p class="note" style="margin:0">בשבועיים האחרונים, כמה פעמים הפריע לך:</p>
+<div class="qt" id="qt"></div>
+<div class="ans" id="ans"></div>
+<div class="row" style="margin-top:12px"><button class="btn alt" id="qback">חזרה</button></div>
+</div>
+</section>
+<section id="result" hidden>
+<div class="box">
+<h2 id="rtitle"></h2>
+<div class="gauge"><i id="needle"></i></div>
+<div class="scale"><span>0</span><span>מינימלית</span><span>קלה</span><span>בינונית</span><span>חמורה</span><span>21</span></div>
+<p id="rscore" style="font-weight:800;margin-top:10px"></p>
+<p id="rlead"></p>
+</div>
+<div class="box" id="reco"></div>
+<div class="mail">
+<b>רוצה כלים להתמודדות במייל?</b>
+<p class="note">הסבר על חרדה, תרגיל נשימה ותרגיל קרקוע, ומה עושים ברגע שזה עולה.</p>
+<input type="email" placeholder="כתובת המייל שלך" aria-label="כתובת מייל" disabled>
+<button class="btn" disabled>שלחי לי</button>
+<p class="note">בתצוגה המקדימה הטופס עדיין לא מחובר. הוא יחובר לרב מסר.</p>
+</div>
+<div class="row" style="margin-top:14px"><button class="btn alt" id="again">למלא שוב</button><a class="btn alt" href="/self/">לכלים נוספים</a></div>
+</section>
+<div class="help" style="margin-top:20px">
+<b>חשוב לדעת:</b> זו בדיקה ראשונית בלבד, לא אבחנה ולא תחליף לטיפול. אם קשה לך עכשיו, אפשר לדבר עם ער"ן בכל שעה: <a href="tel:1201">1201</a>.<br>
+<span class="note">השאלון GAD-7 פותח על ידי ד"ר רוברט שפיצר, ג'נט וויליאמס, קורט קרונקה ועמיתיהם, במענק לימודי של חברת פייזר, ומותר לשימוש ולתרגום ללא צורך באישור.</span>
+</div>
+</main>
+<div class="foot">מיכל שם טוב · מטפלת רגשית ויועצת זוגית · <a href="/">לאתר</a></div>
+<script src="/assets/js/selfcheck.js"></script>
+<script>
+(function(){
+var Q=[{t:'הרגשה של עצבנות, חרדה או מתח'},{t:'חוסר יכולת להפסיק לדאוג או לשלוט בדאגות'},{t:'דאגה מוגזמת לגבי דברים שונים'},{t:'קושי להירגע'},{t:'חוסר מנוחה, עד כדי קושי לשבת במקום'},{t:'נטייה להתעצבן או להתרגז בקלות'},{t:'פחד, כאילו משהו נורא עלול לקרות'}];
+var O=['בכלל לא','כמה ימים','יותר ממחצית הימים','כמעט כל יום'];
+SelfCheck({questions:Q,options:O,onDone:function(a){
+ var s=a.reduce(function(x,y){return x+y},0);
+ var b=s<=4?0:s<=9?1:s<=14?2:3;
+ var T=['רמת חרדה מינימלית','רמת חרדה קלה','רמת חרדה בינונית','רמת חרדה גבוהה'];
+ var L=['הסימנים של חרדה כמעט לא מפריעים לך כרגע. מתח מדי פעם הוא חלק רגיל מהחיים.',
+  'יש סימנים של חרדה, ברמה שהרבה אנשים חווים בתקופות לחוצות. שווה לשים לב אם זה נמשך או מתגבר.',
+  'החרדה מפריעה לך במידה ניכרת. בתוצאה כזו מקובל להמליץ על בירור עם איש מקצוע.',
+  'החרדה תופסת אצלך הרבה מקום ומפריעה ביומיום. בתוצאה כזו מאוד מומלץ לפנות לבירור מקצועי.'];
+ document.getElementById('rtitle').textContent=T[b];
+ document.getElementById('rscore').textContent='הציון שלך: '+s+' מתוך 21';
+ document.getElementById('rlead').textContent=L[b];
+ setTimeout(function(){document.getElementById('needle').style.right='calc('+(s/21*100)+'% - 2px)'},60);
+ var r=document.getElementById('reco');r.innerHTML='';var h=document.createElement('h3');h.textContent='מה עכשיו';r.appendChild(h);
+ var P=[];
+ if(b>=2){P.push('ציון 10 ומעלה הוא הסף שבו השאלון נמצא הכי מדויק בזיהוי חרדה מוכללת, ולכן כאן ההמלצה היא לדבר עם איש מקצוע: רופא משפחה, פסיכולוג או מטפל. חרדה היא מהבעיות שמגיבות הכי טוב לטיפול, ובמיוחד ל-CBT.')}
+ else{P.push('בינתיים, שווה להכיר כמה כלים פשוטים לרגעים שזה עולה, ולחזור לשאלון בעוד כמה שבועות כדי לראות אם משהו השתנה.')}
+ P.forEach(function(t){var p=document.createElement('p');p.textContent=t;r.appendChild(p)});
+ var two=document.createElement('div');two.className='two';[['השאיפה',b>=2?'לקבוע פגישת בירור עם איש מקצוע בשבועיים הקרובים.':'לתרגל נשימה של נשיפה ארוכה כמה דקות ביום, גם כשרגוע.'],['צעד קטן',b>=2?'לכתוב לעצמך מתי החרדה הכי חזקה ומה קורה אז, כדי שיהיה לך מה לספר.':'בפעם הבאה שזה עולה: שאיפה 4 שניות, נשיפה 6 שניות, שלוש פעמים.']].forEach(function(x){var d=document.createElement('div');var bb=document.createElement('b');bb.textContent=x[0];d.append(bb,document.createTextNode(x[1]));two.appendChild(d)});r.appendChild(two);
+ var p2=document.createElement('p');p2.style.marginTop='12px';p2.innerHTML='לרגעים שבהם זה עולה: <a href="/anxiety/">רגע לנשום · עזרה ראשונה לחרדה</a>. לפרטים על <a href="/therapy/">טיפול רגשי</a>.';r.appendChild(p2);
+}});
+})();
+</script>
+</body></html>

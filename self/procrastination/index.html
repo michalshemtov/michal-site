@@ -1,0 +1,115 @@
+---
+layout: null
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>למה אני דוחה? שאלון דחיינות והימנעות | מיכל שם טוב</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="שאלון קצר שמראה מה עומד מאחורי הדחיינות שלך: פחד מכישלון, הצפה, תגמול רחוק או הימנעות רגשית. ומה עושים עם זה.">
+<meta property="og:title" content="למה אני דוחה? שאלון דחיינות והימנעות"><meta property="og:image" content="https://michalshemtov.com/assets/img/og-share.jpg">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/js/selfcheck.css">
+</head><body>
+<header>
+<div class="top"><a href="/self/">← כל הכלים</a><span class="brand">מיכל שם טוב · מטפלת רגשית</span></div>
+<h1>למה אני דוחה?</h1>
+<p class="sub">דחיינות היא כמעט אף פעם לא עצלות. 13 שאלות קצרות שמראות מה עומד מאחורי הדחייה שלך, ומה אפשר לעשות עם זה.</p>
+</header>
+<main>
+<section id="intro">
+<div class="box">
+<p>בדרך כלל מסבירים דחיינות כבעיה של ניהול זמן. המחקר מראה תמונה אחרת: חוקרים כמו פושיה סירואה וטים פיקל מתארים דחיינות כניסיון לברוח מתחושה לא נעימה עכשיו, במחיר של בעיה גדולה יותר אחר כך. פירס סטיל, שסיכם מאות מחקרים על דחיינות, מצא שהיא קשורה במיוחד לתגמול רחוק, לחוסר ביטחון ביכולת להצליח ולאימפולסיביות.</p>
+<p>לכן לכל אחד יש "מנוע" אחר של דחייה, וגם הפתרון שונה.</p>
+<p class="note">זה שאלון להיכרות עצמית, לא כלי אבחון ולא תחליף לטיפול. לוקח שתי דקות.</p>
+<div class="row" style="margin-top:12px"><button class="btn" id="start">להתחיל</button></div>
+</div>
+</section>
+<section id="quiz" hidden>
+<div class="box">
+<div class="note" id="qn"></div><div class="prog"><i id="pbar"></i></div>
+<div class="qt" id="qt"></div>
+<div class="ans" id="ans"></div>
+<div class="row" style="margin-top:12px"><button class="btn alt" id="qback">חזרה</button></div>
+</div>
+</section>
+<section id="result" hidden>
+<div class="box">
+<h2 id="rtitle"></h2>
+<p id="rlead"></p>
+<h3>מה מניע את הדחייה שלך</h3>
+<div class="bars" id="bars"></div>
+</div>
+<div class="box" id="main"></div>
+<div class="box" id="reco"></div>
+<div class="mail">
+<b>רוצה את הדוח המלא למייל?</b>
+<p class="note">הסבר על כל ארבעת המנועים, תרגיל לכל אחד, וטיפים קצרים בשבועות הבאים.</p>
+<input type="email" placeholder="כתובת המייל שלך" aria-label="כתובת מייל" disabled>
+<button class="btn" disabled>שלחי לי</button>
+<p class="note">בתצוגה המקדימה הטופס עדיין לא מחובר. הוא יחובר לרב מסר.</p>
+</div>
+<div class="row" style="margin-top:14px"><button class="btn alt" id="again">למלא שוב</button><a class="btn alt" href="/self/">לכלים נוספים</a></div>
+</section>
+<div class="help" style="margin-top:20px">
+<b>חשוב לדעת:</b> השאלון נכתב להיכרות עצמית. הוא לא מחליף אבחון ולא מחליף טיפול. אם הדחייה פוגעת בעבודה, בלימודים או ביחסים לאורך זמן, כדאי לדבר עם איש מקצוע.
+</div>
+</main>
+<div class="foot">מיכל שם טוב · מטפלת רגשית ויועצת זוגית · <a href="/">לאתר</a></div>
+<script src="/assets/js/selfcheck.js"></script>
+<script>
+(function(){
+var D={
+ fear:{n:'פחד מכישלון ושלמות',
+  what:'את דוחה כי יש בך דרישה גבוהה, והפחד לא לעמוד בה משתק. אם לא מתחילים, אי אפשר להיכשל. זה מנוע נפוץ מאוד אצל אנשים חרוצים ואחראיים, ולכן מבלבל.',
+  aim:'להוריד את הרף של ההתחלה: טיוטה ראשונה גרועה בכוונה, שאף אחד לא יראה.',small:'לעבוד 10 דקות בלבד על הגרסה "הכי לא מושלמת" שאפשר, ולעצור.'},
+ over:{n:'הצפה וקושי להתחיל',
+  what:'המשימה נראית כמו הר אחד גדול, והמוח לא יודע מאיפה לתפוס. אז הוא בורח למשימות קטנות וקלות שנותנות תחושה של עשייה.',
+  aim:'לפרק כל משימה גדולה לצעדים שכל אחד מהם לוקח פחות מחצי שעה, ולכתוב אותם.',small:'לכתוב רק את הצעד הראשון, הכי קטן שאפשר, למשל "לפתוח את הקובץ", ולעשות אותו עכשיו.'},
+ reward:{n:'התגמול רחוק',
+  what:'כשהתוצאה רחוקה, היא פשוט לא מרגישה אמיתית. הטלפון והסדרה נותנים תגמול עכשיו, והמשימה נותנת אותו רק בעוד שבועיים. המוח בוחר בעכשיו.',
+  aim:'לייצר דדליינים קרובים ותגמול מיידי: לחלק לשלבים עם תאריכים, ולהצמיד לכל שלב משהו נעים.',small:'טלפון בחדר אחר ל-25 דקות, ואחריהן הפסקה של 5 דקות עם הטלפון.'},
+ avoid:{n:'הימנעות רגשית',
+  what:'את לא דוחה את המשימה, את דוחה את התחושה שהיא מעוררת: מבוכה, חרדה, אשמה. ההקלה שבאה אחרי הדחייה מחזקת אותה, וזה בדיוק מה שמשאיר אותה. זה אותו מנגנון של חרדה, ולכן לפעמים הם באים יחד.',
+  aim:'לזהות את הרגש שמאחורי המשימה, לתת לו שם, ולעשות את המשימה למרות שהוא שם.',small:'לשאול: "מה אני מנסה לא להרגיש עכשיו?", ולעשות רק את הדקה הראשונה של המשימה.'}
+};
+var Q=[
+ {t:'אני דוחה משימות כי אני חוששת שלא אעשה אותן מספיק טוב.',d:'fear'},
+ {t:'משימה גדולה גורמת לי לקפוא, ואני לא יודעת מאיפה להתחיל.',d:'over'},
+ {t:'כשהדדליין רחוק, אני לא מרגישה שום דחיפות.',d:'reward'},
+ {t:'יש משימות שאני דוחה כי הן מעוררות בי תחושה לא נעימה: שיחה קשה, טלפון, מייל.',d:'avoid'},
+ {t:'קשה לי להתחיל לפני שיש לי תוכנית מושלמת.',d:'fear'},
+ {t:'כשיש לי הרבה משימות, אני עושה דווקא את הקלות והפחות חשובות.',d:'over'},
+ {t:'קל לי להיגרר לטלפון או לסדרה כשאני אמורה לעבוד.',d:'reward'},
+ {t:'אחרי שאני דוחה משהו, אני מרגישה הקלה לרגע ואז אשמה.',d:'avoid'},
+ {t:'כשמישהו יבדוק או ישפוט את מה שעשיתי, הסיכוי שאדחה עולה.',d:'fear'},
+ {t:'אני מתחילה הרבה דברים ומסיימת מעט.',d:'over'},
+ {t:'אני עובדת הכי טוב ברגע האחרון, תחת לחץ.',d:'reward'},
+ {t:'יש מקומות, אנשים או מצבים שאני נמנעת מהם כי הם מלחיצים אותי.',d:'avoid'},
+ {t:'עד כמה הדחייה פוגעת לך בעבודה, בלימודים, בבית או ביחסים?',d:'impact'}
+];
+var O=['כמעט אף פעם','לפעמים','הרבה','כמעט תמיד'];
+SelfCheck({questions:Q,options:O,onDone:function(a){
+ var s={fear:0,over:0,reward:0,avoid:0},imp=0,tot=0;
+ Q.forEach(function(q,k){if(q.d==='impact')imp=a[k];else{s[q.d]+=a[k];tot+=a[k]}});
+ var keys=Object.keys(s).sort(function(x,y){return s[y]-s[x]});
+ var level=tot<=10?0:(tot<=20?1:2);
+ document.getElementById('rtitle').textContent=['הדחיינות אצלך ברמה נמוכה','הדחיינות אצלך ברמה בינונית','הדחיינות אצלך ברמה גבוהה'][level];
+ document.getElementById('rlead').textContent=['כמו אצל כולם, יש משימות שנדחות, אבל זה לא מנהל אותך.','יש תחומים שבהם הדחייה כבר גובה מחיר. החדשות הטובות: ברור מה מניע אותה.','הדחייה תופסת אצלך הרבה מקום. זה לא אומר שמשהו לא בסדר איתך, זה אומר שהמנוע שמאחוריה חזק, ושווה לטפל בו.'][level];
+ SelfCheck.bars(document.getElementById('bars'),keys.map(function(k){return{label:D[k].n,value:s[k]}}),9);
+ var m=D[keys[0]],box=document.getElementById('main');box.innerHTML='';
+ var h=document.createElement('h3');h.textContent='המנוע המרכזי שלך: '+m.n;var p=document.createElement('p');p.textContent=m.what;
+ var two=document.createElement('div');two.className='two';[['השאיפה',m.aim],['צעד קטן',m.small]].forEach(function(x){var d=document.createElement('div');var b=document.createElement('b');b.textContent=x[0];d.append(b,document.createTextNode(x[1]));two.appendChild(d)});
+ box.append(h,p,two);
+ if(s[keys[1]]>=s[keys[0]]-1&&s[keys[1]]>=4){var p2=document.createElement('p');p2.className='note';p2.textContent='גם "'+D[keys[1]].n+'" קרוב מאוד. אצל הרבה אנשים פועלים שני מנועים יחד.';box.appendChild(p2)}
+ var r=document.getElementById('reco');r.innerHTML='';var h2=document.createElement('h3');h2.textContent='מה ההמלצה';var p3=document.createElement('p');
+ if(imp>=2||level===2){p3.textContent='כשהדחייה פוגעת בחיים לאורך זמן, כדאי לדבר עם איש מקצוע. דחיינות חזקה ומתמשכת מופיעה לפעמים לצד חרדה, מצב רוח ירוד או קשיי קשב, ורק בירור מקצועי יכול לבדוק את זה. זה לא סימן לחולשה. זה פשוט מקום שבו עזרה מקצרת דרך.'}
+ else{p3.textContent='נראה שאפשר להתחיל לבד: לבחור את הצעד הקטן שלמעלה ולנסות אותו שבוע. אם אחרי כמה שבועות זה לא זז, זה הזמן לדבר עם מישהו.'}
+ r.append(h2,p3);
+ if(keys[0]==='avoid'||s.avoid>=6){var p4=document.createElement('p');p4.innerHTML='כשהמנוע הוא הימנעות, הוא קרוב מאוד לחרדה. אולי יעזור לך גם הכלי <a href="/anxiety/">רגע לנשום · עזרה ראשונה לחרדה</a>.';r.appendChild(p4)}
+ var p5=document.createElement('p');p5.innerHTML='<a href="/therapy/">לפרטים על טיפול רגשי</a>';r.appendChild(p5);
+}});
+})();
+</script>
+</body></html>

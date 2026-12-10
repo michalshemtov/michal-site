@@ -1,0 +1,163 @@
+---
+layout: null
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מה אני מרגישה? תרגול זיהוי רגשות | מיכל שם טוב</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="כלי לזיהוי רגשות: מתחילים מהגוף או מהמשפחה של הרגש, מגיעים למילה המדויקת, ומבינים מה הרגש מבקש. עם יומן רגשות יומי.">
+<meta property="og:title" content="מה אני מרגישה? תרגול זיהוי רגשות"><meta property="og:image" content="https://michalshemtov.com/assets/img/og-share.jpg">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/js/selfcheck.css">
+<style>
+.paths{display:grid;gap:12px}
+.path{display:block;width:100%;text-align:right;background:var(--paper);border:0;border-radius:18px;padding:18px 20px;box-shadow:0 4px 16px rgba(90,55,40,.08);border-inline-start:8px solid var(--c,var(--wine))}
+.path b{display:block;font-size:21px}.path span{color:var(--soft)}
+.fam{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.fam button{min-height:64px;border-radius:16px;border:0;background:var(--paper);box-shadow:0 3px 12px rgba(90,55,40,.08);font-weight:800;font-size:18px;border-bottom:5px solid var(--c)}
+.words{display:grid;gap:8px}
+.words button{text-align:right;border-radius:14px;border:1.5px solid var(--line);background:#fff;padding:10px 14px;min-height:52px}
+.words button b{display:block}.words button span{font-size:14px;color:var(--soft)}
+.words button.sel{border-color:var(--wine);background:#fbf1ea}
+input[type=range]{width:100%;accent-color:var(--wine)}
+.sentence{background:#fff;border:2px solid var(--wine);border-radius:16px;padding:16px 18px;font-size:19px;font-weight:700;line-height:1.5}
+textarea,input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;min-height:48px}
+.log li{background:var(--paper);border-radius:12px;padding:10px 14px;margin:8px 0;list-style:none}.log{padding:0}
+.back{background:none;border:0;color:var(--wine);font-weight:800;text-decoration:underline;min-height:44px}
+</style>
+</head><body>
+<header>
+<div class="top"><a href="/self/">← כל הכלים</a><span class="brand">מיכל שם טוב · מטפלת רגשית</span></div>
+<h1>מה אני מרגישה?</h1>
+<p class="sub">"לא טוב לי" זה לא רגש. ככל שהמילה מדויקת יותר, קל יותר לדעת מה לעשות איתה.</p>
+</header>
+<main>
+<section id="s0">
+<div class="box">
+<p>חוקרת הרגשות ליסה פלדמן בארט קוראת ליכולת הזו "גרנולריות רגשית": להבחין בין רגשות קרובים, כמו תסכול ועלבון, או דאגה ובושה. מחקרים שלה ושל עמיתיה מצאו שאנשים שמבחינים בין רגשות בצורה עדינה יותר מתמודדים טוב יותר עם לחץ, ופחות נוטים לפתרונות כמו שתייה או התפרצות. זו מיומנות, ואפשר לתרגל אותה.</p>
+<p class="note">כלי לתרגול ולהיכרות עצמית, לא אבחון ולא טיפול.</p>
+</div>
+<h2>מאיפה מתחילים?</h2>
+<div class="paths">
+<button class="path" data-go="body" style="--c:#a8645e"><b>מהגוף</b><span>לא יודעת מה אני מרגישה, אבל משהו קורה לי בגוף.</span></button>
+<button class="path" data-go="fam" style="--c:#7a2e3a"><b>מהמשפחה של הרגש</b><span>יש לי כיוון כללי, ואני רוצה לדייק.</span></button>
+<button class="path" data-go="log" style="--c:#6f8a7a"><b>היומן שלי</b><span>הרגשות שתיעדתי, וכמה ימים ברצף אני מתרגלת.</span></button>
+</div>
+</section>
+
+<section id="sbody" hidden>
+<button class="back" data-home>← התחלה</button>
+<h2>מה קורה בגוף?</h2>
+<p>אפשר לבחור יותר מדבר אחד.</p>
+<div class="chips" id="bodychips"></div>
+<div class="box" id="bodyout" hidden></div>
+</section>
+
+<section id="sfam" hidden>
+<button class="back" data-home>← התחלה</button>
+<h2>איזו משפחה הכי קרובה?</h2>
+<div class="fam" id="famgrid"></div>
+</section>
+
+<section id="swords" hidden>
+<button class="back" id="wback">← חזרה</button>
+<h2 id="wtitle"></h2>
+<p>איזו מילה הכי מדויקת? אפשר לבחור עד שלוש.</p>
+<div class="words" id="wordlist"></div>
+<div class="row" style="margin-top:12px"><button class="btn" id="wnext" disabled>הלאה</button></div>
+</section>
+
+<section id="sname" hidden>
+<button class="back" id="nback">← חזרה</button>
+<h2>עכשיו בואי נדייק</h2>
+<div class="box">
+<p><b>כמה חזק זה?</b></p>
+<input type="range" id="int" min="1" max="10" value="5" aria-label="עוצמה, 1 עד 10">
+<div class="scale"><span>1 · בקושי</span><b id="intv">5</b><span>10 · מציף</span></div>
+<label for="why" style="display:block;margin-top:12px"><b>על מה זה? (לא חובה)</b></label>
+<input type="text" id="why" placeholder="למשל: שהיא לא ענתה להודעה">
+</div>
+<div class="box" id="needbox"></div>
+<p><b>המשפט שלך:</b></p>
+<div class="sentence" id="sent"></div>
+<div class="row" style="margin-top:12px"><button class="btn" id="save">לשמור ביומן</button><button class="btn alt" id="copy">להעתיק</button></div>
+<p class="note">אפשר לשלוח את המשפט לבן הזוג, לחברה, או להביא אותו לפגישה הבאה.</p>
+</section>
+
+<section id="slog" hidden>
+<button class="back" data-home>← התחלה</button>
+<h2>היומן שלי</h2>
+<div class="box"><p id="streak" style="font-weight:800"></p><p class="note">היומן נשמר רק בטלפון הזה.</p></div>
+<div class="box" id="topbox" hidden></div>
+<ul class="log" id="loglist"></ul>
+</section>
+
+<div class="help" style="margin-top:22px">
+<b>חשוב לדעת:</b> זה כלי לתרגול ולהיכרות עצמית, לא אבחון ולא תחליף לטיפול. אם רגש מסוים מציף אותך לאורך זמן, כדאי לדבר עם איש מקצוע. ער"ן, בכל שעה: <a href="tel:1201">1201</a>.
+</div>
+</main>
+<div class="foot">מיכל שם טוב · מטפלת רגשית ויועצת זוגית · <a href="/">לאתר</a></div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var st=null;try{st=localStorage;st.setItem('_t','1');st.removeItem('_t')}catch(e){st=null}
+var mem={};function get(k){try{return st?JSON.parse(st.getItem(k)||'null'):mem[k]||null}catch(e){return mem[k]||null}}function put(k,v){mem[k]=v;try{st&&st.setItem(k,JSON.stringify(v))}catch(e){}}
+
+var F={
+ fear:{n:'פחד',c:'#8a5a6e',need:'ביטחון: מידע, תוכנית, או מישהו לידך.',ask:'מה הסכנה שאני מרגישה, ומה הסיכוי האמיתי שהיא תקרה?',w:[['דאגה','מחשבות על משהו שעלול להשתבש בעתיד'],['לחץ','יותר מדי דרישות ופחות מדי זמן או כוח'],['חשש','פחד ממשהו מסוים שעומד לקרות'],['אי שקט','תחושה כללית שמשהו לא בסדר, בלי לדעת מה'],['בהלה','פחד חזק ופתאומי, הגוף בכוננות'],['חוסר ביטחון','ספק ביכולת שלי או במקום שלי'],['חוסר אונים','התחושה שאין לי מה לעשות כדי לשנות'],['פגיעות','להרגיש חשופה, שקל לפגוע בי']]},
+ anger:{n:'כעס',c:'#a8645e',need:'גבול, הוגנות, או שיכירו במה שקרה לי.',ask:'איזה גבול שלי נחצה, ומה אני יכולה לעשות, לא רק לדרוש?',w:[['עצבנות','סף נמוך, הכל מרגיז'],['תסכול','משהו חוסם אותי בדרך למה שאני רוצה'],['עלבון','מישהו פגע בכבוד שלי או בערך שלי'],['טינה','כעס ישן שלא נסגר, וחוזר'],['קנאה','לרצות משהו שיש למישהו אחר'],['רוגז','כעס קל ומתמשך על משהו קטן'],['זעם','כעס חזק מאוד, קשה לשלוט בו'],['אכזבה כועסת','ציפיתי למשהו ממישהו, והוא לא היה שם']]},
+ sad:{n:'עצב',c:'#6f7f95',need:'נחמה, זמן, ומקום להרגיש בלי למהר לתקן.',ask:'מה איבדתי, או מה חסר לי עכשיו?',w:[['אכזבה','משהו לא היה כמו שקיוויתי'],['געגוע','חסר לי מישהו או משהו שהיה'],['בדידות','חסר לי קשר, גם כשיש אנשים מסביב'],['צער','כאב על משהו שקרה'],['ייאוש','התחושה שזה לא ישתנה'],['אבל','כאב על אובדן'],['ריקנות','שום דבר לא ממלא, אין טעם'],['עייפות נפשית','אין כוח, גם לדברים שאני אוהבת']]},
+ shame:{n:'בושה ואשמה',c:'#9a7a5a',need:'קבלה ושייכות. ובאשמה: תיקון, לא עונש.',ask:'האם עשיתי משהו לא בסדר (אשמה), או שאני מרגישה שאני לא בסדר (בושה)?',w:[['מבוכה','רגע חשוף ולא נעים מול אחרים'],['בושה','התחושה שמשהו בי לא בסדר'],['אשמה','עשיתי משהו שפוגע בערך שחשוב לי'],['חרטה','הלוואי שהייתי פועלת אחרת'],['השפלה','מישהו הקטין אותי מול אחרים'],['חוסר ערך','התחושה שאני לא מספיק'],['חשיפה','ראו ממני יותר ממה שרציתי']]},
+ joy:{n:'שמחה וקרבה',c:'#6f8a7a',need:'לשים לב, להאט, ולשתף מישהו.',ask:'מה גרם לזה, ואיך אני שומרת על זה?',w:[['הקלה','משהו שהעיק השתחרר'],['סיפוק','עשיתי משהו ואני שלמה איתו'],['גאווה','אני מעריכה משהו שעשיתי או שמישהו קרוב עשה'],['התרגשות','ציפייה טובה למשהו שיבוא'],['הכרת תודה','הרגשה שקיבלתי משהו טוב'],['שלווה','שקט פנימי, אין צורך לעשות כלום'],['אהבה','חום וקרבה למישהו'],['שייכות','אני חלק ממשהו, רואים אותי']]},
+ disgust:{n:'דחייה',c:'#7d7a5a',need:'מרחק ממה שמזיק לי, ולשמור על הערכים שלי.',ask:'מה פה נוגד את מה שחשוב לי?',w:[['סלידה','דחייה חזקה ממשהו או ממישהו'],['בוז','הרגשה שמישהו פחות ממני'],['רתיעה','רצון להתרחק'],['מיאוס','נמאס לי, אין לי כוח לזה יותר']]},
+ confuse:{n:'בלבול והפתעה',c:'#8a8a9a',need:'זמן לעכל, ומידע.',ask:'מה אני לא מבינה עדיין, וממי אפשר לברר?',w:[['בלבול','מרגישה כמה דברים סותרים בבת אחת'],['הפתעה','משהו לא צפוי קרה'],['הלם','משהו גדול ופתאומי, הכל נעצר'],['תמיהה','לא מבינה למה זה קרה'],['קרע פנימי','חלק בי רוצה ככה וחלק אחר']]}
+};
+var B=[['לחץ בחזה',['fear','sad']],['חום בפנים או באוזניים',['anger','shame']],['בטן מתהפכת',['fear','disgust']],['גוש בגרון',['sad','anger']],['כובד או עייפות בכל הגוף',['sad']],['לסת או ידיים קפוצות',['anger']],['רצון להסתתר או להיעלם',['shame']],['לב דופק מהר',['fear','joy']],['קלילות או חום נעים',['joy']],['ראש מעורפל',['confuse','fear']],['רצון להתרחק',['disgust','anger']],['דמעות שמגיעות',['sad','joy']]];
+
+var cur=null,picked=[];
+function show(id){['s0','sbody','sfam','swords','sname','slog'].forEach(function(s){$(s).hidden=s!==id});window.scrollTo({top:0})}
+document.querySelectorAll('[data-home]').forEach(function(b){b.onclick=function(){show('s0')}});
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){var g=b.dataset.go;if(g==='log'){drawLog();show('slog')}else show(g==='body'?'sbody':'sfam')}});
+
+/* body */
+var bsel=new Set();
+B.forEach(function(x,k){var b=document.createElement('button');b.type='button';b.textContent=x[0];b.onclick=function(){bsel.has(k)?bsel.delete(k):bsel.add(k);b.classList.toggle('sel');bodyOut()};$('bodychips').appendChild(b)});
+function bodyOut(){var box=$('bodyout');if(!bsel.size){box.hidden=true;return}box.hidden=false;box.innerHTML='';
+ var cnt={};bsel.forEach(function(k){B[k][1].forEach(function(f){cnt[f]=(cnt[f]||0)+1})});
+ var fams=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]});
+ var p=document.createElement('p');p.textContent='התחושות האלה מופיעות הרבה פעמים עם הרגשות האלה. בחרי מה מרגיש הכי קרוב:';box.appendChild(p);
+ var g=document.createElement('div');g.className='fam';fams.forEach(function(f){g.appendChild(famBtn(f))});box.appendChild(g);
+ var n=document.createElement('p');n.className='note';n.textContent='הגוף לא מתרגם לרגש אחד באופן חד. אותה תחושה יכולה להיות פחד או התרגשות, וזה בדיוק מה שמתרגלים פה.';box.appendChild(n)}
+
+/* families */
+function famBtn(f){var b=document.createElement('button');b.type='button';b.textContent=F[f].n;b.style.setProperty('--c',F[f].c);b.onclick=function(){openFam(f)};return b}
+Object.keys(F).forEach(function(f){$('famgrid').appendChild(famBtn(f))});
+var from='sfam';
+function openFam(f){from=$('sbody').hidden?'sfam':'sbody';cur=f;picked=[];$('wtitle').textContent=F[f].n;var l=$('wordlist');l.innerHTML='';
+ F[f].w.forEach(function(w){var b=document.createElement('button');b.type='button';var bb=document.createElement('b');bb.textContent=w[0];var s=document.createElement('span');s.textContent=w[1];b.append(bb,s);
+  b.onclick=function(){var i=picked.indexOf(w[0]);if(i>=0){picked.splice(i,1);b.classList.remove('sel')}else if(picked.length<3){picked.push(w[0]);b.classList.add('sel')}$('wnext').disabled=!picked.length};l.appendChild(b)});
+ $('wnext').disabled=true;show('swords')}
+$('wback').onclick=function(){show(from)};
+$('wnext').onclick=function(){var f=F[cur],nb=$('needbox');nb.innerHTML='';
+ [['מה הרגש הזה אולי מבקש',f.need],['שאלה לשאול את עצמך',f.ask]].forEach(function(x){var h=document.createElement('h3');h.textContent=x[0];var p=document.createElement('p');p.textContent=x[1];nb.append(h,p)});
+ var two=document.createElement('div');two.className='two';[['השאיפה','להגיד את המשפט שלמטה בקול, לעצמך או למישהו, ולשאול מה הצעד שמתאים לצורך.'],['צעד קטן','רק לכתוב את המשפט. עצם השם כבר מוריד קצת מהעוצמה.']].forEach(function(x){var d=document.createElement('div');var b=document.createElement('b');b.textContent=x[0];d.append(b,document.createTextNode(x[1]));two.appendChild(d)});nb.appendChild(two);
+ sentence();show('sname')};
+$('nback').onclick=function(){show('swords')};
+$('int').oninput=function(){$('intv').textContent=this.value;sentence()};$('why').oninput=sentence;
+function sentence(){var w=picked.join(' ו'),why=$('why').value.trim();$('sent').textContent='אני מרגישה '+w+', בעוצמה '+$('int').value+' מתוך 10'+(why?', כי '+why:'')+'.'}
+$('copy').onclick=function(){var t=$('sent').textContent;try{navigator.clipboard.writeText(t);this.textContent='הועתק'}catch(e){this.textContent='לא הצלחתי להעתיק'}var b=this;setTimeout(function(){b.textContent='להעתיק'},1600)};
+$('save').onclick=function(){var l=get('emo_log')||[];var d=new Date();l.unshift({d:d.toISOString().slice(0,10),t:d.toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'}),f:cur,w:picked.slice(),i:+$('int').value,why:$('why').value.trim()});put('emo_log',l.slice(0,500));this.textContent='נשמר';var b=this;setTimeout(function(){b.textContent='לשמור ביומן'},1600)};
+
+/* log */
+function drawLog(){var l=get('emo_log')||[],ul=$('loglist');ul.innerHTML='';
+ var days=Array.from(new Set(l.map(function(e){return e.d}))).sort().reverse(),s=0,dt=new Date();
+ for(var k=0;k<400;k++){var iso=new Date(dt.getTime()-k*864e5).toISOString().slice(0,10);if(days.indexOf(iso)>=0)s++;else if(k>0)break}
+ $('streak').textContent=l.length?('תיעדת '+l.length+' רגשות. רצף נוכחי: '+s+(s===1?' יום':' ימים')+'.'):'עוד אין רשומות. כל פעם שמגיעים למשפט, אפשר לשמור אותו כאן.';
+ var cnt={};l.forEach(function(e){(e.w||[]).forEach(function(w){cnt[w]=(cnt[w]||0)+1})});var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).slice(0,3);
+ var tb=$('topbox');if(l.length>=5&&top.length){tb.hidden=false;tb.textContent='הרגשות שחוזרים אצלך הכי הרבה: '+top.join(', ')+'. שווה לשים לב מתי הם מגיעים.'}else tb.hidden=true;
+ l.slice(0,60).forEach(function(e){var li=document.createElement('li');li.textContent=e.t+' · '+(e.w||[]).join(', ')+' · '+e.i+'/10'+(e.why?' · '+e.why:'');ul.appendChild(li)})}
+})();
+</script>
+</body></html>
