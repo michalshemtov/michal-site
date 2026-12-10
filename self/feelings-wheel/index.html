@@ -83,6 +83,7 @@ main{max-width:760px}
 <div class="box" id="pairbox" hidden></div>
 </section>
 
+{% include lead-capsule.html %}
 <div class="help" style="margin-top:22px">
 <b>חשוב לדעת:</b> זה כלי לתרגול ולהיכרות עצמית, לא אבחון ולא תחליף לטיפול. אם רגש מסוים מציף לאורך זמן, כדאי לדבר עם איש מקצוע. ער"ן, בכל שעה: <a href="tel:1201">1201</a>.
 </div>
@@ -92,7 +93,8 @@ main{max-width:760px}
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
-document.querySelectorAll('[data-start]').forEach(function(b){b.onclick=function(){SelfGender.set(b.getAttribute('data-start'));if(cur)showCard(cur,lastTarget)}});
+function capCheck(){if(window.LeadCapsule)LeadCapsule.capsule(SelfGender.get()==='f','אם עבודה עם רגשות מדברת אלייך, בקפסולה את מקבלת ראשונה תרגולים כאלה, ישר לוואטסאפ.')}
+document.querySelectorAll('[data-start]').forEach(function(b){b.onclick=function(){SelfGender.set(b.getAttribute('data-start'));capCheck();if(cur)showCard(cur,lastTarget)}});setTimeout(capCheck,0);
 /* tabs */
 var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
 tabs.forEach(function(b){b.onclick=function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===b)});['check','wheel','pairs'].forEach(function(t){$('t-'+t).hidden=t!==b.dataset.t})}});

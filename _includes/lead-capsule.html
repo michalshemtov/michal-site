@@ -1,0 +1,52 @@
+{% comment %} טופס "לשמוע ממני" (נכנס לרשימה הראשית ברב מסר) + הזמנה לקפסולה למי שמתאימה. שימוש: include, ואז מ-JS: LeadCapsule.capsule(true/false, 'משפט אישי') {% endcomment %}
+{% assign cap = site.data.settings.capsule %}
+<div class="lc-wrap" id="lc">
+  <div class="lc-box">
+    <h3 class="lc-h">רוצה לשמוע ממני?</h3>
+    <p class="lc-p" data-g="פעם בכמה זמן אני שולחת כלים, תרגילים ומתנות כמו זו, ישר למייל. בלי ספאם, ואפשר לצאת בכל רגע.|פעם בכמה זמן אני שולחת כלים, תרגילים ומתנות כמו זו, ישר למייל. בלי ספאם, ואפשר לצאת בכל רגע.">פעם בכמה זמן אני שולחת כלים, תרגילים ומתנות כמו זו, ישר למייל. בלי ספאם, ואפשר לצאת בכל רגע.</p>
+    <form class="lc-form" action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8" target="lc-frame">
+      <input type="hidden" name="form_id" value="{{ site.data.settings.forms.community }}">
+      <input type="hidden" name="encoding" value="utf-8">
+      <input name="fields[subscribers_name]" type="text" autocomplete="name" placeholder="שם" required aria-label="שם">
+      <input name="fields[subscribers_email]" type="email" dir="ltr" autocomplete="email" placeholder="מייל" required aria-label="מייל">
+      <label class="lc-consent"><input type="checkbox" required> <span>מאשר/ת לקבל ממיכל שם טוב תוכן ועדכונים במייל. אפשר להסיר את עצמך בכל רגע. <a href="/privacy/">מדיניות פרטיות</a></span></label>
+      <button class="btn" type="submit">כן, אשמח</button>
+    </form>
+    <p class="lc-thanks" hidden><b>תודה, נרשמת.</b> המייל הראשון ממני כבר בדרך.</p>
+    <iframe name="lc-frame" title="הרשמה" hidden></iframe>
+  </div>
+  {% if cap.join_link and cap.join_link != "" %}
+  <div class="lc-cap" id="lc-cap" hidden>
+    <img src="/assets/img/capsule-logo.png" alt="הקפסולה" width="110" height="142" loading="lazy">
+    <div>
+      <h3 class="lc-h">ויש לי הזמנה בשבילך: הקפסולה</h3>
+      <p class="lc-personal" id="lc-personal"></p>
+      <p>הקפסולה היא קבוצת וואטסאפ שקטה של נשים בהתפתחות. רק אני כותבת, בלי הודעות מאחרות. מי שבפנים מקבלת ראשונה, ובחינם, כלים, ידע ומתנות שאני מפתחת.</p>
+      <p><a class="btn" href="{{ cap.join_link }}" target="_blank" rel="noopener">להצטרפות לקפסולה</a></p>
+      <p class="lc-fine">אפשר לצאת בכל רגע, בלי דרמות.</p>
+    </div>
+  </div>
+  {% endif %}
+</div>
+<style>
+.lc-wrap{display:grid;gap:14px;margin:18px 0}
+.lc-box,.lc-cap{background:#fffaf5;border-radius:18px;padding:18px 20px;box-shadow:0 4px 16px rgba(90,55,40,.08)}
+.lc-box{border:1.5px dashed #7a2e3a}
+.lc-cap{display:flex;gap:16px;align-items:flex-start;background:linear-gradient(135deg,#fffaf5,#f3e3d8);border-inline-start:6px solid #7a2e3a}
+.lc-cap img{flex:none;width:90px;height:auto}
+.lc-h{color:#7a2e3a;margin:2px 0 6px;font-size:21px}
+.lc-form{display:grid;gap:8px;margin-top:8px}
+.lc-form input[type=text],.lc-form input[type=email]{width:100%;border:1.5px solid #e6d6c9;border-radius:12px;padding:10px 12px;background:#fff;min-height:48px;font:inherit}
+.lc-consent{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:#7b6a61}
+.lc-consent input{width:20px;height:20px;accent-color:#7a2e3a;flex:none;margin-top:2px}
+.lc-personal{font-weight:700}
+.lc-fine{font-size:13px;color:#7b6a61}
+@media (max-width:440px){.lc-cap{flex-direction:column}.lc-cap img{width:80px}}
+</style>
+<script>
+(function(){
+var f=document.querySelector('#lc .lc-form');
+if(f)f.addEventListener('submit',function(){setTimeout(function(){f.hidden=true;document.querySelector('#lc .lc-thanks').hidden=false},400)});
+window.LeadCapsule={capsule:function(show,text){var c=document.getElementById('lc-cap');if(!c)return;c.hidden=!show;var p=document.getElementById('lc-personal');if(p)p.textContent=text||''}};
+})();
+</script>
