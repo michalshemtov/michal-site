@@ -403,3 +403,11 @@ a.path:hover .icon{transform:rotate(-4deg) scale(1.06)}
 .contact-center .lead{margin-inline:auto}
 .contact-center .stack-form{max-width:420px;margin:0 auto;text-align:right}
 .contact-center .social-icons{justify-content:center}
+
+/* lectures page */
+.lectures-page .aud-chips{margin:22px 0 26px}
+.lectures-page .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:0}
+.lectures-page .talk-group{margin-top:30px}
+.lectures-page .talk-group h3{margin:0 0 14px}
+.lectures-page .route .note{margin-top:auto;padding-top:10px}
+.lectures-page .said-grid{margin-top:24px}
