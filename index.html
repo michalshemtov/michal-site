@@ -170,9 +170,10 @@ layout: default
 
 <section class="newsletter">
   <div class="wrap">
-    <h2>להצטרף לקהילה</h2>
-    <p>תוכן, כלים ועדכונים על מה שחדש, כולל ערכות ומפגשים חדשים.</p>
-    <form class="signup" action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8">
+    <h2>מכתב ממני, פעם בכמה שבועות</h2>
+    <p>כלי אחד, מחשבה אחת, ומה חדש אצלי. בלי ספאם, ואפשר לצאת בכל רגע.</p>
+    <p class="nl-gift"><b>ומתנה מיד אחרי ההרשמה:</b> מזג האוויר הזוגי, תמונה קצרה לשניים של איפה אתם עומדים עכשיו. לא מבחן ולא ציון.</p>
+    <form class="signup" id="nl-form" action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8" target="nl-frame">
       <input type="hidden" name="form_id" value="{{ site.data.settings.forms.community }}">
       <input type="hidden" name="encoding" value="utf-8">
       <label for="nl-name">שם</label>
@@ -182,6 +183,14 @@ layout: default
       <button class="btn" type="submit">הרשמה</button>
       <div class="consent"><input id="nl-consent" type="checkbox" required><label for="nl-consent">מאשר/ת לקבל ממיכל שם טוב תוכן ועדכונים במייל, גם על ערכות ומפגשים חדשים. אפשר להסיר את עצמך בכל רגע. <a href="{{ '/privacy/' | relative_url }}">מדיניות פרטיות</a></label></div>
     </form>
+    <iframe name="nl-frame" title="הרשמה" hidden></iframe>
+    <div class="nl-thanks" id="nl-thanks" hidden>
+      <p><b>תודה, נרשמת.</b> והנה המתנה:</p>
+      <p><a class="btn" href="{{ '/couples/weather/' | relative_url }}">למזג האוויר הזוגי</a></p>
+      <p class="nl-next">ואם אתם לפני חתונה, בתחילת הדרך או כבר שנים ביחד: <a href="{{ '/ido/' | relative_url }}"><span lang="en" dir="ltr">I DO</span> | ערכת הנישואים</a></p>
+    </div>
+    <style>.nl-gift{background:#fffaf5;border:1.5px dashed #c98f98;border-radius:14px;padding:12px 16px;max-width:620px}.nl-thanks{background:#fffaf5;border-radius:16px;padding:16px 20px;margin:18px 0;box-shadow:0 4px 16px rgba(90,55,40,.08)}.nl-next{font-size:.95rem;color:var(--lp-muted)}</style>
+    <script>(function(){var f=document.getElementById('nl-form');if(f)f.addEventListener('submit',function(){setTimeout(function(){f.hidden=true;document.getElementById('nl-thanks').hidden=false},400)})})();</script>
     {% include social.html %}
   </div>
 </section>
