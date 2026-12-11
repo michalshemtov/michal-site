@@ -32,7 +32,7 @@
       {% assign gift_until = site.data.settings.vision_banner_until | default: "2027-01-01" %}
       {% assign capsule_on = false %}{% if site.data.settings.capsule.join_link and site.data.settings.capsule.join_link != "" %}{% assign capsule_on = true %}{% endif %}
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel" onclick="var p=document.getElementById('menu-panel');var o=p.classList.toggle('open');this.setAttribute('aria-expanded',o)">תפריט</button>
-      {% if page.alt_lang_url %}<a class="lang-pill" href="{{ page.alt_lang_url | relative_url }}" lang="{{ page.alt_lang }}" hreflang="{{ page.alt_lang }}"><img src="{{ '/assets/img/kit-butterfly.webp' | relative_url }}" alt="" width="26" height="17">{{ page.alt_lang_label }}</a>{% endif %}
+      {% if page.alt_lang_label %}<a class="lang-pill" href="{{ page.alt_lang_url | relative_url }}" lang="{{ page.alt_lang }}" hreflang="{{ page.alt_lang }}"><img src="{{ '/assets/img/kit-butterfly.webp' | relative_url }}" alt="" width="26" height="17">{{ page.alt_lang_label }}</a>{% endif %}
       <nav id="nav" class="main-nav" aria-label="ניווט ראשי">
         <a class="nav-gift" data-until="{{ gift_until }}" href="{{ '/vision-2027/' | relative_url }}">מתנה · השנה שלי 2027</a>
         <a class="nav-book" href="{{ '/book/' | relative_url }}">📖 הספר שלי · מה שיוצא אני מרוצה</a>
