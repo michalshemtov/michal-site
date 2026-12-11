@@ -485,6 +485,7 @@ accent: wine
       <div class="done" id="done" role="status">
         <h3 id="dTitle"></h3>
         <p id="dText"></p>
+        <a class="btn b" id="dPay" href="#" target="_blank" rel="noopener" style="justify-self:start" hidden>לתשלום מאובטח</a>
         <a class="btn wa" id="dWa" href="#" target="_blank" rel="noopener" style="justify-self:start">שליחה בוואטסאפ</a>
         <p class="note">ההודעה תישלח רק אחרי הלחיצה. אפשר גם לכתוב ישירות למספר {{ site.data.settings.contact.phone }}.</p>
         <button class="btn ghost" id="back" style="justify-self:start">חזרה לטופס</button>
@@ -660,6 +661,8 @@ const renderOrder=()=>{
   document.querySelectorAll('.ship').forEach(e=>e.style.display=p&&!out()?'':'none')};
 document.querySelectorAll('input[name=kit]').forEach(r=>r.onchange=renderOrder);
 document.querySelectorAll('[data-kit]').forEach(a=>a.addEventListener('click',()=>{$('#k-'+a.dataset.kit).checked=true;renderOrder()}));
+const PAY={print:{{ P.pay_print | default: "" | jsonify }},digital:{{ P.pay_digital | default: "" | jsonify }}};
+if(PAY.print||PAY.digital){const st=document.querySelectorAll('#order .steps p');if(st[1])st[1].innerHTML='<b>משלמים בצורה מאובטחת</b><span>דף התשלום של קארדקום. בסיום שולחים לנו את פרטי ההזמנה בוואטסאפ.</span>';if(st[2])st[2].innerHTML='<b>הערכה בדרך</b><span>הגישה הדיגיטלית נשלחת אליכם, והערכה המודפסת יוצאת למשלוח.</span>'}
 const ver=()=>{const r=document.querySelector('input[name=ver]:checked');const x=r?r.value:'אישה';return x==='משולב'?'משולב (כמה לאישה וכמה לגבר: ___)':'בפנייה ל'+x};
 $('#form').addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#f-'+id).value.trim();const p=kit()==='print',o=out();
   if(!v('name')||!v('phone')||(p&&!o&&(!v('addr')||!v('city')))){$('#fErr').textContent=p&&!o?'נא למלא שם, טלפון, כתובת ועיר':'נא למלא שם וטלפון';return}
@@ -669,6 +672,7 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#f-'+
   $('#dTitle').textContent=o?'רשמנו אותך':'כמעט סיימנו';
   $('#dText').textContent=`תודה ${v('name')}. לחיצה על הכפתור תשלח את הפרטים בוואטסאפ, ונחזור אליך ${o?'כשהמהדורה הבאה מגיעה':'לאישור ותשלום'}.`;
   $('#dWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+  const pay=!o&&PAY[kit()];$('#dPay').hidden=!pay;if(pay){$('#dPay').href=pay;$('#dPay').textContent=`לתשלום מאובטח (${p?'ערכה מודפסת':'ערכה דיגיטלית'})`;$('#dWa').textContent='שליחת פרטי ההזמנה בוואטסאפ';$('#dWa').className='btn ghost';$('#dText').textContent=`תודה ${v('name')}. שני צעדים קטנים: משלמים בדף התשלום המאובטח, ואחר כך שולחים לנו את פרטי ההזמנה בוואטסאפ${p?' (גרסת הקלפים והכתובת)':''}, כדי שנדע לאן ומה לשלוח.`}else{$('#dWa').textContent='שליחה בוואטסאפ';$('#dWa').className='btn wa'}
   $('#form').style.display='none';$('#done').classList.add('on')});
 $('#back').onclick=()=>{$('#done').classList.remove('on');$('#form').style.display=''};
 renderOrder();setMode('depth');
