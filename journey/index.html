@@ -51,12 +51,12 @@ accent: wine
 .ks .fan .card:nth-child(3){transform:rotate(14deg) translateX(46%)}
 .ks .card{position:relative;aspect-ratio:7/12;background:var(--paper);border-radius:clamp(8px,1.2vw,14px);box-shadow:0 18px 36px -22px #5a4a3a99,0 1px 3px #5a4a3a26;overflow:hidden;color:var(--ink);container-type:inline-size}
 .ks .cor{position:absolute;top:7%;width:15%;aspect-ratio:1;border-top:1.5px solid var(--c);opacity:.9}
-.ks .cor::after{content:"";position:absolute;top:28%;width:5px;height:5px;border-radius:50%;background:var(--c)}
+.ks .cor::after{content:none}
 .ks .cor.r{right:8%;border-right:1.5px solid var(--c);border-top-right-radius:2px}
 .ks .cor.r::after{right:28%}
 .ks .cor.l{left:8%;border-left:1.5px solid var(--c);border-top-left-radius:2px}
 .ks .cor.l::after{left:28%}
-.ks .bandc{position:absolute;bottom:0;inset-inline:0;height:17%;background:color-mix(in srgb,var(--c) 9%,var(--paper));display:grid;place-items:center;align-content:center;gap:2px;text-align:center;padding:0 8%}
+.ks .bandc{position:absolute;bottom:0;inset-inline:0;height:17%;background:color-mix(in srgb,var(--c) 17%,var(--paper));display:grid;place-items:center;align-content:center;gap:2px;text-align:center;padding:0 8%}
 .ks .bandc::before{content:"";position:absolute;top:0;inset-inline:0;height:2px;background:var(--c);opacity:.75;border-radius:50%/1px;transform:rotate(-.4deg)}
 .ks .bandc .ft{font-size:max(6px,3.4cqw);color:var(--mute);line-height:1.35}
 .ks .bandc .ft b{font-weight:700;color:var(--ink)}
@@ -202,13 +202,13 @@ accent: wine
 .ks .hero h1{letter-spacing:.02em}
 .ks .tri{display:flex;gap:6px;margin-top:12px}
 .ks .head.c .tri{justify-content:center}
-.ks .tri i{display:block;width:30px;height:2px;border-radius:2px;background:var(--blue)}
+.ks .tri i{display:block;width:38px;height:3px;border-radius:3px;background:var(--blue)}
 .ks .tri i:nth-child(2){background:var(--green)}
 .ks .tri i:nth-child(3){background:var(--bord)}
 .ks .head.c{position:relative;padding:30px clamp(36px,6vw,64px) 0;max-width:860px;margin-inline:auto;gap:10px}
 .ks .head.c::before,.ks .head.c::after{content:"";position:absolute;top:0;width:clamp(26px,4vw,40px);aspect-ratio:1;border-top:1.5px solid var(--hc,var(--bord))}
-.ks .head.c::before{right:0;border-right:1.5px solid var(--hc,var(--bord));background:radial-gradient(circle at calc(100% - 10px) 10px,var(--hc,var(--bord)) 2.5px,transparent 3px)}
-.ks .head.c::after{left:0;border-left:1.5px solid var(--hc,var(--bord));background:radial-gradient(circle at 10px 10px,var(--hc,var(--bord)) 2.5px,transparent 3px)}
+.ks .head.c::before{right:0;border-right:1.5px solid var(--hc,var(--bord));}
+.ks .head.c::after{left:0;border-left:1.5px solid var(--hc,var(--bord));}
 .ks .head.c .tri{margin-top:2px}
 .ks .head.c h2{position:relative}
 .ks .mx{margin-top:clamp(40px,6vw,72px);display:grid;gap:14px;justify-items:center;text-align:center}
@@ -240,6 +240,13 @@ accent: wine
 .ks .tabs li{padding-inline-start:6px}
 .ks .tabs li::marker{color:var(--green);font-weight:600}
 @media(prefers-reduced-motion:reduce){.ks *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.ks .tri.sm{gap:5px;margin:8px 0 6px}
+.ks .tri.sm i{width:24px;height:2.5px}
+.ks .hero-tri{justify-content:flex-start;margin:4px 0 18px}
+.ks .hero-tri i{width:46px}
+.ks .head.c::before{border-color:var(--blue)}
+.ks .head.c::after{border-color:var(--bord)}
+.ks .head.c h2{color:var(--hc,var(--ink))}
 .ks h1,.ks h2{color:var(--ink)}.ks h1,.ks h2,.ks h3{letter-spacing:0}
 .ks .bf{background-image:url({{ '/assets/img/kit-butterfly.webp' | relative_url }})}
 .ks{background:var(--bg);color:var(--ink);font-size:17px;line-height:1.65}
@@ -251,7 +258,7 @@ accent: wine
   <div class="wrap">
     <div>
       <div class="words"><span>התעוררות</span><i>·</i><span>שחרור</span><i>·</i><span>הגשמה</span></div>
-      <h1>שלוש חפיסות.<b>מסע אחד של שינוי.</b></h1>
+      <h1>שלוש חפיסות.<b>מסע אחד של שינוי.</b></h1><span class="tri hero-tri" aria-hidden="true"><i></i><i></i><i></i></span>
       <p class="lead">ערכת הקלפים לתובנה ושינוי אישי, לאלו המוכנים לפגוש את האמת שלהם. כלים להעמקת החיבור עם עצמך, לשחרור דפוסים מעכבים ולבניית חזון לחיים מלאים ומשמעותיים. 111 קלפים של שאלות, דמיון ותרגילים.</p>
       <div class="row">
         <a class="btn" href="#try">לשלוף קלף עכשיו</a>
@@ -274,7 +281,7 @@ accent: wine
     </div>
     <div class="decks" id="deckList"></div>
     <div class="mx" aria-label="מבנה הערכה">
-      <h3>כל שלב פוגש אותך בשלוש שכבות</h3>
+      <h3>כל שלב פוגש אותך בשלוש שכבות</h3><span class="tri sm" aria-hidden="true"><i></i><i></i><i></i></span>
       <p class="lead">שאלה מעירה את המחשבה, דמיון מדבר עם הרגש, ותרגיל מביא את השינוי לגוף ולחיים. שלושה שלבים כפול שלוש שכבות, וכך נוצרת מפה שלמה של תהליך.</p>
       <div class="grid3">
         <span></span><b class="th">שאלה<small>מחשבה · 13</small></b><b class="th">דמיון<small>רגש · 12</small></b><b class="th">תרגיל<small>מעשה · 12</small></b>
@@ -411,7 +418,7 @@ accent: wine
       <p class="lead" style="margin-top:12px">הערכה נוצרה עבור מי שמחפש יותר מעוד כלי "מעצים": מי שמוכן לפגוש את עצמו במקומות העמוקים, לשחרר את מה שכבר לא משרת, ולבנות מחדש, הפעם מתוך אמת פנימית.</p>
     </div>
     <div class="fit">
-      <h3>למי זה מתאים?</h3>
+      <h3>למי זה מתאים?</h3><span class="tri sm" aria-hidden="true"><i></i><i></i><i></i></span>
       <ul>
         <li style="--c:var(--blue)">למי שמוכן להתבונן מעבר למה ש"צריך" ו"מקובל"</li>
         <li style="--c:var(--green)">למי שמרגיש שיש בפנים עוצמה שמחכה להתעורר</li>
