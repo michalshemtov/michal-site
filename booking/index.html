@@ -49,6 +49,11 @@ description: "קביעת פגישה ראשונה עם מיכל שם טוב: טי
       </fieldset>
       <label for="bk-name">שם</label>
       <input id="bk-name" type="text" autocomplete="name" required>
+      <label for="bk-phone">טלפון נייד</label>
+      <input id="bk-phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required>
+      <label for="bk-email">מייל</label>
+      <input id="bk-email" type="email" inputmode="email" autocomplete="email" dir="ltr" required>
+      <p class="note bk-why">לטלפון ולמייל יגיעו האישור וקישור התשלום.</p>
       <label for="bk-note" id="bk-note-l">משפט אחד על מה שמביא אתכם (לא חובה)</label>
       <input id="bk-note" type="text" maxlength="160">
       <p class="bk-err" id="bk-err" role="alert" hidden></p>
@@ -72,8 +77,10 @@ description: "קביעת פגישה ראשונה עם מיכל שם טוב: טי
 .bk .chips button{font:inherit;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--nude-2,#e6d6c9);background:#fffaf6;color:inherit;font-weight:600;cursor:pointer}
 .bk .chips button.sel{background:var(--acc,#7a2e3a);border-color:var(--acc,#7a2e3a);color:#fff}
 .bk label{display:block;font-weight:800;margin:6px 0 6px}
-.bk input[type=text]{width:100%;max-width:420px;min-height:46px;border:1.5px solid var(--nude-2,#e6d6c9);border-radius:10px;padding:8px 12px;font:inherit;background:#fff;margin-bottom:12px}
+.bk input[type=text],.bk input[type=tel],.bk input[type=email]{width:100%;max-width:420px;min-height:46px;border:1.5px solid var(--nude-2,#e6d6c9);border-radius:10px;padding:8px 12px;font:inherit;background:#fff;margin-bottom:12px}
 .bk .btn{margin-top:6px}
+.bk input[dir=ltr]{text-align:right}
+.bk .bk-why{margin:-4px 0 14px}
 .bk-err{color:#a4262c;font-weight:700}
 .bk-intro{background:#fffaf6;border:1.5px solid var(--nude-2,#e6d6c9);border-radius:16px;padding:18px 22px;margin:4px 0 26px}
 .bk-intro h2{margin:0 0 8px;font-size:1.35rem}
@@ -98,12 +105,12 @@ form.querySelectorAll('.chips').forEach(function(g){g.addEventListener('click',f
   if(g.dataset.name==='type')document.getElementById('bk-note-l').textContent=t.dataset.v==='other'?'במשפט אחד, במה מדובר?':'משפט אחד על מה שמביא אתכם (לא חובה)'})});
 var q=new URLSearchParams(location.search).get('t');if(q&&TYPES[q]){var pre=form.querySelector('[data-name=type] [data-v='+q+']');pre&&pre.click()}
 form.addEventListener('submit',function(e){e.preventDefault();
-  var name=document.getElementById('bk-name').value.trim(),note=document.getElementById('bk-note').value.trim(),err=document.getElementById('bk-err');
-  var miss=[];if(!sel.type)miss.push('במה מדובר');if(!sel.place)miss.push('איפה');if(!sel.date)miss.push('יום');if(!sel.hour)miss.push('שעה');if(!name)miss.push('שם');if(sel.type==='other'&&!note)miss.push('במה מדובר (במשפט אחד)');
+  var name=document.getElementById('bk-name').value.trim(),phone=document.getElementById('bk-phone').value.trim(),email=document.getElementById('bk-email').value.trim(),note=document.getElementById('bk-note').value.trim(),err=document.getElementById('bk-err');
+  var miss=[];if(!sel.type)miss.push('במה מדובר');if(!sel.place)miss.push('איפה');if(!sel.date)miss.push('יום');if(!sel.hour)miss.push('שעה');if(!name)miss.push('שם');if(!/^0?5\d[\d\s-]{7,9}$|^\+?972[\d\s-]{8,11}$/.test(phone))miss.push('טלפון נייד');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))miss.push('מייל');if(sel.type==='other'&&!note)miss.push('במה מדובר (במשפט אחד)');
   if(miss.length){err.textContent='חסר: '+miss.join(', ')+'.';err.hidden=false;return}err.hidden=true;
   var msg='היי מיכל, בקשה לפגישה ראשונה:\n'+TYPES[sel.type]+', '+sel.place+'\nיום '+DAYNAME+' '+sel.date+' בשעה '+sel.hour+'\nשם: '+name+(note?'\n'+note:'')+'\nראיתי שפגישת ההיכרות עולה '+PRICE+' ₪.\n(נשלח מדף קביעת הפגישה באתר)';
   url='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
-  if(CAL&&!sent){sent=true;try{var fd=new URLSearchParams({a:'new',type:sel.type,place:sel.place,date:sel.iso,hour:sel.hour,name:name,note:note});
+  if(CAL&&!sent){sent=true;try{var fd=new URLSearchParams({a:'new',type:sel.type,place:sel.place,date:sel.iso,hour:sel.hour,name:name,note:note,phone:phone,email:email});
     if(!(navigator.sendBeacon&&navigator.sendBeacon(CAL,fd)))fetch(CAL,{method:'POST',mode:'no-cors',body:fd,keepalive:true})}catch(x){}}
   form.hidden=true;var done=document.getElementById('bk-done');done.hidden=false;done.focus();
   var w=window.open(url,'_blank');if(!w)window.location.href=url});
