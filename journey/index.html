@@ -56,7 +56,7 @@ accent: wine
 .ks .cor.r::after{right:28%}
 .ks .cor.l{left:8%;border-left:1.5px solid var(--c);border-top-left-radius:2px}
 .ks .cor.l::after{left:28%}
-.ks .bandc{position:absolute;bottom:0;inset-inline:0;height:17%;background:var(--t,color-mix(in srgb,var(--c) 17%,var(--paper)));display:grid;place-items:center;align-content:center;gap:2px;text-align:center;padding:0 8%}
+.ks .bandc{position:absolute;bottom:0;inset-inline:0;height:22%;background:var(--t,color-mix(in srgb,var(--c) 17%,var(--paper)));display:grid;place-items:center;align-content:center;gap:2px;text-align:center;padding:0 8%}
 .ks .bandc::before{content:"";position:absolute;top:0;inset-inline:0;height:2px;background:var(--c);opacity:.75;border-radius:50%/1px;transform:rotate(-.4deg)}
 .ks .bandc .ft{font-size:max(6px,3.4cqw);color:var(--mute);line-height:1.35}
 .ks .bandc .ft b{font-weight:700;color:var(--ink)}
@@ -64,7 +64,7 @@ accent: wine
 .ks .bk .bf{width:72%}
 .ks .bk .nm{font-size:max(11px,10cqw);letter-spacing:.14em;color:var(--c);font-weight:400;margin-top:6cqw;line-height:1}
 .ks .bk .tp{font-size:max(8px,4.6cqw);letter-spacing:.2em;color:var(--mute)}
-.ks .fr{position:absolute;inset:0 0 17%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:14% 12% 4%}
+.ks .fr{position:absolute;inset:0 0 22%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:14% 12% 4%}
 .ks .fr .nm{font-size:max(10px,6.4cqw);letter-spacing:.14em;color:var(--c);font-weight:600}
 .ks .fr .tp{font-size:max(8px,4cqw);letter-spacing:.2em;color:var(--mute)}
 .ks .fr .rl{width:32%;height:1.5px;background:var(--c);opacity:.6;margin-top:5cqw;border-radius:50%/1px}
@@ -254,6 +254,10 @@ accent: wine
 .ks .ver{display:grid;gap:8px}
 .ks .ver .vl{font-size:15px;color:var(--mute)}
 .ks .fr q{text-wrap:balance}
+.ks .bandc .en{font-size:max(7px,4.6cqw);letter-spacing:.06em;color:var(--c);line-height:1.2;font-weight:300;direction:ltr}
+.ks .bandc .en b{font-weight:700}
+.ks .th small b{font-weight:700;color:var(--ink)}
+.ks .th small{direction:ltr;unicode-bidi:isolate}
 .ks h1,.ks h2{color:var(--ink)}.ks h1,.ks h2,.ks h3{letter-spacing:0}
 .ks .bf{background-image:url({{ '/assets/img/kit-butterfly.webp' | relative_url }})}
 .ks{background:var(--bg);color:var(--ink);font-size:17px;line-height:1.65}
@@ -266,7 +270,7 @@ accent: wine
     <div>
       <div class="words"><span>התעוררות</span><i>·</i><span>שחרור</span><i>·</i><span>הגשמה</span></div>
       <h1>שלוש חפיסות.<b>מסע אחד של שינוי.</b></h1><span class="tri hero-tri" aria-hidden="true"><i></i><i></i><i></i></span>
-      <p class="lead">ערכת הקלפים לתובנה ושינוי אישי, לאלו המוכנים לפגוש את האמת שלהם. כלים להעמקת החיבור עם עצמנו, לשחרור דפוסים מעכבים ולבניית חזון לחיים מלאים ומשמעותיים. 111 קלפים של שאלות, דמיון ותרגילים.</p>
+      <p class="lead">ערכת הקלפים לתובנה ושינוי אישי, לאלו המוכנים לפגוש את האמת שלהם. כלים להעמקת החיבור עם עצמנו, לשחרור דפוסים מעכבים ולבניית חזון לחיים מלאים ומשמעותיים. 111 קלפים בשלוש שכבות של שיטת MAST: מודעות, מיומנות ושינוי.</p>
       <div class="row">
         <a class="btn" href="#try">לשלוף קלף עכשיו</a>
         <a class="btn ghost" href="#kits">לבחירת ערכה</a>
@@ -284,17 +288,17 @@ accent: wine
     <div class="head c" style="--hc:var(--blue)">
       <h2>שלושה שלבים, שלוש חפיסות</h2>
       <span class="tri" aria-hidden="true"><i></i><i></i><i></i></span>
-      <p class="lead">הערכה מחולקת לשלושה שלבים של מסע פנימי. בכל חפיסה 37 קלפים: 13 קלפי שאלות, 12 קלפי דמיון ו־12 קלפי תרגילים.</p>
+      <p class="lead">הערכה מחולקת לשלושה שלבים של מסע פנימי. בכל חפיסה 37 קלפים בשלוש השכבות של שיטת MAST: 13 קלפי מודעות, 12 קלפי מיומנות ו־12 קלפי שינוי.</p>
     </div>
     <div class="decks" id="deckList"></div>
     <div class="mx" aria-label="מבנה הערכה">
-      <h3>כל שלב פוגש אותך בשלוש שכבות</h3><span class="tri sm" aria-hidden="true"><i></i><i></i><i></i></span>
-      <p class="lead">שאלה מעירה את המחשבה, דמיון מדבר עם הרגש, ותרגיל מביא את השינוי לגוף ולחיים. שלושה שלבים כפול שלוש שכבות, וכך נוצרת מפה שלמה של תהליך.</p>
+      <h3>כל שלב פוגש אותך בשלוש השכבות של MAST</h3><span class="tri sm" aria-hidden="true"><i></i><i></i><i></i></span>
+      <p class="lead">קלף מודעות שואל שאלה ומאיר את מה שקורה בפנים. קלף מיומנות נותן תרגיל לאמן בחיים עצמם. קלף שינוי פותח דימוי שמזמין תמונה חדשה של עצמנו. שלושה שלבים כפול שלוש שכבות, וכך נוצרת מפה שלמה של תהליך.</p>
       <div class="grid3">
-        <span></span><b class="th">שאלה<small>מחשבה · 13</small></b><b class="th">דמיון<small>רגש · 12</small></b><b class="th">תרגיל<small>מעשה · 12</small></b>
-        <b class="rh" style="--c:var(--blue)">התעוררות</b><i style="--c:var(--blue)">מה באמת קורה בי?</i><i style="--c:var(--blue)">איך זה נראה מבפנים?</i><i style="--c:var(--blue)">להקשיב לגוף ולאמת</i>
-        <b class="rh" style="--c:var(--green)">שחרור</b><i style="--c:var(--green)">מה כבר לא שלי?</i><i style="--c:var(--green)">איך מניחים את זה?</i><i style="--c:var(--green)">טקס קטן של שחרור</i>
-        <b class="rh" style="--c:var(--bord)">הגשמה</b><i style="--c:var(--bord)">מה הלב רוצה?</i><i style="--c:var(--bord)">איך נראה העתיד?</i><i style="--c:var(--bord)">צעד ביום</i>
+        <span></span><b class="th">מודעות<small><b>M</b>eta-Cognitive <b>A</b>wareness · 13</small></b><b class="th">מיומנות<small><b>S</b>kills · 12</small></b><b class="th">שינוי<small><b>T</b>ransformation · 12</small></b>
+        <b class="rh" style="--c:var(--blue)">התעוררות</b><i style="--c:var(--blue)">מה באמת קורה בי?</i><i style="--c:var(--blue)">להקשיב לגוף ולאמת</i><i style="--c:var(--blue)">איך זה נראה מבפנים?</i>
+        <b class="rh" style="--c:var(--green)">שחרור</b><i style="--c:var(--green)">מה כבר לא שלי?</i><i style="--c:var(--green)">טקס קטן של שחרור</i><i style="--c:var(--green)">איך מניחים את זה?</i>
+        <b class="rh" style="--c:var(--bord)">הגשמה</b><i style="--c:var(--bord)">מה הלב רוצה?</i><i style="--c:var(--bord)">צעד ביום</i><i style="--c:var(--bord)">איך נראה העתיד?</i>
       </div>
     </div>
   </div>
@@ -480,11 +484,11 @@ accent: wine
   <div class="wrap">
     <div class="head c" style="--hc:var(--green)"><h2>שאלות נפוצות</h2><span class="tri" aria-hidden="true"><i></i><i></i><i></i></span></div>
     <div class="faq">
-      <details><summary>כמה קלפים יש בערכה?</summary><p>111 קלפים בשלוש חפיסות: התעוררות, שחרור והגשמה. בכל חפיסה 13 קלפי שאלות, 12 קלפי דמיון ו־12 קלפי תרגילים.</p></details>
+      <details><summary>כמה קלפים יש בערכה?</summary><p>111 קלפים בשלוש חפיסות: התעוררות, שחרור והגשמה. בכל חפיסה שלוש השכבות של שיטת MAST: 13 קלפי מודעות (שאלות), 12 קלפי מיומנות (תרגילים) ו־12 קלפי שינוי (דימויים).</p></details>
       <details><summary>יש גרסה לגברים ולנשים?</summary><p>כן. כל קלף כתוב בשתי גרסאות, בפנייה לאישה ובפנייה לגבר. בערכה הדיגיטלית בוחרים בלחיצה, ובערכה המודפסת מציינים בהזמנה איזו גרסה לשלוח. אפשר גם להזמין ערכה מכל גרסה.</p></details>
       <details><summary>מה ההבדל בין הערכה הדיגיטלית למודפסת?</summary><p>שתיהן כוללות את אותם קלפים. הדיגיטלית זמינה מיד בטלפון ובמחשב, עם יומן אישי. המודפסת מגיעה בקופסה עם חוברת הנחיות, ויש בה גם גישה לגרסה הדיגיטלית.</p></details>
       <details><summary>צריך ניסיון טיפולי כדי להשתמש בקלפים?</summary><p>לא. הקלפים מתאימים לכל מי שרוצה לעצור ולהקשיב לעצמו. אנשי טיפול ומנחות קבוצות ימצאו בהם גם כלי עבודה עם מטופלים.</p></details>
-      <details><summary>מה ההבדל בין "מסע" ל"עומק"?</summary><p>במסע שולפים קלף אחד מכל שלב: התעוררות, שחרור והגשמה, וכך עוברים את כל הדרך. בעומק נשארים בשלב אחד ושולפים ממנו שאלה, דמיון ותרגיל, וכך פוגשים את אותו נושא במחשבה, ברגש ובמעשה.</p></details>
+      <details><summary>מה ההבדל בין "מסע" ל"עומק"?</summary><p>במסע שולפים קלף אחד מכל שלב: התעוררות, שחרור והגשמה, וכך עוברים את כל הדרך. בעומק נשארים בשלב אחד ושולפים ממנו קלף מודעות, קלף מיומנות וקלף שינוי, וכך עוברים את כל שלוש השכבות של MAST באותו נושא.</p></details>
       <details><summary>מה קורה אם המהדורה המודפסת אזלה?</summary><p>משאירים פרטים בטופס ההזמנה, ונשלח הודעה ברגע שהמהדורה הבאה מגיעה. בינתיים אפשר להתחיל עם הערכה הדיגיטלית.</p></details>
       <details><summary>אפשר לקנות ערכה במתנה?</summary><p>בהחלט. כתבו בהודעה שזו מתנה ולאיזו כתובת לשלוח, ונדאג לאריזה מתאימה.</p></details>
     </div>
@@ -506,15 +510,16 @@ DECKS.forEach(d=>{d.c=C[d.id];d.t=T[d.id]});
 let G=store.get('kit-voice','f');
 const lines=t=>esc(t).replace(/([.?!])\s+(?=\S)/g,'$1<br>').replace(/\s+-\s+/g,' -<br>');
 const tx=(d,k)=>{const c=d.cards[k];return c?c[G]||c.f:''};
+const L={'שאלה':{he:'מודעות',en:'<b>M</b>eta-Cognitive <b>A</b>wareness'},'תרגיל':{he:'מיומנות',en:'<b>S</b>kills'},'דמיון':{he:'שינוי',en:'<b>T</b>ransformation'}};
 const ft='<span class="ft">מיכל שם טוב · מפתחת שיטת <b>MAST</b></span>';
 const corners='<i class="cor r"></i><i class="cor l"></i>';
 const back=d=>`<div class="card" style="--c:${d.c};--t:${d.t}">${corners}<div class="bk"><span class="bf"></span><span class="nm">${d.name}</span><span class="tp">${d.tp}</span></div><div class="bandc">${ft}</div></div>`;
-const front=(d,k,cls='')=>`<div class="card ${cls}" style="--c:${d.c};--t:${d.t}">${corners}<div class="fr"><span class="nm">${d.name}</span><span class="tp">${d.types[k]}</span><span class="rl"></span><q>${lines(tx(d,k))}</q></div><div class="bandc"><span class="bf"></span></div></div>`;
+const front=(d,k,cls='')=>`<div class="card ${cls}" style="--c:${d.c};--t:${d.t}">${corners}<div class="fr"><span class="nm">${d.name}</span><span class="tp">${L[d.types[k]].he}</span><span class="rl"></span><q>${lines(tx(d,k))}</q></div><div class="bandc"><span class="bf"></span><span class="en">${L[d.types[k]].en}</span></div></div>`;
 
 $('#fan').innerHTML=DECKS.slice().reverse().map(back).join('');
 $('#phoneCard').outerHTML=front(DECKS[1],0);
 const blurbs=['המקום שבו אנחנו מעזים לשאול את השאלות האמיתיות. לא רק "מה אני רוצה", אלא "מי אני כשאני מעזה להיות אני?"','הרגע שבו אנחנו מזהים את הדפוסים, האמונות והפחדים שכבר לא משרתים אותנו, ולומדים להבין מה באמת מחזיק אותנו במקום.','לא עוד רשימת מטרות, אלא חיבור עמוק למי שאנחנו יכולים להיות כשאנחנו מעזים לחלום מתוך האמת שלנו.'];
-$('#deckList').innerHTML=DECKS.map((d,i)=>`<div class="deck" style="--c:${d.c}">${front(d,0)}<h3>${d.name}</h3><em>13 שאלות · 12 דמיון · 12 תרגילים</em><p>${blurbs[i]}</p></div>`).join('');
+$('#deckList').innerHTML=DECKS.map((d,i)=>`<div class="deck" style="--c:${d.c}">${front(d,0)}<h3>${d.name}</h3><em>13 מודעות · 12 מיומנות · 12 שינוי</em><p>${blurbs[i]}</p></div>`).join('');
 
 // draw
 const order={};
@@ -526,19 +531,19 @@ $('#table').innerHTML=DECKS.map((d,i)=>`<div style="--c:${d.c}"><button class="s
 const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
 const updateStacks=()=>{DECKS.forEach((d,i)=>$('#deck-'+d.id).classList.toggle('off',mode==='three'&&i!==(drawn.length>=3?0:drawn.length)));$('#redo').hidden=!drawn.length};
 const reset=()=>{drawn=[];$('#spread').innerHTML='';$('#guide').innerHTML='';$('#reflect').classList.remove('on');$('#note').value='';$('#saved').textContent='';updateStacks()};
-const HINT={one:'בוחרים חפיסה ולוחצים עליה',three:'המסע מתחיל בהתעוררות. לוחצים על החפיסה הראשונה',depth:'בוחרים שלב אחד, ומקבלים ממנו שאלה, דמיון ותרגיל'};
+const HINT={one:'בוחרים חפיסה ולוחצים עליה',three:'המסע מתחיל בהתעוררות. לוחצים על החפיסה הראשונה',depth:'בוחרים שלב אחד, ומקבלים ממנו מודעות, מיומנות ושינוי'};
 const setMode=m=>{mode=m;['one','three','depth'].forEach(x=>$('#m-'+x).setAttribute('aria-pressed',m===x));reset();$('#hint').textContent=HINT[m];updateStacks()};
 const checkDone=()=>{const all=[...document.querySelectorAll('.flipc')];if(all.length&&all.every(c=>c.classList.contains('on'))&&(mode==='one'||all.length===3))$('#reflect').classList.add('on')};
 const TIPS={'שאלה':'קוראים את השאלה פעמיים, לאט. רושמים את התשובה הראשונה שעולה, בלי לערוך, ואז שואלים: ומה עוד?','דמיון':'עוצמים עיניים לשלוש נשימות ונותנים לדימוי להופיע. מה רואים? מה מרגישים בגוף? ומה הדימוי מבקש?','תרגיל':'בוחרים מתי לעשות את התרגיל: היום, מחר או השבוע, וכותבים את זה ביומן. אחרי שעושים, חוזרים ורושמים מה התגלה.'};
-const showTip=(d,k)=>{const t=d.types[k];const g=$('#guide');if(g.querySelector(`[data-t="${t}"]`))return;g.insertAdjacentHTML('beforeend',`<div data-t="${t}" style="--c:${d.c}"><b>${t==='שאלה'?'איך לעבוד עם שאלה':t==='דמיון'?'איך לעבוד עם דמיון':'איך לעבוד עם תרגיל'}.</b> ${TIPS[t]}</div>`)};
+const showTip=(d,k)=>{const t=d.types[k];const g=$('#guide');if(g.querySelector(`[data-t="${t}"]`))return;g.insertAdjacentHTML('beforeend',`<div data-t="${t}" style="--c:${d.c}"><b>איך לעבוד עם קלף ${L[t].he}.</b> ${TIPS[t]}</div>`)};
 document.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[role=tab]').forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);$('#'+x.getAttribute('aria-controls')).hidden=!on})});
-const TYPES=['שאלה','דמיון','תרגיל'];
+const TYPES=['שאלה','תרגיל','דמיון'];
 const pickType=(d,t)=>{const ks=d.types.map((x,k)=>x===t?k:-1).filter(k=>k>=0);return ks[Math.floor(Math.random()*ks.length)]};
 const deal=(d,i,k)=>{drawn.push({i,k});const n=drawn.length;
   const sp=$('#spread');sp.style.setProperty('--n',mode==='one'?1:3);sp.classList.toggle('three',mode!=='one');
-  sp.insertAdjacentHTML('beforeend',`<div class="slot"><button class="flipc" id="card-${n}" aria-label="קלף ${d.name}, לחיצה הופכת אותו">${back(d)}${front(d,k,'f')}</button><p>${mode==='depth'?TYPES[n-1]+'. ':''}לוחצים כדי להפוך</p></div>`);
+  sp.insertAdjacentHTML('beforeend',`<div class="slot"><button class="flipc" id="card-${n}" aria-label="קלף ${d.name}, לחיצה הופכת אותו">${back(d)}${front(d,k,'f')}</button><p>${mode==='depth'?L[TYPES[n-1]].he+'. ':''}לוחצים כדי להפוך</p></div>`);
   const c=$('#card-'+n);
-  c.addEventListener('click',()=>{c.classList.add('on');showTip(d,k);c.setAttribute('aria-label',`${d.name}: ${tx(d,k)}`);c.nextElementSibling.textContent=mode==='depth'?TYPES[n-1]:'';checkDone()});
+  c.addEventListener('click',()=>{c.classList.add('on');showTip(d,k);c.setAttribute('aria-label',`${d.name}: ${tx(d,k)}`);c.nextElementSibling.textContent=mode==='depth'?L[TYPES[n-1]].he:'';checkDone()});
   if(n===1)sp.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};
 async function draw(i){
   if(busy)return;const d=DECKS[i];
@@ -548,7 +553,7 @@ async function draw(i){
   if(mode==='depth'){for(const t of TYPES){deal(d,i,pickType(d,t));await wait(250)}}
   else deal(d,i,next(d));
   updateStacks();const n=drawn.length;
-  $('#hint').textContent=mode==='three'?(n<3?`עכשיו ${DECKS[n].name}. לוחצים על החפיסה הבאה`:'הופכים את שלושת הקלפים, אחד אחרי השני'):mode==='depth'?`שלב ${d.name}: מחשבה, רגש ומעשה. הופכים את הקלפים לפי הסדר`:'לוחצים על הקלף כדי להפוך אותו';
+  $('#hint').textContent=mode==='three'?(n<3?`עכשיו ${DECKS[n].name}. לוחצים על החפיסה הבאה`:'הופכים את שלושת הקלפים, אחד אחרי השני'):mode==='depth'?`שלב ${d.name}: מודעות, מיומנות ושינוי. הופכים את הקלפים לפי הסדר`:'לוחצים על הקלף כדי להפוך אותו';
   busy=false;
 }
 document.querySelectorAll('.stack').forEach(b=>b.addEventListener('click',()=>draw(+b.dataset.i)));
