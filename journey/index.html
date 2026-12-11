@@ -265,6 +265,26 @@ accent: wine
 .ks .bandc .en .on b{font-weight:800}
 .ks .th small b{font-weight:700;color:var(--ink)}
 .ks .th small{direction:ltr;unicode-bidi:isolate}
+.ks .link{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px auto 0;font-size:15px}
+.ks .link label{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--line);cursor:pointer}
+.ks .link label:has(input:checked){border-color:var(--green);color:var(--green);background:var(--paper)}
+.ks .link input{accent-color:var(--green)}
+.ks .play{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start;margin-top:8px}
+.ks .topics{position:sticky;top:96px;background:var(--paper);border-radius:20px;padding:18px 18px 14px;margin-top:28px;max-height:calc(100svh - 120px);overflow:auto}
+.ks .topics h3{font-size:19px;margin:0}
+.ks .topics>p{font-size:13px;color:var(--mute);margin:2px 0 10px}
+.ks .tg{margin-top:12px}
+.ks .tg>b{color:var(--c);font-weight:600;font-size:15px;letter-spacing:.06em}
+.ks .tg ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:1px}
+.ks .tg li{display:flex}
+.ks .tg button,.ks .tg li.lk{display:flex;align-items:center;gap:8px;width:100%;text-align:start;background:none;border:0;padding:5px 6px;border-radius:10px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;min-height:34px}
+.ks .tg button:hover{background:color-mix(in srgb,var(--c) 9%,transparent);color:var(--c)}
+.ks .tg li.lk{color:#b3ada6;cursor:default;font-size:14px}
+.ks .tg .bf{width:18px;flex:none}
+.ks .tg li.lk .bf{opacity:.35;filter:grayscale(1)}
+.ks .lkn{font-size:12px;color:var(--mute);margin:12px 0 0}
+@media(max-width:900px){.ks .play{grid-template-columns:1fr}
+.ks .topics{position:static;max-height:none;order:2}}
 .ks h1,.ks h2{color:var(--ink)}.ks h1,.ks h2,.ks h3{letter-spacing:0}
 .ks .bf{background-image:url({{ '/assets/img/kit-butterfly.webp' | relative_url }})}
 .ks{background:var(--bg);color:var(--ink);font-size:17px;line-height:1.65}
@@ -330,11 +350,16 @@ accent: wine
       <button id="m-one" aria-pressed="false">קלף אחד</button>
       <button id="m-three" aria-pressed="false">מסע: קלף מכל שלב</button>
     </div>
+    <div class="link" id="linkSel" role="radiogroup" aria-label="איך שלושת הקלפים נבחרים"><label><input type="radio" name="link" value="1" checked> מקושר: נושא אחד בשלוש שכבות</label><label><input type="radio" name="link" value="0"> אקראי</label></div>
+    <div class="play">
+    <aside class="topics" aria-label="שליפה לפי נושא"><h3>שליפה לפי נושא</h3><p>בוחרים נושא ומקבלים את השלישייה שלו</p><div id="topicList"></div></aside>
+    <div class="playmain">
     <div class="table" id="table"></div>
     <p class="hint" id="hint">בוחרים שלב, ומקבלים ממנו נושא אחד בשלוש שכבות: מודעות, מיומנות ושינוי</p>
     <div class="spread" id="spread"></div>
     <p style="text-align:center;margin:14px 0 0"><button class="btn ghost" id="redo" hidden>לשלוף שוב</button></p>
     <div class="guide" id="guide" aria-live="polite"></div>
+    </div></div>
     <div class="reflect" id="reflect">
       <label for="note">מה עולה בך מול הקלף?</label>
       <textarea id="note" placeholder="כותבים בחופשיות. רק לך זה גלוי"></textarea>
@@ -541,7 +566,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
 const updateStacks=()=>{DECKS.forEach((d,i)=>$('#deck-'+d.id).classList.toggle('off',mode==='three'&&i!==(drawn.length>=3?0:drawn.length)));$('#redo').hidden=!drawn.length};
 const reset=()=>{drawn=[];$('#spread').innerHTML='';$('#guide').innerHTML='';$('#reflect').classList.remove('on');$('#note').value='';$('#saved').textContent='';updateStacks()};
 const HINT={one:'בוחרים חפיסה ולוחצים עליה',three:'המסע מתחיל בהתעוררות. לוחצים על החפיסה הראשונה',depth:'בוחרים שלב, ומקבלים ממנו נושא אחד בשלוש שכבות: מודעות, מיומנות ושינוי'};
-const setMode=m=>{mode=m;['one','three','depth'].forEach(x=>$('#m-'+x).setAttribute('aria-pressed',m===x));reset();$('#hint').textContent=HINT[m];updateStacks()};
+const setMode=m=>{mode=m;if(typeof syncLink==='function')syncLink();['one','three','depth'].forEach(x=>$('#m-'+x).setAttribute('aria-pressed',m===x));reset();$('#hint').textContent=HINT[m];updateStacks()};
 const checkDone=()=>{const all=[...document.querySelectorAll('.flipc')];if(all.length&&all.every(c=>c.classList.contains('on'))&&(mode==='one'||all.length===3))$('#reflect').classList.add('on')};
 const TIPS={'שאלה':'קוראים את השאלה פעמיים, לאט. רושמים את התשובה הראשונה שעולה, בלי לערוך, ואז שואלים: ומה עוד?','דמיון':'עוצמים עיניים לשלוש נשימות ונותנים לדימוי להופיע. מה רואים? מה מרגישים בגוף? ומה הדימוי מבקש?','תרגיל':'בוחרים מתי לעשות את התרגיל: היום, מחר או השבוע, וכותבים את זה ביומן. אחרי שעושים, חוזרים ורושמים מה התגלה.'};
 const showTip=(d,k)=>{const t=d.types[k];const g=$('#guide');if(g.querySelector(`[data-t="${t}"]`))return;g.insertAdjacentHTML('beforeend',`<div data-t="${t}" style="--c:${d.c}"><b>איך לעבוד עם קלף ${L[t].he}.</b> ${TIPS[t]}</div>`)};
@@ -556,18 +581,22 @@ const deal=(d,i,k)=>{drawn.push({i,k});const n=drawn.length;
   const c=$('#card-'+n);
   c.addEventListener('click',()=>{c.classList.add('on');showTip(d,k);c.setAttribute('aria-label',`${d.name}: ${tx(d,k)}`);c.nextElementSibling.textContent=mode==='depth'?L[TYPES[n-1]].he:'';checkDone()});
   if(n===1)sp.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};
-async function draw(i){
+async function draw(i,forced){
   if(busy)return;const d=DECKS[i];
   if(mode!=='three'||drawn.length>=3)reset();
   if(mode==='three'&&i!==drawn.length)return;
   busy=true;const st=$('#deck-'+d.id);st.classList.add('shuf');await wait(900);st.classList.remove('shuf');
-  if(mode==='depth'){const tp=nextTopic(d);curTopic=tp.n;for(const k of tp.k){deal(d,i,k);await wait(250)}}
+  if(mode==='depth'){const lk=forced!=null||document.querySelector('input[name=link]:checked').value==='1';if(lk){const tp=forced!=null?d.topics[forced]:nextTopic(d);curTopic=tp.n;for(const k of tp.k){deal(d,i,k);await wait(250)}}else{curTopic='';for(const t of TYPES){deal(d,i,pickType(d,t));await wait(250)}}}
   else deal(d,i,next(d));
   updateStacks();const n=drawn.length;
-  $('#hint').textContent=mode==='three'?(n<3?`עכשיו ${DECKS[n].name}. לוחצים על החפיסה הבאה`:'הופכים את שלושת הקלפים, אחד אחרי השני'):mode==='depth'?`${d.name} · נושא: ${curTopic}. הופכים את הקלפים לפי הסדר: מודעות, מיומנות ושינוי`:'לוחצים על הקלף כדי להפוך אותו';
+  $('#hint').textContent=mode==='three'?(n<3?`עכשיו ${DECKS[n].name}. לוחצים על החפיסה הבאה`:'הופכים את שלושת הקלפים, אחד אחרי השני'):mode==='depth'?`${d.name}${curTopic?' · נושא: '+curTopic:''}. הופכים את הקלפים לפי הסדר: מודעות, מיומנות ושינוי`:'לוחצים על הקלף כדי להפוך אותו';
   busy=false;
 }
 document.querySelectorAll('.stack').forEach(b=>b.addEventListener('click',()=>draw(+b.dataset.i)));
+const ALLT={"a": ["פחד והגנה", "מסכות", "\"אני חייבת\"", "השקט שבפנים", "ה\"לא\" שבגוף", "להעז לחלום", "רגשות", "תפקידים", "התסריט שלי", "ביקורת עצמית", "הגוף מדבר", "האמת שלי"], "b": ["לומר \"לא\"", "גבולות", "\"אני חייבת\"", "סיפורים ישנים", "לחכות לאישור", "לגדול מהילדה", "פחד מכישלון", "החלק המוסתר", "סודות", "קולות פנימיים", "שליטה", "מטען ישן"], "c": ["חלומות", "אמת", "כוח", "לעלות לבמה", "חזון", "הפרק הבא", "יצירה", "אומץ", "חלום ישן", "סיפור חדש", "מה הלב רוצה", "הקול הפנימי"]};
+$('#topicList').innerHTML=DECKS.map((d,i)=>`<div class="tg" style="--c:${d.c}"><b>${d.name}</b><ul>${ALLT[d.id].map(n=>{const x=d.topics.findIndex(t=>t.n===n);return x>=0?`<li><button data-i="${i}" data-x="${x}"><span class="bf"></span>${esc(n)}</button></li>`:`<li class="lk"><span class="bf"></span>${esc(n)}</li>`}).join('')}</ul></div>`).join('')+'<p class="lkn">נושאים באפור פתוחים בערכה המלאה</p>';
+document.querySelectorAll('#topicList button').forEach(b=>b.onclick=()=>{if(mode!=='depth')setMode('depth');draw(+b.dataset.i,+b.dataset.x);$('#table').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+const syncLink=()=>{$('#linkSel').hidden=mode!=='depth'};
 ['one','three','depth'].forEach(x=>$('#m-'+x).onclick=()=>setMode(x));
 $('#redo').onclick=()=>{setMode(mode);$('#try').scrollIntoView({behavior:reduce?'auto':'smooth'})};
 $('#again').onclick=()=>{setMode(mode);$('#try').scrollIntoView({behavior:reduce?'auto':'smooth'})};
