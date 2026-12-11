@@ -1,0 +1,88 @@
+---
+layout: default
+accent: wine
+title: "קביעת פגישה"
+description: "קביעת פגישה ראשונה עם מיכל שם טוב: טיפול רגשי, ייעוץ זוגי או הדרכת הורים. בוחרים מועד ושולחים בקשה בלחיצה."
+---
+{% assign c = site.data.settings.contact %}
+{% assign b = site.data.settings.booking %}
+<section class="hero">
+  <div class="wrap narrow bk">
+    <p class="eyebrow">פגישה ראשונה · בקליניקה בדרום או בזום</p>
+    <h1>קביעת פגישה</h1>
+    <p class="lead">בוחרים מה, מתי ואיפה, ושולחים בקשה. המועד נקבע אחרי אישור בוואטסאפ.</p>
+
+    <form id="bk" novalidate>
+      <fieldset><legend>במה מדובר?</legend>
+        <div class="chips" data-name="type">
+          <button type="button" data-v="therapy">טיפול רגשי</button>
+          <button type="button" data-v="couples">ייעוץ זוגי</button>
+          <button type="button" data-v="parenting">הדרכת הורים</button>
+        </div>
+      </fieldset>
+      <fieldset><legend>איפה?</legend>
+        <div class="chips" data-name="place">
+          <button type="button" data-v="בקליניקה">בקליניקה</button>
+          <button type="button" data-v="בזום">בזום</button>
+        </div>
+      </fieldset>
+      <fieldset><legend>איזה יום {{ b.day_name }}?</legend>
+        <div class="chips" data-name="date" id="dates"></div>
+      </fieldset>
+      <fieldset><legend>באיזו שעה?</legend>
+        <div class="chips" data-name="hour">
+          {% for h in b.hours %}<button type="button" data-v="{{ h }}">{{ h }}</button>{% endfor %}
+        </div>
+      </fieldset>
+      <label for="bk-name">שם</label>
+      <input id="bk-name" type="text" autocomplete="name" required>
+      <label for="bk-note">משפט אחד על מה שמביא אתכם (לא חובה)</label>
+      <input id="bk-note" type="text" maxlength="160">
+      <p class="bk-err" id="bk-err" role="alert" hidden></p>
+      <button class="btn" type="submit">לשליחת הבקשה בוואטסאפ</button>
+      <p class="note">הלחיצה פותחת בוואטסאפ הודעה מוכנה עם כל הפרטים. נשאר רק ללחוץ שם "שלח".</p>
+    </form>
+
+    <div class="bk-done" id="bk-done" hidden tabindex="-1">
+      <h2>הבקשה מוכנה לשליחה</h2>
+      <p>בוואטסאפ נפתחה הודעה עם כל הפרטים. אחרי שלוחצים שם "שלח", הבקשה מגיעה למיכל, והיא תאשר את המועד בהודעה חוזרת. אם המועד כבר תפוס, תקבלו הצעה למועד אחר ביום {{ b.day_name }}.</p>
+      <p class="note">הוואטסאפ לא נפתח? <a id="bk-again" href="#">ללחוץ כאן כדי לפתוח שוב</a>.</p>
+    </div>
+  </div>
+</section>
+<style>
+.bk fieldset{border:0;padding:0;margin:0 0 18px}
+.bk legend{font-weight:800;margin-bottom:8px;font-size:1.05rem}
+.bk .chips{display:flex;flex-wrap:wrap;gap:8px}
+.bk .chips button{font:inherit;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--nude-2,#e6d6c9);background:#fffaf6;color:inherit;font-weight:600;cursor:pointer}
+.bk .chips button.sel{background:var(--acc,#7a2e3a);border-color:var(--acc,#7a2e3a);color:#fff}
+.bk label{display:block;font-weight:800;margin:6px 0 6px}
+.bk input[type=text]{width:100%;max-width:420px;min-height:46px;border:1.5px solid var(--nude-2,#e6d6c9);border-radius:10px;padding:8px 12px;font:inherit;background:#fff;margin-bottom:12px}
+.bk .btn{margin-top:6px}
+.bk-err{color:#a4262c;font-weight:700}
+.bk-done{background:#fffaf6;border:1.5px solid var(--nude-2,#e6d6c9);border-radius:16px;padding:20px 22px;margin-top:10px}
+.bk-done h2{margin-top:0}
+</style>
+<script>
+(function(){
+var DAY={{ b.day | default: 0 }},WEEKS={{ b.weeks_ahead | default: 6 }},PHONE='{{ c.whatsapp }}',DAYNAME='{{ b.day_name }}';
+var TYPES={therapy:'טיפול רגשי',couples:'ייעוץ זוגי',parenting:'הדרכת הורים'};
+var form=document.getElementById('bk'),sel={},url='';
+var box=document.getElementById('dates'),d=new Date();d.setHours(12,0,0,0);
+d.setDate(d.getDate()+1);while(d.getDay()!==DAY)d.setDate(d.getDate()+1);
+for(var i=0;i<WEEKS;i++){var b=document.createElement('button');b.type='button';
+  var lbl=d.getDate()+'.'+(d.getMonth()+1);b.dataset.v=lbl;b.textContent=lbl;box.appendChild(b);d.setDate(d.getDate()+7)}
+form.querySelectorAll('.chips').forEach(function(g){g.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
+  g.querySelectorAll('button').forEach(function(x){x.classList.toggle('sel',x===t);x.setAttribute('aria-pressed',x===t)});sel[g.dataset.name]=t.dataset.v;document.getElementById('bk-err').hidden=true})});
+var q=new URLSearchParams(location.search).get('t');if(q&&TYPES[q]){var pre=form.querySelector('[data-name=type] [data-v='+q+']');pre&&pre.click()}
+form.addEventListener('submit',function(e){e.preventDefault();
+  var name=document.getElementById('bk-name').value.trim(),note=document.getElementById('bk-note').value.trim(),err=document.getElementById('bk-err');
+  var miss=[];if(!sel.type)miss.push('במה מדובר');if(!sel.place)miss.push('איפה');if(!sel.date)miss.push('יום');if(!sel.hour)miss.push('שעה');if(!name)miss.push('שם');
+  if(miss.length){err.textContent='חסר: '+miss.join(', ')+'.';err.hidden=false;return}err.hidden=true;
+  var msg='היי מיכל, בקשה לפגישה ראשונה:\n'+TYPES[sel.type]+', '+sel.place+'\nיום '+DAYNAME+' '+sel.date+' בשעה '+sel.hour+'\nשם: '+name+(note?'\n'+note:'')+'\n(נשלח מדף קביעת הפגישה באתר)';
+  url='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
+  form.hidden=true;var done=document.getElementById('bk-done');done.hidden=false;done.focus();
+  var w=window.open(url,'_blank');if(!w)window.location.href=url});
+document.getElementById('bk-again').addEventListener('click',function(e){e.preventDefault();if(url){var w=window.open(url,'_blank');if(!w)window.location.href=url}});
+})();
+</script>
