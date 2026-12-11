@@ -46,7 +46,7 @@
         <a href="{{ '/ido/' | relative_url }}"><span lang="en" dir="ltr">I DO</span> | ערכת הנישואים</a>
         <a href="{{ '/parents/' | relative_url }}">להיות הורים | משפחה במקסימום</a>
         <a href="{{ '/toolkit/' | relative_url }}">ארגז הכלים למטפלים, לקליניקות ולמנהלים</a>
-        <a href="{{ '/cards/' | relative_url }}">על השולחן · קלפים זוגיים</a>
+        <a href="{{ '/cards/' | relative_url }}">על השולחן · משחק קלפים לשיחה זוגית</a>
         <a href="{{ '/family/' | relative_url }}">לבני משפחה מטפלים - גם אני כאן</a>
         <a href="{{ '/anxiety/' | relative_url }}">רגע לנשום - התמודדות עם חרדה</a>
         <span class="nav-sep" aria-hidden="true"></span>
@@ -68,8 +68,8 @@
           <a href="{{ '/ido/' | relative_url }}"><span lang="en" dir="ltr">I DO</span> | ערכת הנישואים</a>
           <a href="{{ '/parents/' | relative_url }}">להיות הורים | משפחה במקסימום</a>
           <a href="{{ '/toolkit/' | relative_url }}">ארגז הכלים למטפלים, לקליניקות ולמנהלים</a>
-          <a class="nav-kit-row" href="{{ '/journey/' | relative_url }}">🦋 ערכת הקלפים · התעוררות · שחרור · הגשמה</a>
-          <a href="{{ '/cards/' | relative_url }}">על השולחן · קלפים זוגיים</a>
+          <a class="nav-kit-row" href="{{ '/journey/' | relative_url }}">🦋 התעוררות · שחרור · הגשמה · קלפים לעבודה אישית ובקליניקה</a>
+          <a href="{{ '/cards/' | relative_url }}">על השולחן · משחק קלפים לשיחה זוגית</a>
           <a href="{{ '/family/' | relative_url }}">לבני משפחה מטפלים - גם אני כאן</a>
           <a href="{{ '/anxiety/' | relative_url }}">רגע לנשום - התמודדות עם חרדה</a>
         </div>
@@ -103,9 +103,9 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <img class="footer-logo" src="{{ '/assets/img/logo.png' | relative_url }}" alt="מיכל שם טוב, מטפלת בגישה משולבת" width="160">
+      <img class="footer-logo" src="{{ '/assets/img/logo-icon.png' | relative_url }}" alt="" width="72" height="59">
       <p class="signature">מיכל שם טוב | מטפלת רגשית</p>
-      <p class="mast-line">מפתחת שיטת <a href="{{ '/mast/' | relative_url }}" lang="en" dir="ltr">MAST</a>: מודעות, מיומנות ושינוי</p>
+      <p class="mast-line">מפתחת שיטת <a href="{{ '/mast/' | relative_url }}" lang="en" dir="ltr">MAST</a>: <span class="mast-m">מודעות</span>, <span class="mast-s">מיומנות</span> ו<span class="mast-t">שינוי</span></p>
       {% include social.html %}
       <p class="footer-links">
         <a href="{{ '/accessibility/' | relative_url }}">הצהרת נגישות</a>
@@ -114,5 +114,6 @@
       </p>
     </div>
   </footer>
+  <script>document.querySelectorAll('[data-launch]').forEach(function(g){try{if(new Date()>=new Date(g.getAttribute('data-launch')+'T00:00:00+02:00'))g.remove()}catch(e){}});</script>
 </body>
 </html>

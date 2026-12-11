@@ -4,32 +4,7 @@ layout: default
 {% assign s = site.data.settings %}
 {% capture wa %}https://wa.me/{{ s.contact.whatsapp }}?text={{ "היי מיכל, אשמח לתאם פגישה." | url_encode | replace: "+", "%20" }}{% endcapture %}
 
-<section class="v27" id="v27">
-  <div class="wrap v27-grid">
-    <div class="v27-text">
-      <p class="v27-kicker">מתנה לשנה החדשה · חינם</p>
-      <h2><span class="v27-yr">2027</span> השנה שלי, מצוירת</h2>
-      <p>עשר שאלות, והשנה שלך מצטיירת: המילה שלך לשנה, הרגעים שחשובים לך, ומה נשאר מאחור. ובסוף עצירה אמיתית, שהופכת את החלום לתוכנית עם מטרות.</p>
-      <p><a class="btn" href="{{ '/vision-2027/' | relative_url }}">לצייר את השנה שלי</a></p>
-      <p class="v27-fine">חמש דקות. אפשר לשמור כרקע לטלפון או לשתף בסטורי.</p>
-    </div>
-    <a class="v27-pic" href="{{ '/vision-2027/' | relative_url }}" aria-label="לצייר את השנה שלי"><img src="{{ '/assets/img/vision-2027-sample.jpg' | relative_url }}" alt="דוגמה לסקיצה של השנה: 2027, צמיחה, ים בשקיעה, ציפורים ועציץ" width="520" height="766" loading="eager"></a>
-  </div>
-</section>
-<style>
-.v27{background:linear-gradient(135deg,#fbf3ec,#f3e3d8);border-bottom:1.5px solid #e6d6c9;padding:28px 0}
-.v27-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
-.v27-kicker{color:#7a2e3a;font-weight:800;letter-spacing:.02em;margin:0 0 4px}
-.v27 h2{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 10px}
-.v27-yr{display:block;font-size:clamp(64px,13vw,120px);line-height:.9;color:#7a2e3a;font-weight:800}
-.v27-fine{font-size:14px;color:#7b6a61}
-.v27-pic img{width:100%;max-width:300px;height:auto;display:block;margin:0 auto;border-radius:20px;box-shadow:0 16px 40px rgba(90,55,40,.22);transform:rotate(-2deg);transition:transform .3s}
-.v27-pic:hover img{transform:rotate(0)}
-@media (max-width:720px){.v27-grid{grid-template-columns:1fr;gap:16px;text-align:center}.v27-pic{order:-1}.v27-pic img{max-width:210px}}
-</style>
-<script>try{if(new Date()>=new Date('{{ site.data.settings.vision_banner_until | default: "2027-01-01" }}T00:00:00+02:00'))document.getElementById('v27').hidden=true}catch(e){}</script>
 
-{% include kit-promo.html id="home" %}
 
 <section class="hero">
   <div class="wrap hero-grid hero-stack">
@@ -59,10 +34,14 @@ layout: default
 .creds{font-size:.92rem;color:var(--ink-soft);margin:-4px 0 14px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;margin-top:6px}
 .hero-cta-alt{color:var(--ink-soft);font-size:.95rem}
+@media (max-width:720px){.lp-theme .hero-stack .hero-photo{max-width:230px}}
 .wa-float{display:none}
-@media (max-width:720px){.lp-theme a.wa-float,.wa-float{display:flex;color:#fff;position:fixed;bottom:16px;left:16px;z-index:50;align-items:center;gap:6px;background:#1f8f4e;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.22)}}
+@media (max-width:720px){.lp-theme a.wa-float,.wa-float{display:flex;color:#fff;position:fixed;bottom:16px;left:16px;z-index:50;align-items:center;gap:6px;background:#7a2e3a;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px;box-shadow:0 8px 22px rgba(90,40,40,.28);transition:opacity .3s,transform .3s}
+.wa-float.off{opacity:0;transform:translateY(12px);pointer-events:none}}
 </style>
-<a class="wa-float" href="{{ '/booking/' | relative_url }}">לקביעת פגישה</a>
+{% comment %} הכפתור הצף בטלפון: מוביל למוצר הדיגיטלי המוביל (כרגע I DO). נעלם כשהקטע של I DO כבר על המסך {% endcomment %}
+<a class="wa-float" id="float-cta" href="{{ '/ido/' | relative_url }}"><span lang="en" dir="ltr">I DO</span> · ערכת הנישואים</a>
+<script>document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('float-cta'),t=document.querySelector('.ido-feature');if(!b||!t||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){b.classList.toggle('off',e[0].isIntersecting)}).observe(t)});</script>
 
 <section class="ido-feature" aria-labelledby="ido-f-title">
   <div class="wrap ido-f-grid">
@@ -72,7 +51,7 @@ layout: default
       <h2 id="ido-f-title"><span lang="en" dir="ltr">I DO</span> | ערכת הנישואים</h2>
       <p>מתכוננים לחתונה חודשים, ולנישואים עצמם כמעט לא. בערכה יש שיעורי וידאו, דפי עבודה ותרגילים לשניים, כדי לדבר בבית על כסף, על המשפחה, על חלוקת העומס ועל איך רבים, לפני שהחיים מחליטים בשבילכם.</p>
       <p class="ido-f-for">לזוגות לפני חתונה, בתחילת הדרך, וגם לזוגות שכבר שנים ביחד.</p>
-      <p><a class="btn" href="{{ '/ido/' | relative_url }}">להכיר את הערכה</a></p>
+      <p class="ido-f-cta"><a class="btn" href="{{ '/ido/' | relative_url }}">להכיר את הערכה</a><span class="ido-f-price">{{ site.data.settings.products.ido.regular_price }} ₪<span class="ido-launch" data-launch="{{ site.data.settings.products.ido.launch_date }}"> · ההשקה ב־{{ site.data.settings.products.ido.launch_label }}</span></span></p>
     </div>
   </div>
 </section>
@@ -82,8 +61,37 @@ layout: default
 .ido-f-pic img{width:100%;max-width:420px;height:auto;display:block;margin:0 auto;border-radius:var(--radius);box-shadow:0 14px 36px rgba(90,55,40,.18)}
 .ido-feature h2{margin:0 0 10px;color:var(--bordeaux)}
 .ido-f-for{color:var(--ink-soft);font-size:.95rem}
-@media (max-width:720px){.ido-f-grid{grid-template-columns:1fr;gap:18px}.ido-f-pic img{max-width:320px}}
+.ido-f-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.ido-f-price{font-weight:700;color:var(--lp-ink)}
+@media (max-width:720px){.ido-f-grid{grid-template-columns:1fr;gap:18px}.ido-f-pic img{max-width:320px}.ido-f-text{text-align:center}.ido-f-cta{justify-content:center}}
 </style>
+
+<section class="v27" id="v27">
+  <div class="wrap v27-grid">
+    <div class="v27-text">
+      <p class="v27-kicker">מתנה לשנה החדשה · חינם</p>
+      <h2><span class="v27-yr">2027</span> השנה שלי, מצוירת</h2>
+      <p>עשר שאלות, והשנה שלך מצטיירת: המילה שלך לשנה, הרגעים שחשובים לך, ומה נשאר מאחור. ובסוף עצירה אמיתית, שהופכת את החלום לתוכנית עם מטרות.</p>
+      <p><a class="btn" href="{{ '/vision-2027/' | relative_url }}">לצייר את השנה שלי</a></p>
+      <p class="v27-fine">חמש דקות. אפשר לשמור כרקע לטלפון או לשתף בסטורי.</p>
+    </div>
+    <a class="v27-pic" href="{{ '/vision-2027/' | relative_url }}" aria-label="לצייר את השנה שלי"><img src="{{ '/assets/img/vision-2027-sample.jpg' | relative_url }}" alt="דוגמה לסקיצה של השנה: 2027, צמיחה, ים בשקיעה, ציפורים ועציץ" width="520" height="766" loading="eager"></a>
+  </div>
+</section>
+<style>
+.v27{background:linear-gradient(135deg,#fbf3ec,#f3e3d8);border-bottom:1.5px solid #e6d6c9;padding:28px 0}
+.v27-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+.v27-kicker{color:#7a2e3a;font-weight:800;letter-spacing:.02em;margin:0 0 4px}
+.v27 h2{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 10px}
+.v27-yr{display:block;font-size:clamp(64px,13vw,120px);line-height:.9;color:#7a2e3a;font-weight:800}
+.v27-fine{font-size:14px;color:#7b6a61}
+.v27-pic img{width:100%;max-width:300px;height:auto;display:block;margin:0 auto;border-radius:20px;box-shadow:0 16px 40px rgba(90,55,40,.22);transform:rotate(-2deg);transition:transform .3s}
+.v27-pic:hover img{transform:rotate(0)}
+@media (max-width:720px){.v27-grid{grid-template-columns:1fr;gap:16px;text-align:center}.v27-pic{order:-1}.v27-pic img{max-width:210px}}
+</style>
+<script>try{if(new Date()>=new Date('{{ site.data.settings.vision_banner_until | default: "2027-01-01" }}T00:00:00+02:00'))document.getElementById('v27').hidden=true}catch(e){}</script>
+
+{% include kit-promo.html id="home" %}
 
 <section class="paths" id="paths">
   <div class="wrap">
@@ -138,8 +146,8 @@ layout: default
         <ul class="more-list">
           <li><a href="{{ '/book/' | relative_url }}">📖 מה שיוצא אני מרוצה · ספר הילדים שלי לדפדוף, במתנה</a></li>
           <li><a href="{{ '/parents/' | relative_url }}">להיות הורים · משפחה במקסימום (בקרוב)</a></li>
-          <li><a href="{{ '/journey/' | relative_url }}">התעוררות · שחרור · הגשמה · ערכת קלפים</a></li>
-          <li><a href="{{ '/cards/' | relative_url }}">על השולחן · רגע לשניים</a></li>
+          <li><a href="{{ '/journey/' | relative_url }}">התעוררות · שחרור · הגשמה · קלפים לעבודה אישית ובקליניקה</a></li>
+          <li><a href="{{ '/cards/' | relative_url }}">על השולחן · משחק קלפים לשיחה זוגית</a></li>
           <li><a href="{{ '/family/' | relative_url }}">גם אני כאן · לבני משפחה מטפלים</a></li>
           <li><a href="{{ '/anxiety/' | relative_url }}">רגע לנשום · עזרה ראשונה לחרדה</a></li>
         </ul>
@@ -162,9 +170,10 @@ layout: default
 
 <section class="newsletter">
   <div class="wrap">
-    <h2>להצטרף לקהילה</h2>
-    <p>תוכן, כלים ועדכונים על מה שחדש, כולל ערכות ומפגשים חדשים.</p>
-    <form class="signup" action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8">
+    <h2>מכתב ממני, פעם בכמה שבועות</h2>
+    <p>כלי אחד, מחשבה אחת, ומה חדש אצלי. בלי ספאם, ואפשר לצאת בכל רגע.</p>
+    <p class="nl-gift"><b>ומתנה מיד אחרי ההרשמה:</b> מזג האוויר הזוגי, תמונה קצרה לשניים של איפה אתם עומדים עכשיו. לא מבחן ולא ציון.</p>
+    <form class="signup" id="nl-form" action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8" target="nl-frame">
       <input type="hidden" name="form_id" value="{{ site.data.settings.forms.community }}">
       <input type="hidden" name="encoding" value="utf-8">
       <label for="nl-name">שם</label>
@@ -174,6 +183,14 @@ layout: default
       <button class="btn" type="submit">הרשמה</button>
       <div class="consent"><input id="nl-consent" type="checkbox" required><label for="nl-consent">מאשר/ת לקבל ממיכל שם טוב תוכן ועדכונים במייל, גם על ערכות ומפגשים חדשים. אפשר להסיר את עצמך בכל רגע. <a href="{{ '/privacy/' | relative_url }}">מדיניות פרטיות</a></label></div>
     </form>
+    <iframe name="nl-frame" title="הרשמה" hidden></iframe>
+    <div class="nl-thanks" id="nl-thanks" hidden>
+      <p><b>תודה, נרשמת.</b> והנה המתנה:</p>
+      <p><a class="btn" href="{{ '/couples/weather/' | relative_url }}">למזג האוויר הזוגי</a></p>
+      <p class="nl-next">ואם אתם לפני חתונה, בתחילת הדרך או כבר שנים ביחד: <a href="{{ '/ido/' | relative_url }}"><span lang="en" dir="ltr">I DO</span> | ערכת הנישואים</a></p>
+    </div>
+    <style>.nl-gift{background:#fffaf5;border:1.5px dashed #c98f98;border-radius:14px;padding:12px 16px;max-width:620px}.nl-thanks{background:#fffaf5;border-radius:16px;padding:16px 20px;margin:18px 0;box-shadow:0 4px 16px rgba(90,55,40,.08)}.nl-next{font-size:.95rem;color:var(--lp-muted)}</style>
+    <script>(function(){var f=document.getElementById('nl-form');if(f)f.addEventListener('submit',function(){setTimeout(function(){f.hidden=true;document.getElementById('nl-thanks').hidden=false},400)})})();</script>
     {% include social.html %}
   </div>
 </section>
