@@ -1,0 +1,211 @@
+---
+layout: default
+title: "מה שיוצא אני מרוצה · ספר ילדים במתנה"
+description: "ספר הילדים שכתבתי על קבלה עצמית ודימוי גוף, לדפדוף חופשי באתר. עם הקראה מוקלטת ושאלות לשיחה עם הילדים אחרי הקריאה."
+accent: wine
+og_image: /assets/img/book/og.jpg
+---
+<style>
+.bk{--ink:#3b2f29;--soft:#6f5f55;--bg:#fbf4ec;--paper:#fffdf9;--wine:#7a2e3a;--sun:#f2b84b;--sky:#9cc7d8;--pink:#e9a7a0;--line:#eadccd;background:var(--bg);color:var(--ink);overflow:hidden}
+.bk *{box-sizing:border-box}
+.bk .w{width:min(1080px,calc(100% - 36px));margin:auto}
+.bk .hero{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(20px,5vw,56px);align-items:center;padding:clamp(28px,6vw,70px) 0 clamp(20px,4vw,40px)}
+.bk .eb{display:inline-block;background:var(--sun);color:#3b2f29;font-weight:800;font-size:.95rem;padding:5px 14px;border-radius:999px;transform:rotate(-2deg)}
+.bk h1{font-size:clamp(2.5rem,6.5vw,4.4rem);line-height:1.02;color:var(--wine);margin:14px 0 10px}
+.bk .by{color:var(--soft);font-weight:600;margin:0 0 14px}
+.bk .lead{font-size:1.2rem;max-width:44ch;margin:0}
+.bk .acts{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:22px}
+.bk .btn{display:inline-flex;align-items:center;gap:8px;background:var(--wine);color:#fff;font-weight:800;text-decoration:none;padding:13px 24px;border-radius:999px;min-height:48px;border:0;font:inherit;font-weight:800;cursor:pointer}
+.bk .btn:hover{background:#5f2230}
+.bk .btn.ghost{background:transparent;color:var(--wine);box-shadow:inset 0 0 0 2px var(--wine)}
+.bk .cover{position:relative}
+.bk .cover img{width:100%;height:auto;border-radius:10px;box-shadow:0 18px 40px rgba(90,50,30,.25);transform:rotate(2.5deg);display:block}
+.bk .sticker{position:absolute;inset-inline-start:-14px;bottom:-16px;background:var(--paper);border:3px dashed var(--wine);color:var(--wine);font-weight:800;border-radius:50%;width:118px;height:118px;display:grid;place-items:center;text-align:center;line-height:1.15;transform:rotate(-10deg);box-shadow:0 6px 16px rgba(90,50,30,.15);font-size:.98rem}
+.bk section.b{padding:clamp(28px,5vw,60px) 0}
+.bk h2{font-size:clamp(1.7rem,3.8vw,2.5rem);color:var(--wine);margin:0 0 12px;line-height:1.15}
+.bk h2 .u{background:linear-gradient(transparent 62%,rgba(242,184,75,.55) 0)}
+.bk .sub{color:var(--soft);margin:0 0 20px;max-width:60ch}
+/* flipbook */
+.bk .fb{background:var(--paper);border-radius:22px;padding:clamp(12px,2.5vw,22px);box-shadow:0 10px 30px rgba(90,50,30,.12);border:1px solid var(--line)}
+.bk .stage{position:relative;aspect-ratio:16/9;perspective:2200px;border-radius:12px;overflow:hidden;background:#f3ede6}
+.bk .pg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;backface-visibility:hidden;transform-origin:left center;transition:transform .7s cubic-bezier(.3,.7,.3,1),opacity .7s;border-radius:12px}
+.bk .pg.out-next{transform:rotateY(-100deg);opacity:.2}
+.bk .pg.in-prev{transform-origin:left center}
+.bk .pg.out-prev{transform-origin:right center;transform:rotateY(100deg);opacity:.2}
+.bk .nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.bk .arr{width:54px;height:54px;border-radius:50%;border:0;background:var(--wine);color:#fff;font-size:1.6rem;font-weight:800;cursor:pointer;display:grid;place-items:center}
+.bk .arr:disabled{opacity:.3;cursor:default}
+.bk .count{font-weight:800;color:var(--soft)}
+.bk .bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
+.bk .bar i{display:block;height:100%;background:var(--sun);width:0;transition:width .4s}
+.bk .hint{font-size:.92rem;color:var(--soft);text-align:center;margin:10px 0 0}
+.bk .fs{background:none;border:0;color:var(--wine);font:inherit;font-weight:800;cursor:pointer;text-decoration:underline}
+.bk .fb:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#1e1714;padding:2vh 3vw}
+.bk .fb:fullscreen .stage{max-height:84vh;margin:auto;width:min(100%,calc(84vh*16/9))}
+.bk .fb:fullscreen .count,.bk .fb:fullscreen .hint{color:#e8dccf}
+/* story */
+.bk .why{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(18px,4vw,44px);align-items:center}
+.bk .why p{font-size:1.1rem;margin:0 0 12px}
+.bk .facts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.bk .facts li{background:var(--paper);border-radius:14px;padding:14px 16px;border-inline-start:6px solid var(--c);font-weight:700;box-shadow:0 3px 10px rgba(90,50,30,.06)}
+.bk .facts li span{display:block;font-weight:400;color:var(--soft)}
+/* press */
+.bk .press{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.bk .pc{background:var(--paper);border-radius:16px;padding:18px 18px 16px;text-decoration:none;color:inherit;box-shadow:0 4px 14px rgba(90,50,30,.08);border-top:8px solid var(--c);display:flex;flex-direction:column;gap:6px;transition:transform .2s}
+.bk .pc:hover{transform:translateY(-4px) rotate(-.6deg)}
+.bk .pc .src{font-weight:800;color:var(--c)}
+.bk .pc b{font-size:1.12rem;line-height:1.3}
+.bk .pc small{color:var(--soft)}
+.bk .pc .go{margin-top:auto;font-weight:800;color:var(--wine)}
+/* photos */
+.bk .pol{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin-top:22px}
+.bk .pol figure{margin:0;background:#fff;padding:10px 10px 14px;box-shadow:0 8px 22px rgba(60,40,30,.18);width:min(420px,100%);transform:rotate(var(--r))}
+.bk .pol img{width:100%;height:auto;display:block}
+.bk .pol figcaption{text-align:center;font-weight:700;color:var(--soft);margin-top:8px}
+/* talk */
+.bk .talk{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:q}
+.bk .talk div{background:var(--paper);border-radius:18px;padding:18px;position:relative;font-weight:700;font-size:1.08rem;box-shadow:0 3px 12px rgba(90,50,30,.07)}
+.bk .talk div::before{counter-increment:q;content:counter(q);position:absolute;top:-12px;inset-inline-start:14px;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:.95rem}
+.bk .talk div span{display:block;font-weight:400;color:var(--soft);font-size:.95rem;margin-top:6px}
+.bk .end{background:var(--wine);color:#fff7ef;border-radius:22px;padding:clamp(22px,5vw,44px);text-align:center}
+.bk .end h2{color:#fff7ef}
+.bk .end .btn{background:#fff7ef;color:var(--wine)}
+.bk .quote{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;margin:0 0 8px}
+@media(max-width:760px){.bk .hero,.bk .why{grid-template-columns:1fr}.bk .cover{max-width:440px;margin:10px auto 18px}.bk .sticker{width:96px;height:96px;font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){.bk .pg{transition:none}}
+</style>
+
+<div class="bk">
+<div class="w">
+
+<section class="hero">
+  <div>
+    <span class="eb">מתנה ממני · ספר ילדים</span>
+    <h1>מה שיוצא<br>אני מרוצה</h1>
+    <p class="by">מאת מיכל שם טוב · איורים: יוני ביטן</p>
+    <p class="lead">מיכלי מדפדפת עם אמא באלבום התמונות ושמה לב למשהו שהמבוגרים שוכחים: אנחנו אומרים לילדים "מה שיוצא אני מרוצה", ולא אומרים את זה לעצמנו. סיפור מחורז על קבלה עצמית, על דימוי גוף, ועל ילדה קטנה שמלמדת את אמא שלה להסתכל במראה אחרת.</p>
+    <div class="acts">
+      <a class="btn" href="#read">לדפדף בספר עכשיו</a>
+      <a class="btn ghost" href="#listen">להאזין להקראה</a>
+    </div>
+  </div>
+  <div class="cover">
+    <img src="{{ '/assets/img/book/cover-print.webp' | relative_url }}" alt="כריכת הספר מה שיוצא אני מרוצה: ילדים ומבוגרים מצוירים מול מראות" width="1600" height="1122">
+    <div class="sticker">חינם<br>לדפדוף<br>מלא</div>
+  </div>
+</section>
+
+<section class="b" id="read">
+  <h2>לדפדף <span class="u">בספר</span></h2>
+  <p class="sub">כל העמודים כאן, בחינם. אפשר לקרוא יחד עם הילדים מהטלפון, מהמחשב או מהטלוויזיה.</p>
+  <div class="fb" id="fb">
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <div class="nav">
+      <button class="arr" id="prev" aria-label="לעמוד הקודם"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="count" id="count">1 / 33</span>
+      <button class="arr" id="next" aria-label="לעמוד הבא"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <p class="hint">מחליקים באצבע, לוחצים על החיצים או על המקלדת · <button class="fs" id="fsb" type="button">למסך מלא</button></p>
+  </div>
+</section>
+
+<section class="b" id="listen">
+  <h2>להאזין <span class="u">להקראה</span></h2>
+  <p class="sub">אני מקריאה את הספר מההתחלה ועד הסוף, ובסוף מספרת למה כתבתי אותו. מתאים לשעת סיפור לפני השינה.</p>
+  {% include video.html id="3T0oMF-CzqU" title="מה שיוצא אני מרוצה · הקראה מלאה" %}
+</section>
+
+<section class="b">
+  <div class="why">
+    <div>
+      <h2>למה <span class="u">כתבתי אותו</span></h2>
+      <p>את הספר כתבתי במסגרת סבב הרצאות על דימוי עצמי. ראיתי כמה מוקדם ילדים לומדים להסתכל במראה בביקורת, ובדרך כלל הם לומדים את זה מאיתנו, המבוגרים.</p>
+      <p>רציתי ספר שילדים אוהבים והורים מתחברים אליו. כזה שאפשר לקרוא בכל גיל ובכל תקופה, ושפותח שיחה על מה שבאמת חשוב.</p>
+    </div>
+    <ul class="facts">
+      <li style="--c:var(--wine)">כל ההכנסות נתרמו<span>למרכז להפרעות אכילה בבית החולים סורוקה</span></li>
+      <li style="--c:#c98a1e">שעות סיפור בהתנדבות<span>בגני ילדים ובבתי ספר יסודיים</span></li>
+      <li style="--c:#4f8aa0">לגילאי גן ותחילת יסודי<span>ובעצם לכל מי שמסתכל לפעמים במראה ולא מרוצה</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="b">
+  <h2>מה <span class="u">כתבו עליו</span></h2>
+  <div class="press">
+    <a class="pc" style="--c:#c0392b" href="https://www.mako.co.il/home-family-kids/education-childrens-books/Article-2c8497aeedb1e41006.htm" target="_blank" rel="noopener">
+      <span class="src">mako · הורים וילדים</span>
+      <b>5 ספרי ילדים על משקל ותזונה שכדאי שיהיו בבית</b>
+      <small>יוני 2015. ההמלצה: לגיל הגן ולתחילת בית הספר, לכל משפחה שרוצה לגדל ילדים עם דימוי גוף בריא.</small>
+      <span class="go">לכתבה ←</span>
+    </a>
+    <a class="pc" style="--c:#2f7a8a" href="https://www.b7net.co.il/%D7%A8%D7%9B%D7%99%D7%9C%D7%95%D7%AA-%D7%95%D7%9C%D7%99%D7%9C%D7%94/1208" target="_blank" rel="noopener">
+      <span class="src">באר שבע נט</span>
+      <b>השקת הספר בבאר שבע</b>
+      <small>יולי 2016. ערב ההשקה של הספר בקניון גרנד קניון בבאר שבע.</small>
+      <span class="go">לכתבה ←</span>
+    </a>
+    <a class="pc" style="--c:#c98a1e" href="https://youtu.be/3T0oMF-CzqU" target="_blank" rel="noopener">
+      <span class="src">YouTube</span>
+      <b>ההקראה המלאה של הספר</b>
+      <small>שש דקות של סיפור, באיורים של יוני ביטן, עם דברים שלי בסוף.</small>
+      <span class="go">לצפייה ←</span>
+    </a>
+  </div>
+  <div class="pol">
+    <figure style="--r:-2.5deg"><img src="{{ '/assets/img/book/launch-1.webp' | relative_url }}" alt="מיכל שם טוב מחזיקה את הספר באירוע ההשקה" width="1200" height="800" loading="lazy"><figcaption>מההשקה</figcaption></figure>
+    <figure style="--r:2deg"><img src="{{ '/assets/img/book/launch-2.webp' | relative_url }}" alt="מיכל שם טוב עם אורחים שמחזיקים את הספר באירוע ההשקה" width="1200" height="800" loading="lazy"><figcaption>הספר יוצא לדרך</figcaption></figure>
+  </div>
+</section>
+
+<section class="b">
+  <h2>אחרי הקריאה: <span class="u">שאלות לשיחה</span></h2>
+  <p class="sub">הספר הוא רק ההתחלה. הנה כמה שאלות פשוטות לשאול את הילדים, בלי לחץ ובלי תשובות נכונות.</p>
+  <div class="talk">
+    <div style="--c:var(--wine)">מה את/ה הכי אוהב/ת בעצמך?<span>ולא רק במראה: גם במה שאת/ה עושה ובמי שאת/ה.</span></div>
+    <div style="--c:#c98a1e">למה לדעתך אמא של מיכלי הייתה עצובה מול המראה?<span>שאלה שפותחת שיחה על מה שמבוגרים מרגישים.</span></div>
+    <div style="--c:#4f8aa0">איזה פרי או ירק היית רוצה להיות בתחרות היופי?<span>ומה הופך אותו למיוחד?</span></div>
+    <div style="--c:#6a8f3c">מה אפשר להגיד לחבר שמישהו צחק עליו?<span>כמו מיכלי, שרצתה להגיד לכולם שלא צריך להיות עצובים.</span></div>
+  </div>
+</section>
+
+<section class="b">
+  <div class="end">
+    <p class="quote">"מה שיוצא אני מרוצה, ומה שייצא אני מרוצה!"</p>
+    <p>מוזמנים לשתף את הדף עם הורים, גננות ומורות. ואם בא לכם עוד כלים בחינם, יש עוד מתנות שמחכות לכם.</p>
+    <a class="btn" href="{{ '/matana/' | relative_url }}">לעוד מתנות ממני</a>
+  </div>
+</section>
+
+</div>
+</div>
+
+<script>
+(function(){
+  var base="{{ '/assets/img/book/' | relative_url }}", N=33, i=0, busy=false;
+  var stage=document.getElementById('stage'), cnt=document.getElementById('count'), bar=document.getElementById('bar');
+  var nextB=document.getElementById('next'), prevB=document.getElementById('prev');
+  function src(n){return base+'p'+(n<9?'0':'')+(n+1)+'.webp';}
+  function img(n){var im=new Image();im.className='pg';im.src=src(n);im.alt='עמוד '+(n+1)+' מתוך '+N;im.draggable=false;return im;}
+  function ui(){cnt.textContent=(i+1)+' / '+N;bar.style.width=((i+1)/N*100)+'%';prevB.disabled=i===0;nextB.disabled=i===N-1;if(i+1<N){new Image().src=src(i+1);}}
+  stage.appendChild(img(0));ui();
+  function go(d){
+    var j=i+d; if(busy||j<0||j>=N)return; busy=true;
+    var cur=stage.lastChild, nx=img(j);
+    if(d>0){stage.insertBefore(nx,cur);requestAnimationFrame(function(){cur.classList.add('out-next');});}
+    else{stage.insertBefore(nx,cur);requestAnimationFrame(function(){cur.classList.add('out-prev');});}
+    i=j;ui();
+    setTimeout(function(){if(cur.parentNode)cur.remove();busy=false;},reduce?0:650);
+  }
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  nextB.onclick=function(){go(1)}; prevB.onclick=function(){go(-1)};
+  stage.addEventListener('click',function(e){var r=stage.getBoundingClientRect();go(e.clientX<r.left+r.width/2?1:-1);});
+  document.addEventListener('keydown',function(e){var t=document.getElementById('fb').getBoundingClientRect();if(t.bottom<0||t.top>innerHeight)return;if(e.key==='ArrowLeft')go(1);if(e.key==='ArrowRight')go(-1);});
+  var x0=null;stage.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  stage.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx>0?1:-1);x0=null;});
+  var fb=document.getElementById('fb'),fsb=document.getElementById('fsb');
+  if(!fb.requestFullscreen){fsb.style.display='none';}
+  fsb.onclick=function(){if(document.fullscreenElement)document.exitFullscreen();else fb.requestFullscreen();};
+})();
+</script>
