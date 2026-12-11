@@ -408,13 +408,17 @@ header::after,footer::before{background:linear-gradient(to right,var(--blue) 0 3
 .gift .guide i{display:block;width:70%;height:2px;background:#e3dccf;border-radius:2px}
 .gift .guide i:first-child{width:50%;background:var(--bord);opacity:.6}
 .gift .shadow{position:absolute;left:4%;right:2%;bottom:-6px;height:18px;border-radius:50%;background:radial-gradient(closest-side,#5a4a3a33,transparent);z-index:0}
-.lang{font-size:15px;text-decoration:none;padding:10px 12px;border-radius:999px;border:1.5px solid var(--line)}
-.lang:hover{background:var(--bg2)}
+.lang{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:4px 14px 4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:15px;font-weight:600;text-decoration:none;color:var(--ink)}
+.lang .bf{width:26px}
+.lang:hover{border-color:var(--bord);color:var(--bord)}
+header .wrap .lang{order:-1}
+@media(max-width:520px){header .wrap{gap:8px}.lang{min-height:36px;padding:3px 10px;gap:5px;font-size:14px}.lang .bf{width:20px}.brand small{display:none}.brand .bf{width:34px}.brand b{font-size:16px}header .wrap{padding-inline:12px}nav .btn{padding:6px 14px;min-height:38px}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
+    <a class="lang" href="{{ '/journey/' | relative_url }}" lang="he" hreflang="he"><span class="bf" aria-hidden="true"></span>עברית</a>
     <a class="brand" href="#top"><span class="bf" role="img" aria-label="Kit mark"></span><span><b>Michal Shem Tov</b><small>The MAST card kit</small></span></a>
     <nav>
       <a href="#decks">The decks</a>
@@ -423,7 +427,6 @@ header::after,footer::before{background:linear-gradient(to right,var(--blue) 0 3
       <a href="#guide-full">How to use</a>
       <a href="#faq">FAQ</a>
       <a href="#order" class="btn b">Order</a>
-      <a class="lang" href="{{ '/journey/' | relative_url }}" lang="he" hreflang="he">עברית</a>
     </nav>
   </div>
 </header>
@@ -524,7 +527,7 @@ header::after,footer::before{background:linear-gradient(to right,var(--blue) 0 3
       <article class="kit" style="--c:var(--blue)">
         <div class="art"><div class="phone"><div class="card" id="phoneCard"></div></div></div>
         <h3>The digital kit</h3>
-        <p class="price">{% if P.price_digital and P.price_digital != "" %}{% if P.launch_digital and P.launch_digital != "" %}<b id="pD">₪{{ P.launch_digital }}</b> <s class="was">₪{{ P.price_digital }}</s><small>Launch price · one-time payment · instant access</small>{% else %}<b id="pD">₪{{ P.price_digital }}</b><small>one-time payment · instant access</small>{% endif %}{% else %}<b id="pD">Coming soon</b><small>Price to be announced at launch</small>{% endif %}</p>
+        <p class="price">{% if P.price_digital and P.price_digital != "" %}{% if P.launch_digital and P.launch_digital != "" %}<b id="pD">ILS {{ P.launch_digital }}</b> <s class="was">ILS {{ P.price_digital }}</s><small>Launch price · Israeli shekels (ILS) · one-time payment · instant access</small>{% else %}<b id="pD">ILS {{ P.price_digital }}</b><small>Israeli shekels (ILS) · one-time payment · instant access</small>{% endif %}{% else %}<b id="pD">Coming soon</b><small>Price to be announced at launch</small>{% endif %}</p>
         <ul>
           <li>All 111 cards from the three decks, on your phone and computer</li>
           <li>MAST draw of three cards, a single card, or a journey through the stations</li>
@@ -537,7 +540,7 @@ header::after,footer::before{background:linear-gradient(to right,var(--blue) 0 3
         <span class="tag" id="tag">First edition</span>
         <div class="art gift" id="gift" role="img" aria-label="A sturdy gift box holding the three card decks: Awakening, Release and Fulfillment"></div>
         <h3>The printed kit</h3>
-        <p class="price">{% if P.price_print and P.price_print != "" %}{% if P.launch_print and P.launch_print != "" %}<b id="pP">₪{{ P.launch_print }}</b> <s class="was">₪{{ P.price_print }}</s><small>Launch price · prices in Israeli shekels · shipping paid separately</small>{% else %}<b id="pP">₪{{ P.price_print }}</b><small>prices in Israeli shekels · shipping paid separately</small>{% endif %}{% else %}<b id="pP">Coming soon</b><small>Price to be announced at launch</small>{% endif %}</p>
+        <p class="price">{% if P.price_print and P.price_print != "" %}{% if P.launch_print and P.launch_print != "" %}<b id="pP">ILS {{ P.launch_print }}</b> <s class="was">ILS {{ P.price_print }}</s><small>Launch price · Israeli shekels (ILS) · shipping paid separately</small>{% else %}<b id="pP">ILS {{ P.price_print }}</b><small>Israeli shekels (ILS) · shipping paid separately</small>{% endif %}{% else %}<b id="pP">Coming soon</b><small>Price to be announced at launch</small>{% endif %}</p>
         <div class="stock"><span id="stockTxt"></span><span class="bar"><i id="stockBar"></i></span></div>
         <ul>
           <li>111 cards in three decks, on thick paper that feels good in your hands</li>
@@ -666,7 +669,7 @@ header::after,footer::before{background:linear-gradient(to right,var(--blue) 0 3
       <details><summary>Do the cards replace therapy?</summary><p>No. The cards invite reflection and practice, and they are not a substitute for professional support. If something feels too heavy, stop, breathe, and come back to it later or with someone you trust. If you are in distress, please reach out to a professional.</p></details>
       <details><summary>Do you ship outside Israel?</summary><p>The printed kit ships from Israel. Leave your country in the order form and we'll get back to you with shipping options and costs. The digital kit works anywhere.</p></details>
       <details><summary>What if the printed edition is sold out?</summary><p>Leave your details in the order form and we'll let you know as soon as the next edition arrives. In the meantime, you can start with the digital kit.</p></details>
-      <details><summary>How do I pay?</summary><p>Fill in the order form and continue to a secure payment page (prices are in Israeli shekels). Then send us your order details on WhatsApp with one tap. Digital access is sent after payment. Shipping for the printed kit is arranged with you after you order, and paid separately.</p></details>
+      <details><summary>How do I pay?</summary><p>Fill in the order form and continue to a secure payment page (prices are in Israeli shekels, ILS; your card company converts them automatically). Then send us your order details on WhatsApp with one tap. Digital access is sent after payment. Shipping for the printed kit is arranged with you after you order, and paid separately.</p></details>
       <details><summary>Can I buy a kit as a gift?</summary><p>Of course. Mention in your message that it's a gift and where to send it, and we'll make sure it's wrapped accordingly.</p></details>
     </div>
   </div>

@@ -204,3 +204,9 @@
   .lp-theme .menu-panel{grid-template-columns:1fr 1fr;gap:0 18px;max-height:70vh;overflow-y:auto}
 }
 @media (max-width:520px){.lp-theme .menu-panel{grid-template-columns:1fr}}
+
+/* language switch pill (pages with alt_lang_url) */
+.lp-theme .header-inner .lang-pill{order:0;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:4px 14px 4px 12px;border:1px solid var(--lp-line);border-radius:999px;background:var(--lp-paper);color:var(--lp-ink);font-weight:600;font-size:.95rem;text-decoration:none;direction:ltr}
+.lp-theme .header-inner .lang-pill img{width:26px;height:auto}
+.lp-theme .header-inner .lang-pill:hover{border-color:#7a2e3a;color:#7a2e3a}
+@media (max-width:520px){.lp-theme .header-inner{column-gap:8px}.lp-theme .header-inner .lang-pill{min-height:36px;padding:3px 10px;gap:5px;font-size:.88rem}.lp-theme .header-inner .lang-pill img{width:20px}}
