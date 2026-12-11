@@ -2,6 +2,7 @@
 layout: default
 ---
 {% assign s = site.data.settings %}
+{% capture wa %}https://wa.me/{{ s.contact.whatsapp }}{% endcapture %}
 
 <section class="v27" id="v27">
   <div class="wrap v27-grid">
@@ -31,10 +32,11 @@ layout: default
 <section class="hero">
   <div class="wrap hero-grid hero-stack">
     <div class="hero-text">
-      <p class="eyebrow topics"><a href="{{ '/therapy/' | relative_url }}">טיפול רגשי</a> | <a href="{{ '/couples/' | relative_url }}">ייעוץ זוגי</a> | <a href="{{ '/parenting/' | relative_url }}">הדרכת הורים</a> | <a href="{{ '/retreat/' | relative_url }}">הנחיית קבוצות</a> | <a href="{{ '/lectures/' | relative_url }}">הרצאות</a> | <a href="{{ '/lectures/' | relative_url }}">סדנאות</a> | <a href="{{ '/ido/' | relative_url }}">קורסים דיגיטליים</a> | <a href="{{ '/toolkit/' | relative_url }}">כלי עבודה דיגיטליים</a></p>
+      <p class="eyebrow topics"><a href="{{ '/therapy/' | relative_url }}">טיפול רגשי</a> | <a href="{{ '/couples/' | relative_url }}">ייעוץ זוגי</a> | <a href="{{ '/parenting/' | relative_url }}">הדרכת הורים</a> | <a href="{{ '/retreat/' | relative_url }}">הנחיית קבוצות</a> | <a href="{{ '/lectures/' | relative_url }}">הרצאות וסדנאות</a> | <a href="{{ '/ido/' | relative_url }}">קורסים דיגיטליים</a> | <a href="{{ '/toolkit/' | relative_url }}">כלי עבודה דיגיטליים</a></p>
       <h1><span class="scribble-under">חלק מהקשיים</span> הם מיומנויות שעוד לא התפתחו.<br>
         ומיומנויות אפשר ללמוד.</h1>
       <p class="name-line"><strong>מיכל שם טוב</strong><br>מטפלת רגשית, יועצת זוגית, מדריכת הורים ומרצה</p>
+      <p class="creds">ייעוץ זוגי · CBT ו-ACT · טיפול בהתמכרויות · הדרכת הורים · גישור</p>
       <p class="lead">בדרך כלל אני מתחילה משלוש שאלות פשוטות:</p>
       <ul class="questions">
         <li>מה אתם רוצים שיקרה?</li>
@@ -42,6 +44,7 @@ layout: default
         <li>ומה בידיים שלכם לשנות?</li>
       </ul>
       <p class="lead">משם אנחנו מתחילים את העבודה המשותפת.</p>
+      <p class="hero-cta"><a class="btn" href="{{ wa }}">לתיאום שיחת היכרות בוואטסאפ</a> <a class="hero-cta-alt" href="tel:{{ s.contact.phone }}">או בטלפון {{ s.contact.phone }}</a></p>
     </div>
     <div class="hero-photo" role="img" aria-label="תמונה של מיכל שם טוב">
       <svg class="doodle leaf" viewBox="0 0 120 160" aria-hidden="true"><path d="M60 155 C58 110 62 70 60 10 M60 40 C40 30 25 38 18 55 C35 58 50 52 60 40 M60 70 C80 58 98 64 104 82 C86 86 70 82 60 70 M60 100 C42 92 26 100 22 116 C40 118 52 112 60 100" /></svg>
@@ -49,6 +52,15 @@ layout: default
     </div>
   </div>
 </section>
+
+<style>
+.creds{font-size:.92rem;color:var(--ink-soft);margin:-4px 0 14px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;margin-top:6px}
+.hero-cta-alt{color:var(--ink-soft);font-size:.95rem}
+.wa-float{display:none}
+@media (max-width:720px){.lp-theme a.wa-float,.wa-float{display:flex;color:#fff;position:fixed;bottom:16px;left:16px;z-index:50;align-items:center;gap:6px;background:#1f8f4e;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.22)}}
+</style>
+<a class="wa-float" href="{{ wa }}" aria-label="לשליחת הודעה למיכל בוואטסאפ">וואטסאפ למיכל</a>
 
 <section class="ido-feature" aria-labelledby="ido-f-title">
   <div class="wrap ido-f-grid">
