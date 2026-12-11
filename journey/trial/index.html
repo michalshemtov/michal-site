@@ -493,7 +493,7 @@ footer{position:relative}footer::before{top:0}
         <span class="tag" id="tag">מהדורה ראשונה</span>
         <div class="art"><div class="box"><span class="bf"></span><b><span>התעוררות</span> · <span>שחרור</span> · <span>הגשמה</span></b></div></div>
         <h3>הערכה המודפסת</h3>
-        <p class="price"><b id="pP">₪ —</b><small>מחיר יעודכן בקרוב · משלוח עד הבית</small></p>
+        <p class="price"><b id="pP">₪ —</b><small>מחיר יעודכן בקרוב · משלוח בתשלום נפרד</small></p>
         <div class="stock"><span id="stockTxt"></span><span class="bar"><i id="stockBar"></i></span></div>
         <ul>
           <li>111 קלפים בשלוש חפיסות, על נייר עבה ונעים למגע</li>
@@ -650,7 +650,7 @@ footer{position:relative}footer::before{top:0}
       <details><summary>מה ההבדל בין "שליפת MAST" ל"מסע"?</summary><p>במסע שולפים קלף אחד מכל שלב: התעוררות, שחרור והגשמה, וכך עוברים את כל הדרך. בשליפת MAST נשארים בשלב אחד ושולפים ממנו קלף מודעות, קלף מיומנות וקלף שינוי, וכך עוברים את כל שלוש השכבות של MAST באותו נושא.</p></details>
       <details><summary>מה קורה אם המהדורה המודפסת אזלה?</summary><p>משאירים פרטים בטופס ההזמנה, ונשלח הודעה ברגע שהמהדורה הבאה מגיעה. בינתיים אפשר להתחיל עם הערכה הדיגיטלית.</p></details>
       <details><summary>הקלפים מחליפים טיפול?</summary><p>לא. הקלפים מזמינים התבוננות ותרגול, והם לא תחליף לליווי מקצועי. אם עולה משהו כבד מדי, עוצרים, נושמים, וחוזרים לזה מאוחר יותר או עם מישהו שאפשר לסמוך עליו. במצב של מצוקה, פונים לגורם מקצועי.</p></details>
-      <details><summary>איך משלמים?</summary><p>ממלאים את טופס ההזמנה ועוברים לדף תשלום מאובטח. את פרטי ההזמנה, כמו גרסת הקלפים והכתובת, שולחים לנו בוואטסאפ בלחיצה. הגישה הדיגיטלית נשלחת אחרי התשלום, והערכה המודפסת יוצאת למשלוח.</p></details>
+      <details><summary>איך משלמים?</summary><p>ממלאים את טופס ההזמנה ועוברים לדף תשלום מאובטח. את פרטי ההזמנה, כמו גרסת הקלפים והכתובת, שולחים לנו בוואטסאפ בלחיצה. הגישה הדיגיטלית נשלחת אחרי התשלום. את המשלוח של הערכה המודפסת מתאמים איתכם אחרי ההזמנה, והוא בתשלום נפרד לפי חברת המשלוחים.</p></details>
       <details><summary>אפשר לקנות ערכה במתנה?</summary><p>בהחלט. כתבו בהודעה שזו מתנה ולאיזו כתובת לשלוח, ונדאג לאריזה מתאימה.</p></details>
     </div>
   </div>
@@ -764,7 +764,7 @@ document.querySelectorAll('input[name=kit]').forEach(r=>r.onchange=renderOrder);
 document.querySelectorAll('[data-kit]').forEach(a=>a.addEventListener('click',()=>{$('#k-'+a.dataset.kit).checked=true;renderOrder()}));
 $('#toggleStock').onclick=()=>{stock=stock>0?0:10;renderOrder()};
 const PAY={print:'',digital:''};
-if(PAY.print||PAY.digital){const st=document.querySelectorAll('#order .steps p');if(st[1])st[1].innerHTML='<b>משלמים בצורה מאובטחת</b><span>דף התשלום של קארדקום. בסיום שולחים לנו את פרטי ההזמנה בוואטסאפ.</span>';if(st[2])st[2].innerHTML='<b>הערכה בדרך</b><span>הגישה הדיגיטלית נשלחת אליכם, והערכה המודפסת יוצאת למשלוח.</span>'}
+if(PAY.print||PAY.digital){const st=document.querySelectorAll('#order .steps p');if(st[1])st[1].innerHTML='<b>משלמים בצורה מאובטחת</b><span>דף התשלום של קארדקום. בסיום שולחים לנו את פרטי ההזמנה בוואטסאפ.</span>';if(st[2])st[2].innerHTML='<b>הערכה בדרך</b><span>הגישה הדיגיטלית נשלחת אליכם. למודפסת מתאמים איתכם את המשלוח, שבתשלום נפרד.</span>'}
 const ver=()=>{const r=document.querySelector('input[name=ver]:checked');const x=r?r.value:'אישה';return x==='משולב'?'משולב (כמה לאישה וכמה לגבר: ___)':'בפנייה ל'+x};
 $('#form').addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#f-'+id).value.trim();const p=kit()==='print',o=out();
   if(!v('name')||!v('phone')||(p&&!o&&(!v('addr')||!v('city')))){$('#fErr').textContent=p&&!o?'נא למלא שם, טלפון, כתובת ועיר':'נא למלא שם וטלפון';return}
