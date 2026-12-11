@@ -8,7 +8,7 @@ accent: wine
 <style>
 .ks{
 --bg:#f8f5ef;--bg2:#f1ece3;--paper:#fcfaf6;--ink:#33303a;--mute:#7b7480;--line:#e2dacd;
---blue:#1f3a68;--green:#22594a;--bord:#7a2236;--wa:#1f6f4a}
+--blue:#1f3a68;--green:#2f6a34;--bord:#7a2236;--wa:#1f6f4a}
 .ks *{box-sizing:border-box;min-width:0}
 .ks{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 .ks h1,.ks h2,.ks h3{font-weight:300;line-height:1.1;margin:0}
@@ -56,7 +56,7 @@ accent: wine
 .ks .cor.r::after{right:28%}
 .ks .cor.l{left:8%;border-left:1.5px solid var(--c);border-top-left-radius:2px}
 .ks .cor.l::after{left:28%}
-.ks .bandc{position:absolute;bottom:0;inset-inline:0;height:17%;background:color-mix(in srgb,var(--c) 17%,var(--paper));display:grid;place-items:center;align-content:center;gap:2px;text-align:center;padding:0 8%}
+.ks .bandc{position:absolute;bottom:0;inset-inline:0;height:17%;background:var(--t,color-mix(in srgb,var(--c) 17%,var(--paper)));display:grid;place-items:center;align-content:center;gap:2px;text-align:center;padding:0 8%}
 .ks .bandc::before{content:"";position:absolute;top:0;inset-inline:0;height:2px;background:var(--c);opacity:.75;border-radius:50%/1px;transform:rotate(-.4deg)}
 .ks .bandc .ft{font-size:max(6px,3.4cqw);color:var(--mute);line-height:1.35}
 .ks .bandc .ft b{font-weight:700;color:var(--ink)}
@@ -247,6 +247,12 @@ accent: wine
 .ks .head.c::before{border-color:var(--blue)}
 .ks .head.c::after{border-color:var(--bord)}
 .ks .head.c h2{color:var(--hc,var(--ink))}
+.ks .voice{display:flex;gap:8px 14px;justify-content:center;align-items:center;flex-wrap:wrap;margin:0 auto 16px;color:var(--mute);font-size:16px}
+.ks .voice label{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--line);cursor:pointer;color:var(--ink)}
+.ks .voice label:has(input:checked){border-color:var(--bord);color:var(--bord);background:var(--paper)}
+.ks .voice input{accent-color:var(--bord)}
+.ks .ver{display:grid;gap:8px}
+.ks .ver .vl{font-size:15px;color:var(--mute)}
 .ks h1,.ks h2{color:var(--ink)}.ks h1,.ks h2,.ks h3{letter-spacing:0}
 .ks .bf{background-image:url({{ '/assets/img/kit-butterfly.webp' | relative_url }})}
 .ks{background:var(--bg);color:var(--ink);font-size:17px;line-height:1.65}
@@ -259,7 +265,7 @@ accent: wine
     <div>
       <div class="words"><span>התעוררות</span><i>·</i><span>שחרור</span><i>·</i><span>הגשמה</span></div>
       <h1>שלוש חפיסות.<b>מסע אחד של שינוי.</b></h1><span class="tri hero-tri" aria-hidden="true"><i></i><i></i><i></i></span>
-      <p class="lead">ערכת הקלפים לתובנה ושינוי אישי, לאלו המוכנים לפגוש את האמת שלהם. כלים להעמקת החיבור עם עצמך, לשחרור דפוסים מעכבים ולבניית חזון לחיים מלאים ומשמעותיים. 111 קלפים של שאלות, דמיון ותרגילים.</p>
+      <p class="lead">ערכת הקלפים לתובנה ושינוי אישי, לאלו המוכנים לפגוש את האמת שלהם. כלים להעמקת החיבור עם עצמנו, לשחרור דפוסים מעכבים ולבניית חזון לחיים מלאים ומשמעותיים. 111 קלפים של שאלות, דמיון ותרגילים.</p>
       <div class="row">
         <a class="btn" href="#try">לשלוף קלף עכשיו</a>
         <a class="btn ghost" href="#kits">לבחירת ערכה</a>
@@ -296,28 +302,29 @@ accent: wine
 <section class="band" id="try">
   <div class="wrap">
     <div class="head c" style="--hc:var(--green)">
-      <h2>טעימה: שלפי קלף</h2>
+      <h2>טעימה: שולפים קלף</h2>
       <span class="tri" aria-hidden="true"><i></i><i></i><i></i></span>
-      <p class="lead">עצרי לרגע, קחי נשימה, ובחרי חפיסה. הקלף יוצא הפוך, ולחיצה עליו חושפת את מה שמחכה לך.</p>
+      <p class="lead">עוצרים לרגע, לוקחים נשימה ובוחרים חפיסה. הקלף יוצא הפוך, ולחיצה עליו חושפת את מה שמחכה שם.</p>
     </div>
     <ol class="ritual" aria-label="לפני שמתחילים">
       <li style="--c:var(--blue)"><b>עוצרים</b><span>שלוש נשימות איטיות, והטלפון בשקט</span></li>
-      <li style="--c:var(--green)"><b>מכוונים</b><span>שואלים בלב: מה אני צריכה היום?</span></li>
+      <li style="--c:var(--green)"><b>מכוונים</b><span>שואלים בלב: מה אני צריך/ה היום?</span></li>
       <li style="--c:var(--bord)"><b>שולפים</b><span>בוחרים דרך ושולפים בלי לחשוב יותר מדי</span></li>
       <li style="--c:var(--blue)"><b>מקשיבים</b><span>קוראים לאט, נותנים לזה להדהד וכותבים</span></li>
     </ol>
+    <div class="voice" role="radiogroup" aria-label="פנייה בקלפים"><span>הקלפים פונים אליי:</span><label><input type="radio" name="voice" value="f"> כאישה</label><label><input type="radio" name="voice" value="m"> כגבר</label></div>
     <div class="modes" role="group" aria-label="סוג שליפה">
       <button id="m-one" aria-pressed="true">קלף אחד</button>
       <button id="m-three" aria-pressed="false">מסע: קלף מכל שלב</button>
       <button id="m-depth" aria-pressed="false">עומק: שלושה קלפים משלב אחד</button>
     </div>
     <div class="table" id="table"></div>
-    <p class="hint" id="hint">בחרי חפיסה ולחצי עליה</p>
+    <p class="hint" id="hint">בוחרים חפיסה ולוחצים עליה</p>
     <div class="spread" id="spread"></div>
     <div class="guide" id="guide" aria-live="polite"></div>
     <div class="reflect" id="reflect">
       <label for="note">מה עולה בך מול הקלף?</label>
-      <textarea id="note" placeholder="כתבי בחופשיות, רק את רואה את זה"></textarea>
+      <textarea id="note" placeholder="כותבים בחופשיות. רק לך זה גלוי"></textarea>
       <div class="row">
         <button class="btn" id="save">שמירה ביומן</button>
         <button class="btn ghost" id="again">שליפה חדשה</button>
@@ -325,14 +332,14 @@ accent: wine
       </div>
     </div>
     <details class="jr" id="jr"><summary id="jrSum">היומן שלי</summary><div class="entries" id="entries"></div></details>
-    <p class="sample">בטעימה מחכים לך 6 קלפים מכל חפיסה. בערכה המלאה יש 111 קלפים.</p>
+    <p class="sample">בטעימה מחכים 6 קלפים מכל חפיסה. בערכה המלאה יש 111 קלפים.</p>
   </div>
 </section>
 
 <section class="band alt" id="kits">
   <div class="wrap">
     <div class="head c" style="--hc:var(--bord)">
-      <h2>איך תרצי את הערכה?</h2>
+      <h2>איזו ערכה מתאימה לכם?</h2>
       <span class="tri" aria-hidden="true"><i></i><i></i><i></i></span>
     </div>
     <div class="kits">
@@ -342,8 +349,9 @@ accent: wine
         <p class="price">{% if P.price_digital and P.price_digital != "" %}<b id="pD">{{ P.price_digital }} ₪</b><small>תשלום חד־פעמי · גישה מיידית</small>{% else %}<b id="pD">בקרוב</b><small>המחיר יפורסם בהשקה</small>{% endif %}</p>
         <ul>
           <li>כל 111 הקלפים של שלוש החפיסות, בטלפון ובמחשב</li>
+          <li>בפנייה לאישה או לגבר, ומחליפים בלחיצה</li>
           <li>שליפה של קלף אחד או מסע של שלושה קלפים</li>
-          <li>יומן אישי לכתיבה ולשמירת הקלפים שיצאו לך</li>
+          <li>יומן אישי לכתיבה ולשמירת הקלפים שיצאו</li>
           <li>מתאימה לעבודה בזום, עם מטופלים ובקבוצות</li>
         </ul>
         <a class="btn" href="#order" data-kit="digital">לרכישת הערכה הדיגיטלית</a>
@@ -356,6 +364,7 @@ accent: wine
         <div class="stock"><span id="stockTxt"></span><span class="bar"><i id="stockBar"></i></span></div>
         <ul>
           <li>111 קלפים בשלוש חפיסות, על נייר עבה ונעים למגע</li>
+          <li>בגרסה לאישה או בגרסה לגבר, לבחירתכם בהזמנה</li>
           <li>קופסה קשיחה וחוברת הנחיות לעבודה לבד, בזוג ובקבוצה</li>
           <li>כולל גישה לערכה הדיגיטלית</li>
           <li>כשהמהדורה אוזלת, נרשמים ומקבלים הודעה כשהבאה מגיעה</li>
@@ -375,7 +384,7 @@ accent: wine
       <div class="steps" style="--c:var(--green)">
         <div><i></i><p><b>ממלאים פרטים</b><span>בוחרים ערכה ומשאירים שם וטלפון, ולמודפסת גם כתובת.</span></p></div>
         <div><i></i><p><b>שולחים בוואטסאפ</b><span>ההודעה מוכנה, רק לוחצים ושולחים.</span></p></div>
-        <div><i></i><p><b>אנחנו חוזרות אלייך</b><span>לאישור, תשלום ותיאום משלוח או שליחת הגישה הדיגיטלית.</span></p></div>
+        <div><i></i><p><b>חוזרים אליכם</b><span>לאישור, תשלום ותיאום משלוח או שליחת הגישה הדיגיטלית.</span></p></div>
       </div>
     </div>
     <div>
@@ -394,6 +403,11 @@ accent: wine
           <label>כתובת למשלוח<input id="f-addr" autocomplete="street-address"></label>
           <label>עיר<input id="f-city" autocomplete="address-level2"></label>
         </div>
+        <div class="ship ver"><span class="vl">גרסת הקלפים</span><div class="seg" role="radiogroup" aria-label="גרסת הקלפים">
+          <label><input type="radio" name="ver" value="אישה" id="f-ver-f" checked> בפנייה לאישה</label>
+          <label><input type="radio" name="ver" value="גבר" id="f-ver-m"> בפנייה לגבר</label>
+          <label><input type="radio" name="ver" value="משולב" id="f-ver-x"> משולב (נפרט בהודעה)</label>
+        </div></div>
         <label class="ship">כמה ערכות<select id="f-qty"><option>1</option><option>2</option><option>3</option></select></label>
         <button class="btn b" type="submit" id="fBtn" style="justify-self:start"></button>
         <p class="note" id="fErr" role="alert"></p>
@@ -433,18 +447,18 @@ accent: wine
   <div class="wrap">
     <div class="head c" style="--hc:var(--blue)"><h2>אפשרויות שימוש בקלפים</h2><span class="tri" aria-hidden="true"><i></i><i></i><i></i></span></div>
     <div class="ways four">
-      <div style="--c:var(--blue)"><h3>למסע אישי</h3><p>אין כאן נכון או לא נכון. יש את האמת שלך, שמחכה שתקשיבי לה. בבוקר עם הקפה הראשון, בערב כשהשקט מאפשר להקשיב פנימה, או ברגע שמשהו בפנים מבקש תשומת לב.</p></div>
+      <div style="--c:var(--blue)"><h3>למסע אישי</h3><p>אין כאן נכון או לא נכון. יש את האמת הפנימית, שמחכה שנקשיב לה. בבוקר עם הקפה הראשון, בערב כשהשקט מאפשר להקשיב פנימה, או ברגע שמשהו בפנים מבקש תשומת לב.</p></div>
       <div style="--c:var(--green)"><h3>למטפלים</h3><p>הקלפים הם שותפים לדיאלוג העמוק שמתרחש בחדר. הם יודעים לגעת במקומות שלפעמים המילים מפחדות להגיע אליהם, ולהיות המצפן שמוביל לשיחה האמיתית.</p></div>
       <div style="--c:var(--bord)"><h3>בזוגיות</h3><p>לפעמים צריך מראה שתשקף מה באמת עובר בינינו. לא כדי לשפוט או לתקן, אלא כדי לפתוח שיחה שהולכת מעבר ל"מי צודק" ומגיעה להבנה אמיתית.</p></div>
-      <div style="--c:var(--blue)"><h3>בקבוצה</h3><p>יש כוח מיוחד כשאנשים מעזים יחד. כשאחד פותח את הלב, זה נותן רשות לכולם להיות אמיתיים יותר, ונוצר מרחב בטוח לפגוש את עצמך דרך המראה של האחרים.</p></div>
+      <div style="--c:var(--blue)"><h3>בקבוצה</h3><p>יש כוח מיוחד כשאנשים מעזים יחד. כשאחד פותח את הלב, זה נותן רשות לכולם להיות אמיתיים יותר, ונוצר מרחב בטוח לפגוש את עצמנו דרך המראה של האחרים.</p></div>
     </div>
     <p class="tip"><b>טיפ לשימוש בכל המסגרות:</b> אל תמהרו "להבין" או "לפתור". תנו לשאלות להדהד, לדמיון לעבוד בשקט ולתובנות לצמוח בקצב שלהן. לפעמים דווקא השתיקה שאחרי הקלף היא הרגע שבו השינוי האמיתי מתחיל.</p>
   </div>
 </section>
 <section class="band" id="guide-full">
   <div class="wrap">
-    <div class="head c" style="--hc:var(--green)"><h2>הנחיות לשימוש</h2><span class="tri" aria-hidden="true"><i></i><i></i><i></i></span><p class="lead">צעד אחר צעד, לפי המסגרת שבה את עובדת עם הקלפים. ההנחיות מגיעות גם בחוברת שבערכה המודפסת ובערכה הדיגיטלית.</p></div>
-    <div class="tabs"><div role="tablist" aria-label="הנחיות לפי מסגרת" class="tl"><button role="tab" id="t-self" aria-selected="true" aria-controls="p-self">לעצמי</button><button role="tab" id="t-therapist" aria-selected="false" aria-controls="p-therapist">למטפלים</button><button role="tab" id="t-couple" aria-selected="false" aria-controls="p-couple">לזוגות</button><button role="tab" id="t-group" aria-selected="false" aria-controls="p-group">לקבוצות</button></div><div role="tabpanel" id="p-self" aria-labelledby="t-self"><ol><li>בחרי קלף באופן אקראי, או מתוך השלב שמעסיק אותך עכשיו: התעוררות, שחרור או הגשמה.</li><li>קראי לאט את השאלה, הדימוי או התרגיל, וקחי רגע להתמקד בכוונת הקלף.</li><li>התבונני פנימה: מה התגובה הראשונה שלך? אם יש רצון, רשמי מחשבות ותחושות.</li><li>אם בקלף יש תרגול, נסי ליישם אותו היום או השבוע, ולחזור אליו שוב אם הרגיש משמעותי.</li><li>שמרי את התובנות ביומן לאורך זמן, וראי איך מחשבות ודפוסים משתנים.</li></ol></div><div role="tabpanel" id="p-therapist" aria-labelledby="t-therapist" hidden><ol><li>פתחו בקלף אקראי כדי להפתיע, או בחרו קלף שמתאים למצב המטופל מתוך אחד השלבים.</li><li>בקשו מהמטופל לקרוא את הקלף בקול, ולשים לב מה התגובה הראשונה שעולה בו.</li><li>שאלו איך הקלף מתחבר לחייו ולתהליך. במטאפורה: איך הוא תופס אותה, מה היא מסמלת עבורו.</li><li>אם יש בקלף תרגול, הציעו ליישם אותו במהלך השבוע ולחזור אליו במפגש הבא.</li><li>השתמשו בסדרת קלפים לבניית תוכנית אישית ולמעקב אחר שינוי דפוסים לאורך זמן.</li></ol></div><div role="tabpanel" id="p-couple" aria-labelledby="t-couple" hidden><ol><li>כל אחד בוחר קלף, או בוחרים יחד. אפשר להחליט על שלב משותף, למשל שחרור כשיש מתח.</li><li>כל אחד קורא בתורו ומשתף מה עלה בו. מקשיבים זה לזה בלי לשפוט ובלי להפריע.</li><li>שאלו זה את זו: מה אתה לומד מהקלף, ואיך זה קשור אלינו?</li><li>אם יש תרגול, עשו אותו יחד. למשל בקלף שחרור: לכתוב ולשחרר יחד את מה שכבר לא מועיל.</li><li>בקלפי ההגשמה חשבו על חזון משותף: מה אנחנו רוצים ליצור יחד, ובאיזה ערך נשקיע?</li></ol></div><div role="tabpanel" id="p-group" aria-labelledby="t-group" hidden><ol><li>בחרו קלף לפי נושא המפגש, או קלף אקראי לפתיחת השיח.</li><li>הקריאו את הקלף בקול, ובקשו מכל משתתף לשתף את התגובה הראשונה.</li><li>הנחו דיון: איך הקלף מתקשר לחיים של כל אחד ולנושא הקבוצה?</li><li>אם אפשר, עשו יחד את התרגול שבקלף, למשל לכתוב אתגר משותף ודרכים להתמודד איתו.</li><li>עודדו לרשום תובנות ולחזור אליהן במפגש הבא, לראות מה השתנה.</li></ol></div></div>
+    <div class="head c" style="--hc:var(--green)"><h2>הנחיות לשימוש</h2><span class="tri" aria-hidden="true"><i></i><i></i><i></i></span><p class="lead">צעד אחר צעד, לפי המסגרת שבה עובדים עם הקלפים. ההנחיות מגיעות גם בחוברת שבערכה המודפסת ובערכה הדיגיטלית.</p></div>
+    <div class="tabs"><div role="tablist" aria-label="הנחיות לפי מסגרת" class="tl"><button role="tab" id="t-self" aria-selected="true" aria-controls="p-self">לעצמי</button><button role="tab" id="t-therapist" aria-selected="false" aria-controls="p-therapist">למטפלים</button><button role="tab" id="t-couple" aria-selected="false" aria-controls="p-couple">לזוגות</button><button role="tab" id="t-group" aria-selected="false" aria-controls="p-group">לקבוצות</button></div><div role="tabpanel" id="p-self" aria-labelledby="t-self"><ol><li>בוחרים קלף באופן אקראי, או מתוך השלב שמעסיק אתכם עכשיו: התעוררות, שחרור או הגשמה.</li><li>קוראים לאט את השאלה, הדימוי או התרגיל, ולוקחים רגע להתמקד בכוונת הקלף.</li><li>מתבוננים פנימה: מה התגובה הראשונה? אם יש רצון, רושמים מחשבות ותחושות.</li><li>אם בקלף יש תרגול, מנסים ליישם אותו היום או השבוע, וחוזרים אליו שוב אם הרגיש משמעותי.</li><li>שומרים את התובנות ביומן לאורך זמן, ורואים איך מחשבות ודפוסים משתנים.</li></ol></div><div role="tabpanel" id="p-therapist" aria-labelledby="t-therapist" hidden><ol><li>פתחו בקלף אקראי כדי להפתיע, או בחרו קלף שמתאים למצב המטופל מתוך אחד השלבים.</li><li>בקשו מהמטופל לקרוא את הקלף בקול, ולשים לב מה התגובה הראשונה שעולה בו.</li><li>שאלו איך הקלף מתחבר לחייו ולתהליך. במטאפורה: איך הוא תופס אותה, מה היא מסמלת עבורו.</li><li>אם יש בקלף תרגול, הציעו ליישם אותו במהלך השבוע ולחזור אליו במפגש הבא.</li><li>השתמשו בסדרת קלפים לבניית תוכנית אישית ולמעקב אחר שינוי דפוסים לאורך זמן.</li></ol></div><div role="tabpanel" id="p-couple" aria-labelledby="t-couple" hidden><ol><li>כל אחד בוחר קלף, או בוחרים יחד. אפשר להחליט על שלב משותף, למשל שחרור כשיש מתח.</li><li>כל אחד קורא בתורו ומשתף מה עלה בו. מקשיבים זה לזה בלי לשפוט ובלי להפריע.</li><li>שאלו זה את זו: מה אתה לומד מהקלף, ואיך זה קשור אלינו?</li><li>אם יש תרגול, עשו אותו יחד. למשל בקלף שחרור: לכתוב ולשחרר יחד את מה שכבר לא מועיל.</li><li>בקלפי ההגשמה חשבו על חזון משותף: מה אנחנו רוצים ליצור יחד, ובאיזה ערך נשקיע?</li></ol></div><div role="tabpanel" id="p-group" aria-labelledby="t-group" hidden><ol><li>בחרו קלף לפי נושא המפגש, או קלף אקראי לפתיחת השיח.</li><li>הקריאו את הקלף בקול, ובקשו מכל משתתף לשתף את התגובה הראשונה.</li><li>הנחו דיון: איך הקלף מתקשר לחיים של כל אחד ולנושא הקבוצה?</li><li>אם אפשר, עשו יחד את התרגול שבקלף, למשל לכתוב אתגר משותף ודרכים להתמודד איתו.</li><li>עודדו לרשום תובנות ולחזור אליהן במפגש הבא, לראות מה השתנה.</li></ol></div></div>
   </div>
 </section>
 
@@ -454,7 +468,7 @@ accent: wine
     <div>
       <h2>על הערכה ועל מיכל</h2>
       <span class="tri" aria-hidden="true" style="margin-top:10px"><i></i><i></i><i></i></span>
-      <p class="lead" style="margin-top:16px">מיכל שם טוב היא מטפלת רגשית ויועצת זוגית, מרצה ומנחת קבוצות, ומפתחת שיטת MAST לטיפול רגשי. הקלפים נולדו מתוך העבודה בקליניקה: שאלות ודימויים שעזרו לאנשים לראות את עצמם, לשחרר ולצאת לדרך. הפרפר עם שני הפנים מסמל את המפגש עם עצמך, ואת השינוי שקורה כשמסתכלים פנימה.</p>
+      <p class="lead" style="margin-top:16px">מיכל שם טוב היא מטפלת רגשית ויועצת זוגית, מרצה ומנחת קבוצות, ומפתחת שיטת MAST לטיפול רגשי. הקלפים נולדו מתוך העבודה בקליניקה: שאלות ודימויים שעזרו לאנשים לראות את עצמם, לשחרר ולצאת לדרך. הפרפר עם שני הפנים מסמל את המפגש עם עצמנו, ואת השינוי שקורה כשמסתכלים פנימה.</p>
       <p class="mastl"><a href="{{ '/about/' | relative_url }}#mast"><b lang="en" dir="ltr">MAST</b></a> · <span lang="en" dir="ltr"><b>M</b>eta-Cognitive <b>A</b>wareness · <b>S</b>kills · <b>T</b>ransformation</span><br>בעברית: מודעות, מיומנות ושינוי</p>
     </div>
   </div>
@@ -465,11 +479,11 @@ accent: wine
     <div class="head c" style="--hc:var(--green)"><h2>שאלות נפוצות</h2><span class="tri" aria-hidden="true"><i></i><i></i><i></i></span></div>
     <div class="faq">
       <details><summary>כמה קלפים יש בערכה?</summary><p>111 קלפים בשלוש חפיסות: התעוררות, שחרור והגשמה. בכל חפיסה 13 קלפי שאלות, 12 קלפי דמיון ו־12 קלפי תרגילים.</p></details>
-      <details><summary>למה הקלפים כתובים בלשון נקבה?</summary><p>הקלפים וחלק מההנחיות נכתבו בלשון נקבה מטעמי נוחות, אבל התכנים מתאימים לכל מין ומגדר.</p></details>
+      <details><summary>יש גרסה לגברים ולנשים?</summary><p>כן. כל קלף כתוב בשתי גרסאות, בפנייה לאישה ובפנייה לגבר. בערכה הדיגיטלית בוחרים בלחיצה, ובערכה המודפסת מציינים בהזמנה איזו גרסה לשלוח. אפשר גם להזמין ערכה מכל גרסה.</p></details>
       <details><summary>מה ההבדל בין הערכה הדיגיטלית למודפסת?</summary><p>שתיהן כוללות את אותם קלפים. הדיגיטלית זמינה מיד בטלפון ובמחשב, עם יומן אישי. המודפסת מגיעה בקופסה עם חוברת הנחיות, ויש בה גם גישה לגרסה הדיגיטלית.</p></details>
       <details><summary>צריך ניסיון טיפולי כדי להשתמש בקלפים?</summary><p>לא. הקלפים מתאימים לכל מי שרוצה לעצור ולהקשיב לעצמו. אנשי טיפול ומנחות קבוצות ימצאו בהם גם כלי עבודה עם מטופלים.</p></details>
       <details><summary>מה ההבדל בין "מסע" ל"עומק"?</summary><p>במסע שולפים קלף אחד מכל שלב: התעוררות, שחרור והגשמה, וכך עוברים את כל הדרך. בעומק נשארים בשלב אחד ושולפים ממנו שאלה, דמיון ותרגיל, וכך פוגשים את אותו נושא במחשבה, ברגש ובמעשה.</p></details>
-      <details><summary>מה קורה אם המהדורה המודפסת אזלה?</summary><p>משאירים פרטים בטופס ההזמנה, ונשלח לך הודעה ברגע שהמהדורה הבאה מגיעה. בינתיים אפשר להתחיל עם הערכה הדיגיטלית.</p></details>
+      <details><summary>מה קורה אם המהדורה המודפסת אזלה?</summary><p>משאירים פרטים בטופס ההזמנה, ונשלח הודעה ברגע שהמהדורה הבאה מגיעה. בינתיים אפשר להתחיל עם הערכה הדיגיטלית.</p></details>
       <details><summary>אפשר לקנות ערכה במתנה?</summary><p>בהחלט. כתבו בהודעה שזו מתנה ולאיזו כתובת לשלוח, ונדאג לאריזה מתאימה.</p></details>
     </div>
   </div>
@@ -478,18 +492,21 @@ accent: wine
 </div>
 <script>
 {
-const DECKS=[{"id": "a", "name": "התעוררות", "tp": "37 קלפים", "cards": ["אם הפחד הוא שער ששמר עלייך מילדות - מה יקרה אם תציצי מעבר לו ותגלי שאת כבר לא הילדה הקטנה שצריכה הגנה?", "כמה שכבות של 'בסדר' עטפת על עצמך? ומתחת לכולן - מי את באמת מפחדת להיות?", "אם הנשמה שלך היא כמו בית עם הרבה חדרים - בכמה מהם את מעזה להדליק אור?", "אם הפחדים שלך הם כמו שומרי סף - האם הם עדיין מגנים עליך, או כבר הפכו לסוהרים שלך?", "קחי רגע של שקט מוחלט. איפה בגוף את מרגיש/ה את המתח? שימי יד במקום הזה ונשאל - 'מה מנסה להגיד לי?'", "נכתוב מכתב לילדה הקטנה שהיית. מה היא הכי פחדה להגיד? מה היא הכי רצתה שישמעו?"], "types": ["שאלה", "שאלה", "דמיון", "דמיון", "תרגיל", "תרגיל"]}, {"id": "b", "name": "שחרור", "tp": "37 קלפים", "cards": ["מה המחיר של כל הפעמים שאמרת 'כן' כשרצית להגיד 'לא'?", "איזה חלק בך עדיין מחכה לאישור ממישהו שכבר מזמן לא נמצא בחייך?", "אם הכאב שלך הוא כמו חדר נעול - מי באמת נעול בפנים? את או הפחדים שלך?", "הציפיות של המשפחה שלך הן כמו מעיל כבד - האם עדיין קר מספיק בשביל ללבוש אותו?", "עמדי מול המראה. אמרי בקול - 'אני משחררת את הצורך להיות מושלמת'. איפה בגוף את מרגיש/ה התנגדות?", "נכתוב מכתב לכל הפחדים שלך. חתמי - 'תודה על ההגנה. מהיום אני לוקחת אחריות על עצמי'"], "types": ["שאלה", "שאלה", "דמיון", "דמיון", "תרגיל", "תרגיל"]}, {"id": "c", "name": "הגשמה", "tp": "37 קלפים", "cards": ["מה הלב שלך באמת רוצה, מתחת לכל השכבות של 'מה יגידו' ו'מה אפשרי'?", "אם היית יודעת שאי אפשר להיכשל - איזה חלום היית מעזה להגשים ברגע זה?", "אם החיים שלך הם במה - איזה תפקיד הגיע הזמן להפסיק לשחק ואיזה תפקיד הגיע הזמן להתחיל?", "אם החלומות שלך הם כנפיים - מה יקרה אם תפסיקי לגזום אותן ותתני להן לגדול?", "צרי טקס בוקר של כוח - נכתוב 3 דברים שאת הכי גאה בהם בעצמך. הוסיפי אחד חדש כל יום", "הקליטי את החלום הכי גדול שלך. נקשיב להקלטה בכל בוקר חודש שלם"], "types": ["שאלה", "שאלה", "דמיון", "דמיון", "תרגיל", "תרגיל"]}];
+const DECKS=[{"id": "a", "name": "התעוררות", "tp": "37 קלפים", "cards": [{"f": "אם הפחד הוא שער ששמר עלייך מילדות - מה יקרה אם תציצי מעבר לו ותגלי שאת כבר לא הילדה הקטנה שצריכה הגנה?", "m": "אם הפחד הוא שער ששמר עליך מילדות - מה יקרה אם תציץ מעבר לו ותגלה שאתה כבר לא הילד הקטן שצריך הגנה?"}, {"f": "כמה פעמים אמרת 'אני בסדר' - כדי לא להרגיש, כדי שיניחו לך, כדי לא להדאיג אף אחד? ומה באמת מסתתר מתחת?", "m": "כמה פעמים אמרת 'אני בסדר' - כדי לא להרגיש, כדי שיניחו לך, כדי לא להדאיג אף אחד? ומה באמת מסתתר מתחת?"}, {"f": "אם הנשמה שלך היא כמו בית עם הרבה חדרים - בכמה מהם את מעזה להדליק אור?", "m": "אם הנשמה שלך היא כמו בית עם הרבה חדרים - בכמה מהם אתה מעז להדליק אור?"}, {"f": "אם הפחדים שלך הם כמו שומרי סף - האם הם עדיין מגנים עלייך, או כבר הפכו לסוהרים שלך?", "m": "אם הפחדים שלך הם כמו שומרי סף - האם הם עדיין מגנים עליך, או כבר הפכו לסוהרים שלך?"}, {"f": "קחי רגע של שקט מוחלט. איפה בגוף את מרגישה את המתח? שימי יד במקום הזה ושאלי - 'מה הוא מנסה להגיד לי?'", "m": "קח רגע של שקט מוחלט. איפה בגוף אתה מרגיש את המתח? שים יד במקום הזה ושאל - 'מה הוא מנסה להגיד לי?'"}, {"f": "כתבי מכתב לילדה הקטנה שהיית. מה היא הכי פחדה להגיד? מה היא הכי רצתה שישמעו?", "m": "כתוב מכתב לילד הקטן שהיית. מה הוא הכי פחד להגיד? מה הוא הכי רצה שישמעו?"}], "types": ["שאלה", "שאלה", "דמיון", "דמיון", "תרגיל", "תרגיל"]}, {"id": "b", "name": "שחרור", "tp": "37 קלפים", "cards": [{"f": "מה המחיר של כל הפעמים שאמרת 'כן' כשרצית להגיד 'לא'?", "m": "מה המחיר של כל הפעמים שאמרת 'כן' כשרצית להגיד 'לא'?"}, {"f": "איזה חלק בך עדיין מחכה לאישור ממישהו שכבר מזמן לא נמצא בחייך?", "m": "איזה חלק בך עדיין מחכה לאישור ממישהו שכבר מזמן לא נמצא בחייך?"}, {"f": "אם הכאב שלך הוא כמו חדר נעול - מי באמת נעול בפנים? את או הפחדים שלך?", "m": "אם הכאב שלך הוא כמו חדר נעול - מי באמת נעול בפנים? אתה או הפחדים שלך?"}, {"f": "הציפיות של המשפחה שלך הן כמו מעיל כבד - האם עדיין קר מספיק בשביל ללבוש אותו?", "m": "הציפיות של המשפחה שלך הן כמו מעיל כבד - האם עדיין קר מספיק בשביל ללבוש אותו?"}, {"f": "עמדי מול המראה. אמרי בקול - 'אני משחררת את הצורך להיות מושלמת'. איפה בגוף את מרגישה התנגדות?", "m": "עמוד מול המראה. אמור בקול - 'אני משחרר את הצורך להיות מושלם'. איפה בגוף אתה מרגיש התנגדות?"}, {"f": "כתבי מכתב לכל הפחדים שלך. חתמי - 'תודה על ההגנה. מהיום אני לוקחת אחריות על עצמי'", "m": "כתוב מכתב לכל הפחדים שלך. חתום - 'תודה על ההגנה. מהיום אני לוקח אחריות על עצמי'"}], "types": ["שאלה", "שאלה", "דמיון", "דמיון", "תרגיל", "תרגיל"]}, {"id": "c", "name": "הגשמה", "tp": "37 קלפים", "cards": [{"f": "מה הלב שלך באמת רוצה, מתחת לכל השכבות של 'מה יגידו' ו'מה אפשרי'?", "m": "מה הלב שלך באמת רוצה, מתחת לכל השכבות של 'מה יגידו' ו'מה אפשרי'?"}, {"f": "אם היית יודעת שאי אפשר להיכשל - איזה חלום היית מעזה להגשים ברגע זה?", "m": "אם היית יודע שאי אפשר להיכשל - איזה חלום היית מעז להגשים ברגע זה?"}, {"f": "אם החיים שלך הם במה - איזה תפקיד הגיע הזמן להפסיק לשחק ואיזה תפקיד הגיע הזמן להתחיל?", "m": "אם החיים שלך הם במה - איזה תפקיד הגיע הזמן להפסיק לשחק ואיזה תפקיד הגיע הזמן להתחיל?"}, {"f": "אם החלומות שלך הם כנפיים - מה יקרה אם תפסיקי לגזום אותן ותתני להן לגדול?", "m": "אם החלומות שלך הם כנפיים - מה יקרה אם תפסיק לגזום אותן ותיתן להן לגדול?"}, {"f": "צרי טקס בוקר של כוח - כתבי 3 דברים שאת הכי גאה בהם בעצמך. הוסיפי אחד חדש כל יום", "m": "צור טקס בוקר של כוח - כתוב 3 דברים שאתה הכי גאה בהם בעצמך. הוסף אחד חדש כל יום"}, {"f": "הקליטי את החלום הכי גדול שלך. הקשיבי להקלטה בכל בוקר, חודש שלם", "m": "הקלט את החלום הכי גדול שלך. הקשב להקלטה בכל בוקר, חודש שלם"}], "types": ["שאלה", "שאלה", "דמיון", "דמיון", "תרגיל", "תרגיל"]}];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const WA='{{ site.data.settings.contact.whatsapp }}';
 const C={a:'var(--blue)',b:'var(--green)',c:'var(--bord)'};
-DECKS.forEach(d=>d.c=C[d.id]);
+const T={a:'#dce6f4',b:'#dcebd6',c:'#f2dce1'};
+DECKS.forEach(d=>{d.c=C[d.id];d.t=T[d.id]});
+let G=store.get('kit-voice','f');
+const tx=(d,k)=>{const c=d.cards[k];return c?c[G]||c.f:''};
 const ft='<span class="ft">מיכל שם טוב · מפתחת שיטת <b>MAST</b></span>';
 const corners='<i class="cor r"></i><i class="cor l"></i>';
-const back=d=>`<div class="card" style="--c:${d.c}">${corners}<div class="bk"><span class="bf"></span><span class="nm">${d.name}</span><span class="tp">${d.tp}</span></div><div class="bandc">${ft}</div></div>`;
-const front=(d,k,cls='')=>`<div class="card ${cls}" style="--c:${d.c}">${corners}<div class="fr"><span class="nm">${d.name}</span><span class="tp">${d.types[k]}</span><span class="rl"></span><q>${esc(d.cards[k])}</q></div><div class="bandc"><span class="bf"></span></div></div>`;
+const back=d=>`<div class="card" style="--c:${d.c};--t:${d.t}">${corners}<div class="bk"><span class="bf"></span><span class="nm">${d.name}</span><span class="tp">${d.tp}</span></div><div class="bandc">${ft}</div></div>`;
+const front=(d,k,cls='')=>`<div class="card ${cls}" style="--c:${d.c};--t:${d.t}">${corners}<div class="fr"><span class="nm">${d.name}</span><span class="tp">${d.types[k]}</span><span class="rl"></span><q>${esc(tx(d,k))}</q></div><div class="bandc"><span class="bf"></span></div></div>`;
 
 $('#fan').innerHTML=DECKS.slice().reverse().map(back).join('');
 $('#phoneCard').outerHTML=front(DECKS[1],0);
@@ -506,19 +523,19 @@ $('#table').innerHTML=DECKS.map((d,i)=>`<div style="--c:${d.c}"><button class="s
 const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
 const updateStacks=()=>DECKS.forEach((d,i)=>$('#deck-'+d.id).classList.toggle('off',mode==='three'&&(i!==drawn.length||drawn.length>=3)));
 const reset=()=>{drawn=[];$('#spread').innerHTML='';$('#guide').innerHTML='';$('#reflect').classList.remove('on');$('#note').value='';$('#saved').textContent='';updateStacks()};
-const HINT={one:'בחרי חפיסה ולחצי עליה',three:'המסע מתחיל בהתעוררות. לחצי על החפיסה הראשונה',depth:'בחרי שלב אחד, ותקבלי ממנו שאלה, דמיון ותרגיל'};
+const HINT={one:'בוחרים חפיסה ולוחצים עליה',three:'המסע מתחיל בהתעוררות. לוחצים על החפיסה הראשונה',depth:'בוחרים שלב אחד, ומקבלים ממנו שאלה, דמיון ותרגיל'};
 const setMode=m=>{mode=m;['one','three','depth'].forEach(x=>$('#m-'+x).setAttribute('aria-pressed',m===x));reset();$('#hint').textContent=HINT[m];updateStacks()};
 const checkDone=()=>{const all=[...document.querySelectorAll('.flipc')];if(all.length&&all.every(c=>c.classList.contains('on'))&&(mode==='one'||all.length===3))$('#reflect').classList.add('on')};
-const TIPS={'שאלה':'קראי את השאלה פעמיים, לאט. רשמי את התשובה הראשונה שעולה, בלי לערוך, ואז שאלי את עצמך: ומה עוד?','דמיון':'עצמי עיניים לשלוש נשימות ותני לדימוי להופיע. מה את רואה? מה מרגישה בגוף? ומה הדימוי מבקש ממך?','תרגיל':'בחרי מתי תעשי את התרגיל: היום, מחר או השבוע, וכתבי את זה ביומן. אחרי שתעשי, חזרי ורשמי מה גילית.'};
+const TIPS={'שאלה':'קוראים את השאלה פעמיים, לאט. רושמים את התשובה הראשונה שעולה, בלי לערוך, ואז שואלים: ומה עוד?','דמיון':'עוצמים עיניים לשלוש נשימות ונותנים לדימוי להופיע. מה רואים? מה מרגישים בגוף? ומה הדימוי מבקש?','תרגיל':'בוחרים מתי לעשות את התרגיל: היום, מחר או השבוע, וכותבים את זה ביומן. אחרי שעושים, חוזרים ורושמים מה התגלה.'};
 const showTip=(d,k)=>{const t=d.types[k];const g=$('#guide');if(g.querySelector(`[data-t="${t}"]`))return;g.insertAdjacentHTML('beforeend',`<div data-t="${t}" style="--c:${d.c}"><b>${t==='שאלה'?'איך לעבוד עם שאלה':t==='דמיון'?'איך לעבוד עם דמיון':'איך לעבוד עם תרגיל'}.</b> ${TIPS[t]}</div>`)};
 document.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[role=tab]').forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);$('#'+x.getAttribute('aria-controls')).hidden=!on})});
 const TYPES=['שאלה','דמיון','תרגיל'];
 const pickType=(d,t)=>{const ks=d.types.map((x,k)=>x===t?k:-1).filter(k=>k>=0);return ks[Math.floor(Math.random()*ks.length)]};
 const deal=(d,i,k)=>{drawn.push({i,k});const n=drawn.length;
   const sp=$('#spread');sp.style.setProperty('--n',mode==='one'?1:3);sp.classList.toggle('three',mode!=='one');
-  sp.insertAdjacentHTML('beforeend',`<div class="slot"><button class="flipc" id="card-${n}" aria-label="קלף ${d.name}, לחצי להפוך">${back(d)}${front(d,k,'f')}</button><p>${mode==='depth'?TYPES[n-1]+'. ':''}לחצי כדי להפוך</p></div>`);
+  sp.insertAdjacentHTML('beforeend',`<div class="slot"><button class="flipc" id="card-${n}" aria-label="קלף ${d.name}, לחיצה הופכת אותו">${back(d)}${front(d,k,'f')}</button><p>${mode==='depth'?TYPES[n-1]+'. ':''}לוחצים כדי להפוך</p></div>`);
   const c=$('#card-'+n);
-  c.addEventListener('click',()=>{c.classList.add('on');showTip(d,k);c.setAttribute('aria-label',`${d.name}: ${d.cards[k]}`);c.nextElementSibling.textContent=mode==='depth'?TYPES[n-1]:'';checkDone()});
+  c.addEventListener('click',()=>{c.classList.add('on');showTip(d,k);c.setAttribute('aria-label',`${d.name}: ${tx(d,k)}`);c.nextElementSibling.textContent=mode==='depth'?TYPES[n-1]:'';checkDone()});
   if(n===1)sp.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};
 async function draw(i){
   if(busy)return;const d=DECKS[i];
@@ -528,7 +545,7 @@ async function draw(i){
   if(mode==='depth'){for(const t of TYPES){deal(d,i,pickType(d,t));await wait(250)}}
   else deal(d,i,next(d));
   updateStacks();const n=drawn.length;
-  $('#hint').textContent=mode==='three'?(n<3?`עכשיו ${DECKS[n].name}. לחצי על החפיסה הבאה`:'הפכי את שלושת הקלפים, אחד אחרי השני'):mode==='depth'?`שלב ${d.name}: מחשבה, רגש ומעשה. הפכי את הקלפים לפי הסדר`:'לחצי על הקלף כדי להפוך אותו';
+  $('#hint').textContent=mode==='three'?(n<3?`עכשיו ${DECKS[n].name}. לוחצים על החפיסה הבאה`:'הופכים את שלושת הקלפים, אחד אחרי השני'):mode==='depth'?`שלב ${d.name}: מחשבה, רגש ומעשה. הופכים את הקלפים לפי הסדר`:'לוחצים על הקלף כדי להפוך אותו';
   busy=false;
 }
 document.querySelectorAll('.stack').forEach(b=>b.addEventListener('click',()=>draw(+b.dataset.i)));
@@ -537,7 +554,7 @@ $('#again').onclick=()=>{setMode(mode);$('#try').scrollIntoView({behavior:reduce
 
 // journal
 const JK='kit-journal-v1';
-const renderJ=()=>{const j=store.get(JK,[]);$('#jrSum').textContent=`היומן שלי (${j.length})`;$('#entries').innerHTML=j.length?j.map((e,x)=>`<article class="entry" style="--c:${DECKS[e.cards[0].i].c}"><div class="d"><span>${esc(e.date)}</span><button data-x="${x}">מחיקה</button></div>${e.cards.map(c=>`<q><span>${DECKS[c.i].name}.</span> ${esc(DECKS[c.i].cards[c.k]||'')}</q>`).join('')}${e.note?`<p>${esc(e.note)}</p>`:''}</article>`).join(''):'<p class="note" style="text-align:center">עוד אין כאן כלום. שלפי קלף, כתבי ושמרי.</p>';
+const renderJ=()=>{const j=store.get(JK,[]);$('#jrSum').textContent=`היומן שלי (${j.length})`;$('#entries').innerHTML=j.length?j.map((e,x)=>`<article class="entry" style="--c:${DECKS[e.cards[0].i].c}"><div class="d"><span>${esc(e.date)}</span><button data-x="${x}">מחיקה</button></div>${e.cards.map(c=>`<q><span>${DECKS[c.i].name}.</span> ${esc(tx(DECKS[c.i],c.k))}</q>`).join('')}${e.note?`<p>${esc(e.note)}</p>`:''}</article>`).join(''):'<p class="note" style="text-align:center">עוד אין כאן כלום. שולפים קלף, כותבים ושומרים.</p>';
   document.querySelectorAll('.entry .d button').forEach(b=>b.onclick=()=>{const j=store.get(JK,[]);j.splice(+b.dataset.x,1);store.set(JK,j);renderJ()})};
 $('#save').onclick=()=>{if(!drawn.length)return;const j=store.get(JK,[]);j.unshift({date:new Date().toLocaleDateString('he-IL',{day:'numeric',month:'long',year:'numeric'}),cards:drawn.slice(),note:$('#note').value.trim()});store.set(JK,j);renderJ();$('#saved').textContent='נשמר ביומן';$('#jr').open=true};
 renderJ();
@@ -553,21 +570,25 @@ const renderOrder=()=>{
   $('#tag').textContent=so?'אזל מהמלאי':'מהדורה ראשונה';
   $('#printBtn').textContent=so?'עדכנו אותי כשחוזר':'להזמנת הערכה המודפסת';
   const p=kit()==='print';
-  $('#fLead').textContent=out()?'המהדורה הנוכחית אזלה. השאירי פרטים ונעדכן אותך ברגע שהבאה מגיעה.':p?'ערכה מודפסת בקופסה, נשלחת עד הבית.':'גישה לערכה הדיגיטלית נשלחת אלייך אחרי אישור ההזמנה.';
+  $('#fLead').textContent=out()?'המהדורה הנוכחית אזלה. משאירים פרטים, ונעדכן ברגע שהבאה מגיעה.':p?'ערכה מודפסת בקופסה, נשלחת עד הבית.':'הגישה לערכה הדיגיטלית נשלחת אחרי אישור ההזמנה.';
   $('#fBtn').textContent=out()?'עדכנו אותי':'המשך לשליחה';
   document.querySelectorAll('.ship').forEach(e=>e.style.display=p&&!out()?'':'none')};
 document.querySelectorAll('input[name=kit]').forEach(r=>r.onchange=renderOrder);
 document.querySelectorAll('[data-kit]').forEach(a=>a.addEventListener('click',()=>{$('#k-'+a.dataset.kit).checked=true;renderOrder()}));
+const ver=()=>{const r=document.querySelector('input[name=ver]:checked');const x=r?r.value:'אישה';return x==='משולב'?'משולב (כמה לאישה וכמה לגבר: ___)':'בפנייה ל'+x};
 $('#form').addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#f-'+id).value.trim();const p=kit()==='print',o=out();
   if(!v('name')||!v('phone')||(p&&!o&&(!v('addr')||!v('city')))){$('#fErr').textContent=p&&!o?'נא למלא שם, טלפון, כתובת ועיר':'נא למלא שם וטלפון';return}
   $('#fErr').textContent='';
   const who=`\nשם: ${v('name')}\nטלפון: ${v('phone')}${v('email')?'\nאימייל: '+v('email'):''}`;
-  const msg=o?`היי מיכל, אשמח לקבל הודעה כשהערכה המודפסת חוזרת למלאי.${who}`:p?`היי מיכל, אני רוצה להזמין ${v('qty')} ערכות קלפים מודפסות.${who}\nכתובת: ${v('addr')}, ${v('city')}`:`היי מיכל, אני רוצה לרכוש את ערכת הקלפים הדיגיטלית.${who}`;
+  const msg=o?`היי מיכל, אשמח לקבל הודעה כשהערכה המודפסת חוזרת למלאי.${who}`:p?`היי מיכל, אני רוצה להזמין ${v('qty')} ערכות קלפים מודפסות.\nגרסה: ${ver()}${who}\nכתובת: ${v('addr')}, ${v('city')}`:`היי מיכל, אני רוצה לרכוש את ערכת הקלפים הדיגיטלית.${who}`;
   $('#dTitle').textContent=o?'רשמנו אותך':'כמעט סיימנו';
-  $('#dText').textContent=`תודה ${v('name')}. לחצי על הכפתור כדי לשלוח את הפרטים בוואטסאפ, ונחזור אלייך ${o?'כשהמהדורה הבאה מגיעה':'לאישור ותשלום'}.`;
+  $('#dText').textContent=`תודה ${v('name')}. לחיצה על הכפתור תשלח את הפרטים בוואטסאפ, ונחזור אליך ${o?'כשהמהדורה הבאה מגיעה':'לאישור ותשלום'}.`;
   $('#dWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
   $('#form').style.display='none';$('#done').classList.add('on')});
 $('#back').onclick=()=>{$('#done').classList.remove('on');$('#form').style.display=''};
 renderOrder();setMode('one');
+
+{const fv=document.getElementById('f-ver-'+G);if(fv)fv.checked=true}
+document.querySelectorAll('input[name=voice]').forEach(r=>{r.checked=r.value===G;r.onchange=()=>{G=r.value;store.set('kit-voice',G);document.querySelectorAll('.flipc').forEach((c,n)=>{const x=drawn[n];if(!x)return;const q=c.querySelector('.f q');if(q)q.textContent=tx(DECKS[x.i],x.k);if(c.classList.contains('on'))c.setAttribute('aria-label',`${DECKS[x.i].name}: ${tx(DECKS[x.i],x.k)}`)});if(typeof renderJ==='function')renderJ();const v=document.getElementById('f-ver-'+G);if(v)v.checked=true}});
 }
 </script>
