@@ -1,0 +1,16 @@
+{% assign list = site.data.testimonials[include.key] %}
+{% if list and list.size > 0 %}
+<section class="testimonials">
+  <div class="wrap">
+    <h2>{{ include.title }}</h2>
+    <div class="tm-grid">
+      {% for t in list %}
+      <figure class="said tm">
+        <blockquote class="tm-text">{{ t.text }}</blockquote>
+        <figcaption class="said-label">{{ t.who }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
