@@ -272,6 +272,7 @@ accent: wine
 .ks .play{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start;margin-top:8px}
 .ks .topics{position:sticky;top:96px;background:var(--paper);border-radius:20px;padding:18px 18px 14px;margin-top:28px;max-height:calc(100svh - 120px);overflow:auto}
 .ks .topics h3{font-size:19px;margin:0}
+.ks .lock{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.4;margin-inline-start:6px;vertical-align:-1px;opacity:.7;flex:none}
 .ks .topics>p{font-size:13px;color:var(--mute);margin:2px 0 10px}
 .ks .tg{margin-top:12px}
 .ks .tg>b{color:var(--c);font-weight:600;font-size:15px;letter-spacing:.06em}
@@ -374,7 +375,7 @@ accent: wine
     </div>
     <div class="link" id="linkSel" role="radiogroup" aria-label="איך שלושת הקלפים נבחרים"><label><input type="radio" name="link" value="1" checked> מקושר: נושא אחד בשלוש שכבות</label><label><input type="radio" name="link" value="0"> אקראי</label></div>
     <div class="play">
-    <aside class="topics" aria-label="שליפה לפי נושא"><h3>שליפה לפי נושא</h3><p>בוחרים נושא ומקבלים את השלישייה שלו</p><div id="topicList"></div></aside>
+    <aside class="topics" aria-label="שליפה לפי נושא"><h3>שליפה לפי נושא</h3><p>4 נושאים בכל חפיסה פתוחים לטעימה. לוחצים על נושא ומקבלים את שלושת הקלפים שלו. כל 36 הנושאים נמצאים בערכה המלאה.</p><div id="topicList"></div></aside>
     <div class="playmain">
     <div class="table" id="table"></div>
     <p class="hint" id="hint">בוחרים שלב, ומקבלים ממנו נושא אחד בשלוש שכבות: מודעות, מיומנות ושינוי</p>
@@ -624,7 +625,7 @@ async function draw(i,forced){
 }
 document.querySelectorAll('.stack').forEach(b=>b.addEventListener('click',()=>draw(+b.dataset.i)));
 const ALLT={"a": ["פחד והגנה", "מסכות", "\"אני חייבת\"", "השקט שבפנים", "ה\"לא\" שבגוף", "להעז לחלום", "רגשות", "תפקידים", "התסריט שלי", "ביקורת עצמית", "הגוף מדבר", "האמת שלי"], "b": ["לומר \"לא\"", "גבולות", "\"אני חייבת\"", "סיפורים ישנים", "לחכות לאישור", "לגדול מהילדה", "פחד מכישלון", "החלק המוסתר", "סודות", "קולות פנימיים", "שליטה", "מטען ישן"], "c": ["חלומות", "אמת", "כוח", "לעלות לבמה", "חזון", "הפרק הבא", "יצירה", "אומץ", "חלום ישן", "סיפור חדש", "מה הלב רוצה", "הקול הפנימי"]};
-$('#topicList').innerHTML=DECKS.map((d,i)=>`<div class="tg" style="--c:${d.c}"><b>${d.name}</b><ul>${ALLT[d.id].map(n=>{const x=d.topics.findIndex(t=>t.n===n);return x>=0?`<li><button data-i="${i}" data-x="${x}"><span class="bf"></span>${esc(n)}</button></li>`:`<li class="lk"><span class="bf"></span>${esc(n)}</li>`}).join('')}</ul></div>`).join('')+'<p class="lkn">נושאים באפור פתוחים בערכה המלאה</p>';
+$('#topicList').innerHTML=DECKS.map((d,i)=>`<div class="tg" style="--c:${d.c}"><b>${d.name}</b><ul>${ALLT[d.id].map(n=>{const x=d.topics.findIndex(t=>t.n===n);return x>=0?`<li><button data-i="${i}" data-x="${x}"><span class="bf"></span>${esc(n)}</button></li>`:`<li class="lk" title="בערכה המלאה"><span class="bf"></span>${esc(n)}<svg class="lock" viewBox="0 0 16 16" aria-label="בערכה המלאה"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></li>`}).join('')}</ul></div>`).join('')+'<p class="lkn"><svg class="lock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg> נעול כאן, פתוח בערכה המלאה</p>';
 document.querySelectorAll('#topicList button').forEach(b=>b.onclick=()=>{if(mode!=='depth')setMode('depth');draw(+b.dataset.i,+b.dataset.x);$('#table').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
 const syncLink=()=>{$('#linkSel').hidden=mode!=='depth'};
 ['one','three','depth'].forEach(x=>$('#m-'+x).onclick=()=>setMode(x));
