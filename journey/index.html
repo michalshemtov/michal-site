@@ -64,11 +64,11 @@ accent: wine
 .ks .bk .bf{width:72%}
 .ks .bk .nm{font-size:max(11px,10cqw);letter-spacing:.14em;color:var(--c);font-weight:400;margin-top:6cqw;line-height:1}
 .ks .bk .tp{font-size:max(8px,4.6cqw);letter-spacing:.2em;color:var(--mute)}
-.ks .fr{position:absolute;inset:0 0 22%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:14% 12% 4%}
+.ks .fr{position:absolute;inset:0 0 22%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:19% 11% 3%}
 .ks .fr .nm{font-size:max(10px,6.4cqw);letter-spacing:.14em;color:var(--c);font-weight:600}
 .ks .fr .tp{font-size:max(8px,4cqw);letter-spacing:.2em;color:var(--mute)}
 .ks .fr .rl{width:32%;height:1.5px;background:var(--c);opacity:.6;margin-top:5cqw;border-radius:50%/1px}
-.ks .fr q{quotes:none;flex:1;display:grid;place-items:center;font-size:max(13px,7.2cqw);line-height:1.5}
+.ks .fr q{quotes:none;flex:1;display:grid;place-items:center;font-size:max(12px,6.7cqw);line-height:1.45}
 .ks .bandc .bf{width:20%}
 .ks .decks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
 @media(max-width:760px){.ks .decks{grid-template-columns:1fr;max-width:420px;margin-inline:auto}}
@@ -253,7 +253,8 @@ accent: wine
 .ks .voice input{accent-color:var(--bord)}
 .ks .ver{display:grid;gap:8px}
 .ks .ver .vl{font-size:15px;color:var(--mute)}
-.ks .fr q{text-wrap:balance}
+.ks .fr q{align-content:center}
+.ks .fr q span{display:block;text-wrap:balance}
 .ks .bandc{gap:1px}
 .ks .bandc .bf{width:15%}
 .ks .bandc .mw{width:100%;text-align:center;font-size:max(7px,3.8cqw);letter-spacing:.42em;font-weight:700;color:var(--ink);line-height:1;padding-inline-start:.42em;direction:ltr}
@@ -514,7 +515,7 @@ const C={a:'var(--blue)',b:'var(--green)',c:'var(--bord)'};
 const T={a:'#dce6f4',b:'#dcebd6',c:'#f2dce1'};
 DECKS.forEach(d=>{d.c=C[d.id];d.t=T[d.id]});
 let G=store.get('kit-voice','f');
-const lines=t=>{const out=[];for(const seg of t.split(/(?<=[.?!])\s+|(?<=\s-)\s+/)){if(out.length&&(seg.length<14||out[out.length-1].length<14))out[out.length-1]+=' '+seg;else out.push(seg)}return out.map(esc).join('<br>')};
+const lines=t=>{const out=[];for(const seg of t.split(/(?<=[.?!])\s+|(?<=\s-)\s+/)){if(out.length&&(seg.length<14||out[out.length-1].length<14))out[out.length-1]+=' '+seg;else out.push(seg)}return '<span>'+out.map(esc).join('</span><span>')+'</span>'};
 const tx=(d,k)=>{const c=d.cards[k];return c?c[G]||c.f:''};
 const L={'שאלה':{he:'מודעות',en:'<b>M</b>eta-Cognitive <b>A</b>wareness'},'תרגיל':{he:'מיומנות',en:'<b>S</b>kills'},'דמיון':{he:'שינוי',en:'<b>T</b>ransformation'}};
 const mastLine=t=>['שאלה','תרגיל','דמיון'].map(x=>`<span class="${x===t?'on':''}">${L[x].en}</span>`).join('<i>·</i>');
