@@ -6,7 +6,7 @@ sitemap: false
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>גם אני כאן · ערכה לבני משפחה מטפלים | מיכל שם טוב</title>
 <meta name="robots" content="noindex">
-<meta property="og:title" content="גם אני כאן · ערכה לבני משפחה מטפלים | מיכל שם טוב"><meta property="og:description" content="למי שמחזיקה מישהו שהיא אוהבת: הורה מזדקן, בן משפחה מכור, מישהו עם הפרעת אכילה."><meta property="og:image" content="https://michalshemtov.com/assets/img/og-share.jpg"><meta property="og:site_name" content="מיכל שם טוב"><link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<meta property="og:title" content="גם אני כאן · ערכה לבני משפחה מטפלים | מיכל שם טוב"><meta property="og:description" content="לבני משפחה שמחזיקים מישהו שהם אוהבים: הורה מזדקן, בן משפחה מכור, מישהו עם הפרעת אכילה."><meta property="og:image" content="https://michalshemtov.com/assets/img/og-share-v2.jpg"><meta property="og:site_name" content="מיכל שם טוב"><link rel="icon" type="image/png" href="/assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f7efe8;--paper:#fffaf5;--ink:#3a2d29;--soft:#7b6a61;--wine:#7a2e3a;--nude:#e8d5c6;--line:#e6d6c9;--tint:#f3e6dc}
@@ -17,6 +17,10 @@ button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--wine);outline-offset:2px}
 [hidden]{display:none!important}
+body:not(.gm-on) .gm,body.gm-on .gf{display:none}
+.gsw{display:flex;gap:6px;justify-content:center;align-items:center;margin:10px 0 0;font-size:14px;color:var(--soft)}
+.gsw button{min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;font-size:14px}
+.gsw button.on{background:var(--wine);border-color:var(--wine);color:#fff}
 header{text-align:center;padding:26px max(5vw,18px) 8px;background:radial-gradient(520px 260px at 80% 0%,#f3dccd,transparent 70%)}
 .brand{font-weight:700;color:var(--wine);font-size:14px}
 h1{font-size:clamp(34px,8vw,48px);line-height:1.05;margin:4px 0;font-weight:800}
@@ -71,7 +75,8 @@ textarea,input[type=text]{width:100%;border:1.5px solid var(--line);border-radiu
 <header>
 <div class="brand">מיכל שם טוב · מטפלת רגשית</div>
 <h1>גם אני כאן</h1>
-<p class="sub">ערכה למי שמחזיקה מישהו שהיא אוהבת: הורה מזדקן, בן משפחה מכור, מישהו עם הפרעת אכילה. ולמי שבדרך שכחה שגם היא צריכה מישהו.</p>
+<p class="sub"><span class="gf">ערכה למי שמחזיקה מישהו שהיא אוהבת</span><span class="gm">ערכה למי שמחזיק מישהו שהוא אוהב</span>: הורה מזדקן, בן משפחה מכור, מישהו עם הפרעת אכילה. <span class="gf">ולמי שבדרך שכחה שגם היא צריכה מישהו.</span><span class="gm">ולמי שבדרך שכח שגם הוא צריך מישהו.</span></p>
+<div class="gsw noprint" role="group" aria-label="נוסח הערכה"><span>נוסח:</span><button type="button" data-gs="f">לנשים</button><button type="button" data-gs="m">לגברים</button></div>
 </header>
 <nav class="tabs" role="tablist" aria-label="חלקי הערכה">
 <button role="tab" data-t="check" aria-selected="true">איפה אני</button>
@@ -84,39 +89,40 @@ textarea,input[type=text]{width:100%;border:1.5px solid var(--line);border-radiu
 <!-- ============ איפה אני ============ -->
 <section id="t-check">
 <h2>רגע, ומה איתך?</h2>
-<p>מי שמטפלת במישהו אחר כמעט אף פעם לא נשאלת את השאלה הזו. אז נתחיל ממנה. זה לא מבחן ואין פה ציון, רק תמונת מצב. תעני על מה שקרה בחודש האחרון.</p>
-<div class="box" id="quiz"></div>
+<p><span class="gf">מי שמטפלת במישהו אחר כמעט אף פעם לא נשאלת</span><span class="gm">מי שמטפל במישהו אחר כמעט אף פעם לא נשאל</span> את השאלה הזו. אז נתחיל ממנה. זה לא מבחן ואין פה ציון, רק תמונת מצב. <span class="gf">תעני</span><span class="gm">תענה</span> על מה שקרה בחודש האחרון.</p>
+<div class="box" id="gpick"><div class="row"><button class="btn" type="button" data-gs="f" data-go="1">שאלון לנשים</button><button class="btn" type="button" data-gs="m" data-go="1">שאלון לגברים</button></div><p class="note">השאלות זהות, רק הניסוח מותאם. הבחירה משנה את הניסוח בכל הערכה.</p></div>
+<div class="box" id="quiz" hidden></div>
 <div class="box" id="qres" hidden style="background:var(--tint);box-shadow:none"></div>
 <p class="note">השאלות כאן נכתבו לערכה הזו ואינן כלי אבחון. אם יותר מכמה תשובות היו "כמעט תמיד", זה סימן לדבר עם מישהו, לא סימן שנכשלת.</p>
 </section>
 
 <!-- ============ הליבה ============ -->
 <section id="t-core" hidden>
-<h2>מה שמשותף לכל מי שמטפלת</h2>
-<p>לא משנה אם זה אבא עם דמנציה, אח שמכור או בת שלא אוכלת. הרגשות של מי שמחזיקה דומים להפליא. שישה דברים שחשוב לדעת:</p>
+<h2>מה שמשותף לכל <span class="gf">מי שמטפלת</span><span class="gm">מי שמטפל</span></h2>
+<p>לא משנה אם זה אבא עם דמנציה, אח שמכור או בת שלא אוכלת. הרגשות של <span class="gf">מי שמחזיקה</span><span class="gm">מי שמחזיק</span> דומים להפליא. שישה דברים שחשוב לדעת:</p>
 
 <div class="box"><h3>1. אשמה היא לא מצפן</h3>
-<p>"אני לא עושה מספיק", "הייתי צריכה לשים לב קודם", "אסור לי ליהנות כשהוא ככה". אשמה מרגישה כמו אחריות, אבל היא מודדת את הפחד שלך, לא את מה שעשית. כמעט כל בני המשפחה המטפלים מרגישים אשמים, גם אלה שעושים הרבה מעבר למה שאפשר.</p>
-<div class="two"><div><b>השאיפה</b>להבחין בין אשמה ("אני רעה") לבין אחריות ("מה אני יכולה לעשות היום"). לפעול רק לפי השנייה.</div><div><b>צעד קטן</b>כשהאשמה עולה, לשאול: "מה הייתי אומרת לחברה במצב שלי?" ולהגיד את זה לעצמי.</div></div></div>
+<p>"אני לא עושה מספיק", "הייתי <span class="gf">צריכה</span><span class="gm">צריך</span> לשים לב קודם", "אסור לי ליהנות כשהוא ככה". אשמה מרגישה כמו אחריות, אבל היא מודדת את הפחד שלך, לא את מה שעשית. כמעט כל בני המשפחה המטפלים מרגישים אשמים, גם אלה שעושים הרבה מעבר למה שאפשר.</p>
+<div class="two"><div><b>השאיפה</b>להבחין בין אשמה ("אני <span class="gf">רעה</span><span class="gm">רע</span>") לבין אחריות ("מה אני <span class="gf">יכולה</span><span class="gm">יכול</span> לעשות היום"). לפעול רק לפי השנייה.</div><div><b>צעד קטן</b>כשהאשמה עולה, לשאול: "מה הייתי <span class="gf">אומרת לחברה</span><span class="gm">אומר לחבר</span> במצב שלי?" ולהגיד את זה לעצמי.</div></div></div>
 
 <div class="box"><h3>2. גבול זה משהו שאני עושה</h3>
-<p>גבול הוא לא בקשה מהאחר להשתנות. הוא מה שאני עושה כשמשהו לא בסדר לי: <b>"לא נעים לי, אני זזה, אני פועלת."</b> "אני לא אתן כסף, אבל אשמח לשלם ישירות על הטיפול." "אני מגיעה לאמא בימי שלישי, לא כל יום." גבול שומר גם עלייך וגם על הקשר, כי מי שנשחקת עד הסוף בסוף מתרחקת.</p>
+<p>גבול הוא לא בקשה מהאחר להשתנות. הוא מה שאני עושה כשמשהו לא בסדר לי: <b>"לא נעים לי, <span class="gf">אני זזה, אני פועלת.</span><span class="gm">אני זז, אני פועל.</span>"</b> "אני לא אתן כסף, אבל אשמח לשלם ישירות על הטיפול." "אני <span class="gf">מגיעה</span><span class="gm">מגיע</span> לאמא בימי שלישי, לא כל יום." גבול שומר גם <span class="gf">עלייך</span><span class="gm">עליך</span> וגם על הקשר, כי <span class="gf">מי שנשחקת עד הסוף בסוף מתרחקת</span><span class="gm">מי שנשחק עד הסוף בסוף מתרחק</span>.</p>
 <div class="two"><div><b>השאיפה</b>שלושה גבולות ברורים, שאומרים בקול ושומרים עליהם בעקביות.</div><div><b>צעד קטן</b>גבול אחד, קטן, לשבוע הקרוב. למשל: הטלפון שקט אחרי 22:00.</div></div></div>
 
 <div class="box"><h3>3. לבקש עזרה, ספציפית</h3>
-<p>"אם צריך משהו תגידי" כמעט אף פעם לא מוביל לעזרה. מה שעובד זו בקשה קטנה ומדויקת: "אתה יכול לקחת את אבא לבדיקה ביום ראשון?" אנשים רוצים לעזור, הם רק לא יודעים במה.</p>
+<p>"אם צריך משהו <span class="gf">תגידי</span><span class="gm">תגיד</span>" כמעט אף פעם לא מוביל לעזרה. מה שעובד זו בקשה קטנה ומדויקת: "אתה יכול לקחת את אבא לבדיקה ביום ראשון?" אנשים רוצים לעזור, הם רק לא יודעים במה.</p>
 <div class="two"><div><b>השאיפה</b>רשימה כתובה של משימות, ולכל אחת שם של מי שלוקח אותה.</div><div><b>צעד קטן</b>לבחור משימה אחת השבוע ולבקש אותה ממישהו אחד.</div></div></div>
 
 <div class="box"><h3>4. שחיקה מגיעה בשקט</h3>
-<p>היא לא מתחילה בהתמוטטות. היא מתחילה בעייפות שלא עוברת בשינה, בקוצר רוח, בהפסקה של כל מה שהיה רק שלך, ובתחושה שאת "על אוטומט". מחקרים על בני משפחה מטפלים מראים שיעורים גבוהים של דיכאון, חרדה ובעיות בריאות אצל המטפלים עצמם. זו לא חולשה, זה עומס.</p>
+<p>היא לא מתחילה בהתמוטטות. היא מתחילה בעייפות שלא עוברת בשינה, בקוצר רוח, בהפסקה של כל מה שהיה רק שלך, ובתחושה <span class="gf">שאת</span><span class="gm">שאתה</span> "על אוטומט". מחקרים על בני משפחה מטפלים מראים שיעורים גבוהים של דיכאון, חרדה ובעיות בריאות אצל המטפלים עצמם. זו לא חולשה, זה עומס.</p>
 <div class="two"><div><b>השאיפה</b>זמן קבוע בשבוע שהוא רק שלך, שלא מבטלים.</div><div><b>צעד קטן</b>עשר דקות ביום של משהו שהוא לא מטלה: הליכה, קפה בשקט, שיחה שלא קשורה.</div></div></div>
 
 <div class="box"><h3>5. במקום לבקר, לשאול</h3>
-<p>ביקורת היא בדרך כלל פחד שיצא החוצה, גם כלפיו ("שוב לא לקחת את הכדורים?") וגם כלפייך ("איך לא ראיתי?"). התחליף הבריא לביקורת הוא תיאור ושאלה: "ראיתי שהכדורים נשארו. מה קרה?" ולעצמך: "עשיתי את מה שידעתי באותו רגע."</p></div>
+<p>ביקורת היא בדרך כלל פחד שיצא החוצה, גם כלפיו ("שוב לא לקחת את הכדורים?") וגם <span class="gf">כלפייך</span><span class="gm">כלפיך</span> ("איך לא ראיתי?"). התחליף הבריא לביקורת הוא תיאור ושאלה: "ראיתי שהכדורים נשארו. מה קרה?" ולעצמך: "עשיתי את מה שידעתי באותו רגע."</p></div>
 
-<div class="box"><h3>6. את לא לבד, גם כשזה מרגיש ככה</h3>
+<div class="box"><h3>6. <span class="gf">את</span><span class="gm">אתה</span> לא לבד, גם כשזה מרגיש ככה</h3>
 <p>אחד הדברים הקשים במצב הזה הוא הבדידות. החברים לא באמת מבינים, ולפעמים יש גם בושה. קבוצת תמיכה של אנשים באותו מצב, או אפילו אדם אחד שמבין, משנים את החוויה. בכל מודול ב"המצב שלי" יש מקומות לפנות אליהם.</p>
-<p><b>שני הזאבים:</b> בכל אחת יש זאב של פחד ושחיקה וזאב של כוח וחמלה. מנצח הזאב שמאכילים יותר. כל פעם שאת דואגת גם לעצמך, את מאכילה את הזאב שיחזיק את כולם לאורך זמן.</p></div>
+<p><b>שני הזאבים:</b> <span class="gf">בכל אחת</span><span class="gm">בכל אחד</span> יש זאב של פחד ושחיקה וזאב של כוח וחמלה. מנצח הזאב שמאכילים יותר. כל פעם <span class="gf">שאת דואגת גם לעצמך, את מאכילה</span><span class="gm">שאתה דואג גם לעצמך, אתה מאכיל</span> את הזאב שיחזיק את כולם לאורך זמן.</p></div>
 </section>
 
 <!-- ============ המצב שלי ============ -->
@@ -146,11 +152,11 @@ textarea,input[type=text]{width:100%;border:1.5px solid var(--line);border-radiu
 <p><b>2. להפסיק לחלץ.</b> לא להתקשר לעבודה בשמו, לא לשלם חובות, לא לנקות אחריו. התוצאות הטבעיות של השימוש הן חלק ממה שמוביל לשינוי. זה הכי קשה, ולכן גם הכי חשוב.</p>
 <p><b>3. לבחור את הרגע.</b> לא מדברים על טיפול כשהוא תחת השפעה או באמצע ריב. הרגעים הטובים: אחרי משבר שבו הוא עצמו מתחרט, או כשהוא שואל שאלה על המצב.</p>
 <p><b>4. לדבר אחרת.</b> בגוף ראשון, בלי האשמה, עם הבנה, ועם הצעה לקחת חלק.</p>
-<div class="say"><div class="no"><b>פחות כדאי</b>"אתה הורס את המשפחה. אתה חייב טיפול."</div><div class="yes"><b>יותר כדאי</b>"אני דואגת לך. אני מתגעגעת אליך כמו שאתה כשאתה לא שותה. מצאתי מקום שאפשר לדבר בו, ואשמח לבוא איתך."</div></div>
-<div class="say"><div class="no"><b>פחות כדאי</b>"תבטיח לי שזו הפעם האחרונה."</div><div class="yes"><b>יותר כדאי</b>"אני לא צריכה הבטחות. אני רוצה שנעשה משהו אחד אחר. מה אתה מוכן לנסות?"</div></div>
-<div class="two"><div><b>השאיפה</b>לתרגל את ארבעת העקרונות, רצוי עם איש מקצוע או קבוצה שמלווים אותך.</div><div><b>צעד קטן</b>לזהות דבר אחד שאת עושה ש"מרפד" את השימוש, ולהפסיק רק אותו.</div></div></div>
+<div class="say"><div class="no"><b>פחות כדאי</b>"אתה הורס את המשפחה. אתה חייב טיפול."</div><div class="yes"><b>יותר כדאי</b>"אני <span class="gf">דואגת</span><span class="gm">דואג</span> לך. אני <span class="gf">מתגעגעת</span><span class="gm">מתגעגע</span> אליך כמו שאתה כשאתה לא שותה. מצאתי מקום שאפשר לדבר בו, ואשמח לבוא איתך."</div></div>
+<div class="say"><div class="no"><b>פחות כדאי</b>"תבטיח לי שזו הפעם האחרונה."</div><div class="yes"><b>יותר כדאי</b>"אני לא <span class="gf">צריכה</span><span class="gm">צריך</span> הבטחות. אני רוצה שנעשה משהו אחד אחר. מה אתה מוכן לנסות?"</div></div>
+<div class="two"><div><b>השאיפה</b>לתרגל את ארבעת העקרונות, רצוי עם איש מקצוע או קבוצה שמלווים אותך.</div><div><b>צעד קטן</b>לזהות דבר אחד <span class="gf">שאת עושה</span><span class="gm">שאתה עושה</span> ש"מרפד" את השימוש, ולהפסיק רק אותו.</div></div></div>
 
-<div class="box"><h3>מה לא תפקידך</h3><p>לא גרמת להתמכרות, ולא את יכולה להפסיק אותה במקומו. את כן יכולה לשנות את התגובות שלך, לדאוג לעצמך ולהשאיר דלת פתוחה.</p></div>
+<div class="box"><h3>מה לא תפקידך</h3><p>לא גרמת להתמכרות, ולא <span class="gf">את יכולה</span><span class="gm">אתה יכול</span> להפסיק אותה במקומו. <span class="gf">את כן יכולה</span><span class="gm">אתה כן יכול</span> לשנות את התגובות שלך, לדאוג לעצמך ולהשאיר דלת פתוחה.</p></div>
 
 <div class="help"><b>לאן פונים:</b> בכל רשות מקומית יש יחידה לטיפול בנפגעי התמכרויות, דרך המחלקה לשירותים חברתיים. אפשר לפנות אליה גם כבן משפחה. מידע מרוכז על שירותי הטיפול לנפגעי התמכרויות ובני משפחתם יש באתר "כל זכות". תמיכה רגשית בכל שעה: ער"ן <a href="tel:1201">1201</a>.</div>
 </div>
@@ -160,19 +166,19 @@ textarea,input[type=text]{width:100%;border:1.5px solid var(--line);border-radiu
 <button class="back" data-back>← חזרה לבחירה</button>
 <h2>הורה מזדקן</h2>
 <div class="box"><h3>מה חשוב לדעת</h3>
-<p>ההורה שהיה פעם מי שמחזיק, צריך עכשיו שיחזיקו אותו. זה שינוי תפקידים שמגיע עם אבל, גם כשההורה כאן. מותר להתגעגע לאבא שהיה, גם כשאת יושבת לידו. ההרגשה הזו לא סותרת את האהבה.</p></div>
+<p>ההורה שהיה פעם מי שמחזיק, צריך עכשיו שיחזיקו אותו. זה שינוי תפקידים שמגיע עם אבל, גם כשההורה כאן. מותר להתגעגע לאבא שהיה, גם <span class="gf">כשאת יושבת</span><span class="gm">כשאתה יושב</span> לידו. ההרגשה הזו לא סותרת את האהבה.</p></div>
 
 <div class="box"><h3>אחים: מי עושה מה</h3>
-<p>אחד המקורות הגדולים למתח הוא החלוקה בין האחים. בדרך כלל מישהי אחת לוקחת הכל, ואחרים "לא יודעים מה צריך". פגישה משפחתית מסודרת עוזרת:</p>
+<p>אחד המקורות הגדולים למתח הוא החלוקה בין האחים. בדרך כלל מישהו אחד לוקח הכל, ואחרים "לא יודעים מה צריך". פגישה משפחתית מסודרת עוזרת:</p>
 <p>1. לכתוב רשימה של כל מה שקורה בפועל: תרופות, תורים, קניות, ניירת, ביקורים, כסף.<br>2. כל אחד לוקח משימות לפי מה שהוא יכול: מי שגר רחוק יכול לקחת ניירת וטלפונים.<br>3. לקבוע מתי בודקים שוב, למשל פעם בחודש.</p>
-<div class="say"><div class="no"><b>פחות כדאי</b>"אף אחד פה לא עוזר חוץ ממני."</div><div class="yes"><b>יותר כדאי</b>"אני לוקחת כרגע את התורים והקניות וזה יותר מדי לי. אני צריכה שמישהו ייקח את הבנק והביטוח לאומי. מי לוקח?"</div></div></div>
+<div class="say"><div class="no"><b>פחות כדאי</b>"אף אחד פה לא עוזר חוץ ממני."</div><div class="yes"><b>יותר כדאי</b>"אני <span class="gf">לוקחת</span><span class="gm">לוקח</span> כרגע את התורים והקניות וזה יותר מדי לי. אני <span class="gf">צריכה</span><span class="gm">צריך</span> שמישהו ייקח את הבנק והביטוח לאומי. מי לוקח?"</div></div></div>
 
 <div class="box"><h3>כשיש דמנציה</h3>
 <p>בדמנציה, ויכוח עם המציאות של ההורה בדרך כלל רק מוסיף מצוקה, לו ולך. עדיף להתחבר לרגש שמאחורי המשפט מאשר לתקן את העובדה.</p>
 <div class="say"><div class="no"><b>פחות כדאי</b>"אמא, אבא מת לפני חמש שנים."</div><div class="yes"><b>יותר כדאי</b>"את מתגעגעת לאבא. ספרי לי עליו."</div></div>
 <div class="say"><div class="no"><b>פחות כדאי</b>"כבר אמרתי לך את זה שלוש פעמים."</div><div class="yes"><b>יותר כדאי</b>לענות שוב, בקצרה ובשקט, כאילו זו הפעם הראשונה.</div></div></div>
 
-<div class="box"><h3>החלטות קשות</h3><p>מטפלת בבית, מרכז יום, דיור מוגן, מוסד. אין החלטה בלי מחיר, ואין בחירה "של בת טובה". השאלה היא מה מתאים כרגע לכולם, כולל לך. מותר לשנות את ההחלטה כשהמצב משתנה.</p>
+<div class="box"><h3>החלטות קשות</h3><p>מטפלת בבית, מרכז יום, דיור מוגן, מוסד. אין החלטה בלי מחיר, ואין בחירה <span class="gf">"של בת טובה"</span><span class="gm">"של בן טוב"</span>. השאלה היא מה מתאים כרגע לכולם, כולל לך. מותר לשנות את ההחלטה כשהמצב משתנה.</p>
 <div class="two"><div><b>השאיפה</b>פגישה משפחתית, חלוקת משימות כתובה, ובירור זכויות מלא.</div><div><b>צעד קטן</b>שיחה אחת עם מוקד זכויות, כדי לדעת מה מגיע.</div></div></div>
 
 <div class="help"><b>לאן פונים:</b> מוקד לאזרחים ותיקים ולבני משפחותיהם, זכויות ושירותים: <a href="tel:*8840">‎*8840</a> (א'-ה' 8:00-18:00). שירות הייעוץ לאזרח הוותיק של ביטוח לאומי: <a href="tel:*9696">‎*9696</a>. המוקד הארצי לחולי אלצהיימר ובני משפחותיהם, בכל שעה: <a href="tel:035599333">03-5599333</a>. עמותת עמדא, לחולי דמנציה ובני משפחותיהם: <a href="tel:*8889">‎*8889</a>.</div>
@@ -188,11 +194,11 @@ textarea,input[type=text]{width:100%;border:1.5px solid var(--line);border-radiu
 <p>ההפרעה היא לא האדם. היא מדברת דרכו, ולפעמים נשמעת כמוהו, אבל היא לא הוא. כשהוא כועס על ארוחה, הרבה פעמים מדברת המחלה. ככה אפשר לכעוס על המחלה ולהמשיך לאהוב אותו.</p>
 <p>ג'נט טרז'ר ועמיתיה מבית החולים מודסלי בלונדון פיתחו הדרכה לבני משפחה. היא מתארת סגנונות תגובה של הורים בעזרת בעלי חיים. זה לא כדי לשפוט, אלא כדי שיהיה קל לזהות את עצמך:</p>
 <div class="animals">
-<div><b>קנגורו</b>מגוננת על הכל, עושה הכל בשבילו, מוותרת כדי שלא יתעצב.</div>
+<div><b>קנגורו</b><span class="gf">מגוננת על הכל, עושה הכל בשבילו, מוותרת</span><span class="gm">מגונן על הכל, עושה הכל בשבילו, מוותר</span> כדי שלא יתעצב.</div>
 <div><b>קרנף</b>מנסה לשכנע בכוח, בוויכוחים ובהיגיון.</div>
-<div><b>מדוזה</b>מוצפת רגשית, הדמעות והפחד נראים לעין.</div>
-<div><b>בת יענה</b>מתרחקת, נמנעת מלדבר על זה, מקווה שיעבור.</div>
-<div><b>טרייר</b>מעירה, מזכירה ומנדנדת בלי הפסקה.</div>
+<div><b>מדוזה</b><span class="gf">מוצפת</span><span class="gm">מוצף</span> רגשית, הדמעות והפחד נראים לעין.</div>
+<div><b>בת יענה</b><span class="gf">מתרחקת, נמנעת</span><span class="gm">מתרחק, נמנע</span> מלדבר על זה, מקווה שיעבור.</div>
+<div><b>טרייר</b><span class="gf">מעירה, מזכירה ומנדנדת</span><span class="gm">מעיר, מזכיר ומנדנד</span> בלי הפסקה.</div>
 </div>
 <p style="margin-top:10px">והמטרה: <b>דולפין</b>, ששוחה לידו, לפעמים מוביל ולפעמים נותן לו להוביל, ו<b>כלב סנט ברנרד</b>, רגוע, יציב, נוכח ולא נבהל.</p></div>
 
@@ -213,10 +219,10 @@ textarea,input[type=text]{width:100%;border:1.5px solid var(--line);border-radiu
 <h2 class="noprint">התוכנית שלי לשבוע</h2>
 <p class="noprint">שלושה דברים, לא יותר. אחד בשבילו, אחד גבול, ואחד בשבילך. אפשר להדפיס ולתלות על המקרר.</p>
 <div class="box noprint">
-<label for="p1"><b>גבול אחד שאני שומרת השבוע</b></label><input type="text" id="p1" placeholder="למשל: אני לא עונה לטלפון אחרי 22:00">
-<label for="p2" style="display:block;margin-top:10px"><b>עזרה אחת שאני מבקשת, וממי</b></label><input type="text" id="p2" placeholder="למשל: שהאח שלי ייקח את אבא לבדיקה ביום ראשון">
+<label for="p1"><b>גבול אחד שאני <span class="gf">שומרת</span><span class="gm">שומר</span> השבוע</b></label><input type="text" id="p1" placeholder="למשל: אני לא עונה לטלפון אחרי 22:00">
+<label for="p2" style="display:block;margin-top:10px"><b>עזרה אחת שאני <span class="gf">מבקשת</span><span class="gm">מבקש</span>, וממי</b></label><input type="text" id="p2" placeholder="למשל: שהאח שלי ייקח את אבא לבדיקה ביום ראשון">
 <label for="p3" style="display:block;margin-top:10px"><b>דבר אחד שהוא רק שלי</b></label><input type="text" id="p3" placeholder="למשל: הליכה של חצי שעה ביום שלישי">
-<label for="p4" style="display:block;margin-top:10px"><b>משפט שאני אומרת לעצמי כשקשה</b></label><input type="text" id="p4" placeholder="למשל: אני עושה את מה שאני יכולה, וזה מספיק להיום">
+<label for="p4" style="display:block;margin-top:10px"><b>משפט שאני <span class="gf">אומרת</span><span class="gm">אומר</span> לעצמי כשקשה</b></label><input type="text" id="p4" placeholder="למשל: אני עושה את מה שאני יכולה, וזה מספיק להיום" data-ph="למשל: אני עושה את מה שאני יכולה, וזה מספיק להיום|למשל: אני עושה את מה שאני יכול, וזה מספיק להיום">
 <div class="row" style="margin-top:12px"><button class="btn" id="psave">לשמור ולהציג</button></div>
 </div>
 <div class="plan" id="planout"></div>
@@ -224,7 +230,7 @@ textarea,input[type=text]{width:100%;border:1.5px solid var(--line);border-radiu
 </section>
 
 <div class="help noprint" style="margin-top:22px">
-<b>חשוב לדעת:</b> הערכה היא הדרכה והכוונה לבני משפחה, לא טיפול ולא תחליף לטיפול, לא שלך ולא של מי שאת מטפלת בו. אם את מרגישה שאת קורסת, זה הזמן לפנות לעזרה מקצועית גם בשבילך.<br>
+<b>חשוב לדעת:</b> הערכה היא הדרכה והכוונה לבני משפחה, לא טיפול ולא תחליף לטיפול, לא שלך ולא של <span class="gf">מי שאת מטפלת בו. אם את מרגישה שאת קורסת</span><span class="gm">מי שאתה מטפל בו. אם אתה מרגיש שאתה קורס</span>, זה הזמן לפנות לעזרה מקצועית גם בשבילך.<br>
 תמיכה רגשית בכל שעה: ער"ן <a href="tel:1201">1201</a> · חירום רפואי: מד"א <a href="tel:101">101</a> · אלימות או סכנה: משטרה <a href="tel:100">100</a>.<br>
 שאלות? <a href="mailto:mic.shem.tov@gmail.com">mic.shem.tov@gmail.com</a>
 </div>
@@ -238,21 +244,31 @@ const mem={};
 const get=k=>{try{return store?JSON.parse(store.getItem(k)||'null'):mem[k]||null}catch(e){return mem[k]||null}};
 const put=(k,v)=>{mem[k]=v;try{store&&store.setItem(k,JSON.stringify(v))}catch(e){}};
 
+/* נוסח לנשים / לגברים */
+let gender=get('ak_gender');
+window.G=x=>{const a=String(x).split('|');return gender==='m'&&a.length>1?a[1]:a[0]};
+function applyG(){document.body.classList.toggle('gm-on',gender==='m');
+ document.querySelectorAll('[data-gs]').forEach(b=>b.classList.toggle('on',b.dataset.gs===(gender||'f')));
+ document.querySelectorAll('[data-ph]').forEach(i=>i.placeholder=G(i.dataset.ph));
+ document.querySelectorAll('#quiz .q p').forEach(p=>p.textContent=G(p.dataset.q));
+ if(gender){$('quiz').hidden=false;$('gpick').hidden=true}
+ if(typeof res==='function'&&!$('qres').hidden)res();if(typeof draw==='function')draw()}
+document.querySelectorAll('[data-gs]').forEach(b=>b.onclick=()=>{gender=b.dataset.gs;put('ak_gender',gender);applyG()});
 const tabs=[...document.querySelectorAll('nav.tabs button')];
 function go(t){tabs.forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='t-'+t);window.scrollTo({top:0})}
 tabs.forEach(b=>b.onclick=()=>go(b.dataset.t));
 
 /* check-in */
-const Q=['אני עייפה גם אחרי שינה.','אני מרגישה שאין לי זמן לעצמי.','אני מרגישה אשמה, גם כשאני עושה הרבה.','אני כועסת או קצרת רוח יותר מבעבר.','ויתרתי על דברים שאהבתי לעשות.','אני מרגישה לבד עם זה.','אני דואגת לו כל הזמן, גם כשאני לא איתו.','הגוף שלי מאותת: כאבים, שינה, תיאבון.'];
+const Q=['אני עייפה גם אחרי שינה.|אני עייף גם אחרי שינה.','אני מרגישה שאין לי זמן לעצמי.|אני מרגיש שאין לי זמן לעצמי.','אני מרגישה אשמה, גם כשאני עושה הרבה.|אני מרגיש אשם, גם כשאני עושה הרבה.','אני כועסת או קצרת רוח יותר מבעבר.|אני כועס או קצר רוח יותר מבעבר.','ויתרתי על דברים שאהבתי לעשות.','אני מרגישה לבד עם זה.|אני מרגיש לבד עם זה.','אני דואגת לו כל הזמן, גם כשאני לא איתו.|אני דואג לו כל הזמן, גם כשאני לא איתו.','הגוף שלי מאותת: כאבים, שינה, תיאבון.'];
 const O=['כמעט אף פעם','לפעמים','הרבה','כמעט תמיד'];
 const ans=new Array(Q.length).fill(null);
-Q.forEach((q,i)=>{const d=document.createElement('div');d.className='q';const p=document.createElement('p');p.textContent=q;d.appendChild(p);const o=document.createElement('div');o.className='opts';O.forEach((t,v)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{ans[i]=v;[...o.children].forEach(x=>x.classList.remove('sel'));b.classList.add('sel');res()};o.appendChild(b)});d.appendChild(o);$('quiz').appendChild(d)});
+Q.forEach((q,i)=>{const d=document.createElement('div');d.className='q';const p=document.createElement('p');p.textContent=G(q);p.dataset.q=q;d.appendChild(p);const o=document.createElement('div');o.className='opts';O.forEach((t,v)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{ans[i]=v;[...o.children].forEach(x=>x.classList.remove('sel'));b.classList.add('sel');res()};o.appendChild(b)});d.appendChild(o);$('quiz').appendChild(d)});
 function res(){const done=ans.filter(a=>a!==null).length;if(done<Q.length){$('qres').hidden=true;return}
  const hi=ans.filter(a=>a>=2).length,top=ans.filter(a=>a===3).length,box=$('qres');box.hidden=false;box.innerHTML='';
  const h=document.createElement('h3');const p=document.createElement('p');const p2=document.createElement('p');
- if(top>=3||hi>=6){h.textContent='את נושאת הרבה מאוד, כנראה יותר ממה שאפשר לבד.';p.textContent='זה לא אומר שאת עושה משהו לא נכון. זה אומר שהגיע הזמן שמישהו יחזיק גם אותך: איש מקצוע, קבוצת תמיכה, או לפחות אדם אחד קרוב שתספרי לו מה באמת קורה.'}
+ if(top>=3||hi>=6){h.textContent=G('את נושאת הרבה מאוד, כנראה יותר ממה שאפשר לבד.|אתה נושא הרבה מאוד, כנראה יותר ממה שאפשר לבד.');p.textContent=G('זה לא אומר שאת עושה משהו לא נכון. זה אומר שהגיע הזמן שמישהו יחזיק גם אותך: איש מקצוע, קבוצת תמיכה, או לפחות אדם אחד קרוב שתספרי לו מה באמת קורה.|זה לא אומר שאתה עושה משהו לא נכון. זה אומר שהגיע הזמן שמישהו יחזיק גם אותך: איש מקצוע, קבוצת תמיכה, או לפחות אדם אחד קרוב שתספר לו מה באמת קורה.')}
  else if(hi>=3){h.textContent='יש סימנים ברורים לעומס.';p.textContent='זה המקום לעצור ולבחור דבר אחד שיוריד ממך משהו: עזרה אחת לבקש, גבול אחד לשים. "הליבה" ו"התוכנית שלי" נבנו בדיוק בשביל זה.'}
- else{h.textContent='את מחזיקה, וזה טוב לדעת.';p.textContent='עומס נוטה להצטבר בשקט. שווה לחזור לבדיקה הזו כל חודש, ולשמור על הדבר שהוא רק שלך.'}
+ else{h.textContent=G('את מחזיקה, וזה טוב לדעת.|אתה מחזיק, וזה טוב לדעת.');p.textContent='עומס נוטה להצטבר בשקט. שווה לחזור לבדיקה הזו כל חודש, ולשמור על הדבר שהוא רק שלך.'}
  p2.className='note';p2.textContent='הבדיקה נשמרת רק בטלפון שלך.';box.append(h,p,p2);
  const l=get('ak_checks')||[];l.unshift({d:new Date().toLocaleDateString('he-IL'),a:ans.slice()});put('ak_checks',l.slice(0,24))}
 
@@ -262,13 +278,14 @@ document.querySelectorAll('.mod').forEach(b=>b.onclick=()=>showMod(b.dataset.m))
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>showMod(null));
 
 /* plan */
-const ids=['p1','p2','p3','p4'],labels=['הגבול שלי','העזרה שאני מבקשת','הדבר שהוא רק שלי','מה אני אומרת לעצמי'];
+const ids=['p1','p2','p3','p4'],labels=['הגבול שלי','העזרה שאני מבקשת|העזרה שאני מבקש','הדבר שהוא רק שלי','מה אני אומרת לעצמי|מה אני אומר לעצמי'];
 const saved=get('ak_plan')||{};ids.forEach(i=>{if(saved[i])$(i).value=saved[i]});
 function draw(){const out=$('planout');out.innerHTML='';const t=document.createElement('b');t.style.cssText='color:var(--wine);font-size:20px';t.textContent='גם אני כאן · התוכנית שלי לשבוע';out.appendChild(t);
- ids.forEach((i,k)=>{const v=$(i).value.trim();const p=document.createElement('p');const s=document.createElement('b');s.textContent=labels[k]+': ';p.appendChild(s);p.appendChild(document.createTextNode(v||'.................................................'));out.appendChild(p)});
+ ids.forEach((i,k)=>{const v=$(i).value.trim();const p=document.createElement('p');const s=document.createElement('b');s.textContent=G(labels[k])+': ';p.appendChild(s);p.appendChild(document.createTextNode(v||'.................................................'));out.appendChild(p)});
  const n=document.createElement('p');n.style.fontSize='14px';n.textContent='ער"ן 1201 · מד"א 101 · משטרה 100';out.appendChild(n)}
 $('psave').onclick=()=>{const o={};ids.forEach(i=>o[i]=$(i).value.trim());put('ak_plan',o);draw()};
 draw();
+applyG();
 })();
 </script>
 </body></html>{% endraw %}
