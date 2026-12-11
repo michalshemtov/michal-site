@@ -27,19 +27,64 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/logo-icon.png' | relative_url }}" alt="" width="40" height="34">מיכל שם טוב <span>| מטפלת רגשית</span></a>
-      <button class="menu-btn" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">תפריט</button>
-      <nav id="nav" aria-label="ניווט ראשי">
+      {% assign gift_until = site.data.settings.vision_banner_until | default: "2027-01-01" %}
+      {% assign capsule_on = false %}{% if site.data.settings.capsule.join_link and site.data.settings.capsule.join_link != "" %}{% assign capsule_on = true %}{% endif %}
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel" onclick="var p=document.getElementById('menu-panel');var o=p.classList.toggle('open');this.setAttribute('aria-expanded',o)">תפריט</button>
+      <nav id="nav" class="main-nav" aria-label="ניווט ראשי">
+        <a class="nav-gift" data-until="{{ gift_until }}" href="{{ '/vision-2027/' | relative_url }}">מתנה · השנה שלי 2027</a>
         <a href="{{ '/therapy/' | relative_url }}">טיפול רגשי</a>
         <a href="{{ '/couples/' | relative_url }}">ייעוץ זוגי</a>
         <a href="{{ '/parenting/' | relative_url }}">הדרכת הורים</a>
+        <a href="{{ '/lectures/' | relative_url }}">הרצאות וסדנאות</a>
         <a href="{{ '/retreat/' | relative_url }}">ריטריטון</a>
-        <a href="{{ '/toolkit/' | relative_url }}">ארגז הכלים</a>
+        <span class="nav-sep" aria-hidden="true"></span>
         <a href="{{ '/ido/' | relative_url }}"><span lang="en" dir="ltr">I DO</span></a>
-        <a href="{{ '/lectures/' | relative_url }}">הרצאות</a>
+        <a href="{{ '/toolkit/' | relative_url }}">ארגז הכלים</a>
+        <a href="{{ '/journey/' | relative_url }}">התעוררות · שחרור · הגשמה</a>
+        <a href="{{ '/cards/' | relative_url }}">על השולחן · קלפים זוגיים</a>
+        <a href="{{ '/family/' | relative_url }}">גם אני כאן</a>
+        <a href="{{ '/anxiety/' | relative_url }}">רגע לנשום</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a href="{{ '/self/' | relative_url }}">כלים חינמיים</a>
         <a href="{{ '/about/' | relative_url }}">אודות</a>
-        <a href="{{ '/contact/' | relative_url }}">צור קשר</a>
-        {% if site.data.settings.capsule.join_link and site.data.settings.capsule.join_link != "" %}<a class="nav-capsule" href="#capsule">הקפסולה</a>{% endif %}
+        {% if capsule_on %}<a class="nav-capsule" href="#capsule">הקפסולה</a>{% endif %}
       </nav>
+      <div id="menu-panel" class="menu-panel">
+        <div class="menu-col">
+          <p class="menu-h">טיפול ומפגשים</p>
+          <a href="{{ '/therapy/' | relative_url }}">טיפול רגשי</a>
+          <a href="{{ '/couples/' | relative_url }}">ייעוץ זוגי</a>
+          <a href="{{ '/parenting/' | relative_url }}">הדרכת הורים</a>
+          <a href="{{ '/lectures/' | relative_url }}">הרצאות וסדנאות</a>
+          <a href="{{ '/retreat/' | relative_url }}">ריטריטון</a>
+        </div>
+        <div class="menu-col">
+          <p class="menu-h">מוצרים דיגיטליים</p>
+          <a href="{{ '/ido/' | relative_url }}"><span lang="en" dir="ltr">I DO</span> | ערכת הנישואים</a>
+          <a href="{{ '/toolkit/' | relative_url }}">ארגז הכלים לקליניקה ולמנהלים</a>
+          <a href="{{ '/journey/' | relative_url }}">התעוררות · שחרור · הגשמה · ערכת קלפים</a>
+          <a href="{{ '/cards/' | relative_url }}">על השולחן · רגע לשניים</a>
+          <a href="{{ '/family/' | relative_url }}">גם אני כאן · לבני משפחה מטפלים</a>
+          <a href="{{ '/anxiety/' | relative_url }}">רגע לנשום · עזרה ראשונה לחרדה</a>
+        </div>
+        <div class="menu-col">
+          <p class="menu-h">חינם</p>
+          <a class="nav-gift-row" data-until="{{ gift_until }}" href="{{ '/vision-2027/' | relative_url }}">השנה שלי 2027 · מתנה לשנה החדשה</a>
+          <a href="{{ '/couples/weather/' | relative_url }}">מזג האוויר הזוגי</a>
+          <a href="{{ '/self/' | relative_url }}">להכיר את עצמי · שאלונים</a>
+          <a href="{{ '/self/feelings-wheel/' | relative_url }}">גלגל הרגשות</a>
+          <a href="{{ '/book/' | relative_url }}">מה שיוצא אני מרוצה · ספר ילדים</a>
+        </div>
+        <div class="menu-col">
+          <p class="menu-h">עוד</p>
+          <a href="{{ '/about/' | relative_url }}">אודות</a>
+          <a href="{{ '/mast/' | relative_url }}">שיטת <span lang="en" dir="ltr">MAST</span></a>
+          <a href="{{ '/booking/' | relative_url }}">לקביעת פגישה</a>
+          <a href="{{ '/contact/' | relative_url }}">צור קשר</a>
+          {% if capsule_on %}<a class="nav-capsule" href="#capsule" onclick="document.getElementById('menu-panel').classList.remove('open')">הקפסולה</a>{% endif %}
+        </div>
+      </div>
+      <script>(function(){document.querySelectorAll('[data-until]').forEach(function(g){try{if(new Date()>=new Date(g.getAttribute('data-until')+'T00:00:00+02:00'))g.remove()}catch(e){}});var n=document.getElementById('nav'),c=n&&n.querySelector('a[href="'+location.pathname+'"]');if(c){c.setAttribute('aria-current','page');if(n.scrollWidth>n.clientWidth)c.scrollIntoView({inline:'center',block:'nearest'})}})();</script>
     </div>
   </header>
 
