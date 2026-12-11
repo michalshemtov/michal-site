@@ -3,6 +3,8 @@ layout: default
 title: "התעוררות · שחרור · הגשמה"
 description: "ערכת קלפים לתובנה ושינוי אישי: 111 קלפי שאלות, דמיון ותרגילים בשלוש חפיסות. ערכה דיגיטלית וערכה מודפסת במהדורה מוגבלת."
 accent: wine
+alt_lang: en
+alt_lang_url: /journey/en/
 ---
 {% assign P = site.data.settings.products.journey %}
 <style>
@@ -134,6 +136,21 @@ accent: wine
 .ks .kit li{padding-inline-start:24px;position:relative}
 .ks .kit li::before{content:"";position:absolute;inset-inline-start:2px;top:.55em;width:10px;height:6px;border-inline-start:1.5px solid var(--c);border-bottom:1.5px solid var(--c);transform:rotate(-45deg)}
 .ks .kit .btn{justify-self:start}
+.ks .kit .art.dev{height:250px;margin-inline:-6px}
+.ks .dev .tab{position:absolute;left:3%;bottom:10%;width:70%;aspect-ratio:4/3;border-radius:20px;background:linear-gradient(145deg,#f1ece4,#e2dbd0);border:1px solid #d9d1c4;padding:10px;box-shadow:16px 24px 40px -26px #5a4a3a99}
+.ks .dev .scr{height:100%;border-radius:12px;background:var(--bg);display:grid;align-content:center;justify-items:center;gap:9px;padding:8px;box-shadow:inset 0 0 0 1px #e3dccf}
+.ks .dev .pill{font-size:11px;padding:3px 12px;border-radius:99px;background:var(--paper);color:var(--ink);border:1px solid #e3dccf}
+.ks .dev .pill b{color:var(--blue)}
+.ks .dev .row{display:flex;gap:5%;width:80%;justify-content:center}
+.ks .dev .row .card{width:27%;box-shadow:0 8px 14px -10px #5a4a3a99}
+.ks .dev .row .card:nth-child(2){transform:translateY(-5%)}
+.ks .dev .dots{display:flex;gap:5px}
+.ks .dev .dots i{width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.ks .dev .dots i:nth-child(2){background:var(--green)}
+.ks .dev .dots i:nth-child(3){background:var(--bord)}
+.ks .dev .phone{left:auto;right:5%;transform:none;bottom:0;width:122px;height:auto;aspect-ratio:9/17;border-radius:22px;border:0;background:linear-gradient(145deg,#f1ece4,#ddd5c9);padding:9px;box-shadow:0 26px 40px -24px #5a4a3aaa,inset 0 0 0 1px #d4ccbf;z-index:2;display:grid;align-content:center}
+.ks .dev .phone .notch{position:absolute;top:5px;left:50%;transform:translateX(-50%);width:34px;height:4px;border-radius:4px;background:#cfc6b8}
+.ks .dev .phone .card{border-radius:10px}
 .ks .phone{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:120px;height:178px;border-radius:20px;border:6px solid #3a3640;background:var(--bg);padding:10px 12px}
 .ks .phone .card{width:100%}
 .ks .kit .art.gift{height:250px;margin-inline:-6px}
@@ -345,6 +362,11 @@ accent: wine
 .ks h1,.ks h2{color:var(--ink)}.ks h1,.ks h2,.ks h3{letter-spacing:0}
 .ks .bf{background-image:url({{ '/assets/img/kit-butterfly.webp' | relative_url }})}
 .ks{background:var(--bg);color:var(--ink);font-size:17px;line-height:1.65}
+
+.ks .words{align-items:center}
+.ks .langp{margin-inline-start:auto;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:4px 14px 4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:15px;font-weight:600;letter-spacing:.02em;text-decoration:none;box-shadow:0 6px 16px -12px #5a4a3a88}
+.ks .langp .bf{width:26px}
+.ks .langp:hover{border-color:var(--bord);color:var(--bord)}
 .ks .mastl{margin-top:20px;font-size:17px;color:var(--mute)}.ks .mastl b{color:var(--ink)}.ks .mastl a{text-decoration:none}
 </style>
 <div class="ks">
@@ -352,7 +374,7 @@ accent: wine
 <section class="band hero" id="top">
   <div class="wrap">
     <div>
-      <div class="words"><span>התעוררות</span><i>·</i><span>שחרור</span><i>·</i><span>הגשמה</span></div>
+      <div class="words"><span>התעוררות</span><i>·</i><span>שחרור</span><i>·</i><span>הגשמה</span><a class="langp" href="{{ '/journey/en/' | relative_url }}" lang="en" dir="ltr" hreflang="en"><span class="bf" aria-hidden="true"></span>English</a></div>
       <h1>שלוש חפיסות.<b>מסע אחד של שינוי.</b></h1><span class="tri hero-tri" aria-hidden="true"><i></i><i></i><i></i></span>
       <p class="lead">ערכת הקלפים לתובנה ושינוי אישי, לאלו המוכנים לפגוש את האמת שלהם. כלים להעמקת החיבור עם עצמנו, לשחרור דפוסים מעכבים ולבניית חזון לחיים מלאים ומשמעותיים. 111 קלפים בשלוש שכבות של שיטת MAST: מודעות, מיומנות ושינוי.</p>
       <div class="row">
@@ -372,7 +394,7 @@ accent: wine
     <div class="head c" style="--hc:var(--blue)">
       <h2>מסע בשלוש תחנות</h2>
       <span class="tri" aria-hidden="true"><i></i><i></i><i></i></span>
-      <p class="lead">כל שינוי אמיתי עובר שלוש תחנות. קודם מתעוררים ורואים מה באמת קורה, אחר כך משחררים את מה שכבר לא שלנו, ורק אז מתפנה מקום להגשים. <span class="ln">אלה בדיוק שלושת השלבים של <a href="{{ '/mast/' | relative_url }}">שיטת MAST</a>:</span><span class="en-inl ln">(<strong>M</strong>eta-Cognitive <strong>A</strong>wareness · <strong>S</strong>kills · <strong>T</strong>ransformation)</span><b class="he-big ln"><span style="color:var(--blue)">מודעות</span>, <span style="color:var(--green)">מיומנות</span> ו<span style="color:var(--bord)">שינוי</span></b><span class="ln">כל חפיסה מלווה תחנה אחת בדרך.</span></p>
+      <p class="lead">כל שינוי אמיתי עובר שלוש תחנות. קודם מתעוררים ורואים מה באמת קורה, אחר כך משחררים את מה שכבר לא שלנו, ורק אז מתפנה מקום להגשים. <span class="ln">אלה בדיוק שלושת השלבים של שיטת MAST:</span><span class="en-inl ln">(<strong>M</strong>eta-Cognitive <strong>A</strong>wareness · <strong>S</strong>kills · <strong>T</strong>ransformation)</span><b class="he-big ln"><span style="color:var(--blue)">מודעות</span>, <span style="color:var(--green)">מיומנות</span> ו<span style="color:var(--bord)">שינוי</span></b><span class="ln">כל חפיסה מלווה תחנה אחת בדרך.</span></p>
     </div>
     <div class="decks" id="deckList"></div>
     <div class="mx" aria-label="שיטת MAST">
@@ -442,8 +464,8 @@ accent: wine
     </div>
     <div class="kits">
       <article class="kit" style="--c:var(--blue)">
-        <div class="art"><div class="phone"><div class="card" id="phoneCard"></div></div></div>
-        <h3>הערכה הדיגיטלית</h3>
+        <div class="art dev" role="img" aria-label="הערכה הדיגיטלית בטאבלט ובטלפון: שליפת MAST ושלוש החפיסות"><div class="tab"><div class="scr"><span class="pill">שליפת <b>MAST</b></span><div class="row" id="tabRow"></div><span class="dots"><i></i><i></i><i></i></span></div></div><div class="phone"><span class="notch"></span><div class="card" id="phoneCard"></div></div></div>
+        <h3>הערכה הדיגיטלית המלאה</h3>
         <p class="price">{% if P.price_digital and P.price_digital != "" %}{% if P.launch_digital and P.launch_digital != "" %}<b id="pD">{{ P.launch_digital }} ₪</b> <s class="was">{{ P.price_digital }} ₪</s><small>מחיר השקה · תשלום חד־פעמי · גישה מיידית</small>{% else %}<b id="pD">{{ P.price_digital }} ₪</b><small>תשלום חד־פעמי · גישה מיידית</small>{% endif %}{% else %}<b id="pD">בקרוב</b><small>המחיר יפורסם בהשקה</small>{% endif %}</p>
         <ul>
           <li>כל 111 הקלפים של שלוש החפיסות, בטלפון ובמחשב</li>
@@ -591,7 +613,6 @@ accent: wine
       <details><summary>מה זה "נושא"?</summary><p>בכל חפיסה 12 נושאים, כמו גבולות, מסכות או חלומות, וסך הכול 36. כל נושא הוא שלישייה של קלפים: קלף מודעות, קלף מיומנות וקלף שינוי. אפשר לבחור נושא מראש, או לשלוף ולתת לנושא לבחור בכם. בכל חפיסה יש גם קלף פתיחה אחד, שטוב להתחיל איתו.</p></details>
       <details><summary>מה ההבדל בין "שליפת MAST" ל"מסע"?</summary><p>במסע שולפים קלף אחד מכל שלב: התעוררות, שחרור והגשמה, וכך עוברים את כל הדרך. בשליפת MAST נשארים בשלב אחד ושולפים ממנו קלף מודעות, קלף מיומנות וקלף שינוי, וכך עוברים את כל שלוש השכבות של MAST באותו נושא.</p></details>
       <details><summary>מה קורה אם המהדורה המודפסת אזלה?</summary><p>משאירים פרטים בטופס ההזמנה, ונשלח הודעה ברגע שהמהדורה הבאה מגיעה. בינתיים אפשר להתחיל עם הערכה הדיגיטלית.</p></details>
-      <details><summary>מה זו שיטת MAST ומאיפה היא באה?</summary><p>שיטת <span lang="en" dir="ltr">MAST</span> (<span lang="en" dir="ltr"><strong>M</strong>eta-Cognitive <strong>A</strong>wareness · <strong>S</strong>kills · <strong>T</strong>ransformation</span>) היא דרך העבודה של מיכל: מודעות, מיומנות ושינוי. קודם עוצרים את האוטומט ובודקים לא רק מה אנחנו חושבים, אלא איך. אחר כך מתרגלים מיומנות, בדרך שמתאימה לאדם, עד שהיא נעשית חלק מהחיים. <a href="{{ '/mast/' | relative_url }}">עוד על השיטה</a> <span lang="en" dir="ltr">MAST</span> נולדה משנים של פרקטיקה בקליניקה, שמתווספות לשנים ארוכות של הובלת צוותים ועבודה עם אנשים מכל הסוגים. היא לא מחליפה <span lang="en" dir="ltr">CBT</span>, <span lang="en" dir="ltr">ACT</span> או גישות מוכרות אחרות, אלא נותנת להן סדר. זו מסגרת עבודה שנשענת על עקרונות שנחקרו היטב.</p></details>
       <details><summary>הקלפים מחליפים טיפול?</summary><p>לא. הקלפים מזמינים התבוננות ותרגול, והם לא תחליף לליווי מקצועי. אם עולה משהו כבד מדי, עוצרים, נושמים, וחוזרים לזה מאוחר יותר או עם מישהו שאפשר לסמוך עליו. במצב של מצוקה, פונים לגורם מקצועי.</p></details>
       <details><summary>איך משלמים?</summary><p>ממלאים את טופס ההזמנה ועוברים לדף תשלום מאובטח. את פרטי ההזמנה, כמו גרסת הקלפים והכתובת, שולחים לנו בוואטסאפ בלחיצה. הגישה הדיגיטלית נשלחת אחרי התשלום. את המשלוח של הערכה המודפסת מתאמים איתכם אחרי ההזמנה, והוא בתשלום נפרד לפי חברת המשלוחים.</p></details>
       <details><summary>אפשר לקנות ערכה במתנה?</summary><p>בהחלט. כתבו בהודעה שזו מתנה ולאיזו כתובת לשלוח, ונדאג לאריזה מתאימה.</p></details>
@@ -623,7 +644,7 @@ const front=(d,k,cls='')=>`<div class="card ${cls}" style="--c:${d.c};--t:${d.t}
 
 $('#gift').innerHTML=`<span class="shadow"></span><div class="lid"><span class="bf"></span><b><i>התעוררות</i> · <i>שחרור</i> · <i>הגשמה</i></b><small>MAST</small></div><div class="guide"><i></i><i></i><i></i><i></i></div><div class="decks">${DECKS.map(back).join('')}</div><div class="base"><span class="belt"><i></i><i></i><i></i></span><span class="seal"><span class="bf"></span></span></div>`;
 $('#fan').innerHTML=DECKS.slice().reverse().map(back).join('');
-$('#phoneCard').outerHTML=front(DECKS[1],0);
+$('#phoneCard').outerHTML=front(DECKS[2],6);$('#tabRow').innerHTML=DECKS.map(back).join('');
 const blurbs=['עוצרים את הטייס האוטומטי ומקשיבים. כאן פוגשים את מה שנדחק הצידה: את הרגשות, את הפחדים, ואת ה"חייבים" שאולי בכלל לא שלנו.','מזהים את הדפוסים, האמונות והתפקידים שכבר לא משרתים אותנו, ולומדים להניח אותם. לא בכוח, אלא בעדינות ובחמלה.','כשמתפנה מקום, אפשר לחלום מחדש. כאן בונים חזון מתוך האמת הפנימית, וצועדים אליו צעד קטן אחרי צעד.'];
 const tags=['לראות את מה שקורה באמת','להניח את מה שכבר לא שלנו','לבנות את מה שהלב רוצה'];
 const mt=['<strong>M</strong>eta-Cognitive <strong>A</strong>wareness · מודעות','<strong>S</strong>kills · מיומנות','<strong>T</strong>ransformation · שינוי'];
@@ -708,7 +729,7 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#f-'+
   const who=`\nשם: ${v('name')}\nטלפון: ${v('phone')}${v('email')?'\nאימייל: '+v('email'):''}`;
   const msg=o?`היי מיכל, אשמח לקבל הודעה כשהערכה המודפסת חוזרת למלאי.${who}`:p?`היי מיכל, אני רוצה להזמין ${v('qty')} ערכות קלפים מודפסות.\nגרסה: ${ver()}${who}\nכתובת: ${v('addr')}, ${v('city')}`:`היי מיכל, אני רוצה לרכוש את ערכת הקלפים הדיגיטלית.${who}`;
   $('#dTitle').textContent=o?'רשמנו אותך':'כמעט סיימנו';
-  $('#dText').textContent=`תודה ${v('name')}. לחיצה על הכפתור תשלח את הפרטים בוואטסאפ, ${o?'ונעדכן בוואטסאפ כשהמהדורה הבאה מגיעה':'האישור וקישור התשלום יגיעו בוואטסאפ'}.`;
+  $('#dText').textContent=`תודה ${v('name')}. לחיצה על הכפתור תשלח את הפרטים בוואטסאפ, ונחזור אליך ${o?'כשהמהדורה הבאה מגיעה':'לאישור ותשלום'}.`;
   $('#dWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
   const pay=!o&&PAY[kit()];$('#dPay').hidden=!pay;if(pay){$('#dPay').href=pay;$('#dPay').textContent=`לתשלום מאובטח (${p?'ערכה מודפסת':'ערכה דיגיטלית'})`;$('#dWa').textContent='שליחת פרטי ההזמנה בוואטסאפ';$('#dWa').className='btn ghost';$('#dText').textContent=`תודה ${v('name')}. שני צעדים קטנים: משלמים בדף התשלום המאובטח, ואחר כך שולחים לנו את פרטי ההזמנה בוואטסאפ${p?' (גרסת הקלפים והכתובת)':''}, כדי שנדע לאן ומה לשלוח.`}else{$('#dWa').textContent='שליחה בוואטסאפ';$('#dWa').className='btn wa'}
   $('#form').style.display='none';$('#done').classList.add('on')});
