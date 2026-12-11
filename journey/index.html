@@ -5,7 +5,6 @@ description: "ערכת קלפים לתובנה ושינוי אישי: 111 קלפ
 accent: wine
 alt_lang: en
 alt_lang_url: /journey/en/
-alt_lang_label: English
 ---
 {% assign P = site.data.settings.products.journey %}
 <style>
@@ -364,6 +363,10 @@ alt_lang_label: English
 .ks .bf{background-image:url({{ '/assets/img/kit-butterfly.webp' | relative_url }})}
 .ks{background:var(--bg);color:var(--ink);font-size:17px;line-height:1.65}
 
+.ks .words{align-items:center}
+.ks .langp{margin-inline-start:auto;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:4px 14px 4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:15px;font-weight:600;letter-spacing:.02em;text-decoration:none;box-shadow:0 6px 16px -12px #5a4a3a88}
+.ks .langp .bf{width:26px}
+.ks .langp:hover{border-color:var(--bord);color:var(--bord)}
 .ks .mastl{margin-top:20px;font-size:17px;color:var(--mute)}.ks .mastl b{color:var(--ink)}.ks .mastl a{text-decoration:none}
 </style>
 <div class="ks">
@@ -371,7 +374,7 @@ alt_lang_label: English
 <section class="band hero" id="top">
   <div class="wrap">
     <div>
-      <div class="words"><span>התעוררות</span><i>·</i><span>שחרור</span><i>·</i><span>הגשמה</span></div>
+      <div class="words"><span>התעוררות</span><i>·</i><span>שחרור</span><i>·</i><span>הגשמה</span><a class="langp" href="{{ '/journey/en/' | relative_url }}" lang="en" dir="ltr" hreflang="en"><span class="bf" aria-hidden="true"></span>English</a></div>
       <h1>שלוש חפיסות.<b>מסע אחד של שינוי.</b></h1><span class="tri hero-tri" aria-hidden="true"><i></i><i></i><i></i></span>
       <p class="lead">ערכת הקלפים לתובנה ושינוי אישי, לאלו המוכנים לפגוש את האמת שלהם. כלים להעמקת החיבור עם עצמנו, לשחרור דפוסים מעכבים ולבניית חזון לחיים מלאים ומשמעותיים. 111 קלפים בשלוש שכבות של שיטת MAST: מודעות, מיומנות ושינוי.</p>
       <div class="row">
