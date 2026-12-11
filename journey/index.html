@@ -326,12 +326,12 @@ accent: wine
     </ol>
     <div class="voice" role="radiogroup" aria-label="פנייה בקלפים"><span>הקלפים פונים אליי:</span><label><input type="radio" name="voice" value="f"> כאישה</label><label><input type="radio" name="voice" value="m"> כגבר</label></div>
     <div class="modes" role="group" aria-label="סוג שליפה">
-      <button id="m-one" aria-pressed="true">קלף אחד</button>
+      <button id="m-depth" aria-pressed="true">שליפת MAST: שלושה קלפים מחפיסה אחת</button>
+      <button id="m-one" aria-pressed="false">קלף אחד</button>
       <button id="m-three" aria-pressed="false">מסע: קלף מכל שלב</button>
-      <button id="m-depth" aria-pressed="false">עומק: שלושה קלפים משלב אחד</button>
     </div>
     <div class="table" id="table"></div>
-    <p class="hint" id="hint">בוחרים חפיסה ולוחצים עליה</p>
+    <p class="hint" id="hint">בוחרים שלב אחד, ומקבלים ממנו מודעות, מיומנות ושינוי</p>
     <div class="spread" id="spread"></div>
     <p style="text-align:center;margin:14px 0 0"><button class="btn ghost" id="redo" hidden>לשלוף שוב</button></p>
     <div class="guide" id="guide" aria-live="polite"></div>
@@ -363,7 +363,7 @@ accent: wine
         <ul>
           <li>כל 111 הקלפים של שלוש החפיסות, בטלפון ובמחשב</li>
           <li>בפנייה לאישה או לגבר, ומחליפים בלחיצה</li>
-          <li>שליפה של קלף אחד או מסע של שלושה קלפים</li>
+          <li>שליפת MAST של שלושה קלפים, קלף אחד או מסע בין השלבים</li>
           <li>יומן אישי לכתיבה ולשמירת הקלפים שיצאו</li>
           <li>מתאימה לעבודה בזום, עם מטופלים ובקבוצות</li>
         </ul>
@@ -495,7 +495,7 @@ accent: wine
       <details><summary>יש גרסה לגברים ולנשים?</summary><p>כן. כל קלף כתוב בשתי גרסאות, בפנייה לאישה ובפנייה לגבר. בערכה הדיגיטלית בוחרים בלחיצה, ובערכה המודפסת מציינים בהזמנה איזו גרסה לשלוח. אפשר גם להזמין ערכה מכל גרסה.</p></details>
       <details><summary>מה ההבדל בין הערכה הדיגיטלית למודפסת?</summary><p>שתיהן כוללות את אותם קלפים. הדיגיטלית זמינה מיד בטלפון ובמחשב, עם יומן אישי. המודפסת מגיעה בקופסה עם חוברת הנחיות, ויש בה גם גישה לגרסה הדיגיטלית.</p></details>
       <details><summary>צריך ניסיון טיפולי כדי להשתמש בקלפים?</summary><p>לא. הקלפים מתאימים לכל מי שרוצה לעצור ולהקשיב לעצמו. אנשי טיפול ומנחות קבוצות ימצאו בהם גם כלי עבודה עם מטופלים.</p></details>
-      <details><summary>מה ההבדל בין "מסע" ל"עומק"?</summary><p>במסע שולפים קלף אחד מכל שלב: התעוררות, שחרור והגשמה, וכך עוברים את כל הדרך. בעומק נשארים בשלב אחד ושולפים ממנו קלף מודעות, קלף מיומנות וקלף שינוי, וכך עוברים את כל שלוש השכבות של MAST באותו נושא.</p></details>
+      <details><summary>מה ההבדל בין "שליפת MAST" ל"מסע"?</summary><p>במסע שולפים קלף אחד מכל שלב: התעוררות, שחרור והגשמה, וכך עוברים את כל הדרך. בשליפת MAST נשארים בשלב אחד ושולפים ממנו קלף מודעות, קלף מיומנות וקלף שינוי, וכך עוברים את כל שלוש השכבות של MAST באותו נושא.</p></details>
       <details><summary>מה קורה אם המהדורה המודפסת אזלה?</summary><p>משאירים פרטים בטופס ההזמנה, ונשלח הודעה ברגע שהמהדורה הבאה מגיעה. בינתיים אפשר להתחיל עם הערכה הדיגיטלית.</p></details>
       <details><summary>אפשר לקנות ערכה במתנה?</summary><p>בהחלט. כתבו בהודעה שזו מתנה ולאיזו כתובת לשלוח, ונדאג לאריזה מתאימה.</p></details>
     </div>
@@ -604,7 +604,7 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#f-'+
   $('#dWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
   $('#form').style.display='none';$('#done').classList.add('on')});
 $('#back').onclick=()=>{$('#done').classList.remove('on');$('#form').style.display=''};
-renderOrder();setMode('one');
+renderOrder();setMode('depth');
 
 {const fv=document.getElementById('f-ver-'+G);if(fv)fv.checked=true}
 document.querySelectorAll('input[name=voice]').forEach(r=>{r.checked=r.value===G;r.onchange=()=>{G=r.value;store.set('kit-voice',G);document.querySelectorAll('.flipc').forEach((c,n)=>{const x=drawn[n];if(!x)return;const q=c.querySelector('.f q');if(q)q.innerHTML=lines(tx(DECKS[x.i],x.k));if(c.classList.contains('on'))c.setAttribute('aria-label',`${DECKS[x.i].name}: ${tx(DECKS[x.i],x.k)}`)});if(typeof renderJ==='function')renderJ();const v=document.getElementById('f-ver-'+G);if(v)v.checked=true}});
