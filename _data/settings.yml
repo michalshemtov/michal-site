@@ -148,3 +148,4 @@ booking:
   hours: ["10:00", "11:00", "12:00", "13:00", "14:00", "15:00"]   # שעות התחלה של פגישה. הפגישה האחרונה מסתיימת ב-16:00
   weeks_ahead: 6         # כמה שבועות קדימה אפשר לבחור
   intro_price: 550       # מחיר פגישת ההיכרות בש"ח
+  calendar_endpoint: "https://script.google.com/macros/s/AKfycbzPOFWVH6yv6wgWKlb-PJutdTb6SyqK2Mo0cgCodkMPSnNIzPY_aRwY8u7_GdE8lfESqQ/exec"   # כתובת הסקריפט בגוגל שמכניס כל בקשה ליומן כ"ממתין לאישור". ריק = לא נכנס ליומן

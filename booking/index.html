@@ -84,16 +84,16 @@ description: "קביעת פגישה ראשונה עם מיכל שם טוב: טי
 </style>
 <script>
 (function(){
-var DAY={{ b.day | default: 0 }},WEEKS={{ b.weeks_ahead | default: 6 }},PHONE='{{ c.whatsapp }}',PRICE='{{ b.intro_price }}',DAYNAME='{{ b.day_name }}';
+var CAL='{{ b.calendar_endpoint }}',DAY={{ b.day | default: 0 }},WEEKS={{ b.weeks_ahead | default: 6 }},PHONE='{{ c.whatsapp }}',PRICE='{{ b.intro_price }}',DAYNAME='{{ b.day_name }}';
 var TYPES={therapy:'טיפול רגשי',couples:'ייעוץ זוגי',parenting:'הדרכת הורים',other:'אחר'};
-var form=document.getElementById('bk'),sel={},url='';
+var form=document.getElementById('bk'),sel={},url='',sent=false;
 function who(t){document.querySelectorAll('[data-who]').forEach(function(e){var a=e.dataset.who.split('|');e.textContent=t==='couples'?a[1]:a[0]})}
 var box=document.getElementById('dates'),d=new Date();d.setHours(12,0,0,0);
 d.setDate(d.getDate()+1);while(d.getDay()!==DAY)d.setDate(d.getDate()+1);
 for(var i=0;i<WEEKS;i++){var b=document.createElement('button');b.type='button';
-  var lbl=d.getDate()+'.'+(d.getMonth()+1);b.dataset.v=lbl;b.textContent=lbl;box.appendChild(b);d.setDate(d.getDate()+7)}
+  var lbl=d.getDate()+'.'+(d.getMonth()+1);b.dataset.v=lbl;b.dataset.iso=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);b.textContent=lbl;box.appendChild(b);d.setDate(d.getDate()+7)}
 form.querySelectorAll('.chips').forEach(function(g){g.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
-  g.querySelectorAll('button').forEach(function(x){x.classList.toggle('sel',x===t);x.setAttribute('aria-pressed',x===t)});sel[g.dataset.name]=t.dataset.v;document.getElementById('bk-err').hidden=true;
+  g.querySelectorAll('button').forEach(function(x){x.classList.toggle('sel',x===t);x.setAttribute('aria-pressed',x===t)});sel[g.dataset.name]=t.dataset.v;if(t.dataset.iso)sel.iso=t.dataset.iso;document.getElementById('bk-err').hidden=true;
   if(g.dataset.name==='type')who(t.dataset.v);
   if(g.dataset.name==='type')document.getElementById('bk-note-l').textContent=t.dataset.v==='other'?'במשפט אחד, במה מדובר?':'משפט אחד על מה שמביא אתכם (לא חובה)'})});
 var q=new URLSearchParams(location.search).get('t');if(q&&TYPES[q]){var pre=form.querySelector('[data-name=type] [data-v='+q+']');pre&&pre.click()}
@@ -103,6 +103,8 @@ form.addEventListener('submit',function(e){e.preventDefault();
   if(miss.length){err.textContent='חסר: '+miss.join(', ')+'.';err.hidden=false;return}err.hidden=true;
   var msg='היי מיכל, בקשה לפגישה ראשונה:\n'+TYPES[sel.type]+', '+sel.place+'\nיום '+DAYNAME+' '+sel.date+' בשעה '+sel.hour+'\nשם: '+name+(note?'\n'+note:'')+'\nראיתי שפגישת ההיכרות עולה '+PRICE+' ₪.\n(נשלח מדף קביעת הפגישה באתר)';
   url='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
+  if(CAL&&!sent){sent=true;try{var fd=new URLSearchParams({a:'new',type:sel.type,place:sel.place,date:sel.iso,hour:sel.hour,name:name,note:note});
+    if(!(navigator.sendBeacon&&navigator.sendBeacon(CAL,fd)))fetch(CAL,{method:'POST',mode:'no-cors',body:fd,keepalive:true})}catch(x){}}
   form.hidden=true;var done=document.getElementById('bk-done');done.hidden=false;done.focus();
   var w=window.open(url,'_blank');if(!w)window.location.href=url});
 document.getElementById('bk-again').addEventListener('click',function(e){e.preventDefault();if(url){var w=window.open(url,'_blank');if(!w)window.location.href=url}});
