@@ -136,6 +136,34 @@ accent: wine
 .ks .kit .btn{justify-self:start}
 .ks .phone{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:120px;height:178px;border-radius:20px;border:6px solid #3a3640;background:var(--bg);padding:10px 12px}
 .ks .phone .card{width:100%}
+.ks .kit .art.gift{height:250px;margin-inline:-6px}
+.ks .gift .lid{position:absolute;left:5%;bottom:9%;width:33%;aspect-ratio:.74;background:var(--paper);border:1px solid #e6ded1;border-radius:14px;transform:rotate(-7deg);box-shadow:16px 22px 36px -24px #5a4a3a99;display:grid;place-items:center;align-content:center;gap:6px;padding:10px;z-index:1}
+.ks .gift .lid::before{content:"";position:absolute;inset:7px;border:1px solid #e3dccf;border-radius:9px}
+.ks .gift .lid .bf{width:62%}
+.ks .gift .lid b{font-weight:400;font-size:10px;letter-spacing:.08em;white-space:nowrap}
+.ks .gift .lid b i{font-style:normal}
+.ks .gift .lid b i:nth-child(1){color:var(--blue)}
+.ks .gift .lid b i:nth-child(2){color:var(--green)}
+.ks .gift .lid b i:nth-child(3){color:var(--bord)}
+.ks .gift .lid small{font-size:9px;letter-spacing:.32em;color:var(--mute)}
+.ks .gift .decks{position:absolute;right:9%;bottom:24%;width:52%;height:70%;z-index:2}
+.ks .gift .decks .card{position:absolute;bottom:0;width:34%;overflow:visible;box-shadow:-2px 2px 0 #eee8de,-4px 4px 0 #e7e0d4,-6px 6px 0 #eee8de,-7px 8px 0 #e2dacd,0 14px 20px -10px #5a4a3a88}
+.ks .gift .decks .card:nth-child(1){right:62%;transform:rotate(-5deg)}
+.ks .gift .decks .card:nth-child(2){right:33%;bottom:6%}
+.ks .gift .decks .card:nth-child(3){right:4%;transform:rotate(5deg)}
+.ks .gift .base{position:absolute;right:4%;bottom:0;width:62%;height:36%;background:linear-gradient(#f6f2ea,#efe9df);border:1px solid #e3dccf;border-radius:4px 4px 14px 14px;box-shadow:0 22px 34px -22px #5a4a3a99;z-index:3;display:grid;place-items:center}
+.ks .gift .base::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:10px;border-radius:4px 4px 0 0;background:linear-gradient(#e6dfd3,#f3eee6)}
+.ks .gift .belt{position:absolute;left:0;right:0;top:44%;display:grid;gap:3px}
+.ks .gift .belt i{display:block;height:3px}
+.ks .gift .belt i:nth-child(1){background:var(--blue)}
+.ks .gift .belt i:nth-child(2){background:var(--green)}
+.ks .gift .belt i:nth-child(3){background:var(--bord)}
+.ks .gift .seal{position:relative;width:46px;height:46px;border-radius:50%;background:var(--paper);border:1px solid #e3dccf;display:grid;place-items:center;box-shadow:0 4px 10px -6px #5a4a3a88}
+.ks .gift .seal .bf{width:76%}
+.ks .gift .guide{position:absolute;left:33%;bottom:3%;width:12%;aspect-ratio:7/12;background:#fff;border-radius:6px;transform:rotate(14deg);box-shadow:0 10px 18px -12px #5a4a3a99;z-index:4;display:grid;place-items:center;align-content:center;gap:4px;padding:6px}
+.ks .gift .guide i{display:block;width:70%;height:2px;background:#e3dccf;border-radius:2px}
+.ks .gift .guide i:first-child{width:50%;background:var(--bord);opacity:.6}
+.ks .gift .shadow{position:absolute;left:4%;right:2%;bottom:-6px;height:18px;border-radius:50%;background:radial-gradient(closest-side,#5a4a3a33,transparent);z-index:0}
 .ks .box{position:absolute;inset:6% 18% 0;border-radius:10px;background:var(--paper);box-shadow:14px 20px 34px -20px #5a4a3a99,0 1px 3px #5a4a3a33;display:grid;place-items:center;align-content:center;gap:6px}
 .ks .box .bf{width:38%}
 .ks .box b{font-weight:400;letter-spacing:.1em;font-size:15px}
@@ -428,9 +456,9 @@ accent: wine
       </article>
       <article class="kit" style="--c:var(--bord)">
         <span class="tag" id="tag">מהדורה ראשונה</span>
-        <div class="art"><div class="box"><span class="bf"></span><b><span>התעוררות</span> · <span>שחרור</span> · <span>הגשמה</span></b></div></div>
+        <div class="art gift" id="gift" role="img" aria-label="מארז מתנה קשיח ובו שלוש חפיסות הקלפים: התעוררות, שחרור והגשמה"></div>
         <h3>הערכה המודפסת</h3>
-        <p class="price">{% if P.price_print and P.price_print != "" %}{% if P.launch_print and P.launch_print != "" %}<b id="pP">{{ P.launch_print }} ₪</b> <s class="was">{{ P.price_print }} ₪</s><small>מחיר השקה · משלוח עד הבית</small>{% else %}<b id="pP">{{ P.price_print }} ₪</b><small>משלוח עד הבית</small>{% endif %}{% else %}<b id="pP">בקרוב</b><small>המחיר יפורסם בהשקה</small>{% endif %}</p>
+        <p class="price">{% if P.price_print and P.price_print != "" %}{% if P.launch_print and P.launch_print != "" %}<b id="pP">{{ P.launch_print }} ₪</b> <s class="was">{{ P.price_print }} ₪</s><small>מחיר השקה · משלוח בתשלום נפרד</small>{% else %}<b id="pP">{{ P.price_print }} ₪</b><small>משלוח בתשלום נפרד</small>{% endif %}{% else %}<b id="pP">בקרוב</b><small>המחיר יפורסם בהשקה</small>{% endif %}</p>
         <div class="stock"><span id="stockTxt"></span><span class="bar"><i id="stockBar"></i></span></div>
         <ul>
           <li>111 קלפים בשלוש חפיסות, על נייר עבה ונעים למגע</li>
@@ -564,7 +592,7 @@ accent: wine
       <details><summary>מה ההבדל בין "שליפת MAST" ל"מסע"?</summary><p>במסע שולפים קלף אחד מכל שלב: התעוררות, שחרור והגשמה, וכך עוברים את כל הדרך. בשליפת MAST נשארים בשלב אחד ושולפים ממנו קלף מודעות, קלף מיומנות וקלף שינוי, וכך עוברים את כל שלוש השכבות של MAST באותו נושא.</p></details>
       <details><summary>מה קורה אם המהדורה המודפסת אזלה?</summary><p>משאירים פרטים בטופס ההזמנה, ונשלח הודעה ברגע שהמהדורה הבאה מגיעה. בינתיים אפשר להתחיל עם הערכה הדיגיטלית.</p></details>
       <details><summary>הקלפים מחליפים טיפול?</summary><p>לא. הקלפים מזמינים התבוננות ותרגול, והם לא תחליף לליווי מקצועי. אם עולה משהו כבד מדי, עוצרים, נושמים, וחוזרים לזה מאוחר יותר או עם מישהו שאפשר לסמוך עליו. במצב של מצוקה, פונים לגורם מקצועי.</p></details>
-      <details><summary>איך משלמים?</summary><p>ממלאים את טופס ההזמנה ועוברים לדף תשלום מאובטח. את פרטי ההזמנה, כמו גרסת הקלפים והכתובת, שולחים לנו בוואטסאפ בלחיצה. הגישה הדיגיטלית נשלחת אחרי התשלום, והערכה המודפסת יוצאת למשלוח.</p></details>
+      <details><summary>איך משלמים?</summary><p>ממלאים את טופס ההזמנה ועוברים לדף תשלום מאובטח. את פרטי ההזמנה, כמו גרסת הקלפים והכתובת, שולחים לנו בוואטסאפ בלחיצה. הגישה הדיגיטלית נשלחת אחרי התשלום. את המשלוח של הערכה המודפסת מתאמים איתכם אחרי ההזמנה, והוא בתשלום נפרד לפי חברת המשלוחים.</p></details>
       <details><summary>אפשר לקנות ערכה במתנה?</summary><p>בהחלט. כתבו בהודעה שזו מתנה ולאיזו כתובת לשלוח, ונדאג לאריזה מתאימה.</p></details>
     </div>
   </div>
@@ -592,6 +620,7 @@ const corners='<i class="cor r"></i><i class="cor l"></i>';
 const back=d=>`<div class="card" style="--c:${d.c};--t:${d.t}">${corners}<div class="bk"><span class="bf"></span><span class="nm">${d.name}</span><span class="tp">${d.tp}</span></div><div class="bandc">${ft}</div></div>`;
 const front=(d,k,cls='')=>`<div class="card ${cls}" style="--c:${d.c};--t:${d.t}">${corners}<div class="fr"><span class="nm">${d.name}</span><span class="tp">${L[d.types[k]].he}${d.cards[k]&&d.cards[k].e?`<em class="ef">⏱ ${d.cards[k].e}</em>`:''}</span><span class="rl"></span><q>${lines(tx(d,k))}</q></div><div class="bandc"><span class="bf"></span><span class="mw">MAST</span><span class="en">${mastLine(d.types[k])}</span></div></div>`;
 
+$('#gift').innerHTML=`<span class="shadow"></span><div class="lid"><span class="bf"></span><b><i>התעוררות</i> · <i>שחרור</i> · <i>הגשמה</i></b><small>MAST</small></div><div class="guide"><i></i><i></i><i></i><i></i></div><div class="decks">${DECKS.map(back).join('')}</div><div class="base"><span class="belt"><i></i><i></i><i></i></span><span class="seal"><span class="bf"></span></span></div>`;
 $('#fan').innerHTML=DECKS.slice().reverse().map(back).join('');
 $('#phoneCard').outerHTML=front(DECKS[1],0);
 const blurbs=['עוצרים את הטייס האוטומטי ומקשיבים. כאן פוגשים את מה שנדחק הצידה: את הרגשות, את הפחדים, ואת ה"חייבים" שאולי בכלל לא שלנו.','מזהים את הדפוסים, האמונות והתפקידים שכבר לא משרתים אותנו, ולומדים להניח אותם. לא בכוח, אלא בעדינות ובחמלה.','כשמתפנה מקום, אפשר לחלום מחדש. כאן בונים חזון מתוך האמת הפנימית, וצועדים אליו צעד קטן אחרי צעד.'];
@@ -670,7 +699,7 @@ const renderOrder=()=>{
 document.querySelectorAll('input[name=kit]').forEach(r=>r.onchange=renderOrder);
 document.querySelectorAll('[data-kit]').forEach(a=>a.addEventListener('click',()=>{$('#k-'+a.dataset.kit).checked=true;renderOrder()}));
 const PAY={print:{{ P.pay_print | default: "" | jsonify }},digital:{{ P.pay_digital | default: "" | jsonify }}};
-if(PAY.print||PAY.digital){const st=document.querySelectorAll('#order .steps p');if(st[1])st[1].innerHTML='<b>משלמים בצורה מאובטחת</b><span>דף התשלום של קארדקום. בסיום שולחים לנו את פרטי ההזמנה בוואטסאפ.</span>';if(st[2])st[2].innerHTML='<b>הערכה בדרך</b><span>הגישה הדיגיטלית נשלחת אליכם, והערכה המודפסת יוצאת למשלוח.</span>'}
+if(PAY.print||PAY.digital){const st=document.querySelectorAll('#order .steps p');if(st[1])st[1].innerHTML='<b>משלמים בצורה מאובטחת</b><span>דף התשלום של קארדקום. בסיום שולחים לנו את פרטי ההזמנה בוואטסאפ.</span>';if(st[2])st[2].innerHTML='<b>הערכה בדרך</b><span>הגישה הדיגיטלית נשלחת אליכם. למודפסת מתאמים איתכם את המשלוח, שבתשלום נפרד.</span>'}
 const ver=()=>{const r=document.querySelector('input[name=ver]:checked');const x=r?r.value:'אישה';return x==='משולב'?'משולב (כמה לאישה וכמה לגבר: ___)':'בפנייה ל'+x};
 $('#form').addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#f-'+id).value.trim();const p=kit()==='print',o=out();
   if(!v('name')||!v('phone')||(p&&!o&&(!v('addr')||!v('city')))){$('#fErr').textContent=p&&!o?'נא למלא שם, טלפון, כתובת ועיר':'נא למלא שם וטלפון';return}
