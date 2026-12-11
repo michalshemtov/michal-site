@@ -14,10 +14,18 @@ description: "למדנו כמעט הכול בבית הספר. חוץ מאיך ל
     <h1>למדנו כמעט הכול בבית הספר. חוץ מאיך להיות בזוגיות.</h1>
     <p class="lead">ערכת כלים מקצועית לזוגות שרוצים לא רק לאהוב, אלא גם לדעת איך לבנות חיים משותפים.</p>
     <p>לומדים יחד. מדברים על מה שחשוב באמת. מתרגלים ובונים את הזוגיות שמתאימה לכם.</p>
-    <a class="btn" href="{{ p.buy_link }}">אני רוצה את ערכת הנישואים</a>
+    <a class="btn" id="ido-top-btn" href="{{ p.buy_link }}">אני רוצה את ערכת הנישואים</a>
+    <p class="ido-top-price"><b>{{ p.regular_price }} ₪</b><span data-launch="{{ p.launch_date }}"> · ההשקה ב־{{ p.launch_label }}</span> · במתנה: משחק הקלפים ״על השולחן״</p>
     <figure class="ido-cover"><img width="1600" height="902" src="{{ '/assets/img/ido-cover.jpg' | relative_url }}" alt="I DO ערכת הנישואים: קופסה עם מחברת, טבעות ותמונה של זוג"></figure>
   </div>
 </section>
+<div class="ido-bar" id="ido-bar" aria-hidden="true"><span class="ido-bar-t"><span lang="en" dir="ltr">I DO</span> · {{ p.regular_price }} ₪</span><a class="btn" href="{{ p.buy_link }}" tabindex="-1">לרכישה</a></div>
+<style>.ido-top-price{margin:10px 0 0;color:var(--lp-muted);font-size:.95rem}.ido-top-price b{color:var(--lp-ink)}
+.ido-bar{display:none}
+@media (max-width:720px){.ido-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fffaf5;border-top:1.5px solid #e6d6c9;box-shadow:0 -6px 20px rgba(90,55,40,.12);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}
+body{padding-bottom:64px}.ido-bar.on{transform:none;visibility:visible}.ido-bar-t{font-weight:700}.ido-bar .btn{padding:10px 22px;margin:0}}
+</style>
+<script>(function(){var bar=document.getElementById('ido-bar'),top=document.getElementById('ido-top-btn'),offer=document.querySelector('.ido-offer');if(!bar||!top||!('IntersectionObserver' in window))return;var a=true,b=false;function u(){var on=!a&&!b;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',!on)}new IntersectionObserver(function(e){a=e[0].isIntersecting||e[0].boundingClientRect.top>0;u()}).observe(top);if(offer)new IntersectionObserver(function(e){b=e[0].isIntersecting;u()}).observe(offer)})();</script>
 <style>.ido-cover{margin:34px 0 0;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px #59413226;border:1px solid #e3d3c3}.ido-cover img{display:block;width:100%;height:auto}</style>
 
 <section>

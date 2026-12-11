@@ -15,8 +15,13 @@
 .accent-green {--acc-head:#2b4a17;--acc:#3a6420;--acc-dark:#2a4a15;--acc-soft:#cfe0bf}
 .accent-teal  {--acc-head:#0a4652;--acc:#005a6b;--acc-dark:#00434f;--acc-soft:#bfe0e5}
 .accent-brown {--acc-head:#4a3a14;--acc:#6b5420;--acc-dark:#4a3a14;--acc-soft:#e6d7b0}
-/* אייקונים בכרטיסים בדף הבית: כולם בירוק של הלוגו */
-.lp-theme .path .icon{color:#3a6420!important}
+/* נגיעות מצבעי הפרפר של ערכת הקלפים: כחול רך וירוק רך, תמיד לצד הבורדו ולא במקומו.
+   הסדר קבוע: כחול = מודעות (התעוררות), ירוק = מיומנות (שחרור), בורדו = שינוי (הגשמה) */
+.lp-theme{--bf-blue:#3d6a93;--bf-blue-soft:#e3ecf5;--bf-green:#4f6e32;--bf-green-soft:#e8eedb;--bf-wine:#7a2e3a;--bf-wine-soft:#f6e6dc}
+/* אייקונים בכרטיסים בדף הבית: מתחלפים בין שלושת הצבעים */
+.lp-theme .path .icon{color:var(--bf-wine)!important}
+.lp-theme .path:nth-child(3n+1) .icon{color:var(--bf-blue)!important}
+.lp-theme .path:nth-child(3n+2) .icon{color:var(--bf-green)!important}
 
 /* רקע שקט, בלי קרני אור */
 .lp-theme{background:var(--lp-bg);color:var(--lp-ink);font-size:17px;line-height:1.65}
@@ -149,7 +154,7 @@
 .site-footer .mast-line a{color:inherit;font-weight:700;text-decoration:none;letter-spacing:.06em}
 .signup .consent{flex-basis:100%;display:flex;gap:8px;align-items:flex-start;font-size:.92rem;line-height:1.5}
 .signup .consent label{position:static;width:auto;height:auto;overflow:visible;clip:auto}
-.signup .consent input{min-width:0;flex:0 0 auto;width:18px;height:18px;margin-top:3px;accent-color:#3a6420}
+.signup .consent input{min-width:0;flex:0 0 auto;width:18px;height:18px;margin-top:3px;accent-color:#7a2e3a}
 .form-note{font-size:.88rem;opacity:.85;margin:4px 0 10px}
 /* כותרת עליונה: תפריט מימין, לוגו משמאל */
 .header-inner .menu-btn{order:1}
@@ -188,8 +193,8 @@
 .lp-theme .menu-panel a{display:block;padding:7px 0;color:var(--lp-ink);text-decoration:none;border-bottom:1px solid var(--lp-line);font-size:.95rem}
 .lp-theme .menu-panel a:hover{color:#7a2e3a}
 .lp-theme .menu-panel a.nav-gift-row{color:#7a2e3a;font-weight:700}
-.lp-theme .main-nav a.nav-book{color:#2f5d50;font-weight:800;background:#e3f0ea;border-radius:999px;padding:3px 12px}
-.lp-theme .menu-panel a.nav-book-row{color:#2f5d50;font-weight:700}
+.lp-theme .main-nav a.nav-book{color:var(--bf-green);font-weight:800;background:var(--bf-green-soft);border-radius:999px;padding:3px 12px}
+.lp-theme .menu-panel a.nav-book-row{color:var(--bf-green);font-weight:700}
 .lp-theme .main-nav a.nav-kit{color:#1f3a68;font-weight:800;background:#e6ecf5;border-radius:999px;padding:3px 12px}
 .lp-theme .menu-panel a.nav-kit-row{color:#1f3a68;font-weight:700}
 @media (max-width:820px){
@@ -213,3 +218,20 @@
 .lp-theme .header-inner .lang-pill img{width:26px;height:auto}
 .lp-theme .header-inner .lang-pill:hover{border-color:#7a2e3a;color:#7a2e3a}
 @media (max-width:520px){.lp-theme .header-inner{column-gap:8px}.lp-theme .header-inner .lang-pill{min-height:36px;padding:3px 10px;gap:5px;font-size:.88rem}.lp-theme .header-inner .lang-pill img{width:20px}}
+
+/* סרטונים בטלפון: שורה אחת שגוללים הצידה, במקום סרטון מתחת לסרטון */
+@media (max-width:720px){
+  .lp-theme .video-grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:4px 2px 12px;margin-inline:-4vw;padding-inline:4vw;scrollbar-width:thin}
+  .lp-theme .video-grid .video{flex:0 0 78%;scroll-snap-align:center}
+  .lp-theme .video-grid .video:has(.vertical){flex-basis:58%}
+  .lp-theme .video-grid .video-frame.vertical{max-width:none}
+  .lp-theme .video-grid:has(.video + .video)::after{content:"";flex:0 0 1px}
+}
+
+/* MAST בשלושה צבעים, כמו שלוש החפיסות */
+.mast-m{color:var(--bf-blue);font-weight:700}.mast-s{color:var(--bf-green);font-weight:700}.mast-t{color:var(--bf-wine);font-weight:700}
+.lp-theme .mast-stages li>strong{color:var(--bf-wine)}
+.lp-theme .mast-stages li:nth-child(1)>strong{color:var(--bf-blue)}
+.lp-theme .mast-stages li:nth-child(2)>strong{color:var(--bf-green)}
+/* לוגו בתחתית הדף: הסמל בלבד, בלי הכיתוב הירוק־טורקיז */
+.lp-theme .footer-logo{width:72px;height:auto;opacity:.9}
