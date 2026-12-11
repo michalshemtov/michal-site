@@ -133,7 +133,7 @@ accent: wine
 .ks .kit li{padding-inline-start:24px;position:relative}
 .ks .kit li::before{content:"";position:absolute;inset-inline-start:2px;top:.55em;width:10px;height:6px;border-inline-start:1.5px solid var(--c);border-bottom:1.5px solid var(--c);transform:rotate(-45deg)}
 .ks .kit .btn{justify-self:start}
-.ks .phone{position:absolute;inset-inline-start:50%;transform:translateX(50%);bottom:0;width:120px;height:178px;border-radius:20px;border:6px solid #3a3640;background:var(--bg);padding:10px 12px}
+.ks .phone{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:120px;height:178px;border-radius:20px;border:6px solid #3a3640;background:var(--bg);padding:10px 12px}
 .ks .phone .card{width:100%}
 .ks .box{position:absolute;inset:6% 18% 0;border-radius:10px;background:var(--paper);box-shadow:14px 20px 34px -20px #5a4a3a99,0 1px 3px #5a4a3a33;display:grid;place-items:center;align-content:center;gap:6px}
 .ks .box .bf{width:38%}
@@ -198,8 +198,21 @@ accent: wine
 .ks .fit ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .ks .fit li{padding-inline-start:22px;position:relative;font-size:18px}
 .ks .fit li::before{content:"";position:absolute;inset-inline-start:0;top:.6em;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--c)}
+.ks h2{font-size:clamp(30px,4vw,44px);font-weight:300;letter-spacing:.05em;color:var(--ink)}
+.ks .hero h1{letter-spacing:.02em}
+.ks .tri{display:flex;gap:6px;margin-top:12px}
+.ks .head.c .tri{justify-content:center}
+.ks .tri i{display:block;width:30px;height:2px;border-radius:2px;background:var(--blue)}
+.ks .tri i:nth-child(2){background:var(--green)}
+.ks .tri i:nth-child(3){background:var(--bord)}
+.ks .head.c{position:relative;padding:30px clamp(36px,6vw,64px) 0;max-width:860px;margin-inline:auto;gap:10px}
+.ks .head.c::before,.ks .head.c::after{content:"";position:absolute;top:0;width:clamp(26px,4vw,40px);aspect-ratio:1;border-top:1.5px solid var(--hc,var(--bord))}
+.ks .head.c::before{right:0;border-right:1.5px solid var(--hc,var(--bord));background:radial-gradient(circle at calc(100% - 10px) 10px,var(--hc,var(--bord)) 2.5px,transparent 3px)}
+.ks .head.c::after{left:0;border-left:1.5px solid var(--hc,var(--bord));background:radial-gradient(circle at 10px 10px,var(--hc,var(--bord)) 2.5px,transparent 3px)}
+.ks .head.c .tri{margin-top:2px}
+.ks .head.c h2{position:relative}
 @media(prefers-reduced-motion:reduce){.ks *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.ks h2{color:var(--ink)}.ks h1,.ks h2,.ks h3{letter-spacing:0}
+.ks h1,.ks h2{color:var(--ink)}.ks h1,.ks h2,.ks h3{letter-spacing:0}
 .ks .bf{background-image:url({{ '/assets/img/kit-butterfly.webp' | relative_url }})}
 .ks{background:var(--bg);color:var(--ink);font-size:17px;line-height:1.65}
 .ks .mastl{margin-top:20px;font-size:17px;color:var(--mute)}.ks .mastl b{color:var(--ink)}.ks .mastl a{text-decoration:none}
@@ -226,9 +239,9 @@ accent: wine
 
 <section class="band alt" id="decks">
   <div class="wrap">
-    <div class="head c">
+    <div class="head c" style="--hc:var(--blue)">
       <h2>שלושה שלבים, שלוש חפיסות</h2>
-      <svg class="sk" viewBox="0 0 220 12" aria-hidden="true"><path d="M2 7 C40 2 80 10 110 6 S180 3 218 7"/></svg>
+      <span class="tri" aria-hidden="true"><i></i><i></i><i></i></span>
       <p class="lead">הערכה מחולקת לשלושה שלבים של מסע פנימי. בכל חפיסה 37 קלפים: 13 קלפי שאלות, 12 קלפי דמיון ו־12 קלפי תרגילים.</p>
     </div>
     <div class="decks" id="deckList"></div>
@@ -237,9 +250,9 @@ accent: wine
 
 <section class="band" id="try">
   <div class="wrap">
-    <div class="head c">
+    <div class="head c" style="--hc:var(--green)">
       <h2>טעימה: שלפי קלף</h2>
-      <svg class="sk" viewBox="0 0 220 12" aria-hidden="true"><path d="M2 7 C40 2 80 10 110 6 S180 3 218 7"/></svg>
+      <span class="tri" aria-hidden="true"><i></i><i></i><i></i></span>
       <p class="lead">עצרי לרגע, קחי נשימה, ובחרי חפיסה. הקלף יוצא הפוך, ולחיצה עליו חושפת את מה שמחכה לך.</p>
     </div>
     <div class="modes" role="group" aria-label="סוג שליפה">
@@ -265,9 +278,9 @@ accent: wine
 
 <section class="band alt" id="kits">
   <div class="wrap">
-    <div class="head c">
+    <div class="head c" style="--hc:var(--bord)">
       <h2>איך תרצי את הערכה?</h2>
-      <svg class="sk" viewBox="0 0 220 12" aria-hidden="true"><path d="M2 7 C40 2 80 10 110 6 S180 3 218 7"/></svg>
+      <span class="tri" aria-hidden="true"><i></i><i></i><i></i></span>
     </div>
     <div class="kits">
       <article class="kit" style="--c:var(--blue)">
@@ -305,7 +318,7 @@ accent: wine
   <div class="wrap ord">
     <div>
       <h2>הזמנה</h2>
-      <svg class="sk" viewBox="0 0 220 12" aria-hidden="true" style="margin-top:10px"><path d="M2 7 C40 2 80 10 110 6 S180 3 218 7"/></svg>
+      <span class="tri" aria-hidden="true" style="margin-top:10px"><i></i><i></i><i></i></span>
       <div class="steps" style="--c:var(--green)">
         <div><i></i><p><b>ממלאים פרטים</b><span>בוחרים ערכה ומשאירים שם וטלפון, ולמודפסת גם כתובת.</span></p></div>
         <div><i></i><p><b>שולחים בוואטסאפ</b><span>ההודעה מוכנה, רק לוחצים ושולחים.</span></p></div>
@@ -347,7 +360,7 @@ accent: wine
   <div class="wrap about">
     <div>
       <h2>ערכת קלפים לאלו המוכנים לפגוש את האמת שלהם</h2>
-      <svg class="sk" viewBox="0 0 220 12" aria-hidden="true" style="margin-top:10px"><path d="M2 7 C40 2 80 10 110 6 S180 3 218 7"/></svg>
+      <span class="tri" aria-hidden="true" style="margin-top:10px"><i></i><i></i><i></i></span>
       <p class="lead" style="margin-top:16px">יש רגע בחיים שבו אנחנו מבינים שכל התשובות ה"נכונות" שאספנו בדרך, כל התפקידים שלקחנו על עצמנו וכל הסיפורים שסיפרנו לעצמנו כבר לא מספיקים. זה הרגע שבו אנחנו מוכנים למסע אמיתי פנימה.</p>
       <p class="lead" style="margin-top:12px">הערכה נוצרה עבור מי שמחפש יותר מעוד כלי "מעצים": מי שמוכן לפגוש את עצמו במקומות העמוקים, לשחרר את מה שכבר לא משרת, ולבנות מחדש, הפעם מתוך אמת פנימית.</p>
     </div>
@@ -365,7 +378,7 @@ accent: wine
 
 <section class="band alt" id="how">
   <div class="wrap">
-    <div class="head c"><h2>אפשרויות שימוש בקלפים</h2><svg class="sk" viewBox="0 0 220 12" aria-hidden="true"><path d="M2 7 C40 2 80 10 110 6 S180 3 218 7"/></svg></div>
+    <div class="head c" style="--hc:var(--blue)"><h2>אפשרויות שימוש בקלפים</h2><span class="tri" aria-hidden="true"><i></i><i></i><i></i></span></div>
     <div class="ways four">
       <div style="--c:var(--blue)"><h3>למסע אישי</h3><p>אין כאן נכון או לא נכון. יש את האמת שלך, שמחכה שתקשיבי לה. בבוקר עם הקפה הראשון, בערב כשהשקט מאפשר להקשיב פנימה, או ברגע שמשהו בפנים מבקש תשומת לב.</p></div>
       <div style="--c:var(--green)"><h3>למטפלים</h3><p>הקלפים הם שותפים לדיאלוג העמוק שמתרחש בחדר. הם יודעים לגעת במקומות שלפעמים המילים מפחדות להגיע אליהם, ולהיות המצפן שמוביל לשיחה האמיתית.</p></div>
@@ -381,7 +394,7 @@ accent: wine
     <span class="bf" role="img" aria-label="סמל הערכה: פרפר עם שני פנים"></span>
     <div>
       <h2>על הערכה ועל מיכל</h2>
-      <svg class="sk" viewBox="0 0 220 12" aria-hidden="true" style="margin-top:10px"><path d="M2 7 C40 2 80 10 110 6 S180 3 218 7"/></svg>
+      <span class="tri" aria-hidden="true" style="margin-top:10px"><i></i><i></i><i></i></span>
       <p class="lead" style="margin-top:16px">מיכל שם טוב היא מטפלת רגשית ויועצת זוגית, מרצה ומנחת קבוצות, ומפתחת שיטת MAST לטיפול רגשי. הקלפים נולדו מתוך העבודה בקליניקה: שאלות ודימויים שעזרו לאנשים לראות את עצמם, לשחרר ולצאת לדרך. הפרפר עם שני הפנים מסמל את המפגש עם עצמך, ואת השינוי שקורה כשמסתכלים פנימה.</p>
       <p class="mastl"><a href="{{ '/about/' | relative_url }}#mast"><b lang="en" dir="ltr">MAST</b></a> · <span lang="en" dir="ltr"><b>M</b>eta-Cognitive <b>A</b>wareness · <b>S</b>kills · <b>T</b>ransformation</span><br>בעברית: מודעות, מיומנות ושינוי</p>
     </div>
@@ -390,7 +403,7 @@ accent: wine
 
 <section class="band alt" id="faq">
   <div class="wrap">
-    <div class="head c"><h2>שאלות נפוצות</h2><svg class="sk" viewBox="0 0 220 12" aria-hidden="true"><path d="M2 7 C40 2 80 10 110 6 S180 3 218 7"/></svg></div>
+    <div class="head c" style="--hc:var(--green)"><h2>שאלות נפוצות</h2><span class="tri" aria-hidden="true"><i></i><i></i><i></i></span></div>
     <div class="faq">
       <details><summary>כמה קלפים יש בערכה?</summary><p>111 קלפים בשלוש חפיסות: התעוררות, שחרור והגשמה. בכל חפיסה 13 קלפי שאלות, 12 קלפי דמיון ו־12 קלפי תרגילים.</p></details>
       <details><summary>למה הקלפים כתובים בלשון נקבה?</summary><p>הקלפים וחלק מההנחיות נכתבו בלשון נקבה מטעמי נוחות, אבל התכנים מתאימים לכל מין ומגדר.</p></details>
