@@ -68,6 +68,14 @@ og_image: /assets/img/book/og.jpg
 .bk .tl li::before{content:"";position:absolute;inset-inline-start:-11px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--d);box-shadow:0 0 0 4px var(--bg,#fbf3ea)}
 .bk .tl b{display:inline-block;background:var(--d);color:#fff;border-radius:999px;padding:1px 10px;font-size:.88rem;margin-inline-end:8px}
 .bk .tl a{color:var(--wine);font-weight:700}
+/* sound */
+.bk .spk{vertical-align:-5px;margin-inline-end:6px}
+.bk .spk .w1,.bk .spk .w2{animation:bkw 1.6s ease-in-out infinite}
+.bk .spk .w2{animation-delay:.25s}
+@keyframes bkw{0%,100%{opacity:.25}50%{opacity:1}}
+.bk .sound{display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;margin:0 auto 14px;background:var(--sun);color:var(--ink);font-weight:800;font-size:1.12rem;border-radius:999px;padding:9px 20px 9px 22px;box-shadow:0 4px 14px rgba(160,110,20,.25)}
+.bk .sound .spk{width:30px;height:30px;margin:0}
+@media(prefers-reduced-motion:reduce){.bk .spk .w1,.bk .spk .w2{animation:none;opacity:1}}
 /* talk */
 .bk .talk{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:q}
 .bk .talk div{background:var(--paper);border-radius:18px;padding:18px;position:relative;font-weight:700;font-size:1.08rem;box-shadow:0 3px 12px rgba(90,50,30,.07)}
@@ -92,7 +100,7 @@ og_image: /assets/img/book/og.jpg
     <p class="lead">מיכלי מדפדפת עם אמא באלבום התמונות ושמה לב למשהו שהמבוגרים שוכחים: אנחנו אומרים לילדים "מה שיוצא אני מרוצה", ולא אומרים את זה לעצמנו. סיפור מחורז על קבלה עצמית, על דימוי גוף, ועל ילדה קטנה שמלמדת את אמא שלה להסתכל במראה אחרת.</p>
     <div class="acts">
       <a class="btn" href="#read">לדפדף בספר עכשיו</a>
-      <a class="btn ghost" href="#listen">להאזין להקראה</a>
+      <a class="btn ghost" href="#listen"><svg class="spk" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w1" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="w2" d="M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>להאזין להקראה</a>
     </div>
   </div>
   <div class="cover">
@@ -112,13 +120,14 @@ og_image: /assets/img/book/og.jpg
       <span class="count" id="count">1 / 33</span>
       <button class="arr" id="next" aria-label="לעמוד הבא"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-    <p class="hint">מחליקים באצבע, לוחצים על החיצים או על המקלדת · <button class="fs" id="fsb" type="button">למסך מלא</button></p>
+    <p class="hint">מחליקים באצבע, לוחצים על החיצים או על המקלדת · <button class="fs" id="fsb" type="button">למסך מלא</button> · <a href="#listen" style="color:var(--wine);font-weight:800;text-decoration:none"><svg class="spk" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w1" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="w2" d="M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>לשמוע אותי מקריאה</a></p>
   </div>
 </section>
 
 <section class="b" id="listen">
   <h2>להאזין <span class="u">להקראה</span></h2>
   <p class="sub">אני מקריאה את הספר מההתחלה ועד הסוף, ובסוף מספרת למה כתבתי אותו. מתאים לשעת סיפור לפני השינה.</p>
+  <p class="sound" role="note"><svg class="spk" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w1" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="w2" d="M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>יש קול! הגבירו את הווליום</p>
   {% include video.html id="3T0oMF-CzqU" title="מה שיוצא אני מרוצה · הקראה מלאה" %}
 </section>
 
