@@ -12,8 +12,9 @@
 }
 /* הצבעים מהלוגו + הבורדו */
 .accent-wine  {--acc-head:#5e3328;--acc:#773e2f;--acc-dark:#5c2b20;--acc-soft:#f3c2a7}
-.accent-green {--acc-head:#2b4a17;--acc:#3a6420;--acc-dark:#2a4a15;--acc-soft:#cfe0bf}
-.accent-teal  {--acc-head:#0a4652;--acc:#005a6b;--acc-dark:#00434f;--acc-soft:#bfe0e5}
+/* כחול וירוק רכים מהפרפר של ערכת הקלפים */
+.accent-blue  {--acc-head:#2f5577;--acc:#3d6a93;--acc-dark:#2f5577;--acc-soft:#e3ecf5}
+.accent-green {--acc-head:#3f5a28;--acc:#4f6e32;--acc-dark:#3f5a28;--acc-soft:#e8eedb}
 .accent-brown {--acc-head:#4a3a14;--acc:#6b5420;--acc-dark:#4a3a14;--acc-soft:#e6d7b0}
 /* נגיעות מצבעי הפרפר של ערכת הקלפים: כחול רך וירוק רך, תמיד לצד הבורדו ולא במקומו.
    הסדר קבוע: כחול = מודעות (התעוררות), ירוק = מיומנות (שחרור), בורדו = שינוי (הגשמה) */
@@ -183,15 +184,15 @@
 .lp-theme .header-inner .main-nav,
 .lp-theme .header-inner .main-nav.open{order:1;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;width:100%;gap:2px 16px;padding:6px 0 10px;border-top:1px solid var(--lp-line);margin-top:6px}
 .lp-theme .main-nav a{padding:4px 0;border-top:0;white-space:nowrap;font-size:.95rem;font-weight:600;text-decoration:none}
-.lp-theme .main-nav a[aria-current="page"]{color:#7a2e3a;box-shadow:inset 0 -2px 0 #7a2e3a}
+.lp-theme .main-nav a[aria-current="page"]{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
 .lp-theme .main-nav a.nav-gift{color:#7a2e3a;font-weight:800;background:#f6e6dc;border-radius:999px;padding:3px 12px}
 .lp-theme .main-nav .nav-sep{width:1px;height:16px;background:var(--lp-line);flex:0 0 1px}
 .lp-theme .header-inner .menu-btn{display:block;order:0;margin-inline-start:auto;color:var(--lp-ink);border-color:var(--lp-line);background:var(--lp-paper);font-weight:600}
 .lp-theme .menu-panel{display:none;order:2;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 28px;padding:6px 0 18px;border-top:1px solid var(--lp-line)}
 .lp-theme .menu-panel.open{display:grid}
-.lp-theme .menu-h{margin:10px 0 4px;font-weight:800;font-size:.85rem;color:#7a2e3a;letter-spacing:.02em}
+.lp-theme .menu-h{margin:10px 0 4px;font-weight:800;font-size:.85rem;color:var(--acc);letter-spacing:.02em}
 .lp-theme .menu-panel a{display:block;padding:7px 0;color:var(--lp-ink);text-decoration:none;border-bottom:1px solid var(--lp-line);font-size:.95rem}
-.lp-theme .menu-panel a:hover{color:#7a2e3a}
+.lp-theme .menu-panel a:hover{color:var(--acc)}
 .lp-theme .menu-panel a.nav-gift-row{color:#7a2e3a;font-weight:700}
 .lp-theme .main-nav a.nav-book{color:var(--bf-green);font-weight:800;background:var(--bf-green-soft);border-radius:999px;padding:3px 12px}
 .lp-theme .menu-panel a.nav-book-row{color:var(--bf-green);font-weight:700}
@@ -207,7 +208,7 @@
   .lp-theme .main-nav a.nav-gift{border-color:#e7c9b8}
   .lp-theme .main-nav a.nav-book{border-color:#bcd9cc}
   .lp-theme .main-nav a.nav-kit{border-color:#c4d1e6}
-  .lp-theme .main-nav a[aria-current="page"]{box-shadow:none;border-color:#7a2e3a}
+  .lp-theme .main-nav a[aria-current="page"]{box-shadow:none;border-color:var(--acc)}
   .lp-theme .main-nav .nav-sep{margin:0 4px}
   .lp-theme .menu-panel{grid-template-columns:1fr 1fr;gap:0 18px;max-height:70vh;overflow-y:auto}
 }
@@ -235,3 +236,8 @@
 .lp-theme .mast-stages li:nth-child(2)>strong{color:var(--bf-green)}
 /* לוגו בתחתית הדף: הסמל בלבד, בלי הכיתוב הירוק־טורקיז */
 .lp-theme .footer-logo{width:72px;height:auto;opacity:.9}
+
+/* כותרות הקבוצות בתפריט: כל קבוצה בצבע אחר */
+.lp-theme .menu-col:nth-child(1) .menu-h{color:var(--bf-blue)}
+.lp-theme .menu-col:nth-child(2) .menu-h{color:var(--bf-wine)}
+.lp-theme .menu-col:nth-child(3) .menu-h{color:var(--bf-green)}
