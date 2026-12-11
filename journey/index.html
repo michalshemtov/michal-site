@@ -128,6 +128,7 @@ accent: wine
 .ks .kit h3{font-size:34px}
 .ks .kit .price{font-size:20px}
 .ks .kit .price b{font-size:40px;font-weight:300}
+.ks .kit .price .was{color:var(--mute);font-size:18px;margin-inline-start:6px}
 .ks .kit .price small{color:var(--mute);font-size:15px;display:block}
 .ks .kit ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .ks .kit li{padding-inline-start:24px;position:relative}
@@ -415,7 +416,7 @@ accent: wine
       <article class="kit" style="--c:var(--blue)">
         <div class="art"><div class="phone"><div class="card" id="phoneCard"></div></div></div>
         <h3>הערכה הדיגיטלית</h3>
-        <p class="price">{% if P.price_digital and P.price_digital != "" %}<b id="pD">{{ P.price_digital }} ₪</b><small>תשלום חד־פעמי · גישה מיידית</small>{% else %}<b id="pD">בקרוב</b><small>המחיר יפורסם בהשקה</small>{% endif %}</p>
+        <p class="price">{% if P.price_digital and P.price_digital != "" %}{% if P.launch_digital and P.launch_digital != "" %}<b id="pD">{{ P.launch_digital }} ₪</b> <s class="was">{{ P.price_digital }} ₪</s><small>מחיר השקה · תשלום חד־פעמי · גישה מיידית</small>{% else %}<b id="pD">{{ P.price_digital }} ₪</b><small>תשלום חד־פעמי · גישה מיידית</small>{% endif %}{% else %}<b id="pD">בקרוב</b><small>המחיר יפורסם בהשקה</small>{% endif %}</p>
         <ul>
           <li>כל 111 הקלפים של שלוש החפיסות, בטלפון ובמחשב</li>
           <li>בפנייה לאישה או לגבר, ומחליפים בלחיצה</li>
@@ -429,7 +430,7 @@ accent: wine
         <span class="tag" id="tag">מהדורה ראשונה</span>
         <div class="art"><div class="box"><span class="bf"></span><b><span>התעוררות</span> · <span>שחרור</span> · <span>הגשמה</span></b></div></div>
         <h3>הערכה המודפסת</h3>
-        <p class="price">{% if P.price_print and P.price_print != "" %}<b id="pP">{{ P.price_print }} ₪</b><small>משלוח עד הבית</small>{% else %}<b id="pP">בקרוב</b><small>המחיר יפורסם בהשקה</small>{% endif %}</p>
+        <p class="price">{% if P.price_print and P.price_print != "" %}{% if P.launch_print and P.launch_print != "" %}<b id="pP">{{ P.launch_print }} ₪</b> <s class="was">{{ P.price_print }} ₪</s><small>מחיר השקה · משלוח עד הבית</small>{% else %}<b id="pP">{{ P.price_print }} ₪</b><small>משלוח עד הבית</small>{% endif %}{% else %}<b id="pP">בקרוב</b><small>המחיר יפורסם בהשקה</small>{% endif %}</p>
         <div class="stock"><span id="stockTxt"></span><span class="bar"><i id="stockBar"></i></span></div>
         <ul>
           <li>111 קלפים בשלוש חפיסות, על נייר עבה ונעים למגע</li>
