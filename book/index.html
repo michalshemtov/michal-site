@@ -57,11 +57,17 @@ og_image: /assets/img/book/og.jpg
 .bk .pc b{font-size:1.12rem;line-height:1.3}
 .bk .pc small{color:var(--soft)}
 .bk .pc .go{margin-top:auto;font-weight:800;color:var(--wine)}
-/* photos */
-.bk .pol{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin-top:22px}
-.bk .pol figure{margin:0;background:#fff;padding:10px 10px 14px;box-shadow:0 8px 22px rgba(60,40,30,.18);width:min(420px,100%);transform:rotate(var(--r))}
-.bk .pol img{width:100%;height:auto;display:block}
-.bk .pol figcaption{text-align:center;font-weight:700;color:var(--soft);margin-top:8px}
+/* quotes + timeline */
+.bk .rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
+.bk .rec blockquote{margin:0;background:#fff;border-radius:20px;padding:22px 22px 18px;position:relative;box-shadow:0 6px 18px rgba(90,50,30,.09);transform:rotate(var(--r,0deg))}
+.bk .rec blockquote::before{content:"\201D";position:absolute;top:-18px;inset-inline-start:16px;font-size:4.2rem;line-height:1;color:var(--c);font-family:Georgia,serif}
+.bk .rec p{margin:0 0 10px;font-size:1.15rem;font-weight:700;line-height:1.45}
+.bk .rec cite{font-style:normal;color:var(--soft);font-size:.95rem}
+.bk .tl{list-style:none;margin:22px 0 0;padding:0;border-inline-start:4px dotted var(--c,#c98a1e);display:grid;gap:14px}
+.bk .tl li{position:relative;padding-inline-start:22px}
+.bk .tl li::before{content:"";position:absolute;inset-inline-start:-11px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--d);box-shadow:0 0 0 4px var(--bg,#fbf3ea)}
+.bk .tl b{display:inline-block;background:var(--d);color:#fff;border-radius:999px;padding:1px 10px;font-size:.88rem;margin-inline-end:8px}
+.bk .tl a{color:var(--wine);font-weight:700}
 /* talk */
 .bk .talk{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:q}
 .bk .talk div{background:var(--paper);border-radius:18px;padding:18px;position:relative;font-weight:700;font-size:1.08rem;box-shadow:0 3px 12px rgba(90,50,30,.07)}
@@ -121,6 +127,7 @@ og_image: /assets/img/book/og.jpg
     <div>
       <h2>למה <span class="u">כתבתי אותו</span></h2>
       <p>את הספר כתבתי במסגרת סבב הרצאות על דימוי עצמי. ראיתי כמה מוקדם ילדים לומדים להסתכל במראה בביקורת, ובדרך כלל הם לומדים את זה מאיתנו, המבוגרים.</p>
+      <p>הניצוץ הגיע בבית: קראתי עם הבן שלי ספר ילדים ונתקלתי במשפט ששופט דמות לפי הגוף שלה. הבנתי שהמדידה הזאת מתחילה כבר בספרים שילדים קוראים, ורציתי לכתוב ספר שעושה את ההפך.</p>
       <p>רציתי ספר שילדים אוהבים והורים מתחברים אליו. כזה שאפשר לקרוא בכל גיל ובכל תקופה, ושפותח שיחה על מה שבאמת חשוב.</p>
     </div>
     <ul class="facts">
@@ -152,11 +159,41 @@ og_image: /assets/img/book/og.jpg
       <small>שש דקות של סיפור, באיורים של יוני ביטן, עם דברים שלי בסוף.</small>
       <span class="go">לצפייה ←</span>
     </a>
+    <a class="pc" style="--c:#7a2e3a" href="http://www.hayom.022.co.il/BRPortal/br/P102.jsp?arc=1347877" target="_blank" rel="noopener">
+      <span class="src">המלצות היום · 022</span>
+      <b>מה שיוצא - אני מרוצה</b>
+      <small>הספר נבחר להמלצה במדור הספרים והמוצרים לילדים.</small>
+      <span class="go">להמלצה ←</span>
+    </a>
+    <a class="pc" style="--c:#6a8f3c" href="https://www.booknet.co.il/%D7%9E%D7%95%D7%A6%D7%A8%D7%99%D7%9D/%D7%9E%D7%94-%D7%A9%D7%99%D7%95%D7%A6%D7%90-%D7%90%D7%A0%D7%99-%D7%9E%D7%A8%D7%95%D7%A6%D7%94-107300001024" target="_blank" rel="noopener">
+      <span class="src">בוקנט · הוצאת מדיה 10</span>
+      <b>הספר בחנויות</b>
+      <small>יצא לאור ביוני 2015. עריכה: אסף אשתר. איורים: יוני ביטן.</small>
+      <span class="go">לדף הספר ←</span>
+    </a>
+    <a class="pc" style="--c:#b0517a" href="https://www.mako.co.il/women-magazine/diva-michal-shem-tov" target="_blank" rel="noopener">
+      <span class="src">mako · דיווה</span>
+      <b>גדולה בעיר הקטנה</b>
+      <small>הטור שלי במאקו על דימוי גוף ועל מקום לכל מידה, השנה שבה נולד הספר.</small>
+      <span class="go">לטור ←</span>
+    </a>
   </div>
-  <div class="pol">
-    <figure style="--r:-2.5deg"><img src="{{ '/assets/img/book/launch-1.webp' | relative_url }}" alt="מיכל שם טוב מחזיקה את הספר באירוע ההשקה" width="1200" height="800" loading="lazy"><figcaption>מההשקה</figcaption></figure>
-    <figure style="--r:2deg"><img src="{{ '/assets/img/book/launch-2.webp' | relative_url }}" alt="מיכל שם טוב עם אורחים שמחזיקים את הספר באירוע ההשקה" width="1200" height="800" loading="lazy"><figcaption>הספר יוצא לדרך</figcaption></figure>
+
+  <div class="rec">
+    <blockquote style="--c:#c0392b;--r:-1deg"><p>ספר מעולה וחשוב של סופרת "משלנו".</p><cite>סטימצקי באר שבע, המלצה לחודש הספר העברי 2016</cite></blockquote>
+    <blockquote style="--c:#2f7a8a;--r:1deg"><p>ספר ילדים, אבל מתאים לכל גיל ולכל אדם. משאיר בקורא, ילד או מבוגר, סימני שאלה וחומר למחשבה.</p><cite>מתוך ההמלצה שהפיץ ועד הסגל האקדמי הבכיר, אוניברסיטת בן גוריון, 2015</cite></blockquote>
   </div>
+
+  <h3 style="margin-top:34px">הספר <span class="u">בדרכים</span></h3>
+  <ul class="tl" style="--c:#c98a1e">
+    <li style="--d:var(--wine)"><b>יוני 2015</b>יוצא לאור בהוצאת מדיה 10. העורך, המאייר וההוצאה עבדו בלי עמלה, וכל ההכנסות נתרמו ליחידה לטיפול בהפרעות אכילה בסורוקה.</li>
+    <li style="--d:#c0392b"><b>יוני 2015</b>נבחר לרשימת <a href="https://www.mako.co.il/home-family-kids/education-childrens-books/Article-2c8497aeedb1e41006.htm" target="_blank" rel="noopener">5 ספרי ילדים על משקל ותזונה</a> של mako.</li>
+    <li style="--d:#2f7a8a"><b>2015</b>ועד הסגל האקדמי הבכיר באוניברסיטת בן גוריון ממליץ עליו לחברי הסגל.</li>
+    <li style="--d:#c98a1e"><b>יוני 2016</b>סטימצקי באר שבע ממליצה עליו לחודש הספר העברי, בטקס סיום מבצע "תועלת ספרים".</li>
+    <li style="--d:#6a8f3c"><b>יולי 2016</b><a href="https://www.b7net.co.il/%D7%A8%D7%9B%D7%99%D7%9C%D7%95%D7%AA-%D7%95%D7%9C%D7%99%D7%9C%D7%94/1208" target="_blank" rel="noopener">אירוע השקה</a> בגרנד קניון בבאר שבע.</li>
+    <li style="--d:#b0517a"><b>2018</b>פינה מיוחדת על הספר ברדיו דרום.</li>
+    <li style="--d:#4f8aa0"><b>2024</b><a href="https://youtu.be/3T0oMF-CzqU" target="_blank" rel="noopener">ההקראה המלאה</a> עולה ליוטיוב, ועכשיו גם הספר כולו כאן, לדפדוף חינם.</li>
+  </ul>
 </section>
 
 <section class="b">
