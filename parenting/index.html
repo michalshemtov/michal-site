@@ -5,7 +5,7 @@ title: "הדרכת הורים"
 description: "הדרכת הורים בגישה האדפטיבית עם מיכל שם טוב: גבולות, התפרצויות, מסכים, אחים, גיל ההתבגרות ומעברים. בקליניקה בדרום או בזום."
 ---
 {% assign c = site.data.settings.contact %}
-{% capture wa %}https://wa.me/{{ c.whatsapp }}{% endcapture %}
+{% capture wa %}https://wa.me/{{ c.whatsapp }}?text={{ "היי מיכל, אשמח לתאם פגישה להדרכת הורים." | url_encode | replace: "+", "%20" }}{% endcapture %}
 
 <section class="hero">
   <div class="wrap narrow">
