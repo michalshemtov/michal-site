@@ -50,6 +50,27 @@ layout: default
   </div>
 </section>
 
+<section class="ido-feature" aria-labelledby="ido-f-title">
+  <div class="wrap ido-f-grid">
+    <a class="ido-f-pic" href="{{ '/ido/' | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/assets/img/ido-cover.jpg' | relative_url }}" alt="" loading="lazy"></a>
+    <div class="ido-f-text">
+      <p class="eyebrow">חדש · ערכה דיגיטלית לזוגות</p>
+      <h2 id="ido-f-title"><span lang="en" dir="ltr">I DO</span> | ערכת הנישואים</h2>
+      <p>מתכוננים לחתונה חודשים, ולנישואים עצמם כמעט לא. בערכה יש שיעורי וידאו, דפי עבודה ותרגילים לשניים, כדי לדבר בבית על כסף, על המשפחה, על חלוקת העומס ועל איך רבים, לפני שהחיים מחליטים בשבילכם.</p>
+      <p class="ido-f-for">לזוגות לפני חתונה, בתחילת הדרך, וגם לזוגות שכבר שנים ביחד.</p>
+      <p><a class="btn" href="{{ '/ido/' | relative_url }}">להכיר את הערכה</a></p>
+    </div>
+  </div>
+</section>
+<style>
+.ido-feature{background:#fffaf6;border-top:1.5px solid var(--nude-2);border-bottom:1.5px solid var(--nude-2);padding:40px 0}
+.ido-f-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:32px;align-items:center}
+.ido-f-pic img{width:100%;max-width:420px;height:auto;display:block;margin:0 auto;border-radius:var(--radius);box-shadow:0 14px 36px rgba(90,55,40,.18)}
+.ido-feature h2{margin:0 0 10px;color:var(--bordeaux)}
+.ido-f-for{color:var(--ink-soft);font-size:.95rem}
+@media (max-width:720px){.ido-f-grid{grid-template-columns:1fr;gap:18px}.ido-f-pic img{max-width:320px}}
+</style>
+
 <section class="paths" id="paths">
   <div class="wrap">
     <h2>מה הביא אותך לכאן?</h2>
@@ -104,9 +125,6 @@ layout: default
           <li><a href="{{ '/cards/' | relative_url }}">על השולחן · רגע לשניים</a></li>
           <li><a href="{{ '/anxiety/' | relative_url }}">רגע לנשום · עזרה ראשונה לחרדה</a></li>
           <li><a href="{{ '/family/' | relative_url }}">גם אני כאן · לבני משפחה מטפלים</a></li>
-          <li>ערכות דיגיטליות נוספות</li>
-          <li>קורס דיגיטלי להדרכת הורים</li>
-          <li>הקהילה <span lang="en" dir="ltr">The Family</span></li>
         </ul>
       </div>
 

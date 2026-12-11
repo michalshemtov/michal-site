@@ -121,6 +121,7 @@ input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:14px;pa
 <div class="box stop" id="stop"></div>
 <div class="box" id="explain"></div>
 <div class="box"><h3>ומה עכשיו?</h3><p id="pmeet"></p>
+<p id="pnext"></p>
 <p>ואם בא לך להכיר את עצמך עוד קצת: <a href="/self/">כלים חינמיים להכיר את עצמי</a>, וגם <a href="/self/feelings-wheel/">גלגל הרגשות</a>.</p></div>
 <div class="row" style="margin-top:16px"><button class="btn alt" id="edit">לשנות תשובות</button><button class="btn alt" id="again">להתחיל מחדש</button></div>
 </section>
@@ -470,6 +471,11 @@ function reading(){var r=$('read');r.innerHTML='';var y=young();
  [G('מחקרים של הפסיכולוג פיטר גולוויצר מראים שכוונה כללית, כמו "אני רוצה להיות בריאה", כמעט לא משנה התנהגות. מה שעובד זה כוונת יישום: מתי, איפה ומה בדיוק. בגלל זה יש בסקיצה צעד קטן יומי ולא רק חלומות.|מחקרים של הפסיכולוג פיטר גולוויצר מראים שכוונה כללית, כמו "אני רוצה להיות בריא", כמעט לא משנה התנהגות. מה שעובד זה כוונת יישום: מתי, איפה ומה בדיוק. בגלל זה יש בסקיצה צעד קטן יומי ולא רק חלומות.'),
   G('החוקרת גבריאלה אטינגן מצאה שלחלום בלבד יכול אפילו להוריד מוטיבציה. מה שעוזר זה לחשוב גם על המכשול: מה הכי סביר שיעצור אותך, ומה תעשי כשזה יקרה. לכן בסקיצה יש גם את מה שעף ברוח ונשאר ב-2026.|החוקרת גבריאלה אטינגן מצאה שלחלום בלבד יכול אפילו להוריד מוטיבציה. מה שעוזר זה לחשוב גם על המכשול: מה הכי סביר שיעצור אותך, ומה תעשה כשזה יקרה. לכן בסקיצה יש גם את מה שעף ברוח ונשאר ב-2026.')].forEach(function(t){var pp=document.createElement('p');pp.textContent=t;e.appendChild(pp)});
  $('pmeet').textContent='אם משהו בסקיצה מרגיש רחוק מדי, או שכבר כמה שנים הוא מופיע ולא זז, אולי זה לא עניין של כוח רצון. לפעמים יש משהו שעוצר מבפנים, וששווה לפגוש אותו.';
+ (function(){var n=$('pnext');n.innerHTML='';function lk(t,h){var x=document.createElement('a');x.href=h;x.textContent=t;return x}
+  var A=S.ans.areas||[];
+  if(A.indexOf('love')>=0){n.append(document.createTextNode(G('בחרת אהבה. אם יש לך בן או בת זוג, יש לי ערכה שבנויה בדיוק לזה: שיחות על כסף, על המשפחה, על העומס ועל איך רבים, שעושים בבית, ביחד. |בחרת אהבה. אם יש לך בן או בת זוג, יש לי ערכה שבנויה בדיוק לזה: שיחות על כסף, על המשפחה, על העומס ועל איך רבים, שעושים בבית, ביחד. ')),lk('I DO | ערכת הנישואים','/ido/'),document.createTextNode('. ואם מה שעוצר הוא משהו שקשה לפתוח לבד, אפשר גם '),lk('ייעוץ זוגי','/couples/'),document.createTextNode('.'))}
+  else{n.append(document.createTextNode('בשביל זה יש טיפול: לא כדי לפרק את כל החיים, אלא כדי למצוא מה עוצר ולתרגל מה אפשר לעשות אחרת. '),lk('על הטיפול אצלי','/therapy/'),document.createTextNode('.'))}
+ })();
  try{localStorage.setItem('self_gender',S.g);localStorage.setItem('self_age',S.age)}catch(e){}
  var fit=S.g==='f'&&['a','b','c'].indexOf(S.age)>=0;var ar=(S.ans.areas||[]).map(function(k){return AREAS[k].n});
  if(window.LeadCapsule)LeadCapsule.capsule(fit,'בחרת "'+S.ans.word[0]+'"'+(ar.length?', וצמיחה ב'+ar.join(', ב'):'')+'. זו בדיוק השנה שאנחנו בונות, צעד קטן אחרי צעד קטן, בקפסולה.')}
