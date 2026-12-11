@@ -159,3 +159,12 @@ booking:
   weeks_ahead: 6         # כמה שבועות קדימה אפשר לבחור
   intro_price: 550       # מחיר פגישת ההיכרות בש"ח
   calendar_endpoint: "https://script.google.com/macros/s/AKfycbzPOFWVH6yv6wgWKlb-PJutdTb6SyqK2Mo0cgCodkMPSnNIzPY_aRwY8u7_GdE8lfESqQ/exec"   # כתובת הסקריפט בגוגל שמכניס כל בקשה ליומן כ"ממתין לאישור". ריק = לא נכנס ליומן
+
+# ---------- רשימת ההמתנה של "להיות הורים" (טופס גוגל, לא רב מסר) ----------
+# הנרשמים נכנסים לטופס הגוגל "להיות הורים · רשימת המתנה", והתשובות לגיליון שמחובר אליו.
+# ריק = הטופס בדף עוד לא מחובר, וההרשמה נכנסת זמנית לרשימה הראשית ברב מסר.
+parents_waitlist:
+  form_id: ""        # המזהה מכתובת הטופס: docs.google.com/forms/d/e/<המזהה>/viewform
+  entry_name: ""     # מספר השדה "שם", למשל entry.123456789
+  entry_email: ""    # מספר השדה "מייל"
+  entry_type: ""     # מספר השדה "סוג" (הורה / רשות או ארגון)
