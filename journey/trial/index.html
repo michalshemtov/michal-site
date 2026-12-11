@@ -156,6 +156,17 @@ details.jr summary{cursor:pointer;color:var(--mute);text-align:center;min-height
 .kit li{padding-inline-start:24px;position:relative}
 .kit li::before{content:"";position:absolute;inset-inline-start:2px;top:.55em;width:10px;height:6px;border-inline-start:1.5px solid var(--c);border-bottom:1.5px solid var(--c);transform:rotate(-45deg)}
 .kit .btn{justify-self:start}
+.kit .art.dev{height:250px;margin-inline:-6px}
+.dev .tab{position:absolute;left:3%;bottom:10%;width:70%;aspect-ratio:4/3;border-radius:20px;background:linear-gradient(145deg,#f1ece4,#e2dbd0);border:1px solid #d9d1c4;padding:10px;box-shadow:16px 24px 40px -26px #5a4a3a99}
+.dev .scr{height:100%;border-radius:12px;background:var(--bg);display:grid;align-content:center;justify-items:center;gap:9px;padding:8px;box-shadow:inset 0 0 0 1px #e3dccf}
+.dev .pill{font-size:11px;padding:3px 12px;border-radius:99px;background:var(--paper);color:var(--ink);border:1px solid #e3dccf}
+.dev .pill b{color:var(--blue)}
+.dev .row{display:flex;gap:5%;width:80%;justify-content:center}.dev .row .card{width:27%;box-shadow:0 8px 14px -10px #5a4a3a99}
+.dev .row .card:nth-child(2){transform:translateY(-5%)}
+.dev .dots{display:flex;gap:5px}.dev .dots i{width:5px;height:5px;border-radius:50%;background:var(--blue)}.dev .dots i:nth-child(2){background:var(--green)}.dev .dots i:nth-child(3){background:var(--bord)}
+.dev .phone{left:auto;right:5%;transform:none;bottom:0;width:122px;height:auto;aspect-ratio:9/17;border-radius:22px;border:0;background:linear-gradient(145deg,#f1ece4,#ddd5c9);padding:9px;box-shadow:0 26px 40px -24px #5a4a3aaa,inset 0 0 0 1px #d4ccbf;z-index:2;display:grid;align-content:center}
+.dev .phone .notch{position:absolute;top:5px;left:50%;transform:translateX(-50%);width:34px;height:4px;border-radius:4px;background:#cfc6b8}
+.dev .phone .card{border-radius:10px}
 .phone{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:120px;height:178px;border-radius:20px;border:6px solid #3a3640;background:var(--bg);padding:10px 12px}
 .phone .card{width:100%}
 .kit .art.gift{height:250px;margin-inline:-6px}
@@ -498,8 +509,8 @@ footer{position:relative}footer::before{top:0}
     </div>
     <div class="kits">
       <article class="kit" style="--c:var(--blue)">
-        <div class="art"><div class="phone"><div class="card" id="phoneCard"></div></div></div>
-        <h3>הערכה הדיגיטלית</h3>
+        <div class="art dev" role="img" aria-label="הערכה הדיגיטלית בטאבלט ובטלפון: שליפת MAST ושלוש החפיסות"><div class="tab"><div class="scr"><span class="pill">שליפת <b>MAST</b></span><div class="row" id="tabRow"></div><span class="dots"><i></i><i></i><i></i></span></div></div><div class="phone"><span class="notch"></span><div class="card" id="phoneCard"></div></div></div>
+        <h3>הערכה הדיגיטלית המלאה</h3>
         <p class="price"><b id="pD">₪ —</b><small>מחיר יעודכן בקרוב · גישה מיידית</small></p>
         <ul>
           <li>כל 111 הקלפים של שלוש החפיסות, בטלפון ובמחשב</li>
@@ -708,7 +719,7 @@ const front=(d,k,cls='')=>`<div class="card ${cls}" style="--c:${d.c};--t:${d.t}
 
 $('#gift').innerHTML=`<span class="shadow"></span><div class="lid"><span class="bf"></span><b><i>התעוררות</i> · <i>שחרור</i> · <i>הגשמה</i></b><small>MAST</small></div><div class="guide"><i></i><i></i><i></i><i></i></div><div class="decks">${DECKS.map(back).join('')}</div><div class="base"><span class="belt"><i></i><i></i><i></i></span><span class="seal"><span class="bf"></span></span></div>`;
 $('#fan').innerHTML=DECKS.slice().reverse().map(back).join('');
-$('#phoneCard').outerHTML=front(DECKS[1],0);
+$('#phoneCard').outerHTML=front(DECKS[2],6);$('#tabRow').innerHTML=DECKS.map(back).join('');
 const blurbs=['עוצרים את הטייס האוטומטי ומקשיבים. כאן פוגשים את מה שנדחק הצידה: את הרגשות, את הפחדים, ואת ה"חייבים" שאולי בכלל לא שלנו.','מזהים את הדפוסים, האמונות והתפקידים שכבר לא משרתים אותנו, ולומדים להניח אותם. לא בכוח, אלא בעדינות ובחמלה.','כשמתפנה מקום, אפשר לחלום מחדש. כאן בונים חזון מתוך האמת הפנימית, וצועדים אליו צעד קטן אחרי צעד.'];
 const tags=['לראות את מה שקורה באמת','להניח את מה שכבר לא שלנו','לבנות את מה שהלב רוצה'];
 const mt=['<strong>M</strong>eta-Cognitive <strong>A</strong>wareness · מודעות','<strong>S</strong>kills · מיומנות','<strong>T</strong>ransformation · שינוי'];
