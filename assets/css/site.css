@@ -403,8 +403,3 @@ a.path:hover .icon{transform:rotate(-4deg) scale(1.06)}
 .contact-center .lead{margin-inline:auto}
 .contact-center .stack-form{max-width:420px;margin:0 auto;text-align:right}
 .contact-center .social-icons{justify-content:center}
-
-/* המלצות: צילומי מסך */
-.tm-shots{columns:2 340px;column-gap:18px;margin:20px 0}
-.tm-shot{break-inside:avoid;margin:0 0 18px;padding:14px;border-radius:18px;background:#efe6da;box-shadow:0 8px 24px rgba(120,80,60,.08)}
-.tm-shot img{display:block;width:100%;height:auto;border-radius:12px}
