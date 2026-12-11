@@ -253,6 +253,7 @@ accent: wine
 .ks .voice input{accent-color:var(--bord)}
 .ks .ver{display:grid;gap:8px}
 .ks .ver .vl{font-size:15px;color:var(--mute)}
+.ks .fr q{text-wrap:balance}
 .ks h1,.ks h2{color:var(--ink)}.ks h1,.ks h2,.ks h3{letter-spacing:0}
 .ks .bf{background-image:url({{ '/assets/img/kit-butterfly.webp' | relative_url }})}
 .ks{background:var(--bg);color:var(--ink);font-size:17px;line-height:1.65}
@@ -503,11 +504,12 @@ const C={a:'var(--blue)',b:'var(--green)',c:'var(--bord)'};
 const T={a:'#dce6f4',b:'#dcebd6',c:'#f2dce1'};
 DECKS.forEach(d=>{d.c=C[d.id];d.t=T[d.id]});
 let G=store.get('kit-voice','f');
+const lines=t=>esc(t).replace(/([.?!])\s+(?=\S)/g,'$1<br>').replace(/\s+-\s+/g,' -<br>');
 const tx=(d,k)=>{const c=d.cards[k];return c?c[G]||c.f:''};
 const ft='<span class="ft">מיכל שם טוב · מפתחת שיטת <b>MAST</b></span>';
 const corners='<i class="cor r"></i><i class="cor l"></i>';
 const back=d=>`<div class="card" style="--c:${d.c};--t:${d.t}">${corners}<div class="bk"><span class="bf"></span><span class="nm">${d.name}</span><span class="tp">${d.tp}</span></div><div class="bandc">${ft}</div></div>`;
-const front=(d,k,cls='')=>`<div class="card ${cls}" style="--c:${d.c};--t:${d.t}">${corners}<div class="fr"><span class="nm">${d.name}</span><span class="tp">${d.types[k]}</span><span class="rl"></span><q>${esc(tx(d,k))}</q></div><div class="bandc"><span class="bf"></span></div></div>`;
+const front=(d,k,cls='')=>`<div class="card ${cls}" style="--c:${d.c};--t:${d.t}">${corners}<div class="fr"><span class="nm">${d.name}</span><span class="tp">${d.types[k]}</span><span class="rl"></span><q>${lines(tx(d,k))}</q></div><div class="bandc"><span class="bf"></span></div></div>`;
 
 $('#fan').innerHTML=DECKS.slice().reverse().map(back).join('');
 $('#phoneCard').outerHTML=front(DECKS[1],0);
@@ -591,6 +593,6 @@ $('#back').onclick=()=>{$('#done').classList.remove('on');$('#form').style.displ
 renderOrder();setMode('one');
 
 {const fv=document.getElementById('f-ver-'+G);if(fv)fv.checked=true}
-document.querySelectorAll('input[name=voice]').forEach(r=>{r.checked=r.value===G;r.onchange=()=>{G=r.value;store.set('kit-voice',G);document.querySelectorAll('.flipc').forEach((c,n)=>{const x=drawn[n];if(!x)return;const q=c.querySelector('.f q');if(q)q.textContent=tx(DECKS[x.i],x.k);if(c.classList.contains('on'))c.setAttribute('aria-label',`${DECKS[x.i].name}: ${tx(DECKS[x.i],x.k)}`)});if(typeof renderJ==='function')renderJ();const v=document.getElementById('f-ver-'+G);if(v)v.checked=true}});
+document.querySelectorAll('input[name=voice]').forEach(r=>{r.checked=r.value===G;r.onchange=()=>{G=r.value;store.set('kit-voice',G);document.querySelectorAll('.flipc').forEach((c,n)=>{const x=drawn[n];if(!x)return;const q=c.querySelector('.f q');if(q)q.innerHTML=lines(tx(DECKS[x.i],x.k));if(c.classList.contains('on'))c.setAttribute('aria-label',`${DECKS[x.i].name}: ${tx(DECKS[x.i],x.k)}`)});if(typeof renderJ==='function')renderJ();const v=document.getElementById('f-ver-'+G);if(v)v.checked=true}});
 }
 </script>
