@@ -188,6 +188,8 @@
 .lp-theme .menu-panel a{display:block;padding:7px 0;color:var(--lp-ink);text-decoration:none;border-bottom:1px solid var(--lp-line);font-size:.95rem}
 .lp-theme .menu-panel a:hover{color:#7a2e3a}
 .lp-theme .menu-panel a.nav-gift-row{color:#7a2e3a;font-weight:700}
+.lp-theme .main-nav a.nav-book{color:#2f5d50;font-weight:800;background:#e3f0ea;border-radius:999px;padding:3px 12px}
+.lp-theme .menu-panel a.nav-book-row{color:#2f5d50;font-weight:700}
 @media (max-width:820px){
   .lp-theme .header-inner{flex-wrap:wrap}
   .lp-theme .header-inner .main-nav,
@@ -196,6 +198,7 @@
   .lp-theme .main-nav::-webkit-scrollbar{display:none}
   .lp-theme .main-nav a{flex:0 0 auto;background:var(--lp-paper);border:1px solid var(--lp-line);border-radius:999px;padding:5px 13px;font-size:.92rem}
   .lp-theme .main-nav a.nav-gift{border-color:#e7c9b8}
+  .lp-theme .main-nav a.nav-book{border-color:#bcd9cc}
   .lp-theme .main-nav a[aria-current="page"]{box-shadow:none;border-color:#7a2e3a}
   .lp-theme .main-nav .nav-sep{margin:0 4px}
   .lp-theme .menu-panel{grid-template-columns:1fr 1fr;gap:0 18px;max-height:70vh;overflow-y:auto}
