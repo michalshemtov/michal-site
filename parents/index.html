@@ -1,0 +1,250 @@
+---
+layout: default
+title: "להיות הורים | משפחה במקסימום"
+description: "ערכה דיגיטלית להורים לילדים בכל הגילאים: לזהות איזה רגע זה, ורק אז לבחור כלי. מפת המצב, עידוד במקום שבח, תיקון אחרי פיצוץ, חרדה, אסיפה משפחתית ולחצני מצוקה. בקרוב, נרשמים לרשימת ההמתנה."
+accent: wine
+---
+{% assign wl_form = site.data.settings.forms.parents_waitlist | default: site.data.settings.forms.community %}
+{% assign org_form = site.data.settings.forms.parents_orgs | default: wl_form %}
+<style>
+.px{--ink:#3a2d29;--soft:#7b6a61;--bg:#f7efe8;--paper:#fffaf5;--wine:#7a2e3a;--nude:#e8d5c6;--line:#e6d6c9;--tint:#f3e6dc;background:var(--bg);color:var(--ink)}
+.px *{box-sizing:border-box}
+.px .w{width:min(1080px,calc(100% - 36px));margin:auto}
+.px .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,5vw,60px);align-items:center;padding:clamp(30px,6vw,72px) 0 clamp(24px,4vw,48px)}
+.px .eb{color:var(--wine);font-weight:700;font-size:.95rem}
+.px .soon{display:inline-block;background:var(--wine);color:#fff;border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:800;margin-inline-start:6px}
+.px h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;margin:6px 0 4px}
+.px .h1b{color:var(--wine);font-weight:800;font-size:clamp(1.3rem,3vw,1.7rem);margin:0 0 14px}
+.px .lead{font-size:1.2rem;color:var(--soft);max-width:48ch}
+.px .acts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:22px}
+.px .btn{display:inline-block;background:var(--wine);color:#fff;font-weight:800;text-decoration:none;padding:13px 24px;border-radius:999px;min-height:48px;border:0;font:inherit;font-weight:800;cursor:pointer}
+.px .btn:hover{background:#5e2230}
+.px .btn.ghost{background:transparent;color:var(--wine);border:1.5px solid var(--wine)}
+.px .fine{font-size:.92rem;color:var(--soft)}
+.px .map{background:var(--paper);border-radius:24px;box-shadow:0 16px 40px rgba(90,55,40,.16);padding:22px 22px 18px;border:8px solid #fff}
+.px .map h3{margin:0 0 2px;color:var(--wine);font-size:1.25rem}
+.px .map ol{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px;counter-reset:q}
+.px .map li{counter-increment:q;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;background:#fff;border-radius:14px;padding:10px 12px}
+.px .map li::before{content:counter(q);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--wine);font-weight:800}
+.px .map li b{display:block}
+.px .map li span{font-size:.92rem;color:var(--soft)}
+.px section.b{padding:clamp(26px,5vw,56px) 0;border-top:1px solid var(--line)}
+.px h2{font-size:clamp(1.6rem,3.6vw,2.4rem);margin:0 0 14px}
+.px .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.px .grid li{background:var(--paper);border-radius:14px;padding:16px 18px;border-inline-start:5px solid var(--wine)}
+.px .grid b{display:block;color:var(--wine);margin-bottom:4px}
+.px .tools{display:grid;gap:14px}
+.px .tool{background:var(--paper);border-radius:18px;padding:20px 22px;box-shadow:0 4px 16px rgba(90,55,40,.07)}
+.px .tool h3{margin:0 0 6px;font-size:1.3rem}
+.px .tool .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.px .tool .two div{background:var(--tint);border-radius:12px;padding:12px 14px}
+.px .tool .two b{display:block;color:var(--wine);font-size:.9rem}
+.px .goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0 0}
+.px .goals div{background:#fff;border-radius:12px;padding:10px 12px;font-size:.95rem}
+.px .goals b{display:block;color:var(--wine)}
+.px .sos-btns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.px .sos-btns button{min-height:46px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font:inherit;font-weight:700;cursor:pointer}
+.px .sos-btns button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+.px .sos{background:#fff;border:2px solid var(--wine);border-radius:18px;padding:18px 20px}
+.px .sos h3{margin:0 0 8px;color:var(--wine)}
+.px .sos p{margin:6px 0}
+.px .ages{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.px .ages div{background:var(--paper);border-radius:14px;padding:14px 16px}
+.px .ages b{display:block;font-size:1.15rem;color:var(--wine)}
+.px .signup{background:var(--wine);color:#fffaf5;border-radius:20px;padding:clamp(22px,5vw,46px);display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.px .signup h2{color:#fffaf5}
+.px .signup .fine{color:#f1d9dc}
+.px .form{display:grid;gap:8px}
+.px .form input[type=text],.px .form input[type=email]{width:100%;border:0;border-radius:12px;padding:10px 12px;min-height:48px;font:inherit;background:#fffaf5;color:var(--ink)}
+.px .form label.c{display:flex;gap:8px;align-items:flex-start;font-size:.85rem}
+.px .form label.c input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:#fff}
+.px .signup .btn{background:#fffaf5;color:var(--wine)}
+.px .signup a{color:#fff}
+.px .org{background:var(--paper);border-radius:20px;padding:clamp(20px,4vw,36px);display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start}
+.px .org .form input[type=text],.px .org .form input[type=email]{border:1.5px solid var(--line);background:#fff}
+.px .org .form label.c input{accent-color:var(--wine)}
+.px .thanks{font-weight:700}
+.px details.faq{background:var(--paper);border-radius:14px;padding:12px 18px;margin:8px 0}
+.px details.faq summary{font-weight:800;cursor:pointer;min-height:32px}
+@media(max-width:760px){.px .hero,.px .signup,.px .org{grid-template-columns:1fr}.px .tool .two{grid-template-columns:1fr}}
+</style>
+<div class="px">
+<div class="w">
+<section class="hero">
+<div>
+<p class="eb">ערכה דיגיטלית להורים · מיכל שם טוב <span class="soon">בקרוב</span></p>
+<h1>להיות הורים</h1>
+<p class="h1b">משפחה במקסימום</p>
+<p class="lead">אין תגובה הורית אחת שנכונה תמיד. יש תגובה שמתאימה לרגע. הערכה מלמדת לזהות קודם איזה רגע זה, ורק אחר כך לבחור כלי. להורים לילדים בכל הגילאים, עם ליבה משותפת ומסלולים לפי גיל.</p>
+<div class="acts"><a class="btn" href="#join">לרשימת ההמתנה</a><a class="btn ghost" href="#sos">לטעום מלחצני המצוקה</a></div>
+<p class="fine" style="margin-top:10px">הערכה נפתחת אחרי השקת <bdi lang="en" dir="ltr">I DO</bdi>. מי שברשימה מקבל מייל ביום הפתיחה.</p>
+</div>
+<div class="map" aria-label="מפת המצב">
+<h3>מפת המצב</h3>
+<p class="fine" style="margin:0">ארבע שאלות לפני שמגיבים</p>
+<ol>
+<li><div><b>יש כאן סכנה או גבול שאסור לחצות?</b><span>קודם עוצרים, אחר כך מבינים.</span></div></li>
+<li><div><b>הילד מוצף?</b><span>קודם מווסתים, אחר כך מלמדים.</span></div></li>
+<li><div><b>חסרה לו מיומנות?</b><span>מלמדים ומתרגלים, לא מענישים.</span></div></li>
+<li><div><b>זה מאבק כוח?</b><span>יוצאים מהזירה, ושומרים על הסמכות בלי לנצח.</span></div></li>
+</ol>
+</div>
+</section>
+</div>
+
+<div class="w">
+<section class="b">
+<h2>למה עוד ערכה להורים</h2>
+<p class="lead">ההורה בדרך כלל יודע מה הוא רוצה. הקושי הוא ברגע האמת, בשבע וחצי בבוקר או בתשע בלילה, כשאין זמן לחשוב ובורחים לצעקה או לוויתור. רוב הקורסים מלמדים שיטה אחת. כאן לומדים לזהות מה קורה עכשיו, ולבחור מתוך כמה דרכים את מה שמתאים לילד הזה, בגיל הזה, ברגע הזה.</p>
+</section>
+
+<section class="b">
+<h2>מה יש בערכה</h2>
+<ul class="grid">
+<li><b>ההורה לפני הילד</b>שחיקה הורית, ויסות עצמי ברגע של רתיחה, טריגרים מהבית שגדלנו בו, ותיקון אחרי פיצוץ.</li>
+<li><b>לקרוא את הילד</b>התנהגות היא מסר. מזג, שלבי התפתחות, צורך מול רצון, ועידוד במקום שבח.</li>
+<li><b>מפת המצב</b>הלב של הערכה: ארבעה סוגי רגעים, ומה הילד מנסה להשיג בהתנהגות לפי המודל של רודולף דרייקורס.</li>
+<li><b>גבולות בלי מלחמות</b>סמכות נוכחת, תוצאות טבעיות והגיוניות, ואיך אומרים "לא" ומחזיקים בו.</li>
+<li><b>רגשות גדולים</b>התקפי זעם, ויסות משותף, וחרדה: איך מפחיתים התאמות שמזינות אותה.</li>
+<li><b>מוקשים יומיים</b>בוקר, שינה, ארוחות, שיעורי בית, מסכים וריבים בין אחים. שיעור קצר לכל אחד.</li>
+<li><b>שני הורים, בית אחד</b>חזית משותפת, עומס מנטלי, הורות אחרי פרידה, ואסיפה משפחתית שבועית.</li>
+<li><b>בית בתקופה לא שגרתית</b>אזעקות, מילואים, פינוי, תינוק חדש ואובדן. ומתי פונים לאיש מקצוע.</li>
+<li><b>לחצני מצוקה</b>כ־30 תשובות קצרות לרגעים הכי שכיחים, שנקראות בדקה. לשונית נפרדת, זמינה בעשר בלילה.</li>
+</ul>
+<p class="fine" style="margin-top:12px">כל שיעור כולל סרטון קצר, דף עבודה ומשימה לשבוע, ובכל אחד שתי רמות: <b>השאיפה</b>, מה שעושים כשיש כוח, ו<b>צעד קטן</b>, מה שעושים כשאין.</p>
+</section>
+
+<section class="b">
+<h2>חמישה כלים שתפגשו בערכה</h2>
+<div class="tools">
+<div class="tool">
+<h3>מה הילד מנסה להשיג</h3>
+<p>רודולף דרייקורס, תלמידו של אלפרד אדלר, תיאר ארבע מטרות שעומדות מאחורי התנהגות מאתגרת. הרמז הכי טוב לזהות אותן הוא דווקא מה שההורה מרגיש באותו רגע.</p>
+<div class="goals">
+<div><b>תשומת לב</b>ההורה מרגיש מוטרד ומעוצבן</div>
+<div><b>כוח</b>ההורה מרגיש מותקף, רוצה לנצח</div>
+<div><b>נקמה</b>ההורה מרגיש פגוע</div>
+<div><b>ויתור</b>ההורה מרגיש חסר אונים</div>
+</div>
+<div class="two"><div><b>השאיפה</b>לזהות את המטרה לפי התחושה שלי, ולענות לצורך שמתחת להתנהגות, לא להתנהגות עצמה.</div><div><b>צעד קטן</b>בפעם הבאה רק לשים לב ולתת שם לתחושה: מעוצבן, נלחם, נפגע או מיואש. בלי לשנות כלום עדיין.</div></div>
+</div>
+<div class="tool">
+<h3>עידוד במקום שבח</h3>
+<p>שבח שופט את התוצאה: "איזה ציור יפה, אתה גאון". עידוד מתאר את המאמץ, את הדרך ואת התרומה: "ראיתי כמה זמן ישבת על הצבעים". ילד שגדל על עידוד לומד שהערך שלו לא תלוי בציון הבא.</p>
+<div class="two"><div><b>השאיפה</b>להחליף את רוב ה"כל הכבוד" בתיאור של מה שראינו ומה זה עשה לנו.</div><div><b>צעד קטן</b>פעם אחת ביום, במקום "כל הכבוד", לתאר במשפט אחד מה ראיתם.</div></div>
+</div>
+<div class="tool">
+<h3>תיקון אחרי פיצוץ</h3>
+<p>כל הורה צועק לפעמים. מה שקובע הוא מה קורה אחרי. תיקון מלמד ילד שאפשר לטעות ולתקן, וזה שיעור חשוב בפני עצמו.</p>
+<div class="two"><div><b>השאיפה</b>לחזור לילד כששניכם רגועים, לקחת אחריות על החלק שלכם, ולהשאיר את הגבול במקום: "צעקתי, וזה לא היה בסדר מצדי. ועדיין, ___ לא קורה אצלנו."</div><div><b>צעד קטן</b>לעשות את התיקון עוד היום, בשני משפטים. בלי נאום ובלי להתנצל עשר פעמים.</div></div>
+</div>
+<div class="tool">
+<h3>פחות התאמות לחרדה</h3>
+<p>כשילד מפחד, הורים עושים הכול כדי לחסוך לו את הפחד: עונים במקומו, נשארים עד שנרדם, מוותרים על יציאה. זה מרגיע עכשיו, ומלמד את החרדה שהיא צודקת. בתוכנית <span lang="en" dir="ltr">SPACE</span> של פרופ' אלי לבוביץ מאוניברסיטת ייל, הדרכה של ההורים בלבד הפחיתה חרדה אצל ילדים בדומה לטיפול ישיר בילד.</p>
+<div class="two"><div><b>השאיפה</b>להחליף הקלה בהבעת אמון: "אני רואה שזה מפחיד. ויש בך כוח להתמודד עם זה." ולהפחית התאמה אחת, בהדרגה.</div><div><b>צעד קטן</b>לבחור התאמה אחת ולספור השבוע כמה פעמים ביום היא קורית. רק לשים לב.</div></div>
+</div>
+<div class="tool">
+<h3>אסיפה משפחתית</h3>
+<p>עשרים דקות בשבוע שבהן לכל אחד בבית יש קול. נפתחים בסבב תודות, עוברים על נושא אחד, מחליטים בהסכמה, ונגמרים במשהו כיפי. ילדים שמשתתפים בהחלטות משתפים פעולה יותר עם מה שהוחלט.</p>
+<div class="two"><div><b>השאיפה</b>אסיפה קבועה כל שבוע, באותו יום ובאותה שעה, עם תפקידים שמתחלפים.</div><div><b>צעד קטן</b>אסיפה אחת של עשר דקות השבוע: רק סבב תודות ותכנון של דבר כיפי אחד. לסבב התודות יש רעיונות ב<a href="{{ '/self/gratitude/' | relative_url }}">בנק הגדול של תודה</a>.</div></div>
+</div>
+</div>
+</section>
+
+<section class="b" id="sos">
+<h2>לחצני מצוקה: טעימה</h2>
+<p class="lead">הורה שצעק הערב לא מחפש עכשיו קורס. הוא מחפש מה לעשות מחר בבוקר. אלה שלוש מתוך כ־30 התשובות שבערכה.</p>
+<div class="sos-btns" role="group" aria-label="בחירת מצב">
+<button type="button" data-s="0" aria-pressed="true">הילד לא מקשיב לי</button>
+<button type="button" data-s="1" aria-pressed="false">התקף זעם באמצע הסופר</button>
+<button type="button" data-s="2" aria-pressed="false">צעקתי, ועכשיו רע לי</button>
+</div>
+<div class="sos" id="sos-box" aria-live="polite">
+<h3 data-k="t">הילד לא מקשיב לי</h3>
+<p><b>מה קורה כאן:</b> <span data-k="w"></span></p>
+<p><b>השאיפה:</b> <span data-k="a"></span></p>
+<p><b>צעד קטן:</b> <span data-k="s"></span></p>
+<p><b>מתי לבדוק לעומק:</b> <span data-k="d"></span></p>
+</div>
+</section>
+
+<section class="b">
+<h2>לכל הגילאים</h2>
+<p class="lead" style="margin-bottom:14px">ליבה אחת לכולם, ומסלולי גיל שבוחרים בפנים. עם כמה ילדים, אפשר לעבור בכמה מסלולים.</p>
+<div class="ages">
+<div><b>0 עד 3</b>שינה, בכי, נשיכות, ה"לא" הראשון, כניסה למסגרת.</div>
+<div><b>3 עד 6</b>התקפי זעם, גמילה, פחדים, קנאה בתינוק חדש.</div>
+<div><b>6 עד 12</b>שיעורי בית, חברים, מסכים ראשונים, אחריות וכסף.</div>
+<div><b>12 עד 18</b>קשר בלי שליטה, פרטיות מול השגחה, רשתות, ומתי לדאוג באמת.</div>
+</div>
+</section>
+
+<section class="b" id="join">
+<div class="signup">
+<div>
+<h2>רשימת ההמתנה</h2>
+<p>מי שברשימה מקבל מייל ביום שהערכה נפתחת, לפני כולם. עד אז, פה ושם, כלי קטן להורים.</p>
+<p class="fine">בלי ספאם, ואפשר לצאת בכל רגע.</p>
+</div>
+<div>
+<form class="form" data-f action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8" target="px-frame">
+<input type="hidden" name="form_id" value="{{ wl_form }}">
+<input type="hidden" name="encoding" value="utf-8">
+<input name="fields[subscribers_name]" type="text" autocomplete="name" placeholder="שם" required aria-label="שם">
+<input name="fields[subscribers_email]" type="email" dir="ltr" autocomplete="email" placeholder="מייל" required aria-label="מייל">
+<label class="c"><input type="checkbox" required> <span>מאשר/ת לקבל ממיכל שם טוב עדכון על פתיחת הערכה ותוכן להורים במייל. <a href="{{ '/privacy/' | relative_url }}">מדיניות פרטיות</a></span></label>
+<button class="btn" type="submit">להצטרף לרשימה</button>
+</form>
+<p class="thanks" hidden>נרשמת. ביום הפתיחה המייל אצלך.</p>
+</div>
+</div>
+</section>
+
+<section class="b" id="orgs">
+<div class="org">
+<div>
+<h2>לרשויות, לבתי ספר ולמתנ"סים</h2>
+<p>ערב הרצאות מגיע לעשרות הורים. ערכה דיגיטלית מגיעה למאות, כולל אבות והורים שעובדים בערב. רשויות ומוסדות יוכלו לרכוש גישות בכמות ולחלק להורים, ויועצות וגננות יוכלו להפנות הורה ללחצן מצוקה מסוים.</p>
+<p class="fine">משאירים פרטים, ומקבלים במייל את ההצעה המסודרת לרכישה מרוכזת כשהערכה נפתחת.</p>
+</div>
+<div>
+<form class="form" data-f action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8" target="px-frame">
+<input type="hidden" name="form_id" value="{{ org_form }}">
+<input type="hidden" name="encoding" value="utf-8">
+<input name="fields[subscribers_name]" type="text" autocomplete="name" placeholder="שם ותפקיד" required aria-label="שם ותפקיד">
+<input name="fields[subscribers_email]" type="email" dir="ltr" autocomplete="email" placeholder="מייל של הארגון" required aria-label="מייל של הארגון">
+<label class="c"><input type="checkbox" required> <span>מאשר/ת לקבל ממיכל שם טוב את ההצעה לארגונים ועדכונים במייל. <a href="{{ '/privacy/' | relative_url }}">מדיניות פרטיות</a></span></label>
+<button class="btn" type="submit">לקבל את ההצעה</button>
+</form>
+<p class="thanks" hidden>תודה. ההצעה תגיע למייל כשהערכה תיפתח.</p>
+</div>
+</div>
+</section>
+<iframe name="px-frame" title="הרשמה" hidden></iframe>
+
+<section class="b">
+<h2>שאלות</h2>
+<details class="faq"><summary>מתי הערכה נפתחת?</summary><p>אחרי השקת <a href="{{ '/ido/' | relative_url }}"><span lang="en" dir="ltr">I DO</span> | ערכת הנישואים</a>. מי שברשימת ההמתנה מקבל מייל ביום הפתיחה.</p></details>
+<details class="faq"><summary>כמה היא תעלה?</summary><p>המחיר ייקבע לקראת הפתיחה, ומי שברשימה שומע עליו ראשון.</p></details>
+<details class="faq"><summary>זה קורס?</summary><p>זו ערכה: שיעורים מצולמים קצרים, דפי עבודה, לחצני מצוקה בכתב וחומרים לבית. אפשר לעבור פרק בשבוע, ואפשר לקפוץ ישר למה שבוער.</p></details>
+<details class="faq"><summary>זה מחליף הדרכת הורים או טיפול?</summary><p>לא. הערכה נותנת שפה וכלים, והרבה הורים ימצאו בה מספיק. כשיש קושי שנמשך, פגיעה בתפקוד, או מצב שמדאיג, נכון לפנות לאיש מקצוע. בכל לחצן מצוקה כתוב מתי שווה לבדוק לעומק. יש גם <a href="{{ '/parenting/' | relative_url }}">הדרכת הורים</a> אישית.</p></details>
+<details class="faq"><summary>מה הקשר בין הערכה לשיטת MAST?</summary><p>הערכה בנויה לפי שיטת <span lang="en" dir="ltr">MAST</span> (<span lang="en" dir="ltr"><strong>M</strong>eta-Cognitive <strong>A</strong>wareness · <strong>S</strong>kills · <strong>T</strong>ransformation</span>): מודעות, מיומנות ושינוי. מודעות: מה עובר עליי ברגע הפיצוץ, ואיזו מחשבה מפעילה את התגובה. מיומנות: כלי אחד שמתאים לילד ולי, ומתרגלים אותו בבית בצעדים קטנים. שינוי: כשהתגובה החדשה כבר יוצאת מעצמה, גם בשבע וחצי בבוקר. <a href="{{ '/mast/' | relative_url }}">עוד על השיטה</a></p></details>
+<details class="faq"><summary>מאיפה באה שיטת MAST?</summary><p><span lang="en" dir="ltr">MAST</span> נולדה משנים של פרקטיקה בקליניקה, שמתווספות לשנים ארוכות של הובלת צוותים ועבודה עם אנשים מכל הסוגים. היא לא מחליפה <span lang="en" dir="ltr">CBT</span>, <span lang="en" dir="ltr">ACT</span> או גישות מוכרות אחרות, אלא נותנת להן סדר. זו מסגרת עבודה שנשענת על עקרונות שנחקרו היטב. <a href="{{ '/mast/' | relative_url }}">עוד על השיטה</a></p></details>
+<p class="fine" style="margin-top:14px">הערכה היא כלי הדרכה, לא טיפול ולא תחליף לטיפול. במצב חירום: מד"א 101, משטרה 100, ולעזרה רגשית ער"ן 1201.</p>
+</section>
+</div>
+</div>
+<script>
+(function(){
+var S=[
+{t:'הילד לא מקשיב לי',w:'בדרך כלל זו לא חוצפה. בקשה שנאמרת מהמטבח לילד שיושב מול מסך פשוט לא נקלטת. וכשכל בקשה הופכת לוויכוח, זה כבר מאבק כוח: הילד בודק מי מחליט.',a:'בקשה אחת, ברורה, מקרוב, פעם אחת. אם לא קרה כלום, פועלים במקום לחזור על הבקשה: מתקרבים, מכבים, מלווים.',s:'השבוע, לפני כל בקשה, מגיעים פיזית לילד, מחכים לקשר עין, ורק אז מבקשים. רק את זה.',d:'אם הוא לא מגיב גם כשקוראים לו בשמו מקרוב, או שהצוות בגן או בבית הספר מתאר את אותו דבר, שווה לבדוק שמיעה וקשב.'},
+{t:'התקף זעם באמצע הסופר',w:'המוח של הילד הוצף, והחלק שאחראי על שליטה עצמית פשוט לא זמין עכשיו. הסבר או איום לא יגיעו אליו. וזה שכולם מסתכלים רק מעלה להורה את הדופק.',a:'קודם להירגע בעצמנו, ורק אחר כך את הילד. להישאר קרובים, לדבר מעט ובשקט, ולשמור עליו ועל הסביבה. את השיחה על מה שקרה משאירים לבית, כשכולם רגועים.',s:'להכין מראש משפט אחד לרגע הזה, למשל "אני פה, אני מחכה שתירגע", ולהגיד רק אותו. ואת המבטים של האנשים מסביב לשחרר. הם לא ההורים שלו.',d:'כשההתקפים ארוכים מאוד, יומיומיים, כוללים פגיעה עצמית, או נמשכים בעוצמה גם אחרי גיל 6.'},
+{t:'צעקתי, ועכשיו רע לי',w:'כל הורה צועק לפעמים. מה שקובע הוא מה קורה אחרי הצעקה. תיקון מלמד ילד שאפשר לטעות ולתקן, וזה שיעור חשוב בפני עצמו.',a:'לחזור לילד כששניכם רגועים, לקחת אחריות על החלק שלכם, ולהשאיר את הגבול במקום: "צעקתי, וזה לא היה בסדר מצדי. ועדיין, זה לא קורה אצלנו."',s:'לעשות את התיקון עוד היום, בשני משפטים. בלי נאום ובלי להתנצל עשר פעמים.',d:'אם הצעקות יומיות ומרגישות מחוץ לשליטה, או שהן מגיעות להשפלות או לידיים. זה סימן לקחת עזרה מקצועית, וזה מעשה אחראי.'}];
+var box=document.getElementById('sos-box');
+function show(i){var x=S[i];box.querySelectorAll('[data-k]').forEach(function(e){e.textContent=x[e.getAttribute('data-k')]});
+  document.querySelectorAll('.sos-btns button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')==String(i))})}
+document.querySelectorAll('.sos-btns button').forEach(function(b){b.onclick=function(){show(+b.getAttribute('data-s'))}});
+show(0);
+document.querySelectorAll('.px form[data-f]').forEach(function(f){f.addEventListener('submit',function(){setTimeout(function(){f.hidden=true;f.nextElementSibling.hidden=false},400)})});
+})();
+</script>
