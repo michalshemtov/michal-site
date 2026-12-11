@@ -3,12 +3,9 @@
 <section class="testimonials">
   <div class="wrap">
     <h2>{{ include.title }}</h2>
-    <div class="tm-grid">
+    <div class="tm-shots">
       {% for t in list %}
-      <figure class="said tm">
-        <blockquote class="tm-text">{{ t.text }}</blockquote>
-        <figcaption class="said-label">{{ t.who }}</figcaption>
-      </figure>
+      <figure class="tm-shot"><img src="{{ '/assets/img/testimonials/' | append: t.img | relative_url }}" alt="{{ t.alt | escape }}" loading="lazy"></figure>
       {% endfor %}
     </div>
   </div>
