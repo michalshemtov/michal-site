@@ -14,13 +14,13 @@ description: "קביעת פגישה ראשונה עם מיכל שם טוב: טי
 
     <div class="bk-intro">
       <h2>על פגישת ההיכרות</h2>
-      <p>פגישת ההיכרות היא הפגישה המשמעותית ביותר בתהליך, וגם זו שעובדים בה הכי הרבה. אוספים בה הרבה מידע, מבינים מה מביא אתכם, ועושים עיבוד ראשון של מה שעולה.</p>
-      <p>המטרה שלה היא לבדוק אם יש בינינו התאמה, ואם יש מקום להמשיך לעבוד יחד. ההתאמה צריכה להיות הדדית: שזה יתאים לכם, ושזה יתאים לי.</p>
+      <p>פגישת ההיכרות היא פגישה משמעותית מאוד בתהליך. המטרה שלה היא להבין מה מביא <span data-who="אותך|אתכם">אותך</span>, ולעשות עיבוד ראשון של הדברים שעולים.</p>
+      <p>בפגישה בודקים גם אם יש בינינו התאמה, ואם יש מקום להמשיך לעבוד יחד. ההתאמה צריכה להיות הדדית: שזה יתאים <span data-who="לך|לכם">לך</span>, ושזה יתאים לי.</p>
       <ul>
-        <li><b>משך:</b> בדרך כלל כשעה, ולפעמים קצת יותר.</li>
+        <li><b>משך (למפגש ההיכרות בלבד):</b> בדרך כלל כשעה, ולפעמים קצת יותר.</li>
         <li><b>מחיר:</b> {{ b.intro_price }} ₪.</li>
-        <li><b>בלי התחייבות:</b> אחרי הפגישה מחליטים אם ממשיכים.</li>
-        <li><b>אם ממשיכים:</b> בונים יחד תוכנית עבודה, ומסכמים את העלויות שלה.</li>
+        <li>אין התחייבות לסדרת מפגשים. אחרי הפגישה מחליטים יחד אם להמשיך בתהליך, ומתאימים את המתווה לצרכים <span data-who="שלך|שלכם">שלך</span>.</li>
+        <li><b>תשלום:</b> מראש, רק אחרי שהמועד אושר. אם הפגישה לא מתקיימת מכל סיבה שהיא, התשלום מוחזר במלואו.</li>
       </ul>
     </div>
 
@@ -53,13 +53,14 @@ description: "קביעת פגישה ראשונה עם מיכל שם טוב: טי
       <input id="bk-note" type="text" maxlength="160">
       <p class="bk-err" id="bk-err" role="alert" hidden></p>
       <button class="btn" type="submit">לשליחת הבקשה בוואטסאפ</button>
-      <p class="note">פגישת היכרות: {{ b.intro_price }} ₪, בלי התחייבות להמשך.</p>
+      <p class="note">פגישת היכרות: {{ b.intro_price }} ₪. אין התחייבות לסדרת מפגשים.</p>
       <p class="note">הלחיצה פותחת בוואטסאפ הודעה מוכנה עם כל הפרטים. נשאר רק ללחוץ שם "שלח".</p>
     </form>
 
     <div class="bk-done" id="bk-done" hidden tabindex="-1">
       <h2>הבקשה מוכנה לשליחה</h2>
       <p>בוואטסאפ נפתחה הודעה עם כל הפרטים. אחרי שלוחצים שם "שלח", הבקשה מגיעה למיכל, והיא תאשר את המועד בהודעה חוזרת. אם המועד כבר תפוס, תקבלו הצעה למועד אחר ביום {{ b.day_name }}.</p>
+      <p>עם האישור יגיע גם קישור לתשלום מראש. משלמים רק אחרי שהמועד אושר.</p>
       <p class="note">הוואטסאפ לא נפתח? <a id="bk-again" href="#">ללחוץ כאן כדי לפתוח שוב</a>.</p>
     </div>
   </div>
@@ -86,12 +87,14 @@ description: "קביעת פגישה ראשונה עם מיכל שם טוב: טי
 var DAY={{ b.day | default: 0 }},WEEKS={{ b.weeks_ahead | default: 6 }},PHONE='{{ c.whatsapp }}',PRICE='{{ b.intro_price }}',DAYNAME='{{ b.day_name }}';
 var TYPES={therapy:'טיפול רגשי',couples:'ייעוץ זוגי',parenting:'הדרכת הורים',other:'אחר'};
 var form=document.getElementById('bk'),sel={},url='';
+function who(t){document.querySelectorAll('[data-who]').forEach(function(e){var a=e.dataset.who.split('|');e.textContent=t==='couples'?a[1]:a[0]})}
 var box=document.getElementById('dates'),d=new Date();d.setHours(12,0,0,0);
 d.setDate(d.getDate()+1);while(d.getDay()!==DAY)d.setDate(d.getDate()+1);
 for(var i=0;i<WEEKS;i++){var b=document.createElement('button');b.type='button';
   var lbl=d.getDate()+'.'+(d.getMonth()+1);b.dataset.v=lbl;b.textContent=lbl;box.appendChild(b);d.setDate(d.getDate()+7)}
 form.querySelectorAll('.chips').forEach(function(g){g.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
   g.querySelectorAll('button').forEach(function(x){x.classList.toggle('sel',x===t);x.setAttribute('aria-pressed',x===t)});sel[g.dataset.name]=t.dataset.v;document.getElementById('bk-err').hidden=true;
+  if(g.dataset.name==='type')who(t.dataset.v);
   if(g.dataset.name==='type')document.getElementById('bk-note-l').textContent=t.dataset.v==='other'?'במשפט אחד, במה מדובר?':'משפט אחד על מה שמביא אתכם (לא חובה)'})});
 var q=new URLSearchParams(location.search).get('t');if(q&&TYPES[q]){var pre=form.querySelector('[data-name=type] [data-v='+q+']');pre&&pre.click()}
 form.addEventListener('submit',function(e){e.preventDefault();
