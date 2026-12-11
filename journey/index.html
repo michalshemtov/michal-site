@@ -285,6 +285,15 @@ accent: wine
 .ks .lkn{font-size:12px;color:var(--mute);margin:12px 0 0}
 @media(max-width:900px){.ks .play{grid-template-columns:1fr}
 .ks .topics{position:static;max-height:none;order:2}}
+.ks .deck em{color:var(--c);font-size:18px;opacity:.85}
+.ks .layers{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,22px);width:100%;max-width:900px;counter-reset:l}
+.ks .layers li{background:var(--paper);border-radius:18px;padding:22px 18px 18px;display:grid;gap:8px;justify-items:center;position:relative;border-top:3px solid var(--c)}
+.ks .layers li::before{counter-increment:l;content:counter(l);position:absolute;top:10px;inset-inline-start:14px;font-size:13px;color:var(--c);opacity:.7}
+.ks .layers b{font-size:24px;color:var(--c);font-weight:500}
+.ks .layers span{font-size:16px;line-height:1.55}
+.ks .layers small{direction:ltr;color:var(--mute);font-size:13px;letter-spacing:.03em}
+.ks .layers strong{color:var(--c)}
+@media(max-width:700px){.ks .layers{grid-template-columns:1fr}}
 .ks h1,.ks h2{color:var(--ink)}.ks h1,.ks h2,.ks h3{letter-spacing:0}
 .ks .bf{background-image:url({{ '/assets/img/kit-butterfly.webp' | relative_url }})}
 .ks{background:var(--bg);color:var(--ink);font-size:17px;line-height:1.65}
@@ -313,20 +322,19 @@ accent: wine
 <section class="band alt" id="decks">
   <div class="wrap">
     <div class="head c" style="--hc:var(--blue)">
-      <h2>שלושה שלבים, שלוש חפיסות</h2>
+      <h2>מסע בשלוש תחנות</h2>
       <span class="tri" aria-hidden="true"><i></i><i></i><i></i></span>
-      <p class="lead">הערכה מחולקת לשלושה שלבים של מסע פנימי. בכל חפיסה 37 קלפים בשלוש השכבות של שיטת MAST: 13 קלפי מודעות, 12 קלפי מיומנות ו־12 קלפי שינוי.</p>
+      <p class="lead">כל שינוי אמיתי עובר שלוש תחנות. קודם מתעוררים ורואים מה באמת קורה, אחר כך משחררים את מה שכבר לא שלנו, ורק אז מתפנה מקום להגשים. כל חפיסה מלווה תחנה אחת בדרך.</p>
     </div>
     <div class="decks" id="deckList"></div>
-    <div class="mx" aria-label="מבנה הערכה">
-      <h3>כל שלב פוגש אותך בשלוש השכבות של MAST</h3><span class="tri sm" aria-hidden="true"><i></i><i></i><i></i></span>
-      <p class="lead">קלף מודעות שואל שאלה ומאיר את מה שקורה בפנים. קלף מיומנות נותן תרגיל לאמן בחיים עצמם. קלף שינוי פותח דימוי שמזמין תמונה חדשה של עצמנו. שלושה שלבים כפול שלוש שכבות, וכך נוצרת מפה שלמה של תהליך.</p>
-      <div class="grid3">
-        <span></span><b class="th">מודעות<small><b>M</b>eta-Cognitive <b>A</b>wareness · 13</small></b><b class="th">מיומנות<small><b>S</b>kills · 12</small></b><b class="th">שינוי<small><b>T</b>ransformation · 12</small></b>
-        <b class="rh" style="--c:var(--blue)">התעוררות</b><i style="--c:var(--blue)">מה באמת קורה בי?</i><i style="--c:var(--blue)">להקשיב לגוף ולאמת</i><i style="--c:var(--blue)">איך זה נראה מבפנים?</i>
-        <b class="rh" style="--c:var(--green)">שחרור</b><i style="--c:var(--green)">מה כבר לא שלי?</i><i style="--c:var(--green)">טקס קטן של שחרור</i><i style="--c:var(--green)">איך מניחים את זה?</i>
-        <b class="rh" style="--c:var(--bord)">הגשמה</b><i style="--c:var(--bord)">מה הלב רוצה?</i><i style="--c:var(--bord)">צעד ביום</i><i style="--c:var(--bord)">איך נראה העתיד?</i>
-      </div>
+    <div class="mx" aria-label="שיטת MAST">
+      <h3>בכל נושא: להבין, לתרגל, להשתנות</h3><span class="tri sm" aria-hidden="true"><i></i><i></i><i></i></span>
+      <p class="lead">הקלפים בנויים לפי MAST, השיטה שמיכל פיתחה בקליניקה. בכל נושא יש שלושה קלפים שעובדים יחד, כמו בפגישה טובה:</p>
+      <ol class="layers">
+        <li style="--c:var(--blue)"><b>מודעות</b><span>שאלה שעוצרת ומאירה את מה שקורה בפנים.</span><small><strong>M</strong>eta-Cognitive <strong>A</strong>wareness</small></li>
+        <li style="--c:var(--green)"><b>מיומנות</b><span>תרגיל קטן לחיים עצמם, כי מה שמתרגלים נשאר.</span><small><strong>S</strong>kills</small></li>
+        <li style="--c:var(--bord)"><b>שינוי</b><span>דימוי שפותח תמונה חדשה של מי שאפשר להיות.</span><small><strong>T</strong>ransformation</small></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -551,8 +559,9 @@ const front=(d,k,cls='')=>`<div class="card ${cls}" style="--c:${d.c};--t:${d.t}
 
 $('#fan').innerHTML=DECKS.slice().reverse().map(back).join('');
 $('#phoneCard').outerHTML=front(DECKS[1],0);
-const blurbs=['המקום שבו אנחנו מעזים לשאול את השאלות האמיתיות. לא רק "מה אני רוצה", אלא "מי אני כשאני מעזה להיות אני?"','הרגע שבו אנחנו מזהים את הדפוסים, האמונות והפחדים שכבר לא משרתים אותנו, ולומדים להבין מה באמת מחזיק אותנו במקום.','לא עוד רשימת מטרות, אלא חיבור עמוק למי שאנחנו יכולים להיות כשאנחנו מעזים לחלום מתוך האמת שלנו.'];
-$('#deckList').innerHTML=DECKS.map((d,i)=>`<div class="deck" style="--c:${d.c}">${front(d,0)}<h3>${d.name}</h3><em>13 מודעות · 12 מיומנות · 12 שינוי</em><p>${blurbs[i]}</p></div>`).join('');
+const blurbs=['עוצרים את הטייס האוטומטי ומקשיבים. כאן פוגשים את מה שנדחק הצידה: את הרגשות, את הפחדים, ואת ה"חייבים" שאולי בכלל לא שלנו.','מזהים את הדפוסים, האמונות והתפקידים שכבר לא משרתים אותנו, ולומדים להניח אותם. לא בכוח, אלא בעדינות ובחמלה.','כשמתפנה מקום, אפשר לחלום מחדש. כאן בונים חזון מתוך האמת הפנימית, וצועדים אליו צעד קטן אחרי צעד.'];
+const tags=['לראות את מה שקורה באמת','להניח את מה שכבר לא שלנו','לבנות את מה שהלב רוצה'];
+$('#deckList').innerHTML=DECKS.map((d,i)=>`<div class="deck" style="--c:${d.c}">${back(d)}<h3>${d.name}</h3><em>${tags[i]}</em><p>${blurbs[i]}</p></div>`).join('');
 
 // draw
 const order={};
