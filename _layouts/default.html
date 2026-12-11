@@ -32,6 +32,7 @@
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel" onclick="var p=document.getElementById('menu-panel');var o=p.classList.toggle('open');this.setAttribute('aria-expanded',o)">תפריט</button>
       <nav id="nav" class="main-nav" aria-label="ניווט ראשי">
         <a class="nav-gift" data-until="{{ gift_until }}" href="{{ '/vision-2027/' | relative_url }}">מתנה · השנה שלי 2027</a>
+        <a class="nav-book" href="{{ '/book/' | relative_url }}">📖 הספר שלי · מה שיוצא אני מרוצה</a>
         <a href="{{ '/therapy/' | relative_url }}">טיפול רגשי</a>
         <a href="{{ '/couples/' | relative_url }}">ייעוץ זוגי</a>
         <a href="{{ '/parenting/' | relative_url }}">הדרכת הורים</a>
@@ -70,11 +71,11 @@
         <div class="menu-col">
           <p class="menu-h">חינם</p>
           <a class="nav-gift-row" data-until="{{ gift_until }}" href="{{ '/vision-2027/' | relative_url }}">השנה שלי 2027 · מתנה לשנה החדשה</a>
+          <a class="nav-book-row" href="{{ '/book/' | relative_url }}">📖 מה שיוצא אני מרוצה · ספר הילדים שלי</a>
           <a href="{{ '/couples/weather/' | relative_url }}">מזג האוויר הזוגי</a>
           <a href="{{ '/self/' | relative_url }}">להכיר את עצמי · שאלונים</a>
           <a href="{{ '/self/feelings-wheel/' | relative_url }}">גלגל הרגשות</a>
           <a href="{{ '/self/emotions/' | relative_url }}">זיהוי רגשות · מה אני מרגיש/ה?</a>
-          <a href="{{ '/book/' | relative_url }}">מה שיוצא אני מרוצה · ספר ילדים</a>
         </div>
         <div class="menu-col">
           <p class="menu-h">עוד</p>
