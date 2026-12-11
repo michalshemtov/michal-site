@@ -1,0 +1,291 @@
+---
+layout: null
+sitemap: false
+---
+{% raw %}<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I DO · איפה אנחנו עומדים | מיכל שם טוב</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="I DO · איפה אנחנו עומדים"><meta property="og:image" content="https://michalshemtov.com/assets/img/ido-og.jpg">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6eee6;--paper:#fbf7f2;--ink:#3b2f29;--soft:#7d6b60;--green:#2f4a3a;--rose:#a8645e;--line:#dccbbb;--tint:#efe3d6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Assistant,Arial,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}[hidden]{display:none!important}
+a{color:var(--green)}
+.wrap{max-width:680px;margin:0 auto;padding:18px max(5vw,16px) 30px;min-height:100vh;display:flex;flex-direction:column}
+.brand{font-weight:700;color:var(--green);font-size:14px;text-align:center;letter-spacing:.02em}
+.screen{flex:1;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.08;color:var(--green);margin:14px 0 8px;text-align:center;font-weight:800;text-wrap:balance}
+.sub{color:var(--soft);text-align:center;max-width:48ch;margin:0 auto 18px;text-wrap:pretty}
+.panel{background:var(--paper);border-radius:20px;padding:20px;box-shadow:0 4px 18px rgba(80,50,30,.08);margin:12px 0}
+label.f{display:block;font-weight:700;margin:10px 0 6px}
+input[type=text],textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;min-height:52px;font-size:18px}
+textarea{min-height:84px;resize:vertical;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;background:var(--green);color:#fff;font-weight:800;padding:14px 28px;min-height:52px;font-size:18px;text-decoration:none}
+.btn.alt{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+.btn.sm{min-height:44px;padding:10px 18px;font-size:16px}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
+.note{font-size:14px;color:var(--soft);text-align:center;margin:10px auto 0;max-width:52ch}
+.lock{display:flex;gap:8px;align-items:center;justify-content:center;font-size:14px;color:var(--soft);margin-top:14px}
+.lock svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+/* question */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 6px}
+.chip{background:var(--green);color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px}
+.chip.b{background:var(--rose)}
+.back{background:none;border:0;color:var(--soft);font-weight:700;min-height:44px;padding:0 6px}
+.prog{display:flex;gap:4px;margin:4px 0 22px}.prog i{flex:1;height:5px;border-radius:3px;background:var(--line);transition:background .3s}.prog i.on{background:var(--green)}.prog.b i.on{background:var(--rose)}
+.qnum{color:var(--soft);font-weight:700;text-align:center;font-size:15px}
+.stmt{font-size:clamp(24px,6vw,32px);line-height:1.25;font-weight:800;text-align:center;margin:8px auto 26px;max-width:22ch;text-wrap:balance;min-height:3.75em;display:flex;align-items:center;justify-content:center}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.scale button{border:0;border-radius:18px;background:var(--paper);box-shadow:0 3px 12px rgba(80,50,30,.08);padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:700;font-size:13.5px;line-height:1.2;color:var(--soft);transition:transform .15s,box-shadow .15s}
+.scale button:hover{transform:translateY(-2px)}
+.scale button .dot{border-radius:50%;background:var(--tint);display:grid;place-items:center;font-size:20px;font-weight:800;color:var(--green)}
+.scale button:nth-child(1) .dot{width:34px;height:34px}.scale button:nth-child(2) .dot{width:40px;height:40px}.scale button:nth-child(3) .dot{width:46px;height:46px}.scale button:nth-child(4) .dot{width:52px;height:52px}.scale button:nth-child(5) .dot{width:58px;height:58px}
+.scale button.sel{box-shadow:0 0 0 3px var(--green),0 6px 18px rgba(47,74,58,.2);color:var(--ink)}
+.scale button.sel .dot{background:var(--green);color:#fff}
+.b .scale button.sel{box-shadow:0 0 0 3px var(--rose),0 6px 18px rgba(168,100,94,.2)}.b .scale button.sel .dot{background:var(--rose)}
+@media (max-width:420px){.scale{gap:5px}.scale button{font-size:12px;padding:10px 2px 8px}}
+/* handoff */
+.hand{text-align:center;padding:30px 0}
+.hand svg{width:130px;height:130px;margin:0 auto 8px;display:block}
+/* results */
+.legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-weight:700;font-size:15px;margin:4px 0 0}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.radar{display:block;width:min(100%,440px);margin:6px auto 0;overflow:visible}
+.radar text{font:700 12.5px Assistant,Arial,sans-serif;fill:var(--soft)}
+h2{font-size:24px;color:var(--green);margin:22px 0 4px;line-height:1.2}
+h2+.note{text-align:start;margin:0 0 10px}
+.card{background:var(--paper);border-radius:16px;padding:14px 16px;box-shadow:0 2px 10px rgba(80,50,30,.07);margin:10px 0}
+.card b{display:block;margin-bottom:8px;line-height:1.35}
+.bars{display:grid;grid-template-columns:minmax(0,7ch) 1fr auto;gap:5px 10px;align-items:center;font-size:14px}
+.bars span:first-child,.bars .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--green);border-radius:6px}.bar.b i{background:var(--rose)}.bar.o i{background:#b9a99b}
+.tag{display:inline-block;margin-top:10px;font-size:14px;font-weight:800;color:var(--rose)}
+.why{font-size:14px;color:var(--soft);margin-top:4px}
+.strong{display:flex;flex-wrap:wrap;gap:8px}.strong span{background:var(--tint);border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px}
+.save{background:var(--green);color:#fff;border-radius:20px;padding:20px;margin:22px 0 8px}
+.save h3{margin:0 0 6px;font-size:21px}.save p{margin:0 0 14px;opacity:.9}
+.save .btn{background:#fff;color:var(--green)}.save .btn.alt{background:transparent;color:#fff;border-color:#fff}
+.delta{font-weight:800}.delta.up{color:var(--green)}.delta.dn{color:var(--rose)}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.big div{background:var(--paper);border-radius:16px;padding:14px;text-align:center;box-shadow:0 2px 10px rgba(80,50,30,.07)}
+.big small{display:block;color:var(--soft);font-weight:700}
+.big strong{font-size:30px;line-height:1.1;display:block;margin:4px 0}
+.refl label{font-weight:700;display:block;margin:14px 0 6px}
+.foot{text-align:center;font-size:13px;color:var(--soft);padding:24px 0 6px;border-top:1px solid var(--line);margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand">I DO · ערכת הנישואים</div>
+<main id="app"></main>
+<div class="foot">מיכל שם טוב · מטפלת רגשית ויועצת זוגית<br>הערכה היא הכנה לנישואים, לא טיפול זוגי ולא תחליף לו.</div>
+</div>
+<script>
+const Q = [
+ ["אני יודע/ת לדבר עם בן/בת הזוג על כסף בלי שזה הופך לריב.","4.1","כסף","כסף"],
+ ["אנחנו יודעים מה כל אחד מאיתנו מצפה שיקרה בשנים הקרובות.","1.1","ציפיות מול מציאות","ציפיות"],
+ ["אנחנו מכירים את הערכים של כל אחד, ויודעים איפה הם נפגשים ואיפה לא.","2.1","ערכים ועוגנים","ערכים"],
+ ["אני מבין/ה מה הבאתי מהבית שלי לזוגיות שלנו.","2.2","מה הבאנו מהבית","מהבית"],
+ ["יש לנו הסכמות ברורות איך מתנהלים מול ההורים של שנינו.","2.3","המשפחה המורחבת","ההורים"],
+ ["כשמשהו פוגע בי, אני מבחין/ה בין מה שקרה לבין הפרשנות שלי.","3.1","מודל אפר\"ת","פרשנות"],
+ ["אני יודע/ת לבקש מה שאני צריך/ה, במקום לחכות שינחשו.","3.2ב","לבקש במקום לבקר","לבקש"],
+ ["כשאנחנו רבים, אני יודע/ת לעצור לפני שזה מתלקח.","3.5","ויסות רגשי בריב","ויסות"],
+ ["אחרי ריב, אנחנו יודעים לחזור זה לזה.","3.4","איך רבים נכון","תיקון"],
+ ["חלוקת העבודה בבית מרגישה לי הוגנת.","4.3","חלוקת תפקידים ועומס מנטלי","הבית"],
+ ["קל לי לדבר עם בן/בת הזוג על מיניות ואינטימיות.","4.4","מיניות ואינטימיות","אינטימיות"],
+ ["אני יודע/ת להבחין בין ספק טבעי לבין משהו שצריך לבדוק.","1.4","נורות אזהרה","נורות"]
+];
+const LBL = ["בכלל לא","קצת","חלקית","די כן","לגמרי"];
+const N = Q.length;
+const $ = id => document.getElementById(id);
+const app = $("app");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const st = {get(k,d){try{const v=localStorage.getItem("ido-check-"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("ido-check-"+k,JSON.stringify(v))}catch(e){}}};
+const avg = a => a.reduce((x,y)=>x+y,0)/a.length;
+const f1 = x => (Math.round(x*10)/10).toFixed(1);
+const today = () => { const d=new Date(); return d.getDate()+"."+(d.getMonth()+1)+"."+d.getFullYear(); };
+
+/* stage from hash: #start (default) or #end, optional r= n= d= from a personal link */
+const hp = new URLSearchParams(location.hash.slice(1).replace(/^(start|end)&?/,""));
+const stage = /^#end/.test(location.hash) ? "end" : "start";
+if(hp.get("r") && /^[1-5]{24}$/.test(hp.get("r"))){
+  const r = hp.get("r"), n = (hp.get("n")||"").split("|");
+  st.set("base", {n:[n[0]||"",n[1]||""], a:[r.slice(0,N).split("").map(Number), r.slice(N).split("").map(Number)], d:hp.get("d")||""});
+  history.replaceState(null,"","#end");
+}
+let base = st.get("base", null);
+let run = st.get("run-"+stage, null);
+if(!run) run = {n: base ? base.n.slice() : ["",""], p:0, i:0, a:[[],[]]};
+const save = () => st.set("run-"+stage, run);
+const nm = k => run.n[k] || (k ? "בן/בת הזוג" : "את/ה");
+
+function screen(html){ app.innerHTML = `<div class="screen">${html}</div>`; scrollTo({top:0}); }
+
+function intro(){
+  const isEnd = stage === "end";
+  const head = isEnd
+    ? (base ? `<h1>מה זז מאז?</h1><p class="sub">ענו כאן בפעם הראשונה ${base.d ? "ב־"+esc(base.d) : "בתחילת הערכה"}. עכשיו אותם ${N} משפטים בדיוק, ובסוף תראו מה השתנה אצל כל אחד ואצל שניכם יחד.</p>`
+            : `<h1>מה זז מאז?</h1><p class="sub">לא מצאתי בטלפון הזה את התשובות מהפתיחה. אם שלחתם לעצמכם את הקישור האישי, פתחו אותו והשוואה תחכה לכם שם. אפשר גם לענות עכשיו בלי השוואה.</p>`)
+    : `<h1>איפה אנחנו עומדים</h1><p class="sub">${N} משפטים, כל אחד עונה לבד ובלי להציץ. בסוף תקבלו מפה של הזוגיות שלכם: איפה אתם קרובים, איפה יש פער, ומאיזה שיעור כדאי להתחיל. בסוף הערכה תענו שוב ותראו מה זז.</p>`;
+  screen(`${head}
+  <div class="panel">
+    <label class="f" for="n0">איך קוראים לך?</label><input type="text" id="n0" autocomplete="off" value="${esc(run.n[0])}">
+    <label class="f" for="n1">ולבן/בת הזוג?</label><input type="text" id="n1" autocomplete="off" value="${esc(run.n[1])}">
+    <div class="row" style="margin-top:18px"><button class="btn" id="go">${run.a[0].length ? "ממשיכים מאיפה שעצרנו" : "מתחילים"}</button></div>
+    ${run.a[0].length ? `<div class="row" style="margin-top:8px"><button class="back" id="fresh">להתחיל מההתחלה</button></div>` : ""}
+  </div>
+  <div class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>התשובות נשמרות רק אצלכם, לא אצלי ולא בשום שרת.</div>`);
+  const go = () => { run.n = [$("n0").value.trim(), $("n1").value.trim()]; save(); next(); };
+  $("go").onclick = go;
+  [$("n0"),$("n1")].forEach(x => x.onkeydown = e => { if(e.key==="Enter") go(); });
+  if($("fresh")) $("fresh").onclick = () => { run = {n:run.n, p:0, i:0, a:[[],[]]}; save(); intro(); };
+}
+
+function next(){
+  if(run.p > 1) return results();
+  const firstMissing = Q.findIndex((_,i) => !run.a[run.p][i]);
+  if(firstMissing < 0){ if(run.p===0){ run.p=1; run.i=0; save(); return handoff(); } run.p=2; save(); if(stage==="start"){ base = {n:run.n.slice(), a:[run.a[0].slice(),run.a[1].slice()], d:today()}; st.set("base", base); } return results(); }
+  run.i = firstMissing; save(); question();
+}
+
+function question(){
+  const p = run.p, i = run.i, cur = run.a[p][i];
+  screen(`<div class="${p?"b":""}">
+    <div class="top"><span class="chip ${p?"b":""}">${esc(nm(p))} עונה</span><button class="back" id="bk">${i||p ? "→ חזרה" : ""}</button></div>
+    <div class="prog ${p?"b":""}">${Q.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div>
+    <div class="qnum">${i+1} מתוך ${N}</div>
+    <div class="stmt">${esc(Q[i][0])}</div>
+    <div class="scale">${LBL.map((l,v)=>`<button data-v="${v+1}" class="${cur===v+1?"sel":""}"><span class="dot">${v+1}</span>${l}</button>`).join("")}</div>
+  </div>`);
+  app.querySelectorAll(".scale button").forEach(b => b.onclick = () => {
+    run.a[p][i] = +b.dataset.v; save();
+    app.querySelectorAll(".scale button").forEach(x => x.classList.toggle("sel", x===b));
+    setTimeout(() => { if(i < N-1){ run.i = i+1; save(); question(); } else next(); }, 260);
+  });
+  $("bk").onclick = () => { if(i>0){ run.i=i-1; save(); question(); } else if(p===1){ run.p=0; run.i=N-1; save(); question(); } };
+}
+
+function handoff(){
+  screen(`<div class="hand">
+    <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62" fill="#efe3d6"/><rect x="50" y="34" width="40" height="70" rx="8" fill="#fbf7f2" stroke="#2f4a3a" stroke-width="3"/><path d="M28 86c10-8 20-8 26-2" fill="none" stroke="#2f4a3a" stroke-width="3" stroke-linecap="round"/><path d="M112 86c-10-8-20-8-26-2" fill="none" stroke="#a8645e" stroke-width="3" stroke-linecap="round"/><path d="M62 112h16" stroke="#a8645e" stroke-width="3" stroke-linecap="round"/></svg>
+    <h1>${esc(nm(0))} סיימ/ה</h1>
+    <p class="sub">עכשיו הטלפון עובר ל${run.n[1] ? esc(run.n[1]) : "בן/בת הזוג"}. בלי להציץ במה שענו לפניך, ובלי לנחש מה השני רוצה לשמוע.</p>
+    <div class="row"><button class="btn" id="go" style="background:var(--rose)">אני מוכן/ה</button></div>
+    <div class="row" style="margin-top:8px"><button class="back" id="bk">→ רגע, אני רוצה לתקן משהו</button></div>
+  </div>`);
+  $("go").onclick = () => question();
+  $("bk").onclick = () => { run.p=0; run.i=N-1; save(); question(); };
+}
+
+/* radar chart: one or two polygons, optional dashed "before" */
+function radar(series){
+  const cx=200, cy=200, R=128, ang = k => -Math.PI/2 + k*2*Math.PI/N;
+  const pt = (k,v) => [cx + Math.cos(ang(k))*R*v/5, cy + Math.sin(ang(k))*R*v/5];
+  let g = "";
+  for(let l=1;l<=5;l++) g += `<polygon points="${Q.map((_,k)=>pt(k,l).join(",")).join(" ")}" fill="${l===5?"#fbf7f2":"none"}" stroke="#dccbbb" stroke-width="${l===5?1.5:1}"/>`;
+  Q.forEach((q,k) => { const [x,y]=pt(k,5); g += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e6d8cb"/>`;
+    const [tx,ty]=pt(k,6.15); const a=Math.cos(ang(k)); g += `<text x="${tx}" y="${ty+4}" text-anchor="${Math.abs(a)<.2?"middle":(a>0?"start":"end")}">${esc(q[3])}</text>`; });
+  series.forEach(s => {
+    const pts = s.v.map((v,k)=>pt(k,v).join(",")).join(" ");
+    g += `<polygon points="${pts}" fill="${s.fill||"none"}" stroke="${s.c}" stroke-width="2.5" ${s.dash?'stroke-dasharray="6 5"':''} stroke-linejoin="round"/>`;
+    if(!s.dash) s.v.forEach((v,k)=>{ const [x,y]=pt(k,v); g += `<circle cx="${x}" cy="${y}" r="3.5" fill="${s.c}"/>`; });
+  });
+  return `<svg class="radar" viewBox="-46 -6 492 412" role="img" aria-label="מפת הזוגיות">${g}</svg>`;
+}
+function bars(rows){ return `<div class="bars">${rows.map(r=>`<span class="nm">${esc(r[0])}</span><div class="bar ${r[2]||""}"><i style="width:${r[1]*20}%"></i></div><span>${r[3]!=null?r[3]:r[1]}</span>`).join("")}</div>`; }
+const lesson = q => `<span class="tag">שיעור ${esc(q[1])} · ${esc(q[2])}</span>`;
+
+function personalLink(a){
+  const u = new URL(location.href.split("#")[0]);
+  return u.origin + u.pathname + "#end&r=" + a[0].join("") + a[1].join("") + "&n=" + encodeURIComponent(run.n[0]+"|"+run.n[1]) + "&d=" + encodeURIComponent(today());
+}
+
+function results(){
+  const A = run.a[0], B = run.a[1];
+  if(stage === "start"){
+    const items = Q.map((q,i)=>({q,i,a:A[i],b:B[i],gap:Math.abs(A[i]-B[i]),low:Math.min(A[i],B[i])}));
+    const pick = items.filter(x=>x.gap>=2||x.low<=2).sort((x,y)=>(y.gap+(3-y.low))-(x.gap+(3-x.low))).slice(0,3);
+    const strong = items.filter(x=>x.low>=4);
+    const link = personalLink([A,B]);
+    const msg = "התוצאות שלנו מהפתיחה של I DO. פותחים את הקישור הזה בשיעור האחרון כדי לראות מה זז: " + link;
+    screen(`<h1>המפה שלכם</h1>
+    <p class="sub">כל קו הוא אחד מכם. ככל שהקו רחוק יותר מהמרכז, שם אתם מרגישים חזקים יותר.</p>
+    <div class="legend"><span><i style="background:var(--green)"></i>${esc(nm(0))}</span><span><i style="background:var(--rose)"></i>${esc(nm(1))}</span></div>
+    ${radar([{v:A,c:"#2f4a3a",fill:"rgba(47,74,58,.10)"},{v:B,c:"#a8645e",fill:"rgba(168,100,94,.10)"}])}
+    <h2>מאיפה כדאי להתחיל</h2>
+    <p class="note">פער של 2 ומעלה ביניכם, או ציון נמוך אצל אחד מכם, הם נושא לשיחה. לא סימן שמשהו לא בסדר.</p>
+    ${(pick.length?pick:items.sort((x,y)=>x.a+x.b-y.a-y.b).slice(0,3)).map(x=>`<div class="card"><b>${esc(x.q[0])}</b>${bars([[nm(0),x.a],[nm(1),x.b,"b"]])}<div class="why">${x.gap>=2?`פער של ${x.gap} ביניכם`:(x.low<=2?`ציון נמוך אצל ${esc(A[x.i]<=B[x.i]?nm(0):nm(1))}`:"שווה לדבר על זה")}</div>${lesson(x.q)}</div>`).join("")}
+    ${pick.length?"":`<p class="note" style="text-align:start">אין אצלכם פערים גדולים. אלה שלושת הנושאים עם הציון הנמוך יחסית, ששווה לפתוח בכל זאת.</p>`}
+    ${strong.length?`<h2>איפה אתם כבר חזקים</h2><p class="note">כאן שניכם נתתם 4 ומעלה. שווה לדעת על מה אפשר להישען.</p><div class="strong">${strong.map(x=>`<span>${esc(x.q[3])}</span>`).join("")}</div>`:""}
+    <div class="save"><h3>שמרו את זה לסוף הערכה</h3>
+      <p>בשיעור האחרון תענו שוב, והמפה תשווה לבד. זה עובד אוטומטית בטלפון הזה. אם תעברו טלפון, הקישור האישי שלכם יחזיר את התשובות.</p>
+      <div class="row" style="justify-content:flex-start">
+        <a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">לשלוח לעצמנו בוואטסאפ</a>
+        <a class="btn sm alt" target="_blank" rel="noopener" href="mailto:?subject=${encodeURIComponent("I DO · התוצאות שלנו מהפתיחה")}&body=${encodeURIComponent(msg)}">במייל</a>
+        <button class="btn sm alt" id="cp">להעתיק קישור</button>
+      </div></div>
+    <div class="row" style="margin-top:14px"><button class="back" id="again">לענות מחדש</button></div>`);
+    $("cp").onclick = async () => { try{ await navigator.clipboard.writeText(link); $("cp").textContent="הועתק"; }catch(e){ prompt("העתיקו את הקישור:", link); } };
+    bindAgain();
+  } else {
+    const has = base && base.a[0].length===N && base.a[1].length===N;
+    const nowAvg = Q.map((_,i)=>(A[i]+B[i])/2);
+    if(!has){
+      screen(`<h1>המפה שלכם היום</h1>
+      <div class="legend"><span><i style="background:var(--green)"></i>${esc(nm(0))}</span><span><i style="background:var(--rose)"></i>${esc(nm(1))}</span></div>
+      ${radar([{v:A,c:"#2f4a3a",fill:"rgba(47,74,58,.10)"},{v:B,c:"#a8645e",fill:"rgba(168,100,94,.10)"}])}
+      <p class="note">אין כאן השוואה כי לא נמצאו תשובות מהפתיחה. אם יש לכם את הקישור האישי, פתחו אותו ותקבלו את ההשוואה המלאה.</p>
+      ${reflect()}`);
+      bindReflect(); return;
+    }
+    const bA = base.a[0], bB = base.a[1], befAvg = Q.map((_,i)=>(bA[i]+bB[i])/2);
+    const d = Q.map((q,i)=>({q,i,diff:nowAvg[i]-befAvg[i],now:nowAvg[i],bef:befAvg[i]}));
+    const up = d.filter(x=>x.diff>0).sort((x,y)=>y.diff-x.diff).slice(0,3);
+    const still = d.filter(x=>x.now<3.5).sort((x,y)=>x.now-y.now).slice(0,3);
+    const sgn = x => (x>0?"+":"") + f1(x);
+    screen(`<h1>מה זז מאז?</h1>
+    <p class="sub">הקו המקווקו הוא איפה שהייתם ${base.d?"ב־"+esc(base.d):"בפתיחה"}. הקו המלא הוא היום, הממוצע של שניכם.</p>
+    <div class="legend"><span><i style="background:#b9a99b"></i>בפתיחה</span><span><i style="background:var(--green)"></i>היום</span></div>
+    ${radar([{v:befAvg,c:"#b9a99b",dash:true},{v:nowAvg,c:"#2f4a3a",fill:"rgba(47,74,58,.12)"}])}
+    <div class="big">
+      <div><small>${esc(nm(0))}</small><strong>${f1(avg(A))}</strong><span class="delta ${avg(A)>=avg(bA)?"up":"dn"}">${sgn(avg(A)-avg(bA))} מהפתיחה</span></div>
+      <div><small>${esc(nm(1))}</small><strong>${f1(avg(B))}</strong><span class="delta ${avg(B)>=avg(bB)?"up":"dn"}">${sgn(avg(B)-avg(bB))} מהפתיחה</span></div>
+    </div>
+    ${up.length?`<h2>איפה הכי התקדמתם</h2>${up.map(x=>`<div class="card"><b>${esc(x.q[0])}</b>${bars([["בפתיחה",x.bef,"o",f1(x.bef)],["היום",x.now,"",f1(x.now)]])}<div class="why"><span class="delta up">${sgn(x.diff)}</span></div></div>`).join("")}`:`<p class="note">הציונים כמעט לא זזו. זה קורה, במיוחד כשבתחילת הדרך מדרגים גבוה ואחרי הערכה מבינים כמה יש עוד ללמוד. זו הבנה, לא נסיגה.</p>`}
+    ${still.length?`<h2>מה עוד דורש עבודה</h2><p class="note">כאן הממוצע שלכם עדיין מתחת ל־3.5. שווה לחזור לשיעור ולעשות שוב את התרגיל.</p>${still.map(x=>`<div class="card"><b>${esc(x.q[0])}</b>${bars([[nm(0),A[x.i]],[nm(1),B[x.i],"b"]])}${lesson(x.q)}</div>`).join("")}`:""}
+    ${reflect()}`);
+    bindReflect();
+  }
+}
+
+function reflect(){
+  const r = st.get("reflect", ["","",""]);
+  const qs = ["מה השתנה אצלנו הכי הרבה?","איזה כלי אנחנו לוקחים איתנו הביתה?","מה עוד דורש מאיתנו עבודה, ומה הצעד הקטן שנעשה כבר השבוע?"];
+  return `<h2>שלוש שאלות לסיום</h2><p class="note">עונים ביחד, בקול או בכתב. נשמר רק בטלפון שלכם.</p>
+  <div class="panel refl">${qs.map((q,i)=>`<label for="r${i}">${q}</label><textarea id="r${i}" data-i="${i}">${esc(r[i])}</textarea>`).join("")}</div>
+  <p class="note">אם עלו נושאים שקשה לכם לפתוח לבד, זה סימן טוב לפנות לייעוץ זוגי. לא כישלון.</p>
+  <div class="row" style="margin-top:14px"><button class="back" id="again">לענות מחדש</button></div>`;
+}
+function bindReflect(){
+  const r = st.get("reflect", ["","",""]);
+  app.querySelectorAll("textarea").forEach(t => t.oninput = () => { r[+t.dataset.i] = t.value; st.set("reflect", r); });
+  bindAgain();
+}
+function bindAgain(){ const a=$("again"); if(a) a.onclick = () => { run = {n:run.n, p:0, i:0, a:[[],[]]}; save(); intro(); }; }
+
+if(run.p > 1){ results(); bindAgain(); } else intro();
+</script>
+</body>
+</html>{% endraw %}
