@@ -408,13 +408,17 @@ header::after,footer::before{background:linear-gradient(to right,var(--blue) 0 3
 .gift .guide i{display:block;width:70%;height:2px;background:#e3dccf;border-radius:2px}
 .gift .guide i:first-child{width:50%;background:var(--bord);opacity:.6}
 .gift .shadow{position:absolute;left:4%;right:2%;bottom:-6px;height:18px;border-radius:50%;background:radial-gradient(closest-side,#5a4a3a33,transparent);z-index:0}
-.lang{font-size:15px;text-decoration:none;padding:10px 12px;border-radius:999px;border:1.5px solid var(--line)}
-.lang:hover{background:var(--bg2)}
+.lang{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:4px 14px 4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:15px;font-weight:600;text-decoration:none;color:var(--ink)}
+.lang .bf{width:26px}
+.lang:hover{border-color:var(--bord);color:var(--bord)}
+header .wrap .lang{order:-1}
+@media(max-width:520px){header .wrap{gap:8px}.lang{min-height:36px;padding:3px 10px;gap:5px;font-size:14px}.lang .bf{width:20px}.brand small{display:none}.brand .bf{width:34px}.brand b{font-size:16px}header .wrap{padding-inline:12px}nav .btn{padding:6px 14px;min-height:38px}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
+    <a class="lang" href="{{ '/journey/' | relative_url }}" lang="he" hreflang="he"><span class="bf" aria-hidden="true"></span>עברית</a>
     <a class="brand" href="#top"><span class="bf" role="img" aria-label="Kit mark"></span><span><b>Michal Shem Tov</b><small>The MAST card kit</small></span></a>
     <nav>
       <a href="#decks">The decks</a>
@@ -423,7 +427,6 @@ header::after,footer::before{background:linear-gradient(to right,var(--blue) 0 3
       <a href="#guide-full">How to use</a>
       <a href="#faq">FAQ</a>
       <a href="#order" class="btn b">Order</a>
-      <a class="lang" href="{{ '/journey/' | relative_url }}" lang="he" hreflang="he">עברית</a>
     </nav>
   </div>
 </header>
