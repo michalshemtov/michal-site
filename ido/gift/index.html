@@ -1,0 +1,112 @@
+---
+layout: default
+accent: wine
+title: "I DO במתנה | ערכת הנישואים"
+og_image: /assets/img/ido-og.jpg
+description: "מתנה לזוג שמתחתן, שנשארת גם אחרי החתונה. ערכה דיגיטלית לשיחות על כסף, משפחה, ריבים וקרבה, עם כרטיס ברכה שמכינים כאן."
+---
+{% assign p = site.data.settings.products.ido %}
+<style>
+.gift-steps{counter-reset:g;list-style:none;padding:0;margin:18px 0}
+.gift-steps li{counter-increment:g;position:relative;padding:10px 46px 10px 0;margin:0 0 6px}
+.gift-steps li::before{content:counter(g);position:absolute;right:0;top:8px;width:32px;height:32px;border-radius:50%;background:var(--bordeaux);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.gift-note{background:#fbf1ea;border-radius:14px;padding:12px 16px;color:var(--lp-muted);font-size:.95rem}
+.gift-form{display:grid;gap:10px;margin:16px 0}
+.gift-form label{font-weight:700;display:grid;gap:4px}
+.gift-form input,.gift-form textarea{font:inherit;padding:10px 12px;border:1.5px solid #e3d3c3;border-radius:12px;background:#fffdf9}
+.gift-card{position:relative;margin:18px auto;max-width:520px;aspect-ratio:4/5;background:#fffaf3;border:1.5px solid #e6d6c9;border-radius:22px;box-shadow:0 14px 34px rgba(90,55,40,.14);padding:34px 30px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.gift-card .gc-mark{font-weight:800;letter-spacing:.06em;color:var(--bordeaux);font-size:1.6rem;margin:0}
+.gift-card .gc-sub{color:var(--lp-muted);margin:0 0 18px}
+.gift-card .gc-to{font-size:1.35rem;font-weight:800;margin:0 0 10px}
+.gift-card .gc-msg{white-space:pre-line;margin:0 0 16px;line-height:1.6}
+.gift-card .gc-from{font-weight:700;margin:0}
+.gift-card .gc-foot{position:absolute;bottom:14px;left:14px;right:14px;font-size:.75rem;line-height:1.4;color:var(--lp-muted)}
+.gift-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn.ghost{background:transparent;color:var(--bordeaux);border:1.5px solid var(--bordeaux)}
+</style>
+<div class="ido-page">
+<section class="ido-hero">
+  <div class="wrap narrow">
+    <p class="ido-mark"><span lang="en" dir="ltr">I DO</span> במתנה</p>
+    <h1>מתנה לזוג שמתחתן, שנשארת גם אחרי החתונה.</h1>
+    <p class="lead">ערכה שעוזרת לזוג לדבר על מה שחשוב באמת: כסף, המשפחה המורחבת, ריבים וקרבה. ולבנות יחד את החיים שמתחילים אחרי שהאורחים חוזרים הביתה.</p>
+    <a class="btn" href="{{ p.buy_link }}">לקנות את <span lang="en" dir="ltr">I DO</span> במתנה · {{ p.regular_price }} ₪</a>
+    <p><a href="{{ '/ido/' | relative_url }}">מה יש בערכה?</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>איך נותנים במתנה</h2>
+    <ol class="gift-steps">
+      <li>בדף התשלום, בשדה ״דואר אלקטרוני״, כותבים את המייל של הזוג. לשם יישלח הקישור לערכה.</li>
+      <li>בשדה ״שם לחשבונית״ כותבים את השם שלכם, והחשבונית תצא על שמכם.</li>
+      <li>מכינים כאן למטה כרטיס ברכה, ושולחים אותו לזוג בוואטסאפ או מדפיסים ומצרפים למעטפה.</li>
+    </ol>
+    <p class="gift-note">הקישור לערכה נשלח לזוג מיד אחרי התשלום. רוצים שזו תהיה הפתעה ביום החתונה? כדאי לקנות קרוב למועד.</p>
+  </div>
+</section>
+
+<section class="ido-soft" id="card">
+  <div class="wrap narrow">
+    <h2>כרטיס הברכה</h2>
+    <form class="gift-form" onsubmit="return false">
+      <label>למי? <input id="gc-to" maxlength="40" placeholder="למשל: נועה ואיתי"></label>
+      <label>ברכה <textarea id="gc-msg" rows="4" maxlength="260">מאחלים לכם חיים משותפים מלאים באהבה, בסקרנות ובשיחות טובות. הנה משהו קטן לדרך.</textarea></label>
+      <label>ממי? <input id="gc-from" maxlength="40" placeholder="למשל: דנה ורועי"></label>
+    </form>
+    <div class="gift-card" id="gc-card" aria-live="polite">
+      <p class="gc-mark" lang="en" dir="ltr">I DO</p>
+      <p class="gc-sub">ערכת הנישואים · במתנה</p>
+      <p class="gc-to" id="gc-to-v">לזוג המאושר</p>
+      <p class="gc-msg" id="gc-msg-v"></p>
+      <p class="gc-from" id="gc-from-v"></p>
+      <p class="gc-foot">הקישור לערכה מחכה לכם במייל · michalshemtov.com/ido</p>
+    </div>
+    <div class="gift-acts">
+      <button class="btn" type="button" id="gc-dl">הורדת הכרטיס כתמונה</button>
+      <a class="btn ghost" id="gc-wa" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+    </div>
+  </div>
+</section>
+
+<section class="ido-offer">
+  <div class="wrap narrow">
+    <p class="ido-mark"><span lang="en" dir="ltr">I DO</span> ערכת הנישואים</p>
+    <ul class="checks">
+      <li>שיעורי וידאו ללמידה זוגית</li>
+      <li>דפי עבודה ותרגילים מעשיים</li>
+      <li>״תוכנית הנישואים שלנו״</li>
+      <li>במתנה: משחק הקלפים ״על השולחן · רגע לשניים״</li>
+    </ul>
+    <p class="price">{{ p.regular_price }} ש"ח</p>
+    <a class="btn" href="{{ p.buy_link }}">לקנות את <span lang="en" dir="ltr">I DO</span> במתנה</a>
+  </div>
+</section>
+</div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function upd(){
+    $('gc-to-v').textContent=$('gc-to').value.trim()?'ל'+$('gc-to').value.trim().replace(/^ל/,''):'לזוג המאושר';
+    $('gc-msg-v').textContent=$('gc-msg').value.trim();
+    $('gc-from-v').textContent=$('gc-from').value.trim()?'באהבה, '+$('gc-from').value.trim():'';
+    var t=$('gc-to-v').textContent+'\n\n'+$('gc-msg-v').textContent+($('gc-from-v').textContent?'\n\n'+$('gc-from-v').textContent:'')+'\n\nקיבלתם במתנה את I DO, ערכת הנישואים. הקישור לערכה מחכה לכם במייל.\nhttps://michalshemtov.com/ido/';
+    $('gc-wa').href='https://wa.me/?text='+encodeURIComponent(t);
+  }
+  ['gc-to','gc-msg','gc-from'].forEach(function(i){$(i).addEventListener('input',upd)});upd();
+  function wrap(ctx,text,max){var out=[];text.split('\n').forEach(function(par){var w=par.split(' '),l='';w.forEach(function(x){var t=l?l+' '+x:x;if(ctx.measureText(t).width>max&&l){out.push(l);l=x}else l=t});out.push(l)});return out}
+  $('gc-dl').addEventListener('click',function(){
+    var W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+    x.fillStyle='#fffaf3';x.fillRect(0,0,W,H);x.strokeStyle='#e6d6c9';x.lineWidth=6;x.strokeRect(40,40,W-80,H-80);
+    x.textAlign='center';x.direction='rtl';var cx=W/2,y=300;
+    x.fillStyle='#7a2638';x.font='800 92px Assistant, sans-serif';x.direction='ltr';x.fillText('I DO',cx,y);x.direction='rtl';
+    y+=70;x.fillStyle='#62534a';x.font='400 40px Assistant, sans-serif';x.fillText('ערכת הנישואים · במתנה',cx,y);
+    y+=130;x.fillStyle='#302823';x.font='800 60px Assistant, sans-serif';x.fillText($('gc-to-v').textContent,cx,y);
+    y+=90;x.font='400 44px Assistant, sans-serif';wrap(x,$('gc-msg-v').textContent,W-240).forEach(function(l){x.fillText(l,cx,y);y+=66});
+    if($('gc-from-v').textContent){y+=40;x.font='700 46px Assistant, sans-serif';x.fillText($('gc-from-v').textContent,cx,y)}
+    x.fillStyle='#62534a';x.font='400 32px Assistant, sans-serif';x.fillText('הקישור לערכה מחכה לכם במייל · michalshemtov.com/ido',cx,H-110);
+    var a=document.createElement('a');a.download='I-DO-gift.png';a.href=c.toDataURL('image/png');a.click();
+  });
+})();
+</script>
