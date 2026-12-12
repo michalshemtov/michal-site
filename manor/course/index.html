@@ -453,7 +453,7 @@ footer p{color:var(--mute);margin:20px 0 0}
       <div class="reel reveal">
         <div class="reel-frame"><video id="rv" src="media/manor-reel.mp4" poster="media/reel-poster.jpg" autoplay muted playsinline preload="metadata" aria-label="סרטון קצר מעבודות של מנור"></video></div>
         <button class="reel-pp" id="rpp" type="button" aria-label="עצירת הסרטון">❚❚</button>
-        <div class="reel-tabs"><button class="chip" aria-pressed="true" data-r="0">מהסטודיו</button><button class="chip" aria-pressed="false" data-r="1">חמישה עולמות</button><button class="chip" aria-pressed="false" data-r="2">מהשולחן השבוע</button></div>
+        <div class="reel-tabs"><button class="chip" aria-pressed="true" data-r="0">מהסטודיו</button><button class="chip" aria-pressed="false" data-r="1">חמישה עולמות</button><button class="chip" aria-pressed="false" data-r="2">מהשולחן השבוע</button><button class="chip" aria-pressed="false" data-r="3">מאחורי הקלעים</button></div>
       </div>
     </div>
     <div class="board reveal" id="board"></div>
@@ -705,7 +705,7 @@ function paintLab(){var c60=cv('bg'),c30=cv('soft'),c10=cv('accent'),bad=chaos.c
 chaos.addEventListener('change',paintLab);paintLab();
 
 /* reels */
-var rv=document.getElementById('rv'),rpp=document.getElementById('rpp'),RL=[['media/manor-reel.mp4','media/reel-poster.jpg'],['media/manor-reel-2.mp4','media/reel2-poster.jpg'],['media/manor-reel-3.mp4','media/reel3-poster.jpg']],cur=0,tabs=[].slice.call(document.querySelectorAll('[data-r]'));
+var rv=document.getElementById('rv'),rpp=document.getElementById('rpp'),RL=[['media/manor-reel.mp4','media/reel-poster.jpg'],['media/manor-reel-2.mp4','media/reel2-poster.jpg'],['media/manor-reel-3.mp4','media/reel3-poster.jpg'],['media/manor-bts.mp4','media/bts-poster.jpg']],cur=0,tabs=[].slice.call(document.querySelectorAll('[data-r]'));
 function go(i){cur=i;rv.src=RL[i][0];rv.poster=RL[i][1];tabs.forEach(function(t,k){t.setAttribute('aria-pressed',k===i)});if(rpp.textContent!=='▶')rv.play().catch(function(){})}
 rv.addEventListener('ended',function(){go((cur+1)%RL.length)});tabs.forEach(function(t,k){t.onclick=function(){rpp.textContent='❚❚';go(k)}});
 if(RM){rv.removeAttribute('autoplay');rv.pause();rpp.textContent='▶'}
