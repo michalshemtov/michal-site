@@ -1,0 +1,233 @@
+---
+layout: null
+sitemap: false
+---
+{% raw %}<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>רגע לנשום · מסלול 7 ימים | מיכל שם טוב</title>
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, close, practical. IDEA: a pocket guide that slows you down.
+   COLOUR: nude and linen, burgundy only as a touch. TYPE: Assistant. */
+:root{color-scheme:light;--bg:#f7efe8;--paper:#fffaf5;--ink:#3a2d29;--soft:#7b6a61;--wine:#7a2e3a;--nude:#e8d5c6;--sage:#6f8a7a;--line:#e6d6c9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Assistant,Arial,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
+[hidden]{display:none!important}
+header{text-align:center;padding:26px max(5vw,18px) 8px;background:radial-gradient(520px 260px at 80% 0%,#f3dccd,transparent 70%)}
+.brand{font-weight:700;color:var(--wine);font-size:14px}
+h1{font-size:clamp(34px,8vw,48px);line-height:1.05;margin:4px 0;font-weight:800}
+.sub{color:var(--soft);margin:0 auto;max-width:44ch}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,14px);border-bottom:1px solid var(--line)}
+nav.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;font-size:15px}
+nav.tabs button[aria-selected=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+main{max-width:600px;margin:0 auto;padding:16px max(5vw,18px) 30px}
+h2{font-size:26px;margin:6px 0 8px;line-height:1.2}
+h3{font-size:19px;margin:14px 0 4px;color:var(--wine)}
+.box{background:var(--paper);border-radius:18px;padding:18px 20px;box-shadow:0 4px 16px rgba(90,55,40,.08);margin:12px 0}
+.btn{border:0;border-radius:999px;background:var(--wine);color:#fff;font-weight:800;padding:12px 24px;min-height:48px;font-size:17px}
+.btn.alt{background:transparent;color:var(--wine);border:1.5px solid var(--wine)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:14px;color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.two div{border-radius:12px;padding:12px 14px;background:#f3e6dc}
+.two b{display:block;font-size:14px;color:var(--wine)}
+@media (max-width:420px){.two{grid-template-columns:1fr}}
+.steps{display:flex;gap:6px;margin:4px 0 10px}
+.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--wine)}
+.ring{width:210px;height:210px;margin:14px auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff 0 40%,#f1ddd0 41%);border:2px solid var(--nude);transform:scale(.72);transition:transform 4s ease-in-out}
+.ring.in{transform:scale(1)}
+.ring b{font-size:24px;color:var(--wine)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chips button{min-height:42px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.chips button.sel{background:var(--wine);border-color:var(--wine);color:#fff}
+input[type=range]{width:100%;accent-color:var(--wine)}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+textarea,input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;min-height:48px}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
+.check input{width:22px;height:22px;accent-color:var(--wine);flex:none;margin-top:3px}
+details{background:var(--paper);border-radius:14px;padding:12px 16px;margin-top:12px}
+summary{font-weight:800;color:var(--wine);cursor:pointer;min-height:32px}
+.emo{border-inline-start:6px solid var(--wine)}
+.log li{background:var(--paper);border-radius:12px;padding:10px 14px;margin:8px 0;list-style:none}
+.log{padding:0}
+.help{background:#f3e6dc;border-radius:14px;padding:14px 16px;font-size:15px}
+.help a{color:var(--wine);font-weight:800}
+.pocket{background:#fff;border:2px solid var(--wine);border-radius:16px;padding:18px 20px}
+.pocket ol{margin:6px 0;padding-inline-start:22px}
+.foot{text-align:center;font-size:13px;color:var(--soft);padding:20px 18px 30px;border-top:1px solid var(--line)}
+@media print{nav.tabs,header,.noprint,.foot{display:none!important}body{background:#fff}main{max-width:none}section{display:none!important}#t-pocket{display:block!important}.pocket{break-inside:avoid}}
+</style><style>
+.days{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,14px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.days a{flex:none;min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-weight:800;text-decoration:none;color:var(--ink);padding:0 12px}
+.days a[aria-current=page]{background:var(--wine);border-color:var(--wine);color:#fff}
+.stage{display:inline-block;font-size:14px;font-weight:800;color:var(--sage);background:#e7efe9;border-radius:999px;padding:3px 12px}
+.stage.s2{color:#5a7896;background:#e6edf4}.stage.s3{color:var(--wine);background:#f3e2e2}
+video{width:100%;border-radius:14px;background:#faf6f1;display:block;margin:10px 0}
+.lvl{display:grid;gap:8px;margin:10px 0}.lvl div{border-radius:12px;padding:12px 14px;background:#f3e6dc}.lvl b{color:var(--wine)}
+.ladder li{display:flex;gap:10px;align-items:center;background:var(--paper);border-radius:12px;padding:10px 12px;margin:8px 0;list-style:none}
+.ladder{padding:0}.ladder .n{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#f1ddd0;font-weight:800;color:var(--wine)}
+.ladder .t{flex:1}.ladder button{border:0;background:none;color:var(--soft);font-size:20px;min-width:40px;min-height:40px}
+.ladder li.first{border:2px solid var(--wine)}
+.next{display:flex;justify-content:space-between;gap:10px;margin:22px 0 6px}
+.next a{text-decoration:none}
+.mast{font-size:14px;color:var(--soft);margin-top:4px}.mast a{color:var(--wine);font-weight:700}
+</style></head><body>
+<header><div class="brand">מיכל שם טוב · מטפלת רגשית</div><h1>רגע לנשום</h1><p class="sub">מסלול של 7 ימים. מעזרה ראשונה למיומנות שנשארת.</p></header>
+<nav class="days" aria-label="ימי המסלול"><a href="?d=1">1</a><a href="?d=2">2</a><a href="?d=3">3</a><a href="?d=4">4</a><a href="?d=5">5</a><a href="?d=6">6</a><a href="?d=7">7</a></nav>
+<main>
+
+<section id="d1"><span class="stage">מודעות</span>
+<h2>יום 1 · מה מדליק את האזעקה</h2>
+<p>את הרגע הראשון כבר עוברים בכלי. עכשיו מתחילים לעבוד על מה שקורה לפניו.</p>
+<p>חרדה כמעט אף פעם לא מגיעה משום מקום. יש משהו שמדליק אותה: מחשבה, מקום, שעה ביום, הודעה בטלפון, טון של מישהו. כשלא רואים את זה, כל התקף מרגיש כמו הפתעה. כשרואים, אפשר להתכונן.</p>
+<p>בשפה של MAST זה השלב הראשון, מודעות: לעצור את האוטומט ולראות מה בעצם קורה. עוד לא משנים כלום. רק מסתכלים.</p>
+<div class="box"><h3>התרגיל של היום: יומן טריגרים</h3>
+<p>בכל פעם שהחרדה עולה היום, גם קצת, רושמים כאן ארבעה דברים.</p>
+<label>מה קרה רגע לפני?<input type="text" id="tr-what"></label>
+<label>מה הייתה המחשבה הראשונה?<input type="text" id="tr-thought"></label>
+<label>איפה זה הרגיש בגוף?<input type="text" id="tr-body"></label>
+<label>כמה חזק, מ־0 עד 10? <b id="tr-v">5</b><input type="range" min="0" max="10" value="5" id="tr-level"></label>
+<div class="row" style="margin-top:10px"><button class="btn" id="tr-add">לשמור</button></div>
+<ul class="log" id="tr-log"></ul>
+<p class="note">נשמר רק בטלפון הזה, לא נשלח לאף אחד.</p></div>
+<div class="lvl"><div><b>השאיפה:</b> לרשום כל פעם שזה עולה היום, גם כשזה 2 מתוך 10.</div><div><b>צעד קטן:</b> פעם אחת, בערב, להיזכר ברגע אחד מהיום ולרשום רק מה קרה לפני.</div></div>
+<p><b>מה עלול לקרות:</b> כשמתחילים לשים לב, לפעמים נדמה שיש יותר חרדה. זה לא שיש יותר, זה שרואים יותר. זה בדיוק מה שצריך לקרות.</p>
+<p>מחר: איפה זה יושב בגוף, ומה עושים כדי שזה ייגמר מהר.</p>
+</section>
+
+<section id="d2"><span class="stage">מודעות</span>
+<h2>יום 2 · מה אני עושה כדי שזה ייגמר</h2>
+<p>אתמול ראינו מה מדליק את החרדה. היום מסתכלים על מה שקורה אחרי: מה עושים כדי שהיא תעבור.</p>
+<p>זה נשמע הגיוני לברוח ממה שמפחיד. הבעיה היא שכל בריחה מלמדת את המוח שהסכנה הייתה אמיתית, ושרק הבריחה הצילה. ככה החרדה גדלה. רוב הדברים שאנחנו עושים כדי להרגיש בטוחים הם בדיוק מה שמחזיק אותה.</p>
+<div class="box"><h3>התרגיל של היום: מה מחזיק את החרדה</h3>
+<p>מסמנים מה מוכר, בלי לשפוט. כמעט לכולם יש כמה.</p>
+<div class="check" id="av">
+<label><input type="checkbox">לא הולכים למקום או לאירוע</label>
+<label><input type="checkbox">דוחים שיחה, מייל או החלטה</label>
+<label><input type="checkbox">בודקים שוב ושוב (דופק, הודעות, דלת, גוגל)</label>
+<label><input type="checkbox">שואלים מישהו "זה בסדר, נכון?"</label>
+<label><input type="checkbox">הולכים רק עם מישהו, או רק עם "חפץ ביטחון"</label>
+<label><input type="checkbox">מסיחים את הדעת כל הזמן, בטלפון או בעבודה</label>
+<label><input type="checkbox">מתכננים כל תרחיש מראש</label>
+<label><input type="checkbox">משתמשים באלכוהול, אוכל או כדורים כדי להירגע</label>
+</div>
+<label style="display:block;margin-top:10px">ועוד משהו משלי:<input type="text" id="av-own"></label></div>
+<p>ועכשיו הגוף. בפעם הבאה שזה עולה, שמים יד על המקום שבו זה הכי מורגש: חזה, גרון, בטן, ידיים. לא מנסים להזיז את זה. רק אומרים: "זה פה".</p>
+<div class="lvl"><div><b>השאיפה:</b> לזהות שלושה דברים שאני עושה כדי שהחרדה תיגמר, ולשים לב מתי עשיתי אותם היום.</div><div><b>צעד קטן:</b> לזהות אחד.</div></div>
+<p>שימו לב: היום לא מפסיקים כלום. רק רואים. את המיומנויות מתחילים מחר.</p>
+</section>
+
+<section id="d3"><span class="stage s2">מיומנות</span>
+<h2>יום 3 · נשימה כהרגל, לא רק כהצלה</h2>
+<p>מכאן עוברים לשלב השני, מיומנות. לפעמים האסימון נופל בבת אחת, אבל כדי שהגוף ילמד משהו חדש צריך תרגול. לכן נשימה עובדת הכי טוב כשמתרגלים אותה גם ברגעים רגילים, ולא רק כשכבר קשה.</p>
+<p>כשהנשיפה ארוכה מהשאיפה, הגוף מקבל סימן שאפשר להוריד הילוך. במחקר של בלבן ושותפים מסטנפורד (2023), חמש דקות ביום של נשימה עם נשיפה ארוכה הורידו חרדה ושיפרו מצב רוח.</p>
+<video controls playsinline preload="metadata" poster="/assets/video/anxiety-breathe.jpg" src="/assets/video/anxiety-breathe.mp4"></video>
+<p class="note">שתי דקות: שאיפה 4, נשיפה 6. אפשר בלי קול.</p>
+<h3>כשאין סבלנות לספור: אנחה כפולה</h3>
+<video controls playsinline preload="metadata" poster="/assets/video/anxiety-sigh.jpg" src="/assets/video/anxiety-sigh.mp4"></video>
+<div class="lvl"><div><b>השאיפה:</b> חמש דקות ביום, באותה שעה, גם ביום טוב.</div><div><b>צעד קטן:</b> הסרטון פעם אחת היום, ברגע רגוע.</div></div>
+<div class="box"><h3>סימון יומי</h3><p>מסמנים כל יום שתרגלתם. רואים את הרצף.</p><div class="chips" id="br"></div></div>
+</section>
+
+<section id="d4"><span class="stage s2">מיומנות</span>
+<h2>יום 4 · זמן דאגה</h2>
+<p>לדאגות יש נטייה למלא את כל היום. התרגיל של היום לא מבקש להפסיק לדאוג. הוא מבקש לתת לדאגה שעה קבועה.</p>
+<p>השיטה פותחה במחקרים של תומס בורקובץ. קובעים חצי שעה קבועה, באותה שעה ובאותו מקום. כשדאגה קופצת באמצע היום, כותבים אותה ואומרים לה "נדבר בערב". רבים מגלים שכשמגיעה השעה, חצי מהדאגות כבר לא רלוונטיות.</p>
+<div class="box"><h3>לקבוע זמן דאגה</h3>
+<label>באיזו שעה?<input type="time" id="wt-time" value="18:00" style="width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px"></label>
+<div class="row" style="margin-top:10px"><button class="btn" id="wt-ics">להוסיף תזכורת יומית ליומן</button></div>
+<p class="note">נפתח קובץ יומן. מאשרים, ומקבלים תזכורת כל יום באותה שעה.</p>
+<h3>פתק הדאגות</h3><p>כל דאגה שקופצת במהלך היום נכנסת לכאן, ומחכה לשעה שלה.</p>
+<div class="row"><input type="text" id="wt-in" style="flex:1"><button class="btn alt" id="wt-add">להוסיף</button></div>
+<ul class="log" id="wt-log"></ul></div>
+<p><b>בזמן הדאגה עצמו</b>, עוברים על הפתק ושואלים על כל דאגה: יש פה משהו שאפשר לעשות? אם כן, צעד אחד ליומן. אם לא, מוחקים ונותנים לה ללכת.</p>
+<div class="lvl"><div><b>השאיפה:</b> 30 דקות ביום, כל יום, באותה שעה.</div><div><b>צעד קטן:</b> פתק אחד, ופעם אחת ביום עוברים עליו.</div></div>
+</section>
+
+<section id="d5"><span class="stage s2">מיומנות</span>
+<h2>יום 5 · סולם הצעדים הקטנים</h2>
+<p>ביום 2 ראינו ממה אנחנו נמנעים. היום בונים את הדרך חזרה, שלב אחרי שלב. זה הלב של הטיפול בחרדה בגישת CBT, וקוראים לזה חשיפה הדרגתית.</p>
+<p>הרעיון פשוט: לא קופצים למים העמוקים. מתחילים במשהו שמלחיץ קצת, נשארים בו עד שהחרדה יורדת, ורק אז עולים שלב. כל שלב מלמד את המוח שהוא יכול.</p>
+<div class="box"><h3>הסולם שלי</h3>
+<p>כותבים מצבים שנמנעים מהם, מהקל לקשה, ולכל אחד כמה מלחיץ הוא מ־0 עד 10. הסולם מסתדר לבד.</p>
+<label>מצב:<input type="text" id="ld-in" placeholder="למשל: להיכנס לסופר בשעה עמוסה, לחמש דקות"></label>
+<label>כמה מלחיץ? <b id="ld-v">4</b><input type="range" min="0" max="10" value="4" id="ld-level"></label>
+<div class="row" style="margin-top:10px"><button class="btn" id="ld-add">להוסיף לסולם</button></div>
+<ul class="ladder" id="ld-list"></ul>
+<p class="note">השלב הראשון מסומן. כדאי שיהיה בין 3 ל־4. אם כל הסולם מתחיל ב־7, מפרקים את הצעד לחלקים קטנים יותר.</p></div>
+<div class="lvl"><div><b>השאיפה:</b> סולם של 6 עד 8 שלבים, מ־3 ועד 9.</div><div><b>צעד קטן:</b> שלושה שלבים. רק לכתוב, עוד לא לעשות.</div></div>
+</section>
+
+<section id="d6"><span class="stage s3">שינוי</span>
+<h2>יום 6 · הצעד הראשון</h2>
+<p>השלב השלישי, שינוי, מתחיל כשהמיומנות יוצאת מהדף לחיים. היום עושים את השלב הראשון בסולם.</p>
+<p>פחד זה בסדר, הוא חלק מהשינוי. הוא לא מחזיר להתחלה. מה שמחזיר להתחלה זה הימנעות. אז המטרה היא לא לעשות את זה בלי פחד, אלא לעשות את זה עם הפחד.</p>
+<div class="box"><h3>לפני</h3><p id="st-first" class="note">השלב הראשון מהסולם יופיע כאן.</p>
+<label>כמה קשה זה צפוי להיות, מ־0 עד 10? <b id="st-bv">5</b><input type="range" min="0" max="10" value="5" id="st-before"></label>
+<h3>אחרי</h3>
+<label>כמה זה היה קשה בפועל? <b id="st-av">5</b><input type="range" min="0" max="10" value="5" id="st-after"></label>
+<label>מה למדתי?<input type="text" id="st-learn"></label>
+<div class="row" style="margin-top:10px"><button class="btn" id="st-save">לשמור</button></div><p id="st-msg" class="note"></p></div>
+<div class="lvl"><div><b>השאיפה:</b> להישאר במצב עד שהחרדה יורדת לחצי, ולחזור עליו עוד פעמיים השבוע.</div><div><b>צעד קטן:</b> להתחיל ולצאת אחרי דקה. גם דקה היא צעד.</div></div>
+<p>רוב האנשים מגלים שהתחזית של החרדה גבוהה ממה שקרה בפועל. זה בדיוק מה שהמוח צריך לראות כדי לשנות כיוון.</p>
+</section>
+
+<section id="d7"><span class="stage s3">שינוי</span>
+<h2>יום 7 · כשזה חוזר</h2>
+<p>זה יחזור. לא כי משהו נכשל, אלא כי ככה זה עובד. חרדה היא אזעקה, והמטרה היא לא לנתק אותה אלא שתפסיק לצלצל על כל טוסט שרוף.</p>
+<h3>חרדה בלילה</h3>
+<p>בלילה הכל נראה גדול יותר. המוח עייף, אין הסחות, והמחשבות רצות. כמה דברים שעוזרים:</p>
+<ul><li>לא נלחמים בשינה. אם אחרי 20 דקות זה לא קורה, קמים לחדר אחר עם אור עמום, ונכנסים שוב כשמרגישים עייפות.</li><li>פתק דאגות ליד המיטה. מה שעולה נכתב ומחכה לזמן הדאגה של מחר.</li><li>נשימת 4-6 בשכיבה, עם יד על הבטן.</li><li>בלי שעון מול העיניים. לספור שעות זה דלק לחרדה.</li></ul>
+<h3>לחזור לכאן אחרי שבוע</h3>
+<p>שינוי לא נגמר ביום 7. המיומנות נהיית חלק מהגוף וממשיכה להתפתח. אחרי שבוע כדאי לפתוח שוב את היומן מיום 1 ולשאול: מה השתנה? איזה שלב בסולם כבר קל יותר?</p>
+<div class="help"><b>מתי זה כבר יותר מעזרה ראשונה:</b> כשהחרדה מגבילה את החיים, כשההתקפים חוזרים, כשהשינה נפגעת לאורך זמן, או כשמשתמשים באלכוהול או בכדורים כדי להירגע. טיפול בחרדה, ובמיוחד CBT, הוא מהטיפולים עם התוצאות הטובות ביותר שיש. שווה לפנות. <a href="https://michalshemtov.com/therapy/" target="_top">טיפול רגשי אצלי</a><br>קווי סיוע: ער"ן <a href="tel:1201">1201</a> · נט"ל <a href="tel:*3362">‎*3362</a> · מד"א <a href="tel:101">101</a></div>
+</section>
+
+<p class="mast">המסלול בנוי לפי <a href="https://michalshemtov.com/mast/" target="_top"><b>M</b>eta-Cognitive <b>A</b>wareness · <b>S</b>kills · <b>T</b>ransformation</a>: מודעות, מיומנות, שינוי.</p>
+<div class="next"><a class="btn alt" id="prev" href="#">→ היום הקודם</a><a class="btn" id="nxt" href="#">ליום הבא ←</a></div>
+</main>
+<div class="foot">חשוב לדעת: המסלול הוא עזרה ראשונה ותרגול, לא טיפול ולא תחליף לטיפול.<br>שאלות? mic.shem.tov@gmail.com · מיכל שם טוב · מטפלת רגשית</div>
+<script>
+(function(){
+var d=parseInt(new URLSearchParams(location.search).get('d'))||1; if(d<1||d>7)d=1;
+for(var i=1;i<=7;i++){document.getElementById('d'+i).hidden=(i!==d);}
+document.querySelectorAll('.days a').forEach(function(a,i){if(i+1===d)a.setAttribute('aria-current','page')});
+var p=document.getElementById('prev'),n=document.getElementById('nxt');
+if(d>1)p.href='?d='+(d-1);else p.style.visibility='hidden';
+if(d<7)n.href='?d='+(d+1);else n.style.visibility='hidden';
+var K='rln_path_',ls={get:function(k,f){try{return JSON.parse(localStorage.getItem(K+k))||f}catch(e){return f}},set:function(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function bindRange(id,out){var r=document.getElementById(id),o=document.getElementById(out);if(r&&o)r.oninput=function(){o.textContent=r.value}}
+// day1 diary
+bindRange('tr-level','tr-v');
+function drawTr(){var l=ls.get('tr',[]);document.getElementById('tr-log').innerHTML=l.map(function(x){return '<li><b>'+esc(x.l)+'/10</b> · '+esc(x.w)+(x.t?' · "'+esc(x.t)+'"':'')+(x.b?' · '+esc(x.b):'')+'<br><span class="note">'+esc(x.d)+'</span></li>'}).reverse().join('')}
+document.getElementById('tr-add').onclick=function(){var w=document.getElementById('tr-what').value.trim();if(!w)return;var l=ls.get('tr',[]);l.push({w:w,t:document.getElementById('tr-thought').value.trim(),b:document.getElementById('tr-body').value.trim(),l:document.getElementById('tr-level').value,d:new Date().toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'})});ls.set('tr',l);['tr-what','tr-thought','tr-body'].forEach(function(i){document.getElementById(i).value=''});drawTr()};drawTr();
+// day2 avoidance
+var av=document.querySelectorAll('#av input'),avs=ls.get('av',[]);av.forEach(function(c,i){c.checked=!!avs[i];c.onchange=function(){avs[i]=c.checked;ls.set('av',avs)}});
+var own=document.getElementById('av-own');own.value=ls.get('avown','');own.oninput=function(){ls.set('avown',own.value)};
+// day3 streak
+var br=ls.get('br',[]),bc=document.getElementById('br');function drawBr(){bc.innerHTML='';for(var i=0;i<7;i++){var b=document.createElement('button');b.textContent='יום '+(i+1);if(br[i])b.className='sel';b.setAttribute('aria-pressed',!!br[i]);(function(i,b){b.onclick=function(){br[i]=!br[i];ls.set('br',br);drawBr()}})(i,b);bc.appendChild(b)}}drawBr();
+// day4 worry time
+function drawWt(){var l=ls.get('wt',[]);document.getElementById('wt-log').innerHTML=l.map(function(x,i){return '<li>'+esc(x)+' <button class="btn alt" style="min-height:36px;padding:4px 12px;font-size:14px" data-i="'+i+'">לשחרר</button></li>'}).join('');document.querySelectorAll('#wt-log button').forEach(function(b){b.onclick=function(){var l=ls.get('wt',[]);l.splice(+b.dataset.i,1);ls.set('wt',l);drawWt()}})}
+document.getElementById('wt-add').onclick=function(){var v=document.getElementById('wt-in').value.trim();if(!v)return;var l=ls.get('wt',[]);l.push(v);ls.set('wt',l);document.getElementById('wt-in').value='';drawWt()};drawWt();
+var wtt=document.getElementById('wt-time');wtt.value=ls.get('wtt','18:00');wtt.onchange=function(){ls.set('wtt',wtt.value)};
+document.getElementById('wt-ics').onclick=function(){var t=wtt.value.split(':'),n=new Date(),p=function(x){return('0'+x).slice(-2)};var ds=n.getFullYear()+p(n.getMonth()+1)+p(n.getDate());var hh=p(t[0]),mm=p(t[1]);var eh=p((+t[0]+(+t[1]>=30?1:0))%24),em=p((+t[1]+30)%60);
+var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//michalshemtov//rln//HE','BEGIN:VEVENT','UID:worrytime-'+Date.now()+'@michalshemtov.com','DTSTAMP:'+ds+'T000000Z','DTSTART:'+ds+'T'+hh+mm+'00','DTEND:'+ds+'T'+eh+em+'00','RRULE:FREQ=DAILY','SUMMARY:זמן דאגה · רגע לנשום','DESCRIPTION:עוברים על פתק הדאגות. על כל דאגה: יש צעד אחד שאפשר לעשות? אם לא\\, משחררים.','BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:זמן דאגה','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+var a=document.createElement('a');a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);a.download='zman-daaga.ics';document.body.appendChild(a);a.click();a.remove()};
+// day5 ladder
+bindRange('ld-level','ld-v');
+function drawLd(){var l=ls.get('ld',[]).slice().sort(function(a,b){return a.l-b.l});var ul=document.getElementById('ld-list');ul.innerHTML=l.map(function(x,i){return '<li'+(i===0?' class="first"':'')+'><span class="n">'+esc(x.l)+'</span><span class="t">'+esc(x.t)+'</span><button aria-label="מחיקה" data-id="'+x.id+'">×</button></li>'}).reverse().join('');ul.querySelectorAll('button').forEach(function(b){b.onclick=function(){ls.set('ld',ls.get('ld',[]).filter(function(x){return String(x.id)!==b.dataset.id}));drawLd()}});
+var f=document.getElementById('st-first');if(l.length)f.innerHTML='השלב הראשון שלי: <b>'+esc(l[0].t)+'</b>';}
+document.getElementById('ld-add').onclick=function(){var t=document.getElementById('ld-in').value.trim();if(!t)return;var l=ls.get('ld',[]);l.push({t:t,l:+document.getElementById('ld-level').value,id:Date.now()});ls.set('ld',l);document.getElementById('ld-in').value='';drawLd()};drawLd();
+// day6
+bindRange('st-before','st-bv');bindRange('st-after','st-av');
+document.getElementById('st-save').onclick=function(){var b=+document.getElementById('st-before').value,a=+document.getElementById('st-after').value;ls.set('st',{b:b,a:a,l:document.getElementById('st-learn').value});document.getElementById('st-msg').textContent=a<b?'החרדה חזתה '+b+', וזה היה '+a+'. שווה לזכור את הפער הזה בפעם הבאה.':'נשמר. גם כשזה קשה כמו שחשבנו, עשינו את זה עם הפחד, וזה מה שמזיז את הסולם.'};
+})();
+</script>
+</body></html>{% endraw %}
