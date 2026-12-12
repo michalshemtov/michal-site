@@ -63,6 +63,35 @@ og_image: /assets/img/book/og.jpg
 .bk .rec blockquote::before{content:"\201D";position:absolute;top:-18px;inset-inline-start:16px;font-size:4.2rem;line-height:1;color:var(--c);font-family:Georgia,serif}
 .bk .rec p{margin:0 0 10px;font-size:1.15rem;font-weight:700;line-height:1.45}
 .bk .rec cite{font-style:normal;color:var(--soft);font-size:.95rem}
+/* buy */
+.bk .buy{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(18px,4vw,44px);align-items:center;background:var(--paper);border-radius:26px;padding:clamp(18px,4vw,40px);box-shadow:0 12px 34px rgba(90,50,30,.13);border:3px dashed var(--sun)}
+.bk .buy .pic{position:relative}
+.bk .buy .pic img{width:100%;height:auto;border-radius:8px;transform:rotate(-3deg);box-shadow:0 14px 30px rgba(90,50,30,.22);display:block}
+.bk .buy .tag{position:absolute;top:-16px;inset-inline-end:-10px;background:var(--wine);color:#fff;font-weight:800;border-radius:50%;width:96px;height:96px;display:grid;place-items:center;text-align:center;line-height:1.05;transform:rotate(12deg);box-shadow:0 6px 16px rgba(90,50,30,.25)}
+.bk .buy .tag b{font-size:1.7rem;display:block}
+.bk .perks{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:6px}
+.bk .perks li::before{content:"✓";color:var(--wine);font-weight:800;margin-inline-end:8px}
+.bk .of{display:grid;gap:12px}
+.bk .of label{display:grid;gap:4px;font-weight:700}
+.bk .of input,.bk .of textarea,.bk .of select{font:inherit;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%}
+.bk .of input:focus,.bk .of textarea:focus{outline:3px solid rgba(242,184,75,.5);border-color:var(--sun)}
+.bk .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bk .ways{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin:0}
+.bk .ways legend{font-weight:700;margin-bottom:4px}
+.bk .ways label{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;font-weight:400}
+.bk .ways label:has(input:checked){border-color:var(--wine);background:#fbeef0}
+.bk .ways input{width:auto;margin-top:4px;accent-color:var(--wine)}
+.bk .ways b{display:block}
+.bk .ways small{color:var(--soft)}
+.bk .qty{display:flex;align-items:center;gap:8px}
+.bk .qty button{width:40px;height:40px;border-radius:50%;border:2px solid var(--wine);background:#fff;color:var(--wine);font:inherit;font-weight:800;font-size:1.2rem;cursor:pointer}
+.bk .qty output{min-width:2ch;text-align:center;font-weight:800;font-size:1.2rem}
+.bk .total{font-size:1.15rem;font-weight:800;margin:4px 0 0}
+.bk .total small{display:block;font-weight:400;color:var(--soft);font-size:.92rem}
+.bk .stock{display:inline-block;background:#fbeef0;color:var(--wine);font-weight:800;border-radius:999px;padding:3px 12px;font-size:.9rem;margin-bottom:10px}
+.bk .wa{background:#1f8f4e}.bk .wa:hover{background:#18733e}
+.bk .err{color:#b3261e;font-weight:700;min-height:1.3em;margin:0}
+@media(max-width:760px){.bk .buy{grid-template-columns:1fr}.bk .buy .pic{max-width:320px;margin:10px auto}.bk .two,.bk .ways{grid-template-columns:1fr}}
 /* talk */
 .bk .talk{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:q}
 .bk .talk div{background:var(--paper);border-radius:18px;padding:18px;position:relative;font-weight:700;font-size:1.08rem;box-shadow:0 3px 12px rgba(90,50,30,.07)}
@@ -87,6 +116,7 @@ og_image: /assets/img/book/og.jpg
     <p class="lead">מיכלי מדפדפת עם אמא באלבום התמונות ושמה לב למשהו שהמבוגרים שוכחים: אנחנו אומרים לילדים "מה שיוצא אני מרוצה", ולא אומרים את זה לעצמנו. סיפור מחורז על קבלה עצמית, על דימוי גוף, ועל ילדה קטנה שמלמדת את אמא שלה להסתכל במראה אחרת.</p>
     <div class="acts">
       <a class="btn" href="#read">לדפדף בספר עכשיו</a>
+      <a class="btn ghost" href="#buy">📦 ספר מודפס עד הבית</a>
       <a class="btn ghost" href="#listen"><svg class="spk" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w1" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="w2" d="M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>להאזין להקראה</a>
     </div>
   </div>
@@ -110,6 +140,67 @@ og_image: /assets/img/book/og.jpg
     <p class="hint">מחליקים באצבע, לוחצים על החיצים או על המקלדת · <button class="fs" id="fsb" type="button">למסך מלא</button> · <a href="#listen" style="color:var(--wine);font-weight:800;text-decoration:none"><svg class="spk" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w1" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="w2" d="M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>לשמוע אותי מקריאה</a></p>
   </div>
 </section>
+
+{% assign B = site.data.settings.products.book %}
+{% if B.stock > 0 %}
+<section class="b" id="buy">
+  <div class="buy">
+    <div class="pic">
+      <img src="{{ '/assets/img/book/cover-print.webp' | relative_url }}" alt="הספר המודפס מה שיוצא אני מרוצה" width="1600" height="1122" loading="lazy">
+      <div class="tag"><span>{% if B.full_price %}<s style="opacity:.8;font-size:.9rem">{{ B.full_price }} ₪</s>{% endif %}<b>{{ B.price }} ₪</b>לספר</span></div>
+    </div>
+    <div>
+      <h2>ספר מודפס <span class="u">ישר ממני</span></h2>
+      <span class="stock">עותקים אחרונים מהמהדורה</span>
+      <ul class="perks">
+        <li>הספר המודפס, עם האיורים המלאים של יוני ביטן</li>
+        <li>אפשר לבקש הקדשה אישית בכתב ידי</li>
+        <li>איסוף עצמי בחינם, או משלוח עד הבית</li>
+      </ul>
+      <form class="of" id="of" novalidate>
+        <div class="two">
+          <label>שם מלא<input id="o-name" autocomplete="name" required></label>
+          <label>טלפון<input id="o-phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        </div>
+        <div class="two" style="align-items:end">
+          <div><span style="font-weight:700">כמה ספרים?</span>
+            <div class="qty"><button type="button" id="q-" aria-label="פחות">−</button><output id="o-qty">1</output><button type="button" id="q+" aria-label="יותר">+</button></div>
+          </div>
+          <p class="total" id="o-total">{{ B.price }} ₪<small>לא כולל משלוח</small></p>
+        </div>
+        <fieldset class="ways">
+          <legend>איך הספר יגיע אליכם?</legend>
+          <label><input type="radio" name="way" value="pickup" checked><span><b>איסוף עצמי · חינם</b><small>{{ B.pickup_note }}</small></span></label>
+          <label><input type="radio" name="way" value="ship"><span><b>משלוח עד הבית</b><small>המחיר לפי האזור, נתאם יחד</small></span></label>
+        </fieldset>
+        <label id="addr-w" hidden>כתובת למשלוח (רחוב, מספר, עיר)<input id="o-addr" autocomplete="street-address"></label>
+        <label>הקדשה אישית (לא חובה)<textarea id="o-ded" rows="2" placeholder="למשל: לנועה, באהבה"></textarea></label>
+        <p class="err" id="o-err" role="alert"></p>
+        <button class="btn wa" type="submit"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>שליחת ההזמנה בוואטסאפ</button>
+        <p class="hint" style="text-align:start;margin:0">{% if B.pay_link != "" %}אחרי השליחה עוברים לתשלום מאובטח.{% else %}נפתחת הודעה מוכנה אליי בוואטסאפ. אני חוזרת אליכם לאישור, תשלום ותיאום איסוף או משלוח.{% endif %}</p>
+      </form>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var P={{ B.price }},FULL={{ B.full_price | default: 0 }},MAX={{ B.stock }},WA={{ site.data.settings.contact.whatsapp | jsonify }},PAY={{ B.pay_link | default: "" | jsonify }};
+  var q=1,$=function(i){return document.getElementById(i)};
+  function upd(){$('o-qty').value=q;$('o-qty').textContent=q;var ship=document.querySelector('input[name=way]:checked').value==='ship';$('o-total').innerHTML=(FULL?'<s style="color:var(--soft);font-weight:400">'+(q*FULL)+' ₪</s> ':'')+(q*P)+' ₪<small>'+(ship?'+ משלוח לפי האזור':'איסוף עצמי, בלי תוספת')+'</small>';$('addr-w').hidden=!ship}
+  $('q-').onclick=function(){if(q>1){q--;upd()}};$('q+').onclick=function(){if(q<MAX){q++;upd()}};
+  document.querySelectorAll('input[name=way]').forEach(function(r){r.onchange=upd});
+  $('of').onsubmit=function(e){e.preventDefault();var n=$('o-name').value.trim(),ph=$('o-phone').value.trim(),ship=document.querySelector('input[name=way]:checked').value==='ship',a=$('o-addr').value.trim(),d=$('o-ded').value.trim();
+    if(!n||!ph){$('o-err').textContent='צריך שם וטלפון כדי שאוכל לחזור אליכם';return}
+    if(ship&&!a){$('o-err').textContent='צריך כתובת למשלוח';return}
+    $('o-err').textContent='';
+    var m='היי מיכל, אני רוצה להזמין את "מה שיוצא אני מרוצה" 📖\n'+'שם: '+n+'\nטלפון: '+ph+'\nכמות: '+q+' ('+(q*P)+' ₪)\n'+(ship?'משלוח לכתובת: '+a:'איסוף עצמי')+(d?'\nהקדשה: '+d:'');
+    window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank');
+    if(PAY)setTimeout(function(){location.href=PAY},600);
+  };
+  upd();
+})();
+</script>
+{% endif %}
 
 <section class="b" id="listen">
   <h2>להאזין <span class="u">להקראה</span></h2>
