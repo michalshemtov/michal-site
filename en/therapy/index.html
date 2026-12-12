@@ -115,6 +115,12 @@ description: "Emotional therapy with Michal Shem Tov: anxiety, self-criticism, p
     <div class="video-grid">
       {% for v in site.data.settings.videos.therapy %}{% include en/video.html id=v.id shape=v.shape %}{% endfor %}
     </div>
+    {% if site.data.settings.tv.therapy %}
+    <h3 class="podcast-h">From TV</h3>
+    <div class="video-grid">
+      {% for v in site.data.settings.tv.therapy %}{% include en/video.html file=v.file poster=v.poster title=v.title_en shape="vertical" %}{% endfor %}
+    </div>
+    {% endif %}
     {% if site.data.settings.podcast.therapy %}
     <h3 class="podcast-h">From the podcast</h3>
     <div class="video-grid podcast-grid">

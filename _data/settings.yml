@@ -121,6 +121,20 @@ videos:
       title: "לפני, בתוך ובין הפגישות"
 
 # קטעים מהפודקאסט (קבצים בדרייב, בתיקייה "לאתר", משותפים לכל מי שיש לו קישור). drive = מזהה הקובץ בדרייב
+tv:
+  therapy:
+    - file: "/assets/video/tv-1.mp4"
+      poster: "/assets/video/tv-1.jpg"
+      title: "למה אנחנו חוזרות למה שפוגע בנו?"
+      title_en: "Why do we keep going back to what hurts us?"
+    - file: "/assets/video/tv-2.mp4"
+      poster: "/assets/video/tv-2.jpg"
+      title: "למה אנחנו מחפשות את הכאב?"
+      title_en: "Why do we go looking for the pain?"
+    - file: "/assets/video/tv-7.mp4"
+      poster: "/assets/video/tv-7.jpg"
+      title: "איזון רגשי הוא לא נקודה מושלמת"
+      title_en: "Emotional balance isn't one perfect point"
 podcast:
   therapy:
     - drive: "1Y6F0e13DJwLfWPdHYa8mp8RFWJM7LJtz"
