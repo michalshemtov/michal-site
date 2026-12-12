@@ -1,0 +1,229 @@
+---
+layout: default
+lang: en
+accent: wine
+title: "I DO | The marriage kit"
+og_image: /assets/img/ido-og.jpg
+description: "School taught us almost everything. Except how to be in a relationship. A professional toolkit for couples who want not only to love, but also to know how to build a life together."
+---
+{% assign p = site.data.settings.products.ido %}
+<div class="ido-page">
+
+<section class="ido-hero">
+  <div class="wrap narrow">
+    <p class="ido-mark">I DO · The marriage kit</p>
+    <h1>School taught us almost everything. Except how to be in a relationship.</h1>
+    <p class="lead">A professional toolkit for couples who want not only to love, but also to know how to build a life together.</p>
+    <p>Learn together. Talk about what really matters. Practice, and build the relationship that fits you.</p>
+    <a class="btn" id="ido-top-btn" href="{{ p.buy_link }}">I want the marriage kit</a>
+    <p class="ido-top-price"><b>ILS {{ p.regular_price }}</b><span data-launch="{{ p.launch_date }}"> · Launching {{ p.launch_date | date: "%B %-d, %Y" }}</span> · Free gift: the "At the Table" card game</p>
+    <p class="note">The kit itself is currently in Hebrew.</p>
+    <figure class="ido-cover"><img width="1600" height="902" src="{{ '/assets/img/ido-cover.jpg' | relative_url }}" alt="I DO, the marriage kit: a box with a notebook, rings and a photo of a couple"></figure>
+  </div>
+</section>
+<div class="ido-bar" id="ido-bar" aria-hidden="true"><span class="ido-bar-t">I DO · ILS {{ p.regular_price }}</span><a class="btn" href="{{ p.buy_link }}" tabindex="-1">Buy now</a></div>
+<style>.ido-top-price{margin:10px 0 0;color:var(--lp-muted);font-size:.95rem}.ido-top-price b{color:var(--lp-ink)}
+.ido-bar{display:none}
+@media (max-width:720px){.ido-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fffaf5;border-top:1.5px solid #e6d6c9;box-shadow:0 -6px 20px rgba(90,55,40,.12);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}
+body{padding-bottom:64px}.ido-bar.on{transform:none;visibility:visible}.ido-bar-t{font-weight:700}.ido-bar .btn{padding:10px 22px;margin:0}}
+</style>
+<script>(function(){var bar=document.getElementById('ido-bar'),top=document.getElementById('ido-top-btn'),offer=document.querySelector('.ido-offer');if(!bar||!top||!('IntersectionObserver' in window))return;var a=true,b=false;function u(){var on=!a&&!b;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',!on)}new IntersectionObserver(function(e){a=e[0].isIntersecting||e[0].boundingClientRect.top>0;u()}).observe(top);if(offer)new IntersectionObserver(function(e){b=e[0].isIntersecting;u()}).observe(offer)})();</script>
+<style>.ido-cover{margin:34px 0 0;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px #59413226;border:1px solid #e3d3c3}.ido-cover img{display:block;width:100%;height:auto}</style>
+
+<section>
+  <div class="wrap narrow">
+    <p class="eyebrow">A digital kit for learning together at home</p>
+    <h2>There's one subject nobody ever taught us.</h2>
+    <p>We learned math, English and history. But how do you handle a disagreement with the person you love? How do you talk about money, or set boundaries with family? How do you ask for closeness without it sounding like an accusation?</p>
+    <p>Most of us figure this out as we go. I DO was created so you can practice these conversations now.</p>
+  </div>
+</section>
+
+<section class="ido-soft">
+  <div class="wrap">
+    <h2>You're not always fighting about what you think you're fighting about.</h2>
+    <div class="said-grid">
+      <div class="said"><p class="said-label">What was said</p><p class="said-q">"You made plans with your parents again without asking me?"</p><p class="said-label">What I really meant</p><p class="said-a">"I want to feel that we make decisions together."</p></div>
+      <div class="said"><p class="said-label">What was said</p><p class="said-q">"Why do I always have to ask?"</p><p class="said-label">What I really meant</p><p class="said-a">"I need to feel seen, even when I don't say anything."</p></div>
+      <div class="said"><p class="said-label">What was said</p><p class="said-q">"You spend too much money."</p><p class="said-label">What I really meant</p><p class="said-a">"I need to feel safe, and that we're planning our future together."</p></div>
+    </div>
+    <p class="center-line">Sometimes what separates us isn't a lack of love. It's the lack of a shared language.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Open the kit. Start talking.</h2>
+    <p>Pick a lesson, watch it together, and move from the idea to a conversation about your own life. The worksheets help you get to the exact question and write down what you agreed on.</p>
+    <ul class="checks">
+      <li>Video lessons on relationship topics</li>
+      <li>Worksheets and exercises for two</li>
+      <li>"Our Marriage Plan" to put your agreements into words</li>
+    </ul>
+    <h3>Plus, as a gift inside the kit:</h3>
+    <ul class="checks">
+      <li>The card game "At the Table · A moment for two", in two decks: new relationships and long-term relationships</li>
+      <li>An "Our tools for home" page with interactive relationship tools for everyday use</li>
+      <li>A selection of inspiring talks on relationships from around the world</li>
+    </ul>
+    <h3>Don't just watch. Work on your relationship.</h3>
+    {% include en/video.html id="kBI4dHGI-B4" title="What a lesson looks like" %}
+    <ol class="steps">
+      <li><strong>Watch together.</strong> Meet a new relationship idea or tool.</li>
+      <li><strong>Write separately.</strong> Each of you figures out what you feel, need and want.</li>
+      <li><strong>Share.</strong> Listen, and discover things you didn't even know to ask.</li>
+      <li><strong>Sum up.</strong> Put an agreement into words and choose one step you can try.</li>
+    </ol>
+    <p>"Our Marriage Plan" gathers your agreements in one place, so you can come back to them and update them as life changes.</p>
+    <a class="btn" href="{{ p.buy_link }}">Get I DO | The marriage kit</a>
+  </div>
+</section>
+
+<section class="ido-soft">
+  <div class="wrap">
+    <h2>All the conversations worth having before life has them for you.</h2>
+    <div class="chapters-x">
+      <details class="faq">
+        <summary><span class="ch-name">Opening · Before you start</span> Get to know the kit and choose how to begin.</summary>
+        <p class="note">Lessons in this chapter:</p>
+        <ul class="tool-list"><li>Why we created I DO</li><li>Welcome</li><li>How to work with the kit</li><li>What are the odds of divorce?</li><li>The quiz answers</li></ul>
+      </details>
+      <details class="faq">
+        <summary><span class="ch-name">Chapter 1 · What awaits us</span> Discover which expectations came into the relationship without ever being said out loud.</summary>
+        <p class="note">Lessons in this chapter:</p>
+        <ul class="tool-list"><li>Expectations vs. reality</li><li>If I have to ask, does it still count?</li><li>The first year: what's normal</li><li>Warning lights</li></ul>
+      </details>
+      <details class="faq">
+        <summary><span class="ch-name">Chapter 2 · Who we are</span> Choose shared values and figure out where the line is with family.</summary>
+        <p class="note">Lessons in this chapter:</p>
+        <ul class="tool-list"><li>Values and anchors</li><li>What we brought from home</li><li>The extended family</li></ul>
+      </details>
+      <details class="faq">
+        <summary><span class="ch-name">Chapter 3 · The tools</span> Practice turning a complaint into a request, and coming back to the conversation after a fight.</summary>
+        <p class="note">Lessons in this chapter:</p>
+        <ul class="tool-list"><li>The event vs. interpretation model</li><li>Communication: asking instead of criticizing</li><li>Vulnerability = courage = closeness</li><li>How to fight well</li><li>Emotional regulation during a fight</li><li>Wound meets wound</li><li>The wolf you feed: self-criticism, self-worth and anxiety</li><li>Belonging and boundaries</li></ul>
+      </details>
+      <details class="faq">
+        <summary><span class="ch-name">Chapter 4 · Life topics</span> Open the conversation about money, sharing responsibility, and closeness.</summary>
+        <p class="note">Lessons in this chapter:</p>
+        <ul class="tool-list"><li>Money</li><li>Prenuptial agreements: what you need to know</li><li>Dividing roles and the mental load</li><li>Sex and intimacy</li></ul>
+      </details>
+      <details class="faq">
+        <summary><span class="ch-name">Chapter 5 · After the wedding</span> Decide what keeps you connected in everyday life and through times of change.</summary>
+        <p class="note">Lessons in this chapter:</p>
+        <ul class="tool-list"><li>After the honeymoon</li><li>When life gets in the way</li><li>On the way to parenthood</li><li>Our Marriage Plan</li></ul>
+      </details>
+    </div>
+    <a class="btn" href="{{ p.buy_link }}">Get I DO | The marriage kit</a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>The conversations we put off</h2>
+    <p>Money, the extended family, who carries what, and the closeness between you. The more sensitive the topic, the easier it is to leave it for another day. This video opens a way to start talking about it.</p>
+    {% include en/video.html id="T7uDmcEkRrc" title="The conversations we put off" %}
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Want to see how it works? Try it yourselves for a moment.</h2>
+    <p>Pick a moment from this week when you hurt each other. Each of you writes down three answers.</p>
+    <ol class="try">
+      <li>What actually happened?</li>
+      <li>What did I take it to mean?</li>
+      <li>What am I asking for now?</li>
+    </ol>
+    <p>Share your answers and put together a request the other person can actually say yes to. For example: "Before we commit to Friday dinner at your parents', let's check what works for both of us."</p>
+    <p class="note">And that's just a small taste of how you work with I DO.</p>
+    <a class="btn" href="{{ p.buy_link }}">Get I DO | The marriage kit</a>
+  </div>
+</section>
+
+<section class="ido-soft">
+  <div class="wrap narrow">
+    <h2>What will you come away with?</h2>
+    <ul class="checks">
+      <li>A way to start conversations about money, closeness and sensitive topics.</li>
+      <li>A language that lets you come back to a disagreement even after you've been hurt.</li>
+      <li>A better understanding of each other's expectations and needs.</li>
+      <li>Agreements and boundaries with the extended family.</li>
+      <li>A way to talk to yourselves without criticism, and to notice what you feel before you react.</li>
+      <li>Boundaries you set, rather than demand, and a home you both belong to.</li>
+      <li>Couple routines and exercises you can come back to.</li>
+      <li>An understanding of what each of you wants to protect in your shared life.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Why I created I DO</h2>
+    <p class="eyebrow">Michal Shem Tov, emotional therapist and couples counselor</p>
+    <p>In my clinic I've met couples with lots of love and good will who only start talking about what hurts once the conversation is already charged. Sometimes it's money. Sometimes it's Friday dinner at the parents'. And when we look at what happened, it turns out each of them was trying to say something the other never heard.</p>
+    <p>So I thought: why wait? I created I DO so that couples just starting out, and couples who have already built a life together, can practice at home the conversations worth opening.</p>
+  </div>
+</section>
+
+<section class="ido-soft">
+  <div class="wrap">
+    <h2>Who is the kit for?</h2>
+    <div class="route-grid three">
+      <div class="route"><span class="route-title">Getting married soon</span><span class="route-sub">Preparing for the life that begins after the guests go home.</span></div>
+      <div class="route"><span class="route-title">Just starting your life together</span><span class="route-sub">Building habits and agreements while you can still choose what your routine will look like.</span></div>
+      <div class="route"><span class="route-title">Together for years</span><span class="route-sub">Reopening conversations you put off, and getting to know who you are today.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="ido-offer">
+  <div class="wrap narrow">
+    <p class="ido-mark">I DO · The marriage kit</p>
+    <h2>An investment in your relationship, far beyond the wedding day.</h2>
+    <p class="brand-line">For those who are excited, for those who are a little nervous, for those who were matched and for those who grew up together. A kit for a smooth start to the next stage of your relationship.</p>
+    <ul class="checks">
+      <li>Video lessons for learning together</li>
+      <li>Worksheets and practical exercises</li>
+      <li>"Our Marriage Plan"</li>
+      <li>Free gift: the card game "At the Table · A moment for two"</li>
+      <li>Free gift: our tools for home and inspiring talks from around the world</li>
+    </ul>
+    <p class="price">ILS {{ p.regular_price }}</p>
+    <p class="note">The kit itself is currently in Hebrew.</p>
+    <a class="btn" href="{{ p.buy_link }}">Get I DO | The marriage kit</a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Frequently asked questions</h2>
+    <details class="faq">
+      <summary>Is the kit also right for couples who are already married?</summary>
+      <p>Yes. You can use the questions and exercises to reopen conversations about decisions, boundaries and habits that have already become routine.</p>
+    </details>
+    <details class="faq">
+      <summary>Do we have to go through every chapter together?</summary>
+      <p>You can start on your own. In the couple exercises each of you writes for yourself first, and then you do the sharing and the agreements together.</p>
+    </details>
+    <details class="faq">
+      <summary>What if one of us connects less with the exercises?</summary>
+      <p>Start with a single question and answer it out loud or in writing, whatever feels comfortable for both of you.</p>
+    </details>
+    <details class="faq">
+      <summary>Does the kit replace couples counseling?</summary>
+      <p>The kit is designed for independent learning and practice. It is not a substitute for couples counseling.</p>
+    </details>
+    <details class="faq">
+      <summary>How is I DO connected to the MAST method?</summary>
+      <p>The kit is built on the MAST method (<strong>M</strong>eta-Cognitive <strong>A</strong>wareness · <strong>S</strong>kills · <strong>T</strong>ransformation): awareness, skill and change. The questions help you see what's really happening between you, the couple exercises turn that into a skill, and the questionnaire at the end shows you what has changed. <a href="{{ '/en/mast/' | relative_url }}">More about the method</a></p>
+    </details>
+    <details class="faq">
+      <summary>Where does the MAST method come from?</summary>
+      <p>MAST grew out of years of clinical practice, on top of many years of leading teams and working with all kinds of people. It doesn't replace CBT, ACT or other established approaches. It gives them structure. It's a framework built on well-researched principles. <a href="{{ '/en/mast/' | relative_url }}">More about the method</a></p>
+    </details>
+    <a class="btn" href="{{ p.buy_link }}">Get I DO | The marriage kit</a>
+  </div>
+</section>
+
+</div>

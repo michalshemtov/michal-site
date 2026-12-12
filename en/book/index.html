@@ -1,0 +1,232 @@
+---
+layout: default
+lang: en
+title: "Whatever comes out, I'm happy with · A free children's book"
+description: "The children's book I wrote about self-acceptance and body image, free to flip through on the site. The book is in Hebrew, with a recorded reading and questions to talk about with your kids afterward."
+accent: wine
+og_image: /assets/img/book/og.jpg
+---
+---
+<style>
+.bk{--ink:#3b2f29;--soft:#6f5f55;--bg:#fbf4ec;--paper:#fffdf9;--wine:#7a2e3a;--sun:#f2b84b;--sky:#9cc7d8;--pink:#e9a7a0;--line:#eadccd;background:var(--bg);color:var(--ink);overflow:hidden}
+.bk *{box-sizing:border-box}
+.bk .w{width:min(1080px,calc(100% - 36px));margin:auto}
+.bk .hero{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(20px,5vw,56px);align-items:center;padding:clamp(28px,6vw,70px) 0 clamp(20px,4vw,40px)}
+.bk .eb{display:inline-block;background:var(--sun);color:#3b2f29;font-weight:800;font-size:.95rem;padding:5px 14px;border-radius:999px;transform:rotate(-2deg)}
+.bk h1{font-size:clamp(2.5rem,6.5vw,4.4rem);line-height:1.02;color:var(--wine);margin:14px 0 10px}
+.bk .by{color:var(--soft);font-weight:600;margin:0 0 14px}
+.bk .lead{font-size:1.2rem;max-width:44ch;margin:0}
+.bk .acts{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:22px}
+.bk .btn{display:inline-flex;align-items:center;gap:8px;background:var(--wine);color:#fff;font-weight:800;text-decoration:none;padding:13px 24px;border-radius:999px;min-height:48px;border:0;font:inherit;font-weight:800;cursor:pointer}
+.bk .btn:hover{background:#5f2230}
+.bk .btn.ghost{background:transparent;color:var(--wine);box-shadow:inset 0 0 0 2px var(--wine)}
+.bk .cover{position:relative}
+.bk .cover img{width:100%;height:auto;border-radius:10px;box-shadow:0 18px 40px rgba(90,50,30,.25);transform:rotate(2.5deg);display:block}
+.bk .sticker{position:absolute;inset-inline-start:-14px;bottom:-16px;background:var(--paper);border:3px dashed var(--wine);color:var(--wine);font-weight:800;border-radius:50%;width:118px;height:118px;display:grid;place-items:center;text-align:center;line-height:1.15;transform:rotate(-10deg);box-shadow:0 6px 16px rgba(90,50,30,.15);font-size:.98rem}
+.bk section.b{padding:clamp(28px,5vw,60px) 0}
+.bk h2{font-size:clamp(1.7rem,3.8vw,2.5rem);color:var(--wine);margin:0 0 12px;line-height:1.15}
+.bk h2 .u{background:linear-gradient(transparent 62%,rgba(242,184,75,.55) 0)}
+.bk .sub{color:var(--soft);margin:0 0 20px;max-width:60ch}
+/* flipbook */
+.bk .fb{background:var(--paper);border-radius:22px;padding:clamp(12px,2.5vw,22px);box-shadow:0 10px 30px rgba(90,50,30,.12);border:1px solid var(--line)}
+.bk .stage{position:relative;aspect-ratio:16/9;perspective:2200px;border-radius:12px;overflow:hidden;background:#f3ede6}
+.bk .pg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;backface-visibility:hidden;transform-origin:left center;transition:transform .7s cubic-bezier(.3,.7,.3,1),opacity .7s;border-radius:12px}
+.bk .pg.out-next{transform:rotateY(-100deg);opacity:.2}
+.bk .pg.in-prev{transform-origin:left center}
+.bk .pg.out-prev{transform-origin:right center;transform:rotateY(100deg);opacity:.2}
+.bk .nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.bk .arr{width:54px;height:54px;border-radius:50%;border:0;background:var(--wine);color:#fff;font-size:1.6rem;font-weight:800;cursor:pointer;display:grid;place-items:center}
+.bk .arr:disabled{opacity:.3;cursor:default}
+.bk .count{font-weight:800;color:var(--soft)}
+.bk .bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
+.bk .bar i{display:block;height:100%;background:var(--sun);width:0;transition:width .4s}
+.bk .hint{font-size:.92rem;color:var(--soft);text-align:center;margin:10px 0 0}
+.bk .fs{background:none;border:0;color:var(--wine);font:inherit;font-weight:800;cursor:pointer;text-decoration:underline}
+.bk .fb:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#1e1714;padding:2vh 3vw}
+.bk .fb:fullscreen .stage{max-height:84vh;margin:auto;width:min(100%,calc(84vh*16/9))}
+.bk .fb:fullscreen .count,.bk .fb:fullscreen .hint{color:#e8dccf}
+/* story */
+.bk .why{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(18px,4vw,44px);align-items:center}
+.bk .why p{font-size:1.1rem;margin:0 0 12px}
+.bk .facts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.bk .facts li{background:var(--paper);border-radius:14px;padding:14px 16px;border-inline-start:6px solid var(--c);font-weight:700;box-shadow:0 3px 10px rgba(90,50,30,.06)}
+.bk .facts li span{display:block;font-weight:400;color:var(--soft)}
+/* press */
+.bk .press{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.bk .pc{background:var(--paper);border-radius:16px;padding:18px 18px 16px;text-decoration:none;color:inherit;box-shadow:0 4px 14px rgba(90,50,30,.08);border-top:8px solid var(--c);display:flex;flex-direction:column;gap:6px;transition:transform .2s}
+.bk .pc:hover{transform:translateY(-4px) rotate(-.6deg)}
+.bk .pc .src{font-weight:800;color:var(--c)}
+.bk .pc b{font-size:1.12rem;line-height:1.3}
+.bk .pc small{color:var(--soft)}
+.bk .pc .go{margin-top:auto;font-weight:800;color:var(--wine)}
+/* quotes + timeline */
+.bk .rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
+.bk .rec blockquote{margin:0;background:#fff;border-radius:20px;padding:22px 22px 18px;position:relative;box-shadow:0 6px 18px rgba(90,50,30,.09);transform:rotate(var(--r,0deg))}
+.bk .rec blockquote::before{content:"\201D";position:absolute;top:-18px;inset-inline-start:16px;font-size:4.2rem;line-height:1;color:var(--c);font-family:Georgia,serif}
+.bk .rec p{margin:0 0 10px;font-size:1.15rem;font-weight:700;line-height:1.45}
+.bk .rec cite{font-style:normal;color:var(--soft);font-size:.95rem}
+/* talk */
+.bk .talk{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:q}
+.bk .talk div{background:var(--paper);border-radius:18px;padding:18px;position:relative;font-weight:700;font-size:1.08rem;box-shadow:0 3px 12px rgba(90,50,30,.07)}
+.bk .talk div::before{counter-increment:q;content:counter(q);position:absolute;top:-12px;inset-inline-start:14px;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:.95rem}
+.bk .talk div span{display:block;font-weight:400;color:var(--soft);font-size:.95rem;margin-top:6px}
+.bk .end{background:var(--wine);color:#fff7ef;border-radius:22px;padding:clamp(22px,5vw,44px);text-align:center}
+.bk .end h2{color:#fff7ef}
+.bk .end .btn{background:#fff7ef;color:var(--wine)}
+.bk .quote{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;margin:0 0 8px}
+@media(max-width:760px){.bk .hero,.bk .why{grid-template-columns:1fr}.bk .cover{max-width:440px;margin:10px auto 18px}.bk .sticker{width:96px;height:96px;font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){.bk .pg{transition:none}}
+</style>
+
+<div class="bk">
+<div class="w">
+
+<section class="hero">
+  <div>
+    <span class="eb">A gift from me · Children's book</span>
+    <h1>Whatever comes out,<br>I'm happy with</h1>
+    <p class="by">By Michal Shem Tov · Illustrated by Yoni Bitan · Original Hebrew title: <span lang="he" dir="rtl">מה שיוצא אני מרוצה</span></p>
+    <p class="lead">Michali is flipping through the photo album with her mom when she notices something grown-ups tend to forget: we tell kids "whatever comes out, I'm happy with," but we never say it to ourselves. A rhyming story about self-acceptance, body image, and a little girl who teaches her mom to look in the mirror differently.</p>
+    <p class="by" style="margin-top:12px">The book and the recorded reading are in Hebrew.</p>
+    <div class="acts">
+      <a class="btn" href="#read">Flip through the book now</a>
+      <a class="btn ghost" href="#listen"><svg class="spk" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w1" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="w2" d="M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Listen to the reading</a>
+    </div>
+  </div>
+  <div class="cover">
+    <img src="{{ '/assets/img/book/cover-print.webp' | relative_url }}" alt="The cover of the book Whatever comes out, I'm happy with: illustrated children and adults in front of mirrors" width="1600" height="1122">
+    <div class="sticker">Free<br>to read<br>in full</div>
+  </div>
+</section>
+
+<section class="b" id="read">
+  <h2>Flip through <span class="u">the book</span></h2>
+  <p class="sub">Every page is right here, free. Read it together with your kids on your phone, computer or TV. The pages are in Hebrew.</p>
+  <div class="fb" id="fb">
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <div class="nav">
+      <button class="arr" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="count" id="count">1 / 33</span>
+      <button class="arr" id="next" aria-label="Next page"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <p class="hint">Swipe, tap the arrows or use your keyboard · <button class="fs" id="fsb" type="button">Full screen</button> · <a href="#listen" style="color:var(--wine);font-weight:800;text-decoration:none"><svg class="spk" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w1" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="w2" d="M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Hear me read it</a></p>
+  </div>
+</section>
+
+<section class="b" id="listen">
+  <h2>Listen to <span class="u">the reading</span></h2>
+  <p class="sub">I read the book from beginning to end, and at the end I share why I wrote it. Perfect for a bedtime story, if your kids understand Hebrew.</p>
+  <p class="sound" role="note"><svg class="spk" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w1" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="w2" d="M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>There's sound! Turn up the volume</p>
+  {% include en/video.html id="3T0oMF-CzqU" title="Whatever comes out, I'm happy with · The full reading" %}
+</section>
+
+<section class="b">
+  <div class="why">
+    <div>
+      <h2>Why <span class="u">I wrote it</span></h2>
+      <p>I wrote the book during a series of talks on self-image. I saw how early kids learn to look in the mirror critically, and usually they learn it from us, the grown-ups.</p>
+      <p>The spark came from a children's book: I came across a line that judged a character by her body. I realized this measuring starts as early as the books kids read, and I wanted to write a book that does the opposite.</p>
+      <p>I wanted a book kids love and parents connect with. One you can read at any age and any stage, and that opens a conversation about what really matters.</p>
+    </div>
+    <ul class="facts">
+      <li style="--c:var(--wine)">All proceeds were donated<span>to the eating disorders center at Soroka Medical Center</span></li>
+      <li style="--c:#c98a1e">Volunteer story hours<span>in kindergartens and elementary schools</span></li>
+      <li style="--c:#4f8aa0">For kindergarten and early elementary ages<span>and really for anyone who sometimes looks in the mirror and isn't happy</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="b">
+  <h2>What <span class="u">people wrote about it</span></h2>
+  <p class="sub">All the articles and links below are in Hebrew.</p>
+  <div class="press">
+    <a class="pc" style="--c:#c0392b" href="https://www.mako.co.il/home-family-kids/education-childrens-books/Article-2c8497aeedb1e41006.htm" target="_blank" rel="noopener">
+      <span class="src">mako · Parents &amp; kids</span>
+      <b>5 children's books about weight and nutrition worth having at home</b>
+      <small>June 2015. The recommendation: for kindergarten and early school years, for every family that wants to raise kids with a healthy body image.</small>
+      <span class="go">Read the article →</span>
+    </a>
+    <a class="pc" style="--c:#c98a1e" href="https://youtu.be/3T0oMF-CzqU" target="_blank" rel="noopener">
+      <span class="src">YouTube</span>
+      <b>The full reading of the book</b>
+      <small>Six minutes of story, with Yoni Bitan's illustrations and a few words from me at the end.</small>
+      <span class="go">Watch →</span>
+    </a>
+    <a class="pc" style="--c:#7a2e3a" href="http://www.hayom.022.co.il/BRPortal/br/P102.jsp?arc=1347877" target="_blank" rel="noopener">
+      <span class="src">Hayom recommendations · 022</span>
+      <b>Whatever comes out, I'm happy with</b>
+      <small>The book was picked as a recommendation in the children's books and products section.</small>
+      <span class="go">See the recommendation →</span>
+    </a>
+    <a class="pc" style="--c:#6a8f3c" href="https://www.booknet.co.il/%D7%9E%D7%95%D7%A6%D7%A8%D7%99%D7%9D/%D7%9E%D7%94-%D7%A9%D7%99%D7%95%D7%A6%D7%90-%D7%90%D7%A0%D7%99-%D7%9E%D7%A8%D7%95%D7%A6%D7%94-107300001024" target="_blank" rel="noopener">
+      <span class="src">Booknet · Media 10 Publishing</span>
+      <b>The book in stores</b>
+      <small>Published in June 2015. Edited by Asaf Eshtar. Illustrated by Yoni Bitan.</small>
+      <span class="go">Go to the book page →</span>
+    </a>
+    <a class="pc" style="--c:#b0517a" href="https://www.mako.co.il/women-magazine/diva-michal-shem-tov" target="_blank" rel="noopener">
+      <span class="src">mako · Diva</span>
+      <b>My column on mako</b>
+      <small>My column about body image and making room for every size, from the year the book was born.</small>
+      <span class="go">Read the column →</span>
+    </a>
+  </div>
+
+  <div class="rec">
+    <blockquote style="--c:#c0392b;--r:-1deg"><p>An excellent and important book by one of "our own" authors.</p><cite>Steimatzky Be'er Sheva, recommendation for Hebrew Book Month 2016</cite></blockquote>
+    <blockquote style="--c:#2f7a8a;--r:1deg"><p>The Senior Academic Staff Association at Ben-Gurion University called on faculty members to buy the book, in support of the eating disorders unit at Soroka.</p><cite>Ben-Gurion University of the Negev, 2015</cite></blockquote>
+  </div>
+
+</section>
+
+<section class="b">
+  <h2>After reading: <span class="u">questions to talk about</span></h2>
+  <p class="sub">The book is just the beginning. Here are a few simple questions to ask your kids, with no pressure and no right answers.</p>
+  <div class="talk">
+    <div style="--c:var(--wine)">What do you love most about yourself?<span>And not just how you look: also what you do and who you are.</span></div>
+    <div style="--c:#c98a1e">Why do you think Michali's mom was sad in front of the mirror?<span>A question that opens a conversation about what grown-ups feel.</span></div>
+    <div style="--c:#4f8aa0">Which fruit or vegetable would you want to be in the beauty contest?<span>And what makes it special?</span></div>
+    <div style="--c:#6a8f3c">What could you say to a friend who got laughed at?<span>Like Michali, who wanted to tell everyone there's no need to be sad.</span></div>
+  </div>
+</section>
+
+<section class="b">
+  <div class="end">
+    <p class="quote">"Whatever comes out, I'm happy with, and whatever will come out, I'm happy with!"</p>
+    <p>Feel free to share this page with parents and teachers. And if you'd like more free tools, there are more gifts waiting for you (in Hebrew).</p>
+    <a class="btn" href="{{ '/matana/' | relative_url }}">More gifts from me</a>
+  </div>
+</section>
+
+</div>
+</div>
+
+<script>
+(function(){
+  var base="{{ '/assets/img/book/' | relative_url }}", N=33, i=0, busy=false;
+  var stage=document.getElementById('stage'), cnt=document.getElementById('count'), bar=document.getElementById('bar');
+  var nextB=document.getElementById('next'), prevB=document.getElementById('prev');
+  function src(n){return base+'p'+(n<9?'0':'')+(n+1)+'.webp';}
+  function img(n){var im=new Image();im.className='pg';im.src=src(n);im.alt='Page '+(n+1)+' of '+N+' (in Hebrew)';im.draggable=false;return im;}
+  function ui(){cnt.textContent=(i+1)+' / '+N;bar.style.width=((i+1)/N*100)+'%';prevB.disabled=i===0;nextB.disabled=i===N-1;if(i+1<N){new Image().src=src(i+1);}}
+  stage.appendChild(img(0));ui();
+  function go(d){
+    var j=i+d; if(busy||j<0||j>=N)return; busy=true;
+    var cur=stage.lastChild, nx=img(j);
+    if(d>0){stage.insertBefore(nx,cur);requestAnimationFrame(function(){cur.classList.add('out-next');});}
+    else{stage.insertBefore(nx,cur);requestAnimationFrame(function(){cur.classList.add('out-prev');});}
+    i=j;ui();
+    setTimeout(function(){if(cur.parentNode)cur.remove();busy=false;},reduce?0:650);
+  }
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  nextB.onclick=function(){go(1)}; prevB.onclick=function(){go(-1)};
+  stage.addEventListener('click',function(e){var r=stage.getBoundingClientRect();go(e.clientX>r.left+r.width/2?1:-1);});
+  document.addEventListener('keydown',function(e){var t=document.getElementById('fb').getBoundingClientRect();if(t.bottom<0||t.top>innerHeight)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+  var x0=null;stage.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  stage.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?1:-1);x0=null;});
+  var fb=document.getElementById('fb'),fsb=document.getElementById('fsb');
+  if(!fb.requestFullscreen){fsb.style.display='none';}
+  fsb.onclick=function(){if(document.fullscreenElement)document.exitFullscreen();else fb.requestFullscreen();};
+})();
+</script>

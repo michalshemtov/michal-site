@@ -1,0 +1,303 @@
+---
+layout: null
+lang: en
+---
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Feelings Wheel · What Am I Feeling Right Now? | Michal Shem Tov</title>
+<meta name="description" content="An interactive feelings wheel: go from the general feeling to the exact word, understand what the feeling is asking for, and learn to tell close feelings apart, like fear and anxiety, guilt and shame.">
+<meta property="og:title" content="The Feelings Wheel · What Am I Feeling Right Now?"><meta property="og:image" content="https://michalshemtov.com/assets/img/og-share-v2.jpg">
+<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="he_IL">
+<link rel="alternate" hreflang="en" href="https://michalshemtov.com/en/self/feelings-wheel/">
+<link rel="alternate" hreflang="he" href="https://michalshemtov.com/self/feelings-wheel/">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/js/selfcheck.css">
+<script src="/assets/js/selfcheck.js"></script>
+<style>
+header{background:radial-gradient(520px 260px at 20% 0%,#f3dccd,transparent 70%)}
+.top .end{display:inline-flex;align-items:center;gap:10px}
+.langpill{font-size:13px;font-weight:800;border:1.5px solid var(--wine);border-radius:999px;padding:1px 10px;font-family:Assistant,Arial,sans-serif}
+main{max-width:760px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;position:sticky;top:0;background:var(--bg);z-index:4}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-weight:800;font-size:15px}
+.tabs button[aria-selected=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+#wheel{width:100%;max-width:640px;display:block;margin:6px auto;touch-action:manipulation;direction:ltr}
+#wheel path{cursor:pointer;stroke:#fffaf5;stroke-width:2;transition:opacity .2s,filter .2s}
+#wheel path:hover{filter:brightness(1.04)}
+#wheel.focus path{opacity:.35}#wheel.focus path.on{opacity:1}
+#wheel text{pointer-events:none;font-family:Assistant,Arial,sans-serif;fill:#3a2d29;font-weight:700}
+.card{border-inline-start:8px solid var(--c,var(--wine))}
+.card .crumb{font-size:14px;color:var(--soft);font-weight:700}
+.card h2{margin:2px 0 6px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.mini div{border-radius:12px;padding:10px 12px;background:var(--tint);font-size:15.5px}.mini b{display:block;font-size:13px;color:var(--wine)}
+@media (max-width:440px){.mini{grid-template-columns:1fr}}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:10px auto;position:relative}
+.quad button{min-height:120px;border:0;border-radius:18px;font-weight:800;font-size:18px;line-height:1.25;padding:12px;box-shadow:0 4px 14px rgba(90,55,40,.08)}
+.quad button small{display:block;font-weight:600;font-size:13px;color:#5d4a44;margin-top:4px}
+.axis{display:flex;justify-content:space-between;max-width:520px;margin:0 auto;font-size:13px;color:var(--soft);font-weight:700}
+.pairs{display:grid;gap:10px}
+.pair{display:block;width:100%;text-align:left;background:var(--paper);border:0;border-radius:16px;padding:16px 18px;box-shadow:0 4px 14px rgba(90,55,40,.08);font-weight:800;font-size:19px;border-inline-start:6px solid var(--wine)}
+.pair span{display:block;font-weight:600;font-size:14px;color:var(--soft)}
+.yn{display:flex;gap:8px;margin:6px 0 12px}.yn button{flex:1;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:800}
+.yn button.sel{background:var(--wine);border-color:var(--wine);color:#fff}
+.qq{font-weight:700;margin-top:10px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.cmp div{border-radius:12px;padding:12px 14px;background:var(--tint)}.cmp b{display:block;color:var(--wine);font-size:17px}
+@media (max-width:440px){.cmp{grid-template-columns:1fr}}
+.mm{position:relative;width:min(100%,380px);aspect-ratio:1;margin:12px auto;border-radius:20px;touch-action:none;cursor:crosshair;overflow:hidden;box-shadow:inset 0 0 0 1.5px var(--line);
+ background:radial-gradient(circle at 0 0,#efb69c,transparent 70%),radial-gradient(circle at 100% 0,#f1d48c,transparent 70%),radial-gradient(circle at 0 100%,#b8c4da,transparent 70%),radial-gradient(circle at 100% 100%,#bcd8bc,transparent 70%),#f6eee6}
+.mmc{position:absolute;font-size:12.5px;font-weight:800;color:#5d4a44;line-height:1.2;pointer-events:none;direction:ltr}
+.tl{top:10px;left:12px;text-align:left}.tr{top:10px;right:12px;text-align:right}.bl{bottom:10px;left:12px;text-align:left}.br{bottom:10px;right:12px;text-align:right}
+.mmx,.mmy{position:absolute;background:rgba(90,55,40,.18);pointer-events:none}.mmx{left:0;right:0;top:50%;height:1.5px}.mmy{top:0;bottom:0;left:50%;width:1.5px}
+.dot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--wine);border:4px solid #fff;box-shadow:0 3px 12px rgba(122,46,58,.45);left:50%;top:50%;transition:left .18s,top .18s;pointer-events:none}
+.dot.pulse{animation:pl 1.8s ease-in-out infinite}@keyframes pl{50%{transform:scale(1.18)}}
+.sl{display:block;margin:10px 0;font-weight:700}
+.slr{display:flex;align-items:center;gap:10px;margin-top:4px}.slr small{flex:none;font-size:13px;color:var(--soft);width:66px;text-align:center}
+.slr input{flex:1;accent-color:var(--wine);height:32px}
+.mmread{text-align:center;font-weight:800;color:var(--wine);min-height:1.6em}
+.guide{margin-top:14px;border-top:1.5px dashed var(--line);padding-top:12px}
+.gsteps{display:flex;gap:6px;margin-bottom:8px}.gsteps i{flex:1;height:6px;border-radius:9px;background:var(--line)}.gsteps i.on{background:var(--wine)}
+.gstep h3{margin:4px 0 6px;color:var(--wine)}
+.breath{width:130px;height:130px;margin:12px auto;border-radius:50%;background:radial-gradient(circle,#fff 0,#f3e3d8 60%,#e8cfc0 100%);display:grid;place-items:center;font-weight:800;color:var(--wine);transform:scale(.7);transition:transform 4s ease-in-out}
+.breath.in{transform:scale(1)}.breath.out{transform:scale(.7);transition-duration:6s}
+.beforeafter{display:flex;gap:10px;justify-content:center;margin:10px 0}.beforeafter div{background:var(--tint);border-radius:14px;padding:8px 16px;text-align:center;font-weight:800;font-size:22px;color:var(--wine)}.beforeafter small{display:block;font-size:12.5px;color:var(--soft)}
+</style>
+</head><body>
+<header>
+<div class="top"><a href="/en/self/">← All tools</a><span class="end"><span class="brand">Michal Shem Tov · Emotional Therapist</span><a class="langpill" href="/self/feelings-wheel/" lang="he" dir="rtl" hreflang="he">עברית</a></span></div>
+<h1>The Feelings Wheel</h1>
+<p class="sub">What am I feeling right now? From the general feeling to the exact word, and from the word to what the feeling is asking for.</p>
+</header>
+<main>
+<nav class="tabs" role="tablist">
+<button role="tab" data-t="pairs" aria-selected="true">1. This or that?</button>
+<button role="tab" data-t="wheel" aria-selected="false">2. The wheel</button>
+<button role="tab" data-t="check" aria-selected="false">3. What am I feeling right now?</button>
+</nav>
+
+
+
+<section id="t-pairs">
+<div class="box"><p>Some feelings are easy to mix up, and the mix-up changes what you do. Fear needs protection; anxiety needs calming. Guilt asks for repair; shame asks for acceptance. Pick a pair, answer three questions, and see which way it leans.</p></div>
+<div class="pairs" id="pairlist"></div>
+<div class="box" id="pairbox" hidden></div>
+</section>
+
+<section id="t-wheel" hidden>
+<p class="note" style="text-align:center">Tap any part of the wheel. On the inside: the feeling's general family. Moving out: the exact word.</p>
+<svg id="wheel" viewBox="0 0 840 840" role="img" aria-label="The feelings wheel"></svg>
+<div class="box card" id="wcard"><p class="note">Choose a feeling on the wheel, and you'll see here what it's saying, how it feels in the body and what it's asking for.</p></div>
+</section>
+
+
+
+<section id="t-check" hidden>
+<div class="box">
+<h2 style="margin:0 0 6px">A feeling is information, not an order</h2>
+<p>Every feeling tells you something: what matters to you, what's missing, what feels threatening. The trouble starts when you ignore it, or when it makes the decisions for you. The middle path looks like this: notice it, name it, calm the body, and only then choose what to do.</p>
+<p class="note">The structure here draws on the "Mood Meter" and the RULER approach of Marc Brackett and the Yale Center for Emotional Intelligence, and on James Russell's model: every feeling is a mix of energy and pleasantness.</p>
+</div>
+<div class="box">
+<p><b>Step 1:</b> <span>Move the dot to the place that describes you right now. You can tap the board or use the sliders.</span></p>
+<div class="mm" id="mm" dir="ltr" aria-label="Energy and pleasantness board">
+<span class="mmc tl">High energy<br>Unpleasant</span><span class="mmc tr">High energy<br>Pleasant</span><span class="mmc bl">Low energy<br>Unpleasant</span><span class="mmc br">Low energy<br>Pleasant</span>
+<i class="mmx"></i><i class="mmy"></i><b class="dot" id="dot"></b>
+</div>
+<label class="sl"><span>How much energy do you have right now?</span>
+<span class="slr" dir="ltr"><small>A little</small><input type="range" id="en" min="-5" max="5" step="1" value="0"><small>A lot</small></span></label>
+<label class="sl"><span>How pleasant does it feel?</span>
+<span class="slr" dir="ltr"><small>Unpleasant</small><input type="range" id="pl" min="-5" max="5" step="1" value="0"><small>Pleasant</small></span></label>
+<p class="mmread" id="mmread"></p>
+<div id="near" hidden><p><b>Step 2:</b> <span>Which word comes closest? The words change based on where the dot is.</span></p><div class="chips" id="nearchips"></div>
+<p class="note">No word fits? You can look for one in "The wheel."</p></div>
+</div>
+<div class="box card" id="ccard" hidden></div>
+</section>
+
+{% include en/lead-capsule.html %}
+<div class="help" style="margin-top:22px">
+<b>Good to know:</b> This is a tool for practice and self-discovery, not a diagnosis and not a substitute for therapy. If a certain feeling keeps overwhelming you over time, it's worth talking to a professional. In Israel, ERAN emotional first aid, any hour: <a href="tel:1201">1201</a>. Elsewhere, call your local crisis line.
+</div>
+</main>
+<div class="foot">Michal Shem Tov · Emotional Therapist &amp; Couples Counselor · <a href="/en/">Website</a></div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var offered=false;
+function offer(word,anchor){if(!window.LeadCapsule)return;offered=true;LeadCapsule.offer(word?'Today you put a name to "'+word+'". Every now and then I send exercises like this for working with feelings, straight to your inbox.':'If working with feelings speaks to you, every now and then I send exercises like this, straight to your inbox.',anchor)}
+/* tabs */
+var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
+tabs.forEach(function(b){b.onclick=function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===b)});['check','wheel','pairs'].forEach(function(t){$('t-'+t).hidden=t!==b.dataset.t});var tb=document.querySelector('.tabs');if(tb.getBoundingClientRect().top<0)tb.scrollIntoView({block:'start'})}});
+
+/* ================= data =================
+   family: [name, colour, body, need, meaning, [ [middle, meaning, [[outer, meaning],[outer, meaning]] ], ... ] ] */
+var F=[
+ ['Joy','#f2cf8c','Warmth in the chest, lightness, a smile that comes on its own','Notice it, slow down and share it. A pleasant feeling grows stronger when you give it time.','Something good is happening, or something that matters to me is coming true.',[
+   ['Contentment','I finished something, and I feel at peace with it.',[['Pride','Appreciation for something I did, or someone close to me did.'],['Achievement','I got where I wanted to go, after real effort.']]],
+   ['Enthusiasm','Good energy that pulls me forward.',[['Excitement','Happy anticipation of something that\'s about to happen.'],['Inspiration','Something opened up a new idea or direction for me.']]],
+   ['Serenity','Inner quiet, no need to do anything.',[['Calm','The body is loose, the breath is slow.'],['Gratitude','A sense that I received something good.']]]]],
+ ['Love & closeness','#eab0b3','Softness, warmth, wanting to come closer','Express it in words or actions, and give the relationship room.','There is a relationship that matters to me, and I can feel it.',[
+   ['Warmth','Tenderness toward someone.',[['Affection','Light, everyday love.'],['Caring','Wanting the other person to be okay.']]],
+   ['Feeling safe','I can rely on it, and I don\'t have to try so hard.',[['Trust','I know no one will hurt me on purpose.'],['Belonging','I\'m part of something, I\'m seen.']]],
+   ['Passion','A strong pull, wanting to be close.',[['Attraction','Wanting physical and emotional closeness.'],['Longing','A deep wish for someone or something that isn\'t here yet.']]]]],
+ ['Fear','#b9b3d6','Pounding heart, fast breathing, a tight stomach, being on guard','Safety: information, a plan, or someone by your side.','The body senses danger, real or expected.',[
+   ['Worry','Thoughts about what might go wrong.',[['Apprehension','Fear of something specific that\'s about to happen.'],['Unease','A feeling that something is off, without knowing exactly what.']]],
+   ['Anxiety','Fear of something that hasn\'t happened yet, or isn\'t clear.',[['Panic','Strong, sudden fear, the body on full alert.'],['On edge','I can\'t settle down, I\'m waiting for what\'s coming.']]],
+   ['Insecurity','Doubt about my abilities or my place.',[['Vulnerability','Feeling exposed, like I could easily get hurt.'],['Helplessness','The feeling that there\'s nothing I can do.']]]]],
+ ['Anger','#e39a86','Heat in the face, a clenched jaw, tightening hands, an urge to act','A boundary, fairness, or acknowledgment of what happened. A boundary is something I do: "This doesn\'t feel okay to me, so I\'m moving, I\'m acting."','Something crossed a line, or wasn\'t fair.',[
+   ['Frustration','Something is blocking my way to what I want.',[['Irritation','Mild, ongoing anger about something small.'],['Impatience','It\'s hard for me to wait, everything is too slow.']]],
+   ['Offense','Someone hurt my dignity or my worth.',[['Hurt','The pain underneath the anger: someone hurt me.'],['Resentment','Old anger that never got resolved, and keeps coming back.']]],
+   ['Jealousy','Wanting something, or fearing I\'ll lose something.',[['Envy','Wanting what someone else has.'],['Possessiveness','Fear of losing someone to someone else.']]]]],
+ ['Sadness','#a9c0d4','Heaviness, tiredness, a lump in the throat, tears','Comfort, time, and room to feel without rushing to fix it.','I lost something, or something important is missing.',[
+   ['Disappointment','Something wasn\'t the way I hoped.',[['Wistfulness','If only it had been different.'],['Despair','The feeling that this will never change.']]],
+   ['Loneliness','I\'m missing connection, even with people around me.',[['Disconnection','I feel far from the people who are close to me.'],['Abandonment','Someone wasn\'t there when I needed them.']]],
+   ['Sorrow','Pain over something that happened.',[['Grief','Pain over losing someone or something.'],['Nostalgia','I miss what used to be.']]]]],
+ ['Shame','#cdb49a','Heat in the face, wanting to hide, eyes looking down','Acceptance and belonging. And with guilt: repair, not self-punishment.','The feeling that others saw me as not okay, or that I am not okay.',[
+   ['Embarrassment','An exposed, uncomfortable moment in front of others.',[['Exposure','People saw more of me than I wanted.'],['Discomfort','I don\'t feel good here, I want to shrink.']]],
+   ['Guilt','I did something that goes against a value that matters to me.',[['Regret','I wish I had acted differently.'],['Responsibility','I want to make right what I did.']]],
+   ['Worthlessness','The feeling that I\'m not enough.',[['Humiliation','Someone made me feel small in front of others.'],['Inferiority','Everyone is better than me.']]]]],
+ ['Surprise','#b9d3c2','Stopping short, breath held, eyes wide open','Time to take it in, and information.','Something unexpected happened.',[
+   ['Confusion','I\'m feeling several contradictory things.',[['Hesitation','I don\'t know which way to go.'],['Fogginess','It\'s hard for me to think clearly.']]],
+   ['Astonishment','Something big and sudden.',[['Shock','Everything stops, it\'s hard to take in.'],['Wonder','A good surprise, wow.']]],
+   ['Curiosity','Something draws me to find out more.',[['Interest','I want to know more.'],['Anticipation','Waiting to see what will happen.']]]]]
+];
+/* short lowercase name of a family, for sentences ("what joy is asking for") */
+function short(f){return f[0].split(' ')[0].toLowerCase()}
+/* quadrant words -> [family index, middle index, outer index or -1] */
+var QW={
+ hu:[['Stress',2,1,1],['Anxiety',2,1,-1],['Panic',2,1,0],['Anger',3,-1,-1],['Frustration',3,0,-1],['Offense',3,1,-1],['Jealousy',3,2,-1],['Worry',2,0,-1],['Embarrassment',5,0,-1],['Shock',6,1,0]],
+ hp:[['Joy',0,-1,-1],['Excitement',0,1,0],['Inspiration',0,1,1],['Pride',0,0,0],['Passion',1,2,-1],['Curiosity',6,2,-1],['Wonder',6,1,1],['Achievement',0,0,1]],
+ lu:[['Sadness',4,-1,-1],['Disappointment',4,0,-1],['Loneliness',4,1,-1],['Despair',4,0,1],['Guilt',5,1,-1],['Shame',5,-1,-1],['Helplessness',2,2,1],['Nostalgia',4,2,1],['Worthlessness',5,2,-1]],
+ lp:[['Serenity',0,2,-1],['Calm',0,2,0],['Gratitude',0,2,1],['Contentment',0,0,-1],['Affection',1,0,0],['Feeling safe',1,1,-1],['Belonging',1,1,1],['Trust',1,1,0]]
+};
+/* close cousins -> pair id */
+var COUS={'Anxiety':'fa','Fear':'fa','Worry':'fa','Panic':'fa','Stress':'sa','Anger':'af','Frustration':'af','Guilt':'gs','Shame':'gs','Embarrassment':'gs','Jealousy':'je','Envy':'je','Possessiveness':'je','Sadness':'sd','Despair':'sd','Loneliness':'lo','Disconnection':'lo'};
+
+/* ================= wheel ================= */
+var svgNS='http://www.w3.org/2000/svg',CX=420,CY=420,R0=78,R1=190,R2=300,R3=412,wheel=$('wheel');
+function arc(r1,r2,a1,a2){function p(r,a){return [CX+r*Math.cos(a),CY+r*Math.sin(a)]}var l=(a2-a1)>Math.PI?1:0,A=p(r2,a1),B=p(r2,a2),C=p(r1,a2),D=p(r1,a1);return 'M'+A+' A'+r2+','+r2+' 0 '+l+' 1 '+B+' L'+C+' A'+r1+','+r1+' 0 '+l+' 0 '+D+' Z'}
+function lighten(hex,t){var v=parseInt(hex.slice(1),16);var r=(v>>16)&255,g=(v>>8)&255,b=v&255;r=Math.round(r+(255-r)*t);g=Math.round(g+(255-g)*t);b=Math.round(b+(255-b)*t);return 'rgb('+r+','+g+','+b+')'}
+function label(txt,r,a,size,radial){var t=document.createElementNS(svgNS,'text');var x=CX+r*Math.cos(a),y=CY+r*Math.sin(a);t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('font-size',size);t.setAttribute('text-anchor','middle');t.setAttribute('dominant-baseline','central');t.setAttribute('direction','ltr');
+ if(radial){var deg=a*180/Math.PI;if(Math.cos(a)<0)deg+=180;t.setAttribute('transform','rotate('+deg+' '+x+' '+y+')')}t.textContent=txt;wheel.appendChild(t)}
+var nodes=[];
+function seg(r1,r2,a1,a2,fill,id){var p=document.createElementNS(svgNS,'path');p.setAttribute('d',arc(r1,r2,a1,a2));p.setAttribute('fill',fill);p.dataset.id=id;p.setAttribute('tabindex','0');p.setAttribute('role','button');wheel.appendChild(p);nodes.push(p);p.onclick=function(){pick(id,p)};p.onkeydown=function(e){if(e.key==='Enter')pick(id,p)};return p}
+var n=F.length,start=-Math.PI/2;
+F.forEach(function(f,i){var a1=start+i*2*Math.PI/n,a2=a1+2*Math.PI/n;var pp=seg(R0,R1,a1,a2,f[1],i+'');pp.setAttribute('aria-label',f[0]);
+ f[5].forEach(function(m,j){var b1=a1+(a2-a1)*j/3,b2=b1+(a2-a1)/3;seg(R1,R2,b1,b2,lighten(f[1],.32),i+'.'+j).setAttribute('aria-label',m[0]);
+  m[2].forEach(function(o,k){var c1=b1+(b2-b1)*k/2,c2=c1+(b2-b1)/2;seg(R2,R3,c1,c2,lighten(f[1],.6),i+'.'+j+'.'+k).setAttribute('aria-label',o[0])})})});
+var c=document.createElementNS(svgNS,'circle');c.setAttribute('cx',CX);c.setAttribute('cy',CY);c.setAttribute('r',R0-2);c.setAttribute('fill','#fffaf5');wheel.appendChild(c);
+/* English words run longer than Hebrew ones, so the font steps down by length to stay inside each ring */
+F.forEach(function(f,i){var a1=start+i*2*Math.PI/n,a2=a1+2*Math.PI/n,am=(a1+a2)/2;var fw=f[0].split(' ')[0];
+ label(fw,(R0+R1)/2,am,fw.length>6?20:24,false);
+ f[5].forEach(function(m,j){var b1=a1+(a2-a1)*j/3,b2=b1+(a2-a1)/3;label(m[0],(R1+R2)/2,(b1+b2)/2,m[0].length>11?13:m[0].length>8?15:17,true);
+  m[2].forEach(function(o,k){var c1=b1+(b2-b1)*k/2,c2=c1+(b2-b1)/2;label(o[0],(R2+R3)/2,(c1+c2)/2,o[0].length>12?11.5:o[0].length>9?12.5:14,true)})})});
+var ct=document.createElementNS(svgNS,'text');ct.setAttribute('x',CX);ct.setAttribute('y',CY);ct.setAttribute('text-anchor','middle');ct.setAttribute('dominant-baseline','central');ct.setAttribute('direction','ltr');ct.setAttribute('font-size','16');ct.setAttribute('fill','#7a2e3a');ct.textContent='Tap a feeling';wheel.appendChild(ct);
+
+var cur=null,lastTarget='wcard';
+function getNode(id){var p=id.split('.').map(Number);var f=F[p[0]];if(p.length===1)return{name:f[0],mean:f[4],fam:f,path:[f[0]]};var m=f[5][p[1]];if(p.length===2)return{name:m[0],mean:m[1],fam:f,path:[f[0],m[0]],kids:m[2]};var o=m[2][p[2]];return{name:o[0],mean:o[1],fam:f,path:[f[0],m[0],o[0]]}}
+function pick(id,el){wheel.classList.add('focus');nodes.forEach(function(x){var on=id.indexOf(x.dataset.id)===0&&(id===x.dataset.id||id.charAt(x.dataset.id.length)==='.');x.classList.toggle('on',on||x.dataset.id.indexOf(id+'.')===0)});showCard(id,'wcard');$('wcard').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function showCard(id,target){cur=id;lastTarget=target;var nd=getNode(id),f=nd.fam,box=$(target);box.hidden=false;box.style.setProperty('--c',f[1]);box.innerHTML='';
+ var cr=document.createElement('div');cr.className='crumb';cr.textContent=nd.path.join(' → ');var h=document.createElement('h2');h.textContent=nd.name;var p=document.createElement('p');p.textContent=G(nd.mean);box.append(cr,h,p);
+ if(nd.kids){var p2=document.createElement('p');p2.className='note';p2.textContent='Or maybe, more precisely: '+nd.kids.map(function(k){return k[0].toLowerCase()}).join(' or ')+'?';box.appendChild(p2)}
+ var mini=document.createElement('div');mini.className='mini';[['How it feels in the body',f[2]],['What '+short(f)+' is asking for',G(f[3])]].forEach(function(x){var d=document.createElement('div');var b=document.createElement('b');b.textContent=x[0];d.append(b,document.createTextNode(x[1]));mini.appendChild(d)});box.appendChild(mini);
+
+ var pid=COUS[nd.name]||COUS[nd.path[1]]||COUS[nd.path[0]];if(pid){var pr=PAIRS.filter(function(x){return x.id===pid})[0];var a=document.createElement('p');a.style.marginTop='12px';var bt=document.createElement('button');bt.className='btn alt';bt.style.cssText='min-height:42px;padding:6px 16px;font-size:15px';bt.textContent='Not sure? '+pr.t;bt.onclick=function(){tabs[0].click();openPair(pid)};a.appendChild(bt);box.appendChild(a)}
+ var gw=document.createElement('div');box.appendChild(gw);var gb=document.createElement('button');gb.className='btn';gb.style.marginTop='12px';gb.textContent='So what do I do with it now? 4 steps';gb.onclick=function(){gb.remove();guide(nd,gw)};box.appendChild(gb);
+ offer(nd.name,box)}
+
+/* ================= check-in: energy / pleasantness board ================= */
+/* [word, pleasantness -5..5, energy -5..5, wheel id] */
+var W=[['Panic',-4,5,'2.1.0'],['Anxiety',-4,3.5,'2.1'],['Stress',-3,4,'2.1.1'],['Anger',-5,4,'3'],['Frustration',-3,2,'3.0'],['Offense',-4,2,'3.1'],['Jealousy',-3,3,'3.2'],['Worry',-2,2.5,'2.0'],['Embarrassment',-2,1,'5.0'],['Shock',-1,5,'6.1.0'],['Confusion',-1,1.5,'6.0'],
+ ['Excitement',4,5,'0.1.0'],['Inspiration',3,4,'0.1.1'],['Joy',4,3,'0'],['Pride',3,2,'0.0.0'],['Passion',5,4,'1.2'],['Curiosity',2,2,'6.2'],['Wonder',2,4,'6.1.1'],['Achievement',4,1.5,'0.0.1'],['Interest',1.5,1,'6.2.0'],
+ ['Sadness',-4,-3,'4'],['Disappointment',-3,-2,'4.0'],['Loneliness',-4,-2,'4.1'],['Despair',-5,-4,'4.0.1'],['Guilt',-3,-1,'5.1'],['Shame',-4,-0.5,'5'],['Helplessness',-4,-5,'2.2.1'],['Nostalgia',-2,-3,'4.2.1'],['Worthlessness',-5,-2,'5.2'],['Disconnection',-2,-1.5,'4.1.0'],
+ ['Serenity',3,-3,'0.2'],['Calm',4,-4,'0.2.0'],['Gratitude',4,-2,'0.2.1'],['Contentment',3,-1,'0.0'],['Affection',2,-1,'1.0.0'],['Feeling safe',2,-2,'1.1'],['Belonging',3,-1.5,'1.1.1'],['Trust',1,-3,'1.1.0']];
+var EN=0,PL=0,moved=false,mm=$('mm'),dot=$('dot');dot.classList.add('pulse');
+function lvl(v,arr){return v<=-3?arr[0]:v<=-1?arr[1]:v<1?arr[2]:v<3?arr[3]:arr[4]}
+function readout(){if(!moved){$('mmread').textContent='';return}
+ $('mmread').textContent=lvl(EN,['Very little energy','Low energy','Medium energy','Quite a lot of energy','Lots of energy'])+', '+lvl(PL,['really unpleasant','fairly unpleasant','neither pleasant nor unpleasant','fairly pleasant','very pleasant'])}
+function place(){dot.style.left=((PL+5)/10*100)+'%';dot.style.top=((5-EN)/10*100)+'%';$('en').value=Math.round(EN);$('pl').value=Math.round(PL);readout();
+ if(!moved)return;dot.classList.remove('pulse');
+ var near=W.map(function(w){return[w,Math.pow(w[1]-PL,2)+Math.pow(w[2]-EN,2)]}).sort(function(a,b){return a[1]-b[1]}).slice(0,6);
+ $('near').hidden=false;var ch=$('nearchips');ch.innerHTML='';near.forEach(function(n){var x=document.createElement('button');x.type='button';x.textContent=n[0][0];x.onclick=function(){[].forEach.call(ch.children,function(y){y.classList.toggle('sel',y===x)});showCard(n[0][3],'ccard');$('ccard').scrollIntoView({behavior:'smooth',block:'start'})};ch.appendChild(x)})}
+var drag=false;
+function fromEvent(e){var r=mm.getBoundingClientRect();var x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;x=Math.max(0,Math.min(1,x));y=Math.max(0,Math.min(1,y));PL=Math.round((x*10-5)*2)/2;EN=Math.round((5-y*10)*2)/2;moved=true;place()}
+mm.addEventListener('pointerdown',function(e){drag=true;try{mm.setPointerCapture(e.pointerId)}catch(x){}fromEvent(e)});
+mm.addEventListener('pointermove',function(e){if(drag)fromEvent(e)});
+mm.addEventListener('pointerup',function(){drag=false});mm.addEventListener('pointercancel',function(){drag=false});
+$('en').oninput=function(){EN=+this.value;moved=true;place()};$('pl').oninput=function(){PL=+this.value;moved=true;place()};
+place();
+
+/* ================= 4 steps: what to do with a feeling ================= */
+var BODY=[['Head','my head'],['Throat','my throat'],['Chest','my chest'],['Stomach','my stomach'],['Shoulders','my shoulders'],['Hands','my hands'],['All over','my whole body'],['Not sure','']];
+function guide(nd,wrap){var f=nd.fam,step=0,before=5,where='';wrap.className='guide';
+ var S=[
+  function(b){h(b,'1. Pause and find it in your body');t(b,'A feeling starts in the body, sometimes before it has words. Where do you feel it right now?');
+   var ch=document.createElement('div');ch.className='chips';BODY.forEach(function(w){var x=document.createElement('button');x.type='button';x.textContent=w[0];x.onclick=function(){where=w[1];[].forEach.call(ch.children,function(y){y.classList.toggle('sel',y===x)});nx.disabled=false};ch.appendChild(x)});b.appendChild(ch);
+   t(b,'Usually, '+short(f)+' feels like this: '+f[2].charAt(0).toLowerCase()+f[2].slice(1)+'.','note');var nx=next(b);nx.disabled=true},
+  function(b){h(b,'2. Give it a name');var se=document.createElement('p');se.style.cssText='font-size:20px;font-weight:800;color:var(--wine)';se.textContent='"I\'m feeling '+nd.name.toLowerCase().replace(/^feeling /,'')+(where?', and I feel it in '+where:'')+'."';b.appendChild(se);
+   t(b,'You can say it out loud or silently. Simply putting it into words lowers the intensity of the emotional reaction (Matthew Lieberman, UCLA). How strong is it right now?');
+   var r=rng(b,before,function(v){before=v});next(b)},
+  function(b){h(b,'3. Calm the body');t(b,'You don\'t need to get rid of the feeling. Just let your body shift down a gear, so you can choose instead of only reacting. Three breaths: breathe in as the circle grows, a long breath out as it shrinks.');
+   var c=document.createElement('div');c.className='breath';c.textContent='Ready?';b.appendChild(c);var go=document.createElement('button');go.className='btn alt';go.textContent='Start breathing';b.appendChild(go);var nx=next(b);nx.disabled=true;
+   go.onclick=function(){go.disabled=true;var k=0;(function cyc(){if(k>=3){c.textContent='Nice';c.className='breath';nx.disabled=false;go.remove();return}k++;c.className='breath in';c.textContent='Breathe in';setTimeout(function(){c.className='breath out';c.textContent='Breathe out';setTimeout(cyc,6000)},4000)})()}},
+  function(b){h(b,'4. Choose a step');t(b,'What '+short(f)+' is asking for: '+G(f[3]));
+   var two=document.createElement('div');two.className='two';[['The aspiration','Ask yourself: what is this feeling asking for, and what can I give it today? Maybe a conversation, a boundary, rest, or making something right.'],['A small step','Choose one five-minute action, and do it before you carry on with your day.']].forEach(function(x){var d=document.createElement('div');var bb=document.createElement('b');bb.textContent=x[0];d.append(bb,document.createTextNode(x[1]));two.appendChild(d)});b.appendChild(two);
+   t(b,'And now, after all that: how strong is it?');var out=document.createElement('div');var after=before;
+   rng(b,before,function(v){after=v;show()});b.appendChild(out);
+   function show(){out.innerHTML='';var ba=document.createElement('div');ba.className='beforeafter';[['At the start',before],['Now',after]].forEach(function(x){var d=document.createElement('div');var sm=document.createElement('small');sm.textContent=x[0];d.append(sm,document.createTextNode(x[1]));ba.appendChild(d)});out.appendChild(ba);
+    var p=document.createElement('p');p.className='note';p.textContent=after<before?'It went down. That\'s what happens when you give a feeling room instead of fighting it.':'It didn\'t go down, and that\'s okay too. Sometimes a feeling needs more time, or someone to talk to. If it keeps going and overwhelms you, it\'s worth reaching out to a professional.';out.appendChild(p)}
+   show();var again=document.createElement('button');again.className='btn alt';again.style.marginTop='10px';again.textContent='Another feeling';again.onclick=function(){tabs[2].click();window.scrollTo({top:$('t-check').offsetTop-60,behavior:'smooth'})};b.appendChild(again)}];
+ function h(b,x){var e=document.createElement('h3');e.textContent=x;b.appendChild(e)}
+ function t(b,x,cls){var e=document.createElement('p');if(cls)e.className=cls;e.textContent=x;b.appendChild(e)}
+ function rng(b,v,cb){var l=document.createElement('div');l.className='slr';l.dir='ltr';var a=document.createElement('small');a.textContent='1 · Mild';var i=document.createElement('input');i.type='range';i.min=1;i.max=10;i.value=v;var z=document.createElement('small');z.textContent='10 · Strong';var n=document.createElement('b');n.style.cssText='width:30px;text-align:center;color:var(--wine)';n.textContent=v;i.oninput=function(){n.textContent=i.value;cb(+i.value)};l.append(a,i,z,n);b.appendChild(l);return i}
+ function next(b){var x=document.createElement('button');x.className='btn';x.style.marginTop='10px';x.textContent='Next';x.onclick=function(){step++;draw()};b.appendChild(x);return x}
+ function draw(){wrap.innerHTML='';var bar=document.createElement('div');bar.className='gsteps';for(var k=0;k<4;k++){var i=document.createElement('i');if(k<=step)i.className='on';bar.appendChild(i)}wrap.appendChild(bar);var b=document.createElement('div');b.className='gstep';wrap.appendChild(b);S[step](b);wrap.scrollIntoView({behavior:'smooth',block:'start'})}
+ draw()}
+
+/* ================= pairs ================= */
+var PAIRS=[
+ {id:'fa',t:'Fear or anxiety?',a:'Fear',b:'Anxiety',sub:'The pair people mix up most',
+  qs:[['Is there a real danger, right now, in front of you?','a'],['Is the thought a "what if" about something that hasn\'t happened yet?','b'],['Does it stay even after the situation itself is over?','b']],
+  A:'Fear is a reaction to a clear and present danger. It\'s strong and short, and it settles once the danger passes. It asks for protection: getting away, asking for help, taking action.',
+  B:'Anxiety is the anticipation of a future or unclear threat. It lingers, often without an obvious trigger in front of you. It asks for calming the body and checking the thought, not running away.',
+  link:['/en/self/anxiety-check/','anxiety check']},
+ {id:'sa',t:'Stress or anxiety?',a:'Stress',b:'Anxiety',sub:'Overload vs. worry',
+  qs:[['Is there a clear demand right now: a deadline, tasks, responsibility?','a'],['If the load gets lighter, would the feeling ease with it?','a'],['Is the feeling there even when nothing is urgent?','b']],
+  A:'Stress is a reaction to demands happening now, more than you have the energy for. It goes down when the load goes down. It asks for priorities, help, and taking something off your plate.',
+  B:'Anxiety lingers even without a clear demand, and it attaches itself to the future. It asks for calming the body and noticing the "what if" thoughts.',link:['/en/self/anxiety-check/','anxiety check']},
+ {id:'gs',t:'Guilt or shame?',a:'Guilt',b:'Shame',sub:'"I did something bad" vs. "I am bad"',
+  qs:[['Is the thought about something you did?','a'],['Is there an urge to hide, disappear, not be seen?','b'],['Do you want to fix it, apologize, do it differently?','a']],
+  A:'Guilt is "I did something wrong." It focuses on behavior, and usually leads to repair. Researcher June Tangney found that guilt is more closely linked to empathy and making amends.',
+  B:'Shame is "I am wrong." It focuses on identity, and leads to hiding or getting defensive. It asks for acceptance and belonging. Shame shrinks when you talk about it with someone safe.'},
+ {id:'af',t:'Anger or frustration?',a:'Anger',b:'Frustration',sub:'Someone is to blame, or something is in the way',
+  qs:[['Is there someone you feel did something to you?','a'],['Is something just not working out, even with no one to blame?','b'],['Was one of your boundaries crossed?','a']],
+  A:'Anger comes when we feel someone crossed a line or wasn\'t fair. It asks for a boundary: something I do, not just something I demand.',
+  B:'Frustration comes when something blocks the way to a goal, even with no one to blame: a frozen computer, a long line, a plan that isn\'t working. It asks you to break the obstacle into a small step, or to change course.'},
+ {id:'je',t:'Jealousy or envy?',a:'Jealousy',b:'Envy',sub:'Two different feelings that often share one word',
+  qs:[['Is there a fear of losing someone close to you to someone else?','a'],['Do you want something that another person has?','b'],['Are three people involved here?','a']],
+  A:'Jealousy is the fear of losing an important relationship to a third person. It asks for security in the relationship, and an open conversation about what feels scary.',
+  B:'Envy is wanting something someone else has. It isn\'t pleasant, but it\'s also a compass: it shows what matters to me. The question is what my small step in that direction is.'},
+ {id:'sd',t:'Sadness or an ongoing low mood?',a:'Sadness',b:'Low mood',sub:'A wave that passes, or something that stays',
+  qs:[['Is there a clear reason: a loss, a disappointment, a breakup?','a'],['Has it lasted most of the day, most days, for two weeks or more?','b'],['Have things that used to bring you joy stopped doing so?','b']],
+  A:'Sadness is a natural reaction to loss or disappointment. It comes in waves, and between the waves you can still enjoy things. It asks for time and comfort.',
+  B:'When your mood has been low most of the time for two weeks or more, and the enjoyment has disappeared, that\'s more than ordinary sadness, and it\'s worth checking with a professional. This isn\'t a diagnosis, just a sign to stop and check.',link:['/en/self/mood/','mood check']},
+ {id:'lo',t:'Loneliness or being alone?',a:'Loneliness',b:'Being alone',sub:'A feeling vs. a situation',
+  qs:[['Is there a gap between the connection you have and the connection you want?','a'],['Do you enjoy your time alone, and choose it?','b'],['Does it happen even when there are people around?','a']],
+  A:'Loneliness is a feeling: the gap between the connection I have and the connection I want. You can feel lonely even in a crowd. It asks for connection, even one message to one person.',
+  B:'Being alone is a situation, and sometimes a good one: quiet, rest, time for myself. If it\'s chosen and pleasant, it isn\'t loneliness.'}
+];
+PAIRS.forEach(function(p){var b=document.createElement('button');b.className='pair';b.textContent=p.t;var s=document.createElement('span');s.textContent=p.sub;b.appendChild(s);b.onclick=function(){openPair(p.id)};$('pairlist').appendChild(b)});
+function openPair(id){var p=PAIRS.filter(function(x){return x.id===id})[0],box=$('pairbox');box.hidden=false;box.innerHTML='';var ans={};
+ var h=document.createElement('h2');h.textContent=p.t;box.appendChild(h);
+ p.qs.forEach(function(q,i){var d=document.createElement('p');d.className='qq';d.textContent=q[0];box.appendChild(d);var yn=document.createElement('div');yn.className='yn';[['Yes',1],['No',0]].forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[0];b.onclick=function(){ans[i]=o[1];[].forEach.call(yn.children,function(y){y.classList.toggle('sel',y===b)});res()};yn.appendChild(b)});box.appendChild(yn)});
+ var out=document.createElement('div');box.appendChild(out);
+ function res(){if(Object.keys(ans).length<p.qs.length)return;var sa=0,sb=0;p.qs.forEach(function(q,i){if(ans[i]){if(q[1]==='a')sa++;else sb++}else{if(q[1]==='a')sb+=.5;else sa+=.5}});
+  out.innerHTML='';offer(sa===sb?'':(sa>sb?p.a:p.b),box);var r=document.createElement('h3');r.textContent=sa===sb?'Sounds like there\'s some of both here':'Sounds more like '+(sa>sb?p.a:p.b).toLowerCase();out.appendChild(r);
+  var cmp=document.createElement('div');cmp.className='cmp';[[p.a,p.A],[p.b,p.B]].forEach(function(x){var d=document.createElement('div');var b=document.createElement('b');b.textContent=x[0];d.append(b,document.createTextNode(x[1]));cmp.appendChild(d)});out.appendChild(cmp);
+  var nt=document.createElement('p');nt.className='note';nt.textContent='This is a direction to think about, not a diagnosis. Sometimes both feelings are there together, and that\'s okay.';out.appendChild(nt);
+  if(p.link){var a=document.createElement('p');a.append(document.createTextNode('You can continue to the '));var l=document.createElement('a');l.href=p.link[0];l.textContent=p.link[1];a.append(l,document.createTextNode('.'));out.appendChild(a)}}
+ box.scrollIntoView({behavior:'smooth',block:'start'})}
+})();
+</script>
+</body></html>

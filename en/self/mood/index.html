@@ -1,0 +1,102 @@
+---
+layout: null
+lang: en
+---
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How is my mood? The PHQ-8 questionnaire | Michal Shem Tov</title>
+<meta name="description" content="The PHQ-8, a widely used first check for low mood and depression. 8 questions, an instant result, and what to do with it.">
+<meta property="og:title" content="How is my mood? The PHQ-8 questionnaire"><meta property="og:image" content="https://michalshemtov.com/assets/img/og-share-v2.jpg">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" hreflang="en" href="https://michalshemtov.com/en/self/mood/">
+<link rel="alternate" hreflang="he" href="https://michalshemtov.com/self/mood/">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/js/selfcheck.css">
+<style>
+.ans button{text-align:left}
+.gauge{background:linear-gradient(90deg,#e9efe9,#efe6c9,#f1d2c4,#e3b3b5)}
+.gauge i{transition:left .8s ease}
+.lang{display:inline-block;margin-inline-start:10px;padding:2px 10px;border:1.5px solid var(--wine);border-radius:999px;font-size:13px;text-decoration:none}
+</style>
+</head><body>
+<header>
+<div class="top"><a href="/en/self/">← All tools</a><span class="brand">Michal Shem Tov · Emotional Therapist<a class="lang" href="/self/mood/" lang="he" dir="rtl" hreflang="he">עברית</a></span></div>
+<h1>How is my mood?</h1>
+<p class="sub">Eight questions about the last two weeks. A widely used questionnaire for a first check of low mood and depression.</p>
+</header>
+<main>
+<section id="intro">
+<div class="box">
+<p>It's called the PHQ-8. It's a version of one of the most common depression questionnaires in the world, used in clinics and in large studies. It looks at how much signs of low mood have bothered you over the last two weeks.</p><p>Sadness and tiredness are part of life. This questionnaire helps you tell when it's more than just a rough patch.</p>
+<p>Important: this is a first check, not a diagnosis. Only a professional can diagnose. But it gives you a good picture of where you stand, and whether it's worth getting checked.</p>
+<p class="age-q">Your age range:</p><div class="age-seg"></div><div class="row" style="margin-top:12px"><button class="btn" data-start="f">Start the questionnaire</button></div>
+</div>
+</section>
+<section id="quiz" hidden>
+<div class="box">
+<div class="note" id="qn"></div><div class="prog"><i id="pbar"></i></div>
+<p class="note" style="margin:0">Over the last 2 weeks, how often have you been bothered by:</p>
+<div class="qt" id="qt"></div>
+<div class="ans" id="ans"></div>
+<div class="row" style="margin-top:12px"><button class="btn alt" id="qback">Back</button></div>
+</div>
+</section>
+<section id="result" hidden>
+<div class="box">
+<h2 id="rtitle"></h2>
+<div class="gauge"><i id="needle"></i></div>
+<div class="scale"><span>0</span><span>Minimal</span><span>Mild</span><span>Moderate</span><span>Significant</span><span>24</span></div>
+<p id="rscore" style="font-weight:800;margin-top:10px"></p>
+<p id="rlead"></p>
+</div>
+<div class="box" id="reco"></div>
+<div class="mail">
+<b>Want tools for hard days by email?</b>
+<p class="note">What low mood is, and small ideas that help you get moving even when you have no energy.</p>
+<input type="email" placeholder="Your email address" aria-label="Email address" disabled>
+<button class="btn" disabled data-g="Send it to me|Send it to me">Send it to me</button>
+<p class="note">This is a preview: the form isn't connected yet.</p>
+</div>
+<div class="row" style="margin-top:14px"><button class="btn alt" id="again">Take it again</button><a class="btn alt" href="/en/self/">More tools</a></div>
+{% include en/lead-capsule.html %}
+</section>
+<div class="help" style="margin-top:20px">
+<b>Good to know:</b> this is a first check only. It's not a diagnosis and not a replacement for therapy. If things feel hard right now, please reach out to a crisis line where you live. In Israel, ERAN is available around the clock: <a href="tel:1201">1201</a>.<br>
+<span class="note">The PHQ-8 was developed by Drs. Kurt Kroenke, Robert L. Spitzer, Janet B.W. Williams and colleagues, based on the PHQ questionnaires developed with an educational grant from Pfizer Inc. No permission is required to reproduce, translate, display or distribute it.</span>
+</div>
+</main>
+<div class="foot">Michal Shem Tov · Emotional therapist &amp; couples counselor · <a href="/en/">Website</a></div>
+<script src="/assets/js/selfcheck.js"></script>
+<script>
+(function(){
+/* English has no gendered track: keep whatever is stored so the Hebrew pages are not affected */
+document.querySelectorAll('[data-start]').forEach(function(b){b.setAttribute('data-start',SelfGender.get())});
+var Q=[{t:'Little interest or pleasure in doing things'},{t:'Feeling down, depressed, or hopeless'},{t:'Trouble falling or staying asleep, or sleeping too much'},{t:'Feeling tired or having little energy'},{t:'Poor appetite or overeating'},{t:'Feeling bad about yourself, or that you are a failure or have let yourself or your family down'},{t:'Trouble concentrating on things, such as reading or watching TV'},{t:'Moving or speaking so slowly that other people could have noticed. Or the opposite: being so fidgety or restless that you have been moving around a lot more than usual'}];
+var O=['Not at all','Several days','More than half the days','Nearly every day'];
+SelfCheck({questions:Q,options:O,onDone:function(a,g){
+ var s=a.reduce(function(x,y){return x+y},0);
+ var b=s<=4?0:s<=9?1:s<=14?2:s<=19?3:4;
+ var T=['Your mood is in the normal range','Mild signs of low mood','Moderately low mood','Significantly low mood','Severely low mood'];
+ var L=['Signs of low mood are hardly showing up for you right now.',
+  'There are some mild signs, like many people feel during a busy or hard time. Worth noticing whether it lasts.',
+  'Your mood is getting in your way quite a bit. With a result like this, getting checked by a professional is usually recommended.',
+  'Your mood is getting in the way of daily life a lot. With a result like this, it\'s recommended to get a professional assessment soon.',
+  'Your mood is weighing on you heavily, and it\'s best not to wait: reach out to your family doctor or a professional in the next few days.'];
+ document.getElementById('rtitle').textContent=T[b];
+ document.getElementById('rscore').textContent='Your score: '+s+' out of 24';
+ document.getElementById('rlead').textContent=G(L[b]);
+ setTimeout(function(){document.getElementById('needle').style.left='calc('+(s/24*100)+'% - 2px)'},60);
+ var r=document.getElementById('reco');r.innerHTML='';var h=document.createElement('h3');h.textContent='What now';r.appendChild(h);
+ var P=[];
+ if(b>=2){P.push('A score of 10 or more on this questionnaire is the point where an assessment is usually recommended. It doesn\'t mean you have depression. It means it\'s worth having a professional take a look: your family doctor, a psychologist or another mental health professional. Depression responds well to treatment, and you don\'t have to carry it alone.')}
+ else{P.push('On days when your mood dips, what helps most is not waiting for motivation. A small action comes before the feeling, not the other way around.')}
+ if(b>=3){P.push('And if things feel hard right now, please contact a crisis line where you live. In Israel, ERAN is available around the clock: 1201.')}
+ P.forEach(function(t){var p=document.createElement('p');p.textContent=t;r.appendChild(p)});
+ SelfCheck.two(r,b>=2?'Book an appointment with your family doctor or a professional this week.':'Plan one thing each day that brings you pleasure, and one that gives you a sense of achievement.',b>=2?'Tell one person close to you how you\'re really feeling these days.':'Ten minutes of something you used to love, even without the urge: a walk, music, a conversation.');
+ var p2=document.createElement('p');p2.style.marginTop='12px';p2.innerHTML='More about <a href="/en/therapy/">emotional therapy</a>.';r.appendChild(p2);
+ if(b<=1)LeadCapsule.offer('Small actions like these, which shift your mood one step at a time.',document.querySelector('#result .box'));else LeadCapsule.block();
+}});
+})();
+</script>
+</body></html>

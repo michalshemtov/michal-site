@@ -1,0 +1,124 @@
+---
+layout: null
+lang: en
+---
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why do I procrastinate? A procrastination and avoidance questionnaire | Michal Shem Tov</title>
+<meta name="description" content="A short questionnaire that shows what's behind your procrastination: fear of failure, overwhelm, a distant reward or emotional avoidance. And what to do about it.">
+<meta property="og:title" content="Why do I procrastinate? A procrastination and avoidance questionnaire"><meta property="og:image" content="https://michalshemtov.com/assets/img/og-share-v2.jpg">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" hreflang="en" href="https://michalshemtov.com/en/self/procrastination/">
+<link rel="alternate" hreflang="he" href="https://michalshemtov.com/self/procrastination/">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/js/selfcheck.css">
+<style>
+.ans button{text-align:left}
+.lang{display:inline-block;margin-inline-start:10px;padding:2px 10px;border:1.5px solid var(--wine);border-radius:999px;font-size:13px;text-decoration:none}
+</style>
+</head><body>
+<header>
+<div class="top"><a href="/en/self/">← All tools</a><span class="brand">Michal Shem Tov · Emotional Therapist<a class="lang" href="/self/procrastination/" lang="he" dir="rtl" hreflang="he">עברית</a></span></div>
+<h1>Why do I procrastinate?</h1>
+<p class="sub">Procrastination is almost never laziness. 13 short questions that show what's behind it, and what you can do about it.</p>
+</header>
+<main>
+<section id="intro">
+<div class="box">
+<p>Procrastination is usually explained as a time-management problem. Research paints a different picture: researchers like Fuschia Sirois and Tim Pychyl describe procrastination as an attempt to escape an unpleasant feeling now, at the cost of a bigger problem later. Piers Steel, who summarized hundreds of studies on procrastination, found it's especially linked to distant rewards, low confidence in your ability to succeed, and impulsiveness.</p>
+<p>So everyone has a different "engine" driving their procrastination, and the fix is different too.</p>
+<p class="note">This is a self-discovery questionnaire, not a diagnostic tool and not a replacement for therapy. It takes two minutes.</p>
+<p class="age-q">Your age range:</p><div class="age-seg"></div><div class="row" style="margin-top:12px"><button class="btn" data-start="f">Start the questionnaire</button></div>
+</div>
+</section>
+<section id="quiz" hidden>
+<div class="box">
+<div class="note" id="qn"></div><div class="prog"><i id="pbar"></i></div>
+<div class="qt" id="qt"></div>
+<div class="ans" id="ans"></div>
+<div class="row" style="margin-top:12px"><button class="btn alt" id="qback">Back</button></div>
+</div>
+</section>
+<section id="result" hidden>
+<div class="box">
+<h2 id="rtitle"></h2>
+<p id="rlead"></p>
+<h3>What drives your procrastination</h3>
+<div class="bars" id="bars"></div>
+</div>
+<div class="box" id="main"></div>
+<div class="box" id="reco"></div>
+<div class="mail">
+<b>Want the full report by email?</b>
+<p class="note">An explanation of all four engines, an exercise for each one, and short tips over the next few weeks.</p>
+<input type="email" placeholder="Your email address" aria-label="Email address" disabled>
+<button class="btn" disabled data-g="Send it to me|Send it to me">Send it to me</button>
+<p class="note">This is a preview: the form isn't connected yet.</p>
+</div>
+<div class="row" style="margin-top:14px"><button class="btn alt" id="again">Take it again</button><a class="btn alt" href="/en/self/">More tools</a></div>
+{% include en/lead-capsule.html %}
+</section>
+<div class="help" style="margin-top:20px">
+<b>Good to know:</b> this questionnaire was written for self-discovery. It doesn't replace a diagnosis or therapy. If procrastination has been hurting your work, studies or relationships for a long time, it's worth talking to a professional.
+</div>
+</main>
+<div class="foot">Michal Shem Tov · Emotional therapist &amp; couples counselor · <a href="/en/">Website</a></div>
+<script src="/assets/js/selfcheck.js"></script>
+<script>
+(function(){
+/* English has no gendered track: keep whatever is stored so the Hebrew pages are not affected */
+document.querySelectorAll('[data-start]').forEach(function(b){b.setAttribute('data-start',SelfGender.get())});
+var D={
+ fear:{n:'Fear of failure and perfectionism',
+  what:'You put things off because you hold yourself to a high standard, and the fear of not meeting it is paralyzing. If you don\'t start, you can\'t fail. This engine is very common in hardworking, responsible people, which is what makes it so confusing.',
+  aim:'Lower the bar for getting started: a deliberately bad first draft that nobody will see.',small:'Work for just 10 minutes on the "least perfect" version possible, then stop.'},
+ over:{n:'Overwhelm and trouble starting',
+  what:'The task looks like one huge mountain, and your brain doesn\'t know where to grab hold. So it escapes to small, easy tasks that give a feeling of getting things done.',
+  aim:'Break every big task into steps that each take less than half an hour, and write them down.',small:'Write down only the first step, as small as possible, like "open the file", and do it now.'},
+ reward:{n:'The reward is far away',
+  what:'When the payoff is far off, it just doesn\'t feel real. Your phone and that show reward you now, and the task only rewards you two weeks from now. Your brain picks now.',
+  aim:'Create close deadlines and instant rewards: split the work into stages with dates, and pair each stage with something pleasant.',small:'Phone in another room for 25 minutes, then a 5-minute break with the phone.'},
+ avoid:{n:'Emotional avoidance',
+  what:'You\'re not putting off the task, you\'re putting off the feeling it brings up: embarrassment, anxiety, guilt. The relief you get from putting it off reinforces the habit, and that\'s exactly what keeps it going. It\'s the same mechanism as anxiety, which is why the two sometimes show up together.',
+  aim:'Notice the emotion behind the task, give it a name, and do the task even though it\'s there.',small:'Ask yourself: "What am I trying not to feel right now?" Then do just the first minute of the task.'}
+};
+var Q=[
+ {t:'I put tasks off because I\'m afraid I won\'t do them well enough.',d:'fear'},
+ {t:'A big task makes me freeze, and I don\'t know where to start.',d:'over'},
+ {t:'When the deadline is far away, I don\'t feel any urgency.',d:'reward'},
+ {t:'There are tasks I put off because they bring up an unpleasant feeling: a hard conversation, a phone call, an email.',d:'avoid'},
+ {t:'It\'s hard for me to start before I have a perfect plan.',d:'fear'},
+ {t:'When I have lots of tasks, I end up doing the easy, less important ones.',d:'over'},
+ {t:'I easily get pulled into my phone or a show when I\'m supposed to be working.',d:'reward'},
+ {t:'After I put something off, I feel relief for a moment and then guilt.',d:'avoid'},
+ {t:'When someone is going to check or judge what I did, I\'m more likely to put it off.',d:'fear'},
+ {t:'I start lots of things and finish few.',d:'over'},
+ {t:'I work best at the last minute, under pressure.',d:'reward'},
+ {t:'There are places, people or situations I avoid because they stress me out.',d:'avoid'},
+ {t:'How much does procrastination hurt your work, studies, home life or relationships?',d:'impact'}
+];
+var O=['Almost never','Sometimes','Often','Almost always'];
+SelfCheck({questions:Q,options:O,onDone:function(a,g){
+ var s={fear:0,over:0,reward:0,avoid:0},imp=0,tot=0;
+ Q.forEach(function(q,k){if(q.d==='impact')imp=a[k];else{s[q.d]+=a[k];tot+=a[k]}});
+ var keys=Object.keys(s).sort(function(x,y){return s[y]-s[x]});
+ var level=tot<=10?0:(tot<=20?1:2);
+ document.getElementById('rtitle').textContent=['Your procrastination level is low','Your procrastination level is moderate','Your procrastination level is high'][level];
+ document.getElementById('rlead').textContent=['Like everyone, you put some things off, but it doesn\'t run your life.','In some areas, procrastination is already costing you. The good news: it\'s clear what\'s driving it.','Procrastination takes up a lot of space for you. That doesn\'t mean something is wrong with you. It means the engine behind it is strong, and worth working on.'][level];
+ SelfCheck.bars(document.getElementById('bars'),keys.map(function(k){return{label:D[k].n,value:s[k]}}),9);
+ var m=D[keys[0]],box=document.getElementById('main');box.innerHTML='';
+ var h=document.createElement('h3');h.textContent='Your main engine: '+m.n;var p=document.createElement('p');p.textContent=G(m.what);
+ box.append(h,p);SelfCheck.two(box,m.aim,m.small);
+ if(s[keys[1]]>=s[keys[0]]-1&&s[keys[1]]>=4){var p2=document.createElement('p');p2.className='note';p2.textContent='"'+D[keys[1]].n+'" is a very close second. For many people, two engines work together.';box.appendChild(p2)}
+ var r=document.getElementById('reco');r.innerHTML='';var h2=document.createElement('h3');h2.textContent='My recommendation';var p3=document.createElement('p');
+ if(imp>=2||level===2){p3.textContent='When procrastination has been hurting your life for a long time, it\'s worth talking to a professional. Strong, ongoing procrastination sometimes shows up alongside anxiety, low mood or attention difficulties, and only a professional assessment can check that. It\'s not a sign of weakness. It\'s simply a place where help gets you there faster.'}
+ else{p3.textContent='It looks like you can start on your own: pick the small step above and try it for a week. If nothing moves after a few weeks, that\'s the time to talk to someone.'}
+ r.append(h2,p3);
+ if(keys[0]==='avoid'||s.avoid>=6){var p4=document.createElement('p');p4.innerHTML='When the engine is avoidance, it\'s very close to anxiety. You might also find this tool helpful: <a href="/en/anxiety/">Take a Breath · First aid for anxiety</a>.';r.appendChild(p4)}
+ var p5=document.createElement('p');p5.innerHTML='<a href="/en/therapy/">More about emotional therapy</a>';r.appendChild(p5);
+ LeadCapsule.offer('Your engine is "'+m.n+'". Small steps like these, one at a time, without the overload.',document.querySelector('#result .box'));
+}});
+})();
+</script>
+</body></html>
