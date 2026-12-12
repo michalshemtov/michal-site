@@ -1,6 +1,6 @@
 {% comment %} English version of lead-capsule.html: the email signup only (the Capsule WhatsApp group is Hebrew-only, so it is never offered here).
 Same JS API as the Hebrew include, so tool pages can call LeadCapsule.offer(...) / block() / refresh() / capsule() unchanged. {% endcomment %}
-{% assign lc_form = site.data.settings.forms.freetools | default: site.data.settings.forms.community %}
+{% assign lc_form = include.form | default: site.data.settings.forms.freetools | default: site.data.settings.forms.community %}
 <div class="lc-wrap" id="lc">
   <div class="lc-box">
     <h3 class="lc-h">Want to hear from me?</h3>
@@ -33,3 +33,4 @@ if(f)f.addEventListener('submit',function(){setTimeout(function(){f.hidden=true;
 window.LeadCapsule={offer:function(t,after){var w=document.getElementById('lc');if(after&&w&&after.nextElementSibling!==w)after.insertAdjacentElement('afterend',w)},block:function(){},refresh:function(){},capsule:function(){}};
 })();
 </script>
+{% include signup-backup.html %}
