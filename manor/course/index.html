@@ -151,6 +151,31 @@ footer{padding:40px 0 110px;text-align:center;color:var(--mute);font-size:15px}
   summary .meta{display:none}
   .sticky .t{display:none}
 }
+
+/* studio: reel + marquee of Manor's work */
+.studio{padding-top:0;overflow:hidden}
+.studio-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,64px);align-items:center}
+.reel{position:relative;justify-self:center;width:min(100%,380px)}
+.reel-frame{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:4/5;background:#2a1a1e;border:8px solid #fff;box-shadow:0 30px 70px rgba(80,30,40,.25);transform:rotate(-2.5deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.reel:hover .reel-frame{transform:rotate(0) scale(1.02)}
+.reel-frame video{width:100%;height:100%;object-fit:cover;display:block}
+.reel-toggle{position:absolute;bottom:12px;left:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:var(--wine);font-size:12px;cursor:pointer}
+.reel-tag{position:absolute;top:-14px;right:-10px;background:var(--wine);color:#fff;font-weight:800;padding:8px 16px;border-radius:999px;transform:rotate(4deg);box-shadow:0 10px 22px rgba(140,51,70,.3);font-size:15px}
+.studio-copy h2 em{font-style:normal;color:var(--wine);background:linear-gradient(transparent 62%,#f3d9d6 62%)}
+.studio .hint{color:var(--gold);font-weight:700}
+.marquee{margin-top:clamp(28px,4vw,48px);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee .track{display:flex;gap:16px;width:max-content;animation:drift 60s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.tile{margin:0;position:relative;width:clamp(200px,22vw,280px);aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#eee;box-shadow:0 10px 28px rgba(80,30,40,.12)}
+.tile:nth-child(even){margin-top:34px}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.tile:hover img{transform:scale(1.12)}
+.tile figcaption{position:absolute;inset:auto 0 0 0;padding:28px 14px 12px;color:#fff;font-weight:800;background:linear-gradient(transparent,rgba(40,14,22,.72));transform:translateY(45%);opacity:.0;transition:.45s}
+.tile figcaption small{display:block;font-weight:600;font-size:12px;opacity:.85;letter-spacing:.04em}
+.tile:hover figcaption,.tile:focus-within figcaption{transform:none;opacity:1}
+@keyframes drift{to{transform:translateX(50%)}}
+@media (max-width:820px){.studio-grid{grid-template-columns:1fr}.reel{width:min(80%,320px)}.tile figcaption{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.marquee .track{animation:none;overflow-x:auto;width:auto}.reel-frame{transform:none}}
 </style>
 </head>
 <body>
@@ -223,13 +248,35 @@ footer{padding:40px 0 110px;text-align:center;color:var(--mute);font-size:15px}
   </div>
 </section>
 
-<section style="padding-top:0">
-  <div class="wrap strip reveal" aria-label="עבודות של מנור">
-    <img src="../img/248215.jpg" alt="שקיות סוכריות ממותגות לבר מצווה" loading="lazy">
-    <img src="../img/248228.jpg" alt="מדבקות לצנצנות תבלינים" loading="lazy">
-    <img src="../img/248219.jpg" alt="מארז שוקולדים ממותג לעסק" loading="lazy">
-    <img src="../img/248226.jpg" alt="סל פסח משפחתי ממותג" loading="lazy">
-    <img src="../img/248220.jpg" alt="צנצנות עם מדבקות בעיצוב אחיד" loading="lazy">
+<section class="studio" aria-labelledby="studio-h">
+  <div class="wrap studio-grid">
+    <div class="reel reveal">
+      <div class="reel-frame">
+        <video src="media/manor-reel.mp4" poster="media/reel-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="סרטון קצר: עבודות של מנור"></video>
+        <button class="reel-toggle" type="button" aria-label="עצירת הסרטון">❚❚</button>
+      </div>
+      <div class="reel-tag">✦ 27 שניות מהסטודיו</div>
+    </div>
+    <div class="studio-copy reveal">
+      <span class="eyebrow">מהשולחן של מנור</span>
+      <h2 id="studio-h">שם אחד יכול להפוך <em>חפץ</em> למתנה.</h2>
+      <p class="lead">נרות, גרביים, מגבות, דרכונים ובקבוקים. כל אחד מהם עבר את אותה שיטה שתלמדי בקורס: להקשיב, לבחור פלטה, לכתוב שם בכתב הנכון, ולהגיש יפה.</p>
+      <p class="hint">גללי, רחפי, תראי מקרוב ↓</p>
+    </div>
+  </div>
+  <div class="marquee reveal" aria-label="עבודות של מנור">
+    <div class="track">
+        <figure class="tile"><img src="media/candles_group.jpg" alt="נרות "מזמור לתודה", עבודה של מנור" loading="lazy"><figcaption><small>אירועים</small>נרות "מזמור לתודה"</figcaption></figure>
+        <figure class="tile"><img src="media/socks_miel.jpg" alt="גרביים עם שם, עבודה של מנור" loading="lazy"><figcaption><small>ילדים</small>גרביים עם שם</figcaption></figure>
+        <figure class="tile"><img src="media/heic_2165.jpg" alt="כיסוי דרכון, עבודה של מנור" loading="lazy"><figcaption><small>מתנות</small>כיסוי דרכון</figcaption></figure>
+        <figure class="tile"><img src="media/pesach_crop.jpg" alt="יין והגדה משפחתית, עבודה של מנור" loading="lazy"><figcaption><small>חגים</small>יין והגדה משפחתית</figcaption></figure>
+        <figure class="tile"><img src="media/heic_9507.jpg" alt="מגבת לתינוק, עבודה של מנור" loading="lazy"><figcaption><small>ילדים</small>מגבת לתינוק</figcaption></figure>
+        <figure class="tile"><img src="media/choc_closeup.jpg" alt="שוקולד לכל אורח, עבודה של מנור" loading="lazy"><figcaption><small>ימי הולדת</small>שוקולד לכל אורח</figcaption></figure>
+        <figure class="tile"><img src="media/heic_9439.jpg" alt="כובע לחתן הקטן, עבודה של מנור" loading="lazy"><figcaption><small>אירועים</small>כובע לחתן הקטן</figcaption></figure>
+        <figure class="tile"><img src="media/candle_single.jpg" alt="נר תודה, עבודה של מנור" loading="lazy"><figcaption><small>אירועים</small>נר תודה</figcaption></figure>
+        <figure class="tile"><img src="media/heic_9697.jpg" alt="גרביים בשחור, עבודה של מנור" loading="lazy"><figcaption><small>ילדים</small>גרביים בשחור</figcaption></figure>
+        <figure class="tile"><img src="media/heic_1022.jpg" alt="בגד גוף ליום הולדת, עבודה של מנור" loading="lazy"><figcaption><small>ימי הולדת</small>בגד גוף ליום הולדת</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -379,6 +426,13 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 var st=document.getElementById('sticky'),offer=document.getElementById('offer');
 addEventListener('scroll',function(){var r=offer.getBoundingClientRect();st.classList.toggle('show',scrollY>600&&!(r.top<innerHeight&&r.bottom>0))},{passive:true});
+
+// studio: duplicate tiles for seamless loop, reel pause toggle, pause video off-screen
+(function(){var t=document.querySelector('.marquee .track');if(t){t.innerHTML+=t.innerHTML;[].slice.call(t.children).slice(t.children.length/2).forEach(function(f){f.setAttribute('aria-hidden','true')})}
+var v=document.querySelector('.reel video'),b=document.querySelector('.reel-toggle');if(!v)return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();b.textContent='▶';b.setAttribute('aria-label','הפעלת הסרטון')}
+b.addEventListener('click',function(){if(v.paused){v.play();b.textContent='❚❚';b.setAttribute('aria-label','עצירת הסרטון')}else{v.pause();b.textContent='▶';b.setAttribute('aria-label','הפעלת הסרטון')}});
+if('IntersectionObserver'in window){new IntersectionObserver(function(e){e.forEach(function(x){if(!x.isIntersecting)v.pause();else if(b.textContent!=='▶')v.play().catch(function(){})})},{threshold:.2}).observe(v)}})();
 </script>
 </body>
 </html>
