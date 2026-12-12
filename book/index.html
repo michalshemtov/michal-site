@@ -67,7 +67,7 @@ og_image: /assets/img/book/og.jpg
 .bk .buy{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(18px,4vw,44px);align-items:center;background:var(--paper);border-radius:26px;padding:clamp(18px,4vw,40px);box-shadow:0 12px 34px rgba(90,50,30,.13);border:3px dashed var(--sun)}
 .bk .buy .pic{position:relative}
 .bk .buy .pic img{width:100%;height:auto;border-radius:8px;transform:rotate(-3deg);box-shadow:0 14px 30px rgba(90,50,30,.22);display:block}
-.bk .buy video.clip{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:18px;transform:rotate(-2deg);box-shadow:0 14px 30px rgba(90,50,30,.22);display:block;background:#eee}
+.bk .buy video.clip{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:18px;transform:rotate(-2deg);box-shadow:0 14px 30px rgba(90,50,30,.22);display:block;background:#eee}
 .bk .buy .cap{text-align:center;font-weight:800;color:var(--wine);margin:12px 0 0}
 .bk .buy .tag{position:absolute;top:-16px;inset-inline-end:-10px;background:var(--wine);color:#fff;font-weight:800;border-radius:50%;width:96px;height:96px;display:grid;place-items:center;text-align:center;line-height:1.05;transform:rotate(12deg);box-shadow:0 6px 16px rgba(90,50,30,.25)}
 .bk .buy .tag b{font-size:1.7rem;display:block}
@@ -150,7 +150,7 @@ og_image: /assets/img/book/og.jpg
 <section class="b" id="buy">
   <div class="buy">
     <div class="pic">
-      <video class="clip" src="{{ '/assets/img/book/print-clip.mp4' | relative_url }}" poster="{{ '/assets/img/book/print-poster.jpg' | relative_url }}" width="540" height="720" autoplay muted loop playsinline preload="metadata" aria-label="מיכל מדפדפת בספר המודפס"></video>
+      <video class="clip" src="{{ '/assets/img/book/print-clip.mp4' | relative_url }}" poster="{{ '/assets/img/book/print-poster.jpg' | relative_url }}" width="540" height="540" autoplay muted loop playsinline preload="metadata" aria-label="מיכל מדפדפת בספר המודפס"></video>
       <p class="cap">ככה הספר נראה מקרוב</p>
       <div class="tag"><span>{% if B.full_price %}<s style="opacity:.8;font-size:.9rem">{{ B.full_price }} ₪</s>{% endif %}<b>{{ B.price }} ₪</b>לספר</span></div>
     </div>
