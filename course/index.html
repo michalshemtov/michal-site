@@ -1,0 +1,188 @@
+---
+layout: default
+title: "ממשמעות לקליניקה · קורס דיגיטלי"
+description: "קורס דיגיטלי למטפלות, מדריכות הורים ומאמנות: מהבושה סביב כסף ועד קליניקה פעילה ומפרנסת, בקול שלך."
+accent: green
+noindex: true
+---
+{%- assign c = site.data.settings.products.course -%}
+<style>
+.mc{--ink:#2E2419;--soft:#5f4c3c;--green:#3F7A26;--sprout:#7FB241;--sand:#F3ECE1;--sand2:#E2CDB0;--mint:#EEF4E6;background:#fff;color:var(--ink);font-size:19px;line-height:1.6}
+.mc *{box-sizing:border-box}
+.mc .w{width:min(1120px,calc(100% - 40px));margin:auto}
+.mc h1,.mc h2,.mc h3{line-height:1.15;margin:0;text-wrap:balance}
+.mc h1{font-size:clamp(2.3rem,5.6vw,3.9rem)}
+.mc h2{font-size:clamp(1.7rem,3.8vw,2.5rem);margin-bottom:14px}
+.mc h3{font-size:1.3rem}
+.mc p{margin:0}.mc p+p{margin-top:10px}
+.mc .eb{color:var(--green);font-weight:700;font-size:1rem;margin-bottom:12px}
+.mc .lead{font-size:1.2rem;color:var(--soft);max-width:44ch;margin-top:18px}
+.mc .acts{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:26px}
+.mc .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;background:var(--green);color:#fff;font-weight:800;text-decoration:none}
+.mc .btn:hover{background:#2E5C1B}
+.mc .btn.light{background:var(--sprout);color:var(--ink)}
+.mc .btn.line{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+.mc .link{color:var(--green);font-weight:700}
+.mc .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(34px,6vw,80px) 0}
+.mc .hero img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px;display:block}
+.mc .band{padding:clamp(40px,7vw,88px) 0}
+.mc .dark{background:var(--ink);color:#fff}
+.mc .sandbg{background:var(--sand)}.mc .mintbg{background:var(--mint)}
+.mc .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;margin-top:24px}
+.mc .stats b{display:block;font-size:clamp(3rem,7vw,4.4rem);line-height:1;color:var(--sprout)}
+.mc .stats .say{font-size:1.4rem;font-weight:700;line-height:1.45}
+.mc .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);align-items:start}
+.mc .card{background:var(--sand);border-radius:22px;padding:clamp(22px,3vw,36px)}
+.mc ul,.mc ol{margin:0;padding:0 22px 0 0;display:flex;flex-direction:column;gap:9px}
+.mc .gets{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:28px}
+.mc .gets div{background:#fff;border-radius:18px;padding:24px;font-weight:600}
+.mc .gets span{display:block;color:var(--green);font-weight:800;font-size:1.6rem}
+.mc .stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px;margin-top:30px}
+.mc .stages>div{border-top:4px solid var(--green);padding-top:18px}
+.mc .stages .s{color:var(--green);font-weight:700;margin-bottom:2px}
+.mc .stages h3{margin-bottom:14px}
+.mc blockquote{margin:0;font-size:clamp(1.7rem,3.6vw,2.2rem);font-weight:800;line-height:1.3;color:var(--green)}
+.mc .tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:28px}
+.mc .track{border-radius:24px;padding:clamp(24px,3.4vw,40px);display:flex;flex-direction:column;gap:14px;background:var(--sand)}
+.mc .track.dk{background:var(--ink);color:#fff}
+.mc .track ul{flex-grow:1}
+.mc .price{font-size:2rem;font-weight:800}
+.mc .track.dk .price{color:var(--sprout)}
+.mc .soon{font-size:1.1rem;font-weight:700;color:var(--soft)}
+.mc .track.dk .soon{color:#e7dccd}
+.mc .me{display:grid;grid-template-columns:300px 1fr;gap:clamp(24px,5vw,56px);align-items:center}
+.mc .me img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;display:block}
+.mc .faq{display:flex;flex-direction:column;gap:24px;max-width:780px}
+.mc .faq h3{margin-bottom:6px}
+.mc .end{background:var(--green);color:#fff;text-align:center}
+.mc .end h2{color:#fff}
+.mc .end p{max-width:52ch;margin:0 auto 28px;font-size:1.15rem}
+@media(max-width:780px){.mc .hero,.mc .two,.mc .me{grid-template-columns:1fr}.mc .me img{max-width:260px}}
+</style>
+<div class="mc">
+
+<div class="w hero">
+  <div>
+    <p class="eb">קורס דיגיטלי למטפלות, מדריכות הורים ומאמנות</p>
+    <h1>את טובה בקליניקה.<br>הגיע הזמן שהעסק ידע את זה.</h1>
+    <p class="lead">לא באתי ללמד שיווק. באתי ללמד איך לא לברוח מהערך שלך. קורס שמלווה אותך מהבושה סביב כסף ועד קליניקה פעילה ומפרנסת, בקול שלך.</p>
+    <div class="acts">
+      <a class="btn" href="#tracks">אני רוצה להתחיל</a>
+      <a class="link" href="#curriculum">מה לומדים בקורס</a>
+    </div>
+  </div>
+  <img src="{{ '/assets/img/michal-clinic.jpg' | relative_url }}" alt="מיכל שם טוב בקליניקה" width="600" height="750">
+</div>
+
+<section class="band dark"><div class="w">
+  <h2>סליחה שפותחים כואב</h2>
+  <div class="stats">
+    <div><b>20%</b><p>בלבד מהמטפלים מתפרנסים בעיקר מהקליניקה שלהם.</p></div>
+    <div><b>30%</b><p>פחות מזה ממי שמסיימות הכשרה יתלו שלט על הדלת.</p></div>
+    <div><p class="say">הסטטיסטיקה היא לא גזר דין. היא קריאה להעז להיות יוצאת מהכלל.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="w two">
+  <div>
+    <h2>זה לא חוסר מקצועיות. זו חברת האננס.</h2>
+    <p>יש לך בראש חברה שמאוהבת בחופש, בשפע ובשקט. ויש עוד חברה, שאומרת שכסף מלכלך את הייעוד, ששיווק זה זיוף, ושמי את בכלל.</p>
+    <p>חברת האננס: בריאה, מפתה ומזינה. אבל אם אוכלים ממנה הרבה, היא פוצעת במקומות הכי רכים.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom:14px">אולי את מזהה את עצמך</h3>
+    <ul>
+      <li>מתביישת לגבות, או מורידה מחיר עוד לפני שביקשו</li>
+      <li>נותנת שיחות "היכרות" של 45 דקות בחינם</li>
+      <li>מרגישה אשמה כשאת מפרסמת את עצמך</li>
+      <li>מבלבלת בין צניעות לבין ביטול עצמי</li>
+      <li>יודעת שאת טובה, ועדיין אין שלט על הדלת</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band sandbg"><div class="w">
+  <h2>בסוף הקורס יהיו לך</h2>
+  <p>לא עוד השראה. דברים מוחשיים שאפשר להשתמש בהם מחר בבוקר.</p>
+  <div class="gets">
+    <div><span>01</span>זהות עסקית ברורה: מי את, למי את, ואיך את נשמעת</div>
+    <div><span>02</span>מחיר מתוך ערך, שאת מסוגלת להגיד בקול בלי להתנצל</div>
+    <div><span>03</span>מיקום, נראות ופלטפורמה אחת להתחלה</div>
+    <div><span>04</span>תסריט לשיחת היכרות של 10 דקות שנגמרת בצעד הבא</div>
+    <div><span>05</span>תשובות מוכנות להתנגדויות: כסף, זמן, צורך ואמון</div>
+  </div>
+</div></section>
+
+<section class="band" id="curriculum"><div class="w">
+  <h2>מה לומדים: 9 מודולים, 3 שלבים</h2>
+  <p>38 שיעורים קצרים ודף עבודה לכל מודול. לומדות בקצב שלך, והגישה לתמיד.</p>
+  <div class="stages">
+    <div><p class="s">שלב א׳</p><h3>הראש לפני העסק</h3><ol>
+      <li><b>משליחות למקצוע בלי לאבד את הנשמה.</b> למה הקושי הוא לא מקצועי.</li>
+      <li><b>חברת האננס.</b> הקולות שמחזיקים אותך קטנה, ואיך בוחרים מחדש.</li>
+      <li><b>העסק כמערכת יחסים.</b> חשדנות, פגיעות, הדדיות, ואיקיגאי.</li></ol></div>
+    <div><p class="s">שלב ב׳</p><h3>הבסיס העסקי</h3><ol start="4">
+      <li><b>מיקום, זהות ונראות.</b> העיצוב הוא מסר טיפולי. שפה אחידה היא אמון.</li>
+      <li><b>תמחור מתוך ערך, לא מתוך פחד.</b> 5 תוצאות אמיתיות, וטווח מחירים.</li></ol></div>
+    <div><p class="s">שלב ג׳</p><h3>שיווק ונעיצה</h3><ol start="6">
+      <li><b>שיווק אנושי.</b> לשווק כמעט כמו שאת מדברת, בפלטפורמה אחת.</li>
+      <li><b>נעיצה במקום מכירה.</b> הדייג והרשת, ושלושת כללי הברזל.</li>
+      <li><b>שיחת ההיכרות של 10 דקות.</b> חיבור, הקשבה, שיקוף, מסגרת.</li>
+      <li><b>התנגדויות, ועשינו עסק.</b> "לא" זו גם תשובה, ושימור אנרגיה.</li></ol></div>
+  </div>
+</div></section>
+
+<section class="band mintbg"><div class="w two" style="align-items:center">
+  <div>
+    <h2>מה הקורס הזה לא</h2>
+    <p>אני לא מנהלת לך את הרשתות החברתיות ולא כותבת לך פוסטים. אני מלמדת אותך לשווק בעצמך, בקול שלך, בדרך שנוח לך איתה.</p>
+    <p>וזה גם לא קורס טקטיקות ומודעות ממומנות. זה קורס על הקשר בינך לבין העסק שלך.</p>
+  </div>
+  <blockquote>"שליחות שלא מפרנסת, מרוששת."</blockquote>
+</div></section>
+
+<section class="band" id="tracks"><div class="w">
+  <h2>שני מסלולים להצטרפות</h2>
+  <p>אפשר להתחיל בקורס הדיגיטלי ולהוסיף ליווי אישי בכל שלב.</p>
+  <div class="tracks">
+    <div class="track">
+      <h3>הקורס הדיגיטלי</h3>
+      {% if c.price and c.price != "" %}<div class="price">{{ c.price }} ₪</div>{% else %}<div class="soon">המחיר יפורסם בקרוב</div>{% endif %}
+      <ul><li>9 מודולים, 38 שיעורים</li><li>9 דפי עבודה להורדה</li><li>תסריטים מוכנים לפנייה, לשיחת היכרות ולמעקב</li><li>גישה לתמיד</li></ul>
+      {% if c.buy_link and c.buy_link != "" %}<a class="btn line" href="{{ c.buy_link }}">להצטרפות לקורס</a>{% else %}<a class="btn line" href="https://wa.me/{{ site.data.settings.contact.whatsapp }}?text={{ 'היי מיכל, אשמח לשמוע על הקורס ממשמעות לקליניקה' | url_encode }}">עדכני אותי כשנפתח</a>{% endif %}
+    </div>
+    <div class="track dk">
+      <h3>הקורס + ליווי אישי</h3>
+      {% if c.mentoring_price and c.mentoring_price != "" %}<div class="price">{{ c.mentoring_price }} ₪</div>{% else %}<div class="soon">המחיר יפורסם בקרוב</div>{% endif %}
+      <ul><li>כל מה שבקורס הדיגיטלי</li><li>מפגשים אישיים איתי, בזום או בקליניקה</li><li>עבודה צמודה על המחיר, התסריט והזהות שלך</li>{% if c.sessions and c.sessions != "" %}<li>{{ c.sessions }} מפגשים</li>{% endif %}</ul>
+      <a class="btn light" href="https://wa.me/{{ site.data.settings.contact.whatsapp }}?text={{ 'היי מיכל, אשמח לשמוע על הקורס עם ליווי אישי' | url_encode }}">לקורס עם ליווי</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sandbg"><div class="w me">
+  <img src="{{ '/assets/img/michal-portrait.jpg' | relative_url }}" alt="מיכל שם טוב" width="300" height="300">
+  <div>
+    <h2>נעים להכיר, אני מיכל</h2>
+    <p>מטפלת רגשית ויועצת זוגית, מדריכת הורים, מרצה ומנחת קבוצות. לצד הקליניקה ניהלתי לאורך השנים צוותים, מכירות ומשא ומתן, כך שאת העבודה עם אנשים אני מכירה גם מהחדר הטיפולי וגם מחדר הישיבות.</p>
+    <p>שוב ושוב פגשתי אנשי מקצוע מוכשרים שיודעים לעזור לאחרים, ונתקעים בדיוק ברגע שצריך לבקש כסף. בניתי את הקורס הזה בשבילם.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="w">
+  <h2>שאלות שעולות</h2>
+  <div class="faq">
+    <div><h3>למי הקורס מתאים?</h3><p>למדריכות ומדריכי הורים, מטפלות ומטפלים ומאמנות ומאמנים, שסיימו הכשרה ורוצים לפתוח קליניקה, או שפתחו ונתקעו.</p></div>
+    <div><h3>אני ממש לא טובה בשיווק. זה בשבילי?</h3><p>בדיוק בשבילך. הקורס מתחיל מהמקום שבו השיווק נתקע: הבושה, הפחד להיראות "סוחרת" והקולות הפנימיים. רק אחר כך מגיעים לכלים.</p></div>
+    <div><h3>כמה זמן זה לוקח?</h3><p>השיעורים קצרים, 8 עד 15 דקות כל אחד, ואפשר ללמוד בקצב שלך. הגישה לתמיד.</p></div>
+    <div><h3>תנהלי לי את האינסטגרם?</h3><p>לא. אני מלמדת אותך לשווק בעצמך, בפלטפורמה אחת שנוח לך בה. בליווי האישי אפשר לעבור יחד על מה שכתבת.</p></div>
+  </div>
+</div></section>
+
+<section class="band end"><div class="w">
+  <h2>אל תתנצלי על הרצון לשגשג מהשליחות שלך</h2>
+  <p>את כבר יודעת לעזור לאנשים. בואי נגשים את החלום: קליניקה משלך, שאנשים מוצאים.</p>
+  <a class="btn light" href="#tracks">אני רוצה להתחיל</a>
+</div></section>
+
+</div>
