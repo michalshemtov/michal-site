@@ -114,6 +114,12 @@ description: "טיפול רגשי עם מיכל שם טוב: חרדה, ביקו�
     <div class="video-grid">
       {% for v in site.data.settings.videos.therapy %}{% include video.html id=v.id title=v.title shape=v.shape %}{% endfor %}
     </div>
+    {% if site.data.settings.tv.therapy %}
+    <h3 class="podcast-h">מתוך הטלוויזיה</h3>
+    <div class="video-grid">
+      {% for v in site.data.settings.tv.therapy %}{% include video.html file=v.file poster=v.poster title=v.title shape="vertical" %}{% endfor %}
+    </div>
+    {% endif %}
     {% if site.data.settings.podcast.therapy %}
     <h3 class="podcast-h">מתוך הפודקאסט</h3>
     <div class="video-grid podcast-grid">
