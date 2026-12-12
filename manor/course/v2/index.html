@@ -18,7 +18,7 @@ sitemap: false
 <style>
 :root{
   --bg:#faf7f2;--paper:#fffdf9;--soft:#ecd3d1;--ink:#2e1a1e;--mute:#7a6064;--accent:#8c3346;--gold:#b08a4e;
-  --display:'Frank Ruhl Libre',serif;--dw:900;
+  --display:'Assistant',sans-serif;--dw:800;
   --body:'Assistant',system-ui,sans-serif;
   --line:color-mix(in srgb,var(--ink) 14%,transparent);
   --ease:cubic-bezier(.2,.8,.2,1);
@@ -30,7 +30,7 @@ img{max-width:100%;display:block}
 a{color:inherit}
 ::selection{background:var(--accent);color:var(--bg)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
-.display{font-family:var(--display);font-weight:var(--dw);line-height:.95;letter-spacing:-.01em}
+.display{font-family:var(--display);font-weight:var(--dw);line-height:.98;letter-spacing:-.025em}
 .kicker{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;display:inline-flex;align-items:center;gap:12px}
 .kicker::before{content:"";width:34px;height:2px;background:currentColor}
 section{position:relative;padding:clamp(80px,11vw,150px) 0}
@@ -590,7 +590,7 @@ PALS.forEach(function(p,i){var b=document.createElement('button');b.className='c
  b.innerHTML='<i><b style="background:'+p.v.bg+'"></b><b style="background:'+p.v.soft+'"></b><b style="background:'+p.v.accent+'"></b></i>'+p.n;
  b.onclick=function(){pals.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b)});for(var k in p.v)root.style.setProperty('--'+k,p.v[k]);paintLab()};pals.appendChild(b)});
 
-var FONTS=[{n:'קלאסי',f:"'Frank Ruhl Libre',serif",w:900},{n:'נקי',f:"'Assistant',sans-serif",w:800},{n:'חגיגי',f:"'Suez One',serif",w:400},{n:'אופנתי',f:"'Karantina',sans-serif",w:700},{n:'שובב',f:"'Rubik',sans-serif",w:800}];
+var FONTS=[{n:'נקי',f:"'Assistant',sans-serif",w:800},{n:'קלאסי',f:"'Frank Ruhl Libre',serif",w:900},{n:'חגיגי',f:"'Suez One',serif",w:400},{n:'אופנתי',f:"'Karantina',sans-serif",w:700},{n:'שובב',f:"'Rubik',sans-serif",w:800}];
 var fonts=document.getElementById('fonts');
 FONTS.forEach(function(p,i){var b=document.createElement('button');b.className='chip';b.type='button';b.setAttribute('aria-pressed',i===0);b.style.fontFamily=p.f;b.textContent=p.n;
  b.onclick=function(){fonts.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b)});root.style.setProperty('--display',p.f);root.style.setProperty('--dw',p.w)};fonts.appendChild(b)});
