@@ -239,7 +239,7 @@ h2.display.in::after{transform:scaleX(1)}
 .reel video{width:100%;height:100%;object-fit:cover;display:block}
 .reel-tabs{display:flex;gap:8px;justify-content:center;margin-top:20px}
 .reel-pp{position:absolute;bottom:20px;left:18px;width:38px;height:38px;border-radius:50%;border:0;background:color-mix(in srgb,var(--paper) 88%,transparent);color:var(--accent);cursor:pointer;font-size:12px}
-.board{position:relative;height:clamp(560px,62vw,760px);margin-top:70px;border-radius:36px;background:color-mix(in srgb,var(--soft) 45%,var(--bg));overflow:hidden;touch-action:pan-y}
+.board{position:relative;height:clamp(640px,70vw,860px);margin-top:70px;border-radius:36px;background:color-mix(in srgb,var(--soft) 45%,var(--bg));overflow:hidden;touch-action:pan-y}
 .board::before{content:"השולחן של מנור. גררי, הזיזי, לחצי פעמיים כדי להגדיל.";position:absolute;top:22px;right:28px;font-size:14px;font-weight:800;color:var(--mute);letter-spacing:0}
 .pic{position:absolute;width:clamp(130px,16vw,210px);background:var(--paper);padding:9px 9px 34px;border-radius:4px;box-shadow:0 14px 30px color-mix(in srgb,var(--ink) 20%,transparent);cursor:grab;touch-action:none;user-select:none;transition:box-shadow .3s,transform .25s}
 .pic:active{cursor:grabbing;box-shadow:0 30px 60px color-mix(in srgb,var(--ink) 30%,transparent)}
@@ -453,7 +453,7 @@ footer p{color:var(--mute);margin:20px 0 0}
       <div class="reel reveal">
         <div class="reel-frame"><video id="rv" src="media/manor-reel.mp4" poster="media/reel-poster.jpg" autoplay muted playsinline preload="metadata" aria-label="סרטון קצר מעבודות של מנור"></video></div>
         <button class="reel-pp" id="rpp" type="button" aria-label="עצירת הסרטון">❚❚</button>
-        <div class="reel-tabs"><button class="chip" aria-pressed="true" data-r="0">מהסטודיו</button><button class="chip" aria-pressed="false" data-r="1">חמישה עולמות</button></div>
+        <div class="reel-tabs"><button class="chip" aria-pressed="true" data-r="0">מהסטודיו</button><button class="chip" aria-pressed="false" data-r="1">חמישה עולמות</button><button class="chip" aria-pressed="false" data-r="2">מהשולחן השבוע</button></div>
       </div>
     </div>
     <div class="board reveal" id="board"></div>
@@ -705,15 +705,15 @@ function paintLab(){var c60=cv('bg'),c30=cv('soft'),c10=cv('accent'),bad=chaos.c
 chaos.addEventListener('change',paintLab);paintLab();
 
 /* reels */
-var rv=document.getElementById('rv'),rpp=document.getElementById('rpp'),RL=[['media/manor-reel.mp4','media/reel-poster.jpg'],['media/manor-reel-2.mp4','media/reel2-poster.jpg']],cur=0,tabs=[].slice.call(document.querySelectorAll('[data-r]'));
+var rv=document.getElementById('rv'),rpp=document.getElementById('rpp'),RL=[['media/manor-reel.mp4','media/reel-poster.jpg'],['media/manor-reel-2.mp4','media/reel2-poster.jpg'],['media/manor-reel-3.mp4','media/reel3-poster.jpg']],cur=0,tabs=[].slice.call(document.querySelectorAll('[data-r]'));
 function go(i){cur=i;rv.src=RL[i][0];rv.poster=RL[i][1];tabs.forEach(function(t,k){t.setAttribute('aria-pressed',k===i)});if(rpp.textContent!=='▶')rv.play().catch(function(){})}
-rv.addEventListener('ended',function(){go((cur+1)%2)});tabs.forEach(function(t,k){t.onclick=function(){rpp.textContent='❚❚';go(k)}});
+rv.addEventListener('ended',function(){go((cur+1)%RL.length)});tabs.forEach(function(t,k){t.onclick=function(){rpp.textContent='❚❚';go(k)}});
 if(RM){rv.removeAttribute('autoplay');rv.pause();rpp.textContent='▶'}
 rpp.onclick=function(){if(rv.paused){rv.play();rpp.textContent='❚❚'}else{rv.pause();rpp.textContent='▶'}};
 if('IntersectionObserver'in window)new IntersectionObserver(function(e){e.forEach(function(x){if(!x.isIntersecting)rv.pause();else if(rpp.textContent!=='▶')rv.play().catch(function(){})})},{threshold:.2}).observe(rv);
 
 /* the table: drag the work around */
-var PICS=[['shabbat_set','סט שבת לגן'],['candles_group','מזמור לתודה'],['spices','סל תבלינים'],['socks_miel','גרביים עם שם'],['purim','משלוח מנות'],['heic_2165','כיסוי דרכון'],['glass','כוס קידוש'],['bottle_gift','מזכרת לאורחים'],['heic_9507','מגבת לתינוק'],['womensday','יום האישה'],['house_rules','חוקי הבית'],['pesach_crop','ליל הסדר'],['backpack','תיק עם שם'],['kippah','אבא של שבת']];
+var PICS=[['shabbat_set','סט שבת לגן'],['candles_group','מזמור לתודה'],['spices','סל תבלינים'],['socks_miel','גרביים עם שם'],['purim','משלוח מנות'],['heic_2165','כיסוי דרכון'],['glass','כוס קידוש'],['bottle_gift','מזכרת לאורחים'],['heic_9507','מגבת לתינוק'],['womensday','יום האישה'],['house_rules','חוקי הבית'],['pesach_crop','ליל הסדר'],['backpack','תיק עם שם'],['kippah','אבא של שבת'],['candle_vase','נר עם שם'],['spice_close','מדבקות שיש לתבלינים'],['shavuot','סל לשבועות'],['menorah2','חנוכייה משפחתית'],['corporate','ערכה לעסק'],['rh_bookmarks','סימניות לראש השנה']];
 var board=document.getElementById('board'),z=10,lb=document.getElementById('lb');
 PICS.forEach(function(p,i){var d=document.createElement('div');d.className='pic';d.innerHTML='<img src="media/'+p[0]+'.jpg" alt="'+p[1]+', עבודה של מנור" loading="lazy" draggable="false"><span>'+p[1]+'</span>';
  d.dataset.i=i;
