@@ -403,3 +403,59 @@ a.path:hover .icon{transform:rotate(-4deg) scale(1.06)}
 .contact-center .lead{margin-inline:auto}
 .contact-center .stack-form{max-width:420px;margin:0 auto;text-align:right}
 .contact-center .social-icons{justify-content:center}
+
+/* ---------- נגן הסרטונים (יוטיוב בעיצוב האתר) · assets/js/video-player.js ---------- */
+.video-frame.yt{background:#e9d6c6;isolation:isolate;--yt-acc:var(--acc,#773e2f);--yt-soft:var(--acc-soft,#f3c2a7)}
+.yt-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;transition:opacity .45s ease,filter .45s ease}
+.video-frame.yt::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to top,rgba(52,39,32,.38),rgba(52,39,32,0) 48%);transition:opacity .45s ease}
+.yt-play{position:absolute;inset:0;z-index:4;display:grid;place-items:center;color:var(--yt-acc);-webkit-tap-highlight-color:transparent}
+.yt-play::before{content:"";width:78px;height:78px;border-radius:50%;background:rgba(255,253,249,.94);box-shadow:0 10px 28px rgba(52,39,32,.28);grid-area:1/1;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.yt-ring{grid-area:1/1;width:98px;height:98px;overflow:visible}
+.yt-ring circle{fill:none;stroke:rgba(255,253,249,.9);stroke-width:2.2;stroke-dasharray:7 9;stroke-linecap:round;transform-origin:50% 50%;animation:yt-spin 18s linear infinite}
+.yt-tri{grid-area:1/1;width:34px;height:34px;fill:currentColor;margin-left:5px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.yt-play:hover::before,.yt-play:focus-visible::before{transform:scale(1.08)}
+.yt-play:hover .yt-tri,.yt-play:focus-visible .yt-tri{transform:scale(1.12)}
+.yt-play:hover .yt-ring circle{animation-duration:5s}
+.yt-play:focus-visible{outline:none}
+.yt-play:focus-visible::before{outline:3px solid var(--yt-soft);outline-offset:4px}
+.video-frame.yt.is-loading .yt-ring circle{animation-duration:1.4s;stroke:var(--yt-soft)}
+@keyframes yt-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.yt-ring circle{animation:none}}
+/* יוטיוב עצמו: מוגדל ומוסתר מעבר לגבולות המסגרת, כך שהכותרת והלוגו שלו לא נראים */
+.yt-holder{position:absolute;left:0;width:100%;top:-100%;height:300%;z-index:1;pointer-events:none}
+.yt-holder iframe{width:100%;height:100%;border:0}
+.video-frame.yt:fullscreen .yt-holder{top:0;height:100%}
+.video-frame.yt:-webkit-full-screen .yt-holder{top:0;height:100%}
+.video-frame.yt:fullscreen{border-radius:0}
+.yt-shield{position:absolute;inset:0;z-index:3;border:0;padding:0;margin:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.video-frame.yt.is-playing .yt-poster,.video-frame.yt.is-playing::after{opacity:0}
+.video-frame.yt.is-playing .yt-play{opacity:0;pointer-events:none}
+.video-frame.yt.is-started:not(.is-playing) .yt-poster{filter:saturate(.9) brightness(.92)}
+/* פס השליטה */
+.yt-bar{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:8px;padding:26px 12px 10px;background:linear-gradient(to top,rgba(40,30,25,.72),rgba(40,30,25,0));color:#fff8ed;font:600 .82rem/1 Assistant,system-ui,sans-serif;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}
+.video-frame.yt.is-started .yt-bar{pointer-events:auto}
+.video-frame.yt.is-started:not(.is-playing):not(.is-ended) .yt-bar,.video-frame.yt.is-playing.is-awake .yt-bar,.video-frame.yt.is-playing:focus-within .yt-bar{opacity:1;transform:none}
+.yt-btn{flex:none;display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer;padding:0}
+.yt-btn:hover,.yt-btn:focus-visible{background:rgba(255,248,237,.16);outline:none}
+.yt-btn svg{width:20px;height:20px;fill:currentColor}
+.yt-btn svg .w,.yt-again svg .w{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.yt-time{flex:none;font-variant-numeric:tabular-nums;opacity:.92;white-space:nowrap}
+.yt-seek{flex:1;min-width:40px;height:22px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;--p:0%}
+.yt-seek::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--yt-soft) var(--p),rgba(255,248,237,.32) var(--p))}
+.yt-seek::-moz-range-track{height:4px;border-radius:4px;background:rgba(255,248,237,.32)}
+.yt-seek::-moz-range-progress{height:4px;border-radius:4px;background:var(--yt-soft)}
+.yt-seek::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;margin-top:-4.5px;border-radius:50%;background:#fff8ed;border:0;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.yt-seek::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#fff8ed;border:0}
+.video-frame.vertical .yt-time{display:none}
+/* מסך הסיום, במקום הסרטונים המוצעים של יוטיוב */
+.yt-end{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;text-align:center;background:rgba(52,39,32,.62);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);color:#fff8ed}
+.video-frame.yt.is-ended .yt-end{display:flex;animation:yt-fade .5s ease}
+.video-frame.yt.is-ended .yt-play{display:none}
+.yt-again,.yt-cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 22px;border-radius:999px;font:700 1rem/1.2 Assistant,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.yt-again{border:1.5px solid rgba(255,248,237,.7);background:transparent;color:#fff8ed}
+.yt-again svg{width:20px;height:20px}
+.yt-again:hover,.yt-again:focus-visible{background:rgba(255,248,237,.14)}
+.yt-cta{background:#fff8ed;color:var(--yt-acc);border:0;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.yt-cta:hover,.yt-cta:focus-visible{background:#fff}
+.yt-sign{margin:4px 0 0;font-size:.85rem;opacity:.85}
+@keyframes yt-fade{from{opacity:0}to{opacity:1}}
