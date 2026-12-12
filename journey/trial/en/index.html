@@ -1,0 +1,871 @@
+---
+layout: null
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The MAST Card Kit · Tester edition</title>
+<link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#f8f5ef;--bg2:#f1ece3;--paper:#fcfaf6;--ink:#33303a;--mute:#7b7480;--line:#e2dacd;
+--blue:#1f3a68;--green:#2f6a34;--bord:#7a2236;--wa:#1f6f4a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:300;line-height:1.1;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px)}
+p{margin:0}
+button,input,textarea,select{font:inherit}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1180px;margin-inline:auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.alt{background:var(--bg2)}
+.lead{color:var(--mute);font-size:18px;max-width:56ch}
+.head{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,48px)}
+.head.c{text-align:center;justify-items:center}
+.bf{display:block;aspect-ratio:760/505;background:url({{ '/assets/img/kit-butterfly.webp' | relative_url }}) center/contain no-repeat}
+.sk{display:block;width:min(220px,50%);height:12px;overflow:visible}
+.sk path{fill:none;stroke:var(--c,var(--ink));stroke-width:1.5;stroke-linecap:round;opacity:.7}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border-radius:999px;border:1.5px solid var(--ink);font-weight:600;text-decoration:none;cursor:pointer;background:var(--ink);color:var(--paper)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.b{background:var(--bord);border-color:var(--bord);color:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:16px;padding:8px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .bf{width:54px}
+.brand b{font-weight:400;font-size:19px;line-height:1.1}
+.brand small{display:block;font-size:12px;color:var(--mute);font-weight:400}
+nav{display:flex;gap:2px;margin-inline-end:auto;flex-wrap:wrap;align-items:center}
+nav a{text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15px}
+nav a:hover{background:var(--bg2)}
+nav .btn{min-height:42px;padding:8px 18px;font-size:15px;margin-inline-start:6px}
+@media(max-width:720px){nav a:not(.btn){display:none}}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(42px,6vw,72px);font-weight:200}
+.hero h1 b{font-weight:400;display:block}
+.hero .lead{margin:20px 0 28px}
+.words{display:flex;gap:10px 18px;flex-wrap:wrap;font-size:22px;letter-spacing:.08em;margin-bottom:18px}
+.words span:nth-of-type(1){color:var(--blue)}.words span:nth-of-type(2){color:var(--green)}.words span:nth-of-type(3){color:var(--bord)}
+.words i{color:var(--line);font-style:normal}
+.stage{position:relative;aspect-ratio:1/1.02;max-width:560px;width:100%;margin-inline:auto}
+.stage>.bf{position:absolute;top:0;inset-inline:8%;width:84%}
+.fan{position:absolute;bottom:0;inset-inline:0;height:62%}
+.fan .card{position:absolute;bottom:0;width:36%;left:32%;transform-origin:50% 120%}
+.fan .card:nth-child(1){transform:rotate(-14deg) translateX(-46%)}
+.fan .card:nth-child(2){transform:translateY(-6%)}
+.fan .card:nth-child(3){transform:rotate(14deg) translateX(46%)}
+
+/* card */
+.card{position:relative;aspect-ratio:7/12;background:var(--paper);border-radius:clamp(8px,1.2vw,14px);box-shadow:0 18px 36px -22px #5a4a3a99,0 1px 3px #5a4a3a26;overflow:hidden;color:var(--ink);container-type:inline-size}
+.cor{position:absolute;top:7%;width:15%;aspect-ratio:1;border-top:1.5px solid var(--c);opacity:.9}
+.cor::after{content:none}
+.cor.r{right:8%;border-right:1.5px solid var(--c);border-top-right-radius:2px}.cor.r::after{right:28%}
+.cor.l{left:8%;border-left:1.5px solid var(--c);border-top-left-radius:2px}.cor.l::after{left:28%}
+.bandc{position:absolute;bottom:0;inset-inline:0;height:22%;background:var(--t,color-mix(in srgb,var(--c) 17%,var(--paper)));display:grid;place-items:center;align-content:center;gap:2px;text-align:center;padding:0 8%}
+.bandc::before{content:"";position:absolute;top:0;inset-inline:0;height:2px;background:var(--c);opacity:.75;border-radius:50%/1px;transform:rotate(-.4deg)}
+.bandc .ft{font-size:max(6px,3.4cqw);color:var(--mute);line-height:1.35}
+.bandc .ft b{font-weight:700;color:var(--ink)}
+.bk{position:absolute;inset:0 0 17%;display:grid;place-items:center;align-content:center;gap:2cqw;text-align:center}
+.bk .bf{width:72%}
+.bk .nm{font-size:max(11px,10cqw);letter-spacing:.14em;color:var(--c);font-weight:400;margin-top:6cqw;line-height:1}
+.bk .tp{font-size:max(8px,4.6cqw);letter-spacing:.2em;color:var(--mute)}
+.fr{position:absolute;inset:0 0 22%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:19% 11% 3%}
+.fr .nm{font-size:max(10px,6.4cqw);letter-spacing:.14em;color:var(--c);font-weight:600}
+.fr .tp{font-size:max(8px,4cqw);letter-spacing:.2em;color:var(--mute)}
+.fr .rl{width:32%;height:1.5px;background:var(--c);opacity:.6;margin-top:5cqw;border-radius:50%/1px}
+.fr q{quotes:none;flex:1;display:grid;place-items:center;font-size:max(12px,6.7cqw);line-height:1.45}
+.bandc .bf{width:20%}
+
+/* decks */
+.decks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+@media(max-width:760px){.decks{grid-template-columns:1fr;max-width:420px;margin-inline:auto}}
+.deck{display:grid;gap:16px;align-content:start}
+.deck .card{width:min(100%,260px);margin-inline:auto}
+.deck h3{font-size:30px;color:var(--c);font-weight:400}
+.deck em{font-style:normal;color:var(--mute);display:block;margin-top:-10px}
+
+/* try */
+.modes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.modes button{min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.modes button[aria-pressed=true]{border-color:var(--ink);background:var(--paper)}
+.table{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,40px);max-width:min(620px,calc((100svh - 160px) * 1.6));margin:28px auto 0;width:100%}
+.stack{position:relative;aspect-ratio:7/12;border:0;padding:0;background:none;cursor:pointer;display:block;width:100%}
+.stack .card{position:absolute;inset:0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.stack .card:nth-child(1){transform:translate(5px,7px) rotate(-3deg)}
+.stack .card:nth-child(2){transform:translate(-4px,4px) rotate(2.5deg)}
+.stack:hover .card:nth-child(1){transform:translate(12px,6px) rotate(-7deg)}
+.stack:hover .card:nth-child(2){transform:translate(-10px,2px) rotate(6deg)}
+.stack:hover .card:nth-child(3){transform:translateY(-8px)}
+.stack.shuf .card:nth-child(1){animation:s1 .9s ease}
+.stack.shuf .card:nth-child(2){animation:s2 .9s ease}
+.stack.shuf .card:nth-child(3){animation:s3 .9s ease}
+@keyframes s1{30%{transform:translate(55%,0) rotate(8deg)}60%{transform:translate(-20%,4px) rotate(-6deg)}}
+@keyframes s2{30%{transform:translate(-55%,0) rotate(-8deg)}60%{transform:translate(20%,4px) rotate(6deg)}}
+@keyframes s3{50%{transform:translateY(-18px) scale(1.03)}}
+.stack.off{opacity:.35;pointer-events:none}
+.lbl{text-align:center;margin-top:12px;color:var(--c);font-size:20px}
+.hint{text-align:center;color:var(--mute);font-size:15px;margin-top:18px}
+.spread{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,280px));justify-content:center;gap:clamp(12px,2.5vw,32px);margin-top:28px}
+.spread:empty{display:none}
+@media(max-width:600px){.spread.three{grid-template-columns:minmax(0,280px)}}
+.slot{perspective:1400px;animation:deal .7s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes deal{from{transform:translateY(-60px) rotate(-6deg) scale(.85);opacity:0}}
+.flipc{position:relative;aspect-ratio:7/12;width:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.7,.2,1);cursor:pointer;border:0;padding:0;background:none;display:block}
+.flipc.on{transform:rotateY(180deg)}
+.flipc .card{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flipc .card.f{transform:rotateY(180deg)}
+.slot p{text-align:center;color:var(--mute);font-size:14px;margin-top:10px;min-height:1.6em}
+.reflect{display:none;max-width:680px;margin:28px auto 0;gap:10px}
+.reflect.on{display:grid}
+.reflect label{font-size:22px}
+textarea{width:100%;min-height:110px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:14px 16px;font-size:16px;resize:vertical}
+.saved{color:var(--green);font-size:15px}
+details.jr{max-width:680px;margin:24px auto 0}
+details.jr summary{cursor:pointer;color:var(--mute);text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center}
+.entries{display:grid;gap:12px;margin-top:12px}
+.entry{background:var(--paper);border-radius:14px;padding:16px 18px;display:grid;gap:6px;border-inline-start:3px solid var(--c)}
+.entry .d{color:var(--mute);font-size:14px;display:flex;justify-content:space-between}
+.entry .d button{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:14px}
+.entry q{quotes:none}.entry q span{color:var(--c)}
+.entry p{white-space:pre-wrap;color:var(--mute)}
+.sample{color:var(--mute);font-size:14px;text-align:center;margin-top:20px}
+
+/* kits */
+.kits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+@media(max-width:820px){.kits{grid-template-columns:1fr}}
+.kit{background:var(--paper);border-radius:22px;padding:clamp(24px,3.4vw,40px);display:grid;gap:16px;align-content:start;box-shadow:0 20px 50px -38px #5a4a3a;position:relative;overflow:hidden}
+.kit .art{height:180px;position:relative;margin-bottom:6px}
+.kit h3{font-size:34px}
+.kit .price{font-size:20px}
+.kit .price b{font-size:40px;font-weight:300}
+.kit .price .was{color:var(--mute);font-size:18px;margin-inline-start:6px}
+.kit .price small{color:var(--mute);font-size:15px;display:block}
+.kit ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.kit li{padding-inline-start:24px;position:relative}
+.kit li::before{content:"";position:absolute;inset-inline-start:2px;top:.55em;width:10px;height:6px;border-inline-start:1.5px solid var(--c);border-bottom:1.5px solid var(--c);transform:rotate(-45deg)}
+.kit .btn{justify-self:start}
+.phone{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:120px;height:178px;border-radius:20px;border:6px solid #3a3640;background:var(--bg);padding:10px 12px}
+.phone .card{width:100%}
+.kit .art.gift{height:250px;margin-inline:-6px}
+.gift .lid{position:absolute;left:5%;bottom:9%;width:33%;aspect-ratio:.74;background:var(--paper);border:1px solid #e6ded1;border-radius:14px;transform:rotate(-7deg);box-shadow:16px 22px 36px -24px #5a4a3a99;display:grid;place-items:center;align-content:center;gap:6px;padding:10px;z-index:1}
+.gift .lid::before{content:"";position:absolute;inset:7px;border:1px solid #e3dccf;border-radius:9px}
+.gift .lid .bf{width:62%}
+.gift .lid b{font-weight:400;font-size:10px;letter-spacing:.08em;white-space:nowrap}
+.gift .lid b i{font-style:normal}.gift .lid b i:nth-child(1){color:var(--blue)}.gift .lid b i:nth-child(2){color:var(--green)}.gift .lid b i:nth-child(3){color:var(--bord)}
+.gift .lid small{font-size:9px;letter-spacing:.32em;color:var(--mute)}
+.gift .decks{position:absolute;right:9%;bottom:24%;width:52%;height:70%;z-index:2}
+.gift .decks .card{position:absolute;bottom:0;width:34%;overflow:visible;box-shadow:-2px 2px 0 #eee8de,-4px 4px 0 #e7e0d4,-6px 6px 0 #eee8de,-7px 8px 0 #e2dacd,0 14px 20px -10px #5a4a3a88}
+.gift .decks .card:nth-child(1){right:62%;transform:rotate(-5deg)}
+.gift .decks .card:nth-child(2){right:33%;bottom:6%}
+.gift .decks .card:nth-child(3){right:4%;transform:rotate(5deg)}
+.gift .base{position:absolute;right:4%;bottom:0;width:62%;height:36%;background:linear-gradient(#f6f2ea,#efe9df);border:1px solid #e3dccf;border-radius:4px 4px 14px 14px;box-shadow:0 22px 34px -22px #5a4a3a99;z-index:3;display:grid;place-items:center}
+.gift .base::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:10px;border-radius:4px 4px 0 0;background:linear-gradient(#e6dfd3,#f3eee6)}
+.gift .belt{position:absolute;left:0;right:0;top:44%;display:grid;gap:3px}
+.gift .belt i{display:block;height:3px}.gift .belt i:nth-child(1){background:var(--blue)}.gift .belt i:nth-child(2){background:var(--green)}.gift .belt i:nth-child(3){background:var(--bord)}
+.gift .seal{position:relative;width:46px;height:46px;border-radius:50%;background:var(--paper);border:1px solid #e3dccf;display:grid;place-items:center;box-shadow:0 4px 10px -6px #5a4a3a88}
+.gift .seal .bf{width:76%}
+.gift .guide{position:absolute;left:33%;bottom:3%;width:12%;aspect-ratio:7/12;background:#fff;border-radius:6px;transform:rotate(14deg);box-shadow:0 10px 18px -12px #5a4a3a99;z-index:4;display:grid;place-items:center;align-content:center;gap:4px;padding:6px}
+.gift .guide i{display:block;width:70%;height:2px;background:#e3dccf;border-radius:2px}.gift .guide i:first-child{width:50%;background:var(--bord);opacity:.6}
+.gift .shadow{position:absolute;left:4%;right:2%;bottom:-6px;height:18px;border-radius:50%;background:radial-gradient(closest-side,#5a4a3a33,transparent);z-index:0}
+.box{position:absolute;inset:6% 18% 0;border-radius:10px;background:var(--paper);box-shadow:14px 20px 34px -20px #5a4a3a99,0 1px 3px #5a4a3a33;display:grid;place-items:center;align-content:center;gap:6px}
+.box .bf{width:38%}
+.box b{font-weight:400;letter-spacing:.1em;font-size:15px}
+.box b span:nth-child(1){color:var(--blue)}.box b span:nth-child(2){color:var(--green)}.box b span:nth-child(3){color:var(--bord)}
+.stock{display:flex;align-items:center;gap:12px;color:var(--bord);font-weight:600;font-size:15px}
+.stock .bar{flex:1;height:6px;border-radius:9px;background:var(--line);overflow:hidden;max-width:200px}
+.stock .bar i{display:block;height:100%;background:var(--bord);width:var(--w)}
+.tag{position:absolute;top:22px;inset-inline-end:22px;background:color-mix(in srgb,var(--bord) 10%,var(--paper));color:var(--bord);font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px}
+
+/* form */
+.ord{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:860px){.ord{grid-template-columns:1fr}}
+form,.done{background:var(--paper);border-radius:22px;padding:clamp(20px,3vw,34px);display:grid;gap:14px;box-shadow:0 20px 50px -38px #5a4a3a}
+form .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:480px){form .two{grid-template-columns:1fr}}
+form label{display:grid;gap:4px;font-size:15px;font-weight:600}
+form input,form select{min-height:48px;border-radius:12px;border:1.5px solid var(--line);padding:8px 14px;font-size:16px;background:#fff;color:var(--ink);font-weight:400}
+form input:focus,form select:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;min-height:46px;cursor:pointer;font-weight:400}
+.seg label:has(input:checked){border-color:var(--ink);background:#fff}
+.seg input{min-height:0;accent-color:var(--ink)}
+.note{font-size:14px;color:var(--mute)}
+.done{display:none}.done.on{display:grid}
+.done h3{font-size:30px}
+.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.steps{display:grid;gap:18px;margin-top:22px;counter-reset:s}
+.steps div{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.steps i{counter-increment:s;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--c);color:var(--c);display:grid;place-items:center;font-style:normal;font-size:18px}
+.steps i::before{content:counter(s)}
+.steps b{display:block;font-weight:600}
+.steps span{color:var(--mute)}
+.demo{font-size:14px;color:var(--mute)}
+.demo button{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font-size:14px;min-height:40px}
+
+/* ways + about + faq */
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+@media(max-width:760px){.ways{grid-template-columns:1fr}}
+.ways div{display:grid;gap:8px}
+.ways h3{font-size:26px;color:var(--c)}
+.ways p{color:var(--mute)}
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+.about .bf{width:100%;max-width:380px;margin-inline:auto}
+.mast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+@media(max-width:520px){.mast{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mast div{background:var(--paper);border-radius:14px;padding:14px;text-align:center}
+.mast b{display:block;font-size:30px;font-weight:300;line-height:1}
+.mast span{display:block;font-size:14px;direction:ltr}
+.mast small{color:var(--mute);font-size:14px}
+.faq{max-width:820px;margin-inline:auto;display:grid;gap:10px}
+.faq details{background:var(--paper);border-radius:14px;padding:4px 20px}
+.faq summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-size:18px}
+.faq p{color:var(--mute);padding-bottom:16px}
+
+.ways.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:980px){.ways.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ways.four{grid-template-columns:1fr}}
+.tip{max-width:760px;margin:36px auto 0;text-align:center;color:var(--mute);font-size:18px}
+.tip b{color:var(--ink);font-weight:600}
+.fit{background:var(--paper);border-radius:22px;padding:clamp(22px,3vw,36px);box-shadow:0 20px 50px -38px #5a4a3a}
+.fit h3{font-size:30px;margin-bottom:14px}
+.fit ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.fit li{padding-inline-start:22px;position:relative;font-size:18px}
+.fit li::before{content:"";position:absolute;inset-inline-start:0;top:.6em;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--c)}
+
+h2{font-size:clamp(30px,4vw,44px);font-weight:300;letter-spacing:.05em;color:var(--ink)}
+.hero h1{letter-spacing:.02em}
+.tri{display:flex;gap:6px;margin-top:12px}
+.head.c .tri{justify-content:center}
+.tri i{display:block;width:38px;height:3px;border-radius:3px;background:var(--blue)}
+.tri i:nth-child(2){background:var(--green)}.tri i:nth-child(3){background:var(--bord)}
+.head.c{position:relative;padding:30px clamp(36px,6vw,64px) 0;max-width:860px;margin-inline:auto;gap:10px}
+.head.c::before,.head.c::after{content:"";position:absolute;top:0;width:clamp(26px,4vw,40px);aspect-ratio:1;border-top:1.5px solid var(--hc,var(--bord))}
+.head.c::before{right:0;border-right:1.5px solid var(--hc,var(--bord));}
+.head.c::after{left:0;border-left:1.5px solid var(--hc,var(--bord));}
+.head.c .tri{margin-top:2px}
+.head.c h2{position:relative}
+
+.mx{margin-top:clamp(40px,6vw,72px);display:grid;gap:14px;justify-items:center;text-align:center}
+.mx h3{font-size:clamp(24px,3vw,32px);letter-spacing:.04em}
+.grid3{display:grid;grid-template-columns:minmax(70px,.8fr) repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:860px;margin-top:10px}
+.grid3 .th{font-weight:600;font-size:18px;padding:8px 4px}
+.grid3 .th small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.grid3 .rh{display:grid;place-items:center;color:var(--c);font-weight:400;font-size:18px;letter-spacing:.06em}
+.grid3 i{font-style:normal;background:color-mix(in srgb,var(--c) 8%,var(--paper));border-top:2px solid var(--c);border-radius:10px;padding:14px 8px;font-size:15px;display:grid;place-items:center;min-height:64px}
+@media(max-width:520px){.grid3{grid-template-columns:62px repeat(3,minmax(0,1fr));gap:5px}.grid3 i{font-size:13px;padding:10px 4px}.grid3 .rh{font-size:14px}}
+
+.ritual{list-style:none;margin:0 auto 26px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:900px;counter-reset:r}
+@media(max-width:700px){.ritual{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ritual li{background:var(--paper);border-radius:14px;padding:12px 14px;border-top:2px solid var(--c);counter-increment:r;display:grid;gap:2px;text-align:center}
+.ritual b{font-weight:600;color:var(--c)}
+.ritual b::before{content:counter(r) ". "}
+.ritual span{font-size:14px;color:var(--mute);line-height:1.4}
+.guide{max-width:680px;margin:22px auto 0;display:grid;gap:10px}
+.guide:empty{display:none}
+.guide div{background:var(--paper);border-radius:14px;padding:14px 18px;border-inline-start:3px solid var(--c)}
+.guide b{color:var(--c);font-weight:600}
+.tabs{max-width:860px;margin-inline:auto}
+.tl{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
+.tl button{min-height:44px;padding:8px 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;cursor:pointer;color:var(--ink)}
+.tl button[aria-selected=true]{border-color:var(--green);color:var(--green);background:var(--paper)}
+.tabs [role=tabpanel]{background:var(--paper);border-radius:20px;padding:clamp(20px,3vw,32px)}
+.tabs ol{margin:0;padding-inline-start:22px;display:grid;gap:12px}
+.tabs li{padding-inline-start:6px}
+.tabs li::marker{color:var(--green);font-weight:600}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-between;align-items:center;color:var(--mute);font-size:15px}
+footer .brand .bf{width:64px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* three-colour kit accents */
+.tri.sm{gap:5px;margin:8px 0 6px}.tri.sm i{width:24px;height:2.5px}
+.hero-tri{justify-content:flex-start;margin:4px 0 18px}.hero-tri i{width:46px}
+header::after,footer::before{content:"";position:absolute;inset-inline:0;height:3px;background:linear-gradient(to left,var(--blue) 0 33.33%,var(--green) 33.33% 66.66%,var(--bord) 66.66%)}
+header::after{bottom:-1px}
+footer{position:relative}footer::before{top:0}
+.head.c::before{border-color:var(--blue)}.head.c::after{border-color:var(--bord)}
+.head.c h2{color:var(--hc,var(--ink))}
+
+.voice{display:flex;gap:8px 14px;justify-content:center;align-items:center;flex-wrap:wrap;margin:0 auto 16px;color:var(--mute);font-size:16px}
+.voice label{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--line);cursor:pointer;color:var(--ink)}
+.voice label:has(input:checked){border-color:var(--bord);color:var(--bord);background:var(--paper)}
+.voice input{accent-color:var(--bord)}
+.ver{display:grid;gap:8px}.ver .vl{font-size:15px;color:var(--mute)}
+.fr q{align-content:center}.fr q span{display:block;text-wrap:balance}
+.bandc{gap:1px}
+.bandc .bf{width:15%}
+.bandc .mw{width:100%;margin-top:3.4cqw;text-align:center;font-size:max(7px,3.8cqw);letter-spacing:.42em;font-weight:700;color:var(--ink);line-height:1;padding-inline-start:.42em;direction:ltr}
+.bandc .en{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 1.6cqw;direction:ltr;line-height:1.25;color:#9a958f;font-size:max(6px,2.9cqw);width:100%;letter-spacing:.02em}
+.bandc .en i{font-style:normal;opacity:.6}
+.bandc .en b{font-weight:700}
+.bandc .en .on{color:var(--c);font-size:max(7px,4.4cqw);font-weight:400}
+.bandc .en .on b{font-weight:800}
+.th small b{font-weight:700;color:var(--ink)}
+.th small{direction:ltr;unicode-bidi:isolate}
+
+.link{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px auto 0;font-size:15px}
+.link label{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--line);cursor:pointer}
+.link label:has(input:checked){border-color:var(--green);color:var(--green);background:var(--paper)}
+.link input{accent-color:var(--green)}
+.play{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start;margin-top:8px}
+.topics{position:sticky;top:96px;background:var(--paper);border-radius:20px;padding:18px 18px 14px;margin-top:28px;max-height:calc(100svh - 120px);overflow:auto}
+.topics h3{font-size:19px;margin:0}
+.lock{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.4;margin-inline-start:6px;vertical-align:-1px;opacity:.7;flex:none}
+.topics>p{font-size:13px;color:var(--mute);margin:2px 0 10px}
+.tg{margin-top:12px}
+.tg>b{color:var(--c);font-weight:600;font-size:15px;letter-spacing:.06em}
+.tg ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:1px}
+.tg li{display:flex}
+.tg button,.tg li.lk{display:flex;align-items:center;gap:8px;width:100%;text-align:start;background:none;border:0;padding:5px 6px;border-radius:10px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;min-height:34px}
+.tg button:hover{background:color-mix(in srgb,var(--c) 9%,transparent);color:var(--c)}
+.tg li.lk{color:#b3ada6;cursor:default;font-size:14px}
+.tg .bf{width:18px;flex:none}
+.tg li.lk .bf{opacity:.35;filter:grayscale(1)}
+.lkn{font-size:12px;color:var(--mute);margin:12px 0 0}
+@media(max-width:900px){.play{grid-template-columns:1fr}.topics{position:static;max-height:none;order:2}}
+
+.deck em{color:var(--c);font-size:18px;opacity:.85}
+.layers{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,22px);width:100%;max-width:900px;counter-reset:l}
+.layers li{background:var(--paper);border-radius:18px;padding:22px 18px 18px;display:grid;gap:8px;justify-items:center;position:relative;border-top:3px solid var(--c)}
+.layers li::before{counter-increment:l;content:counter(l);position:absolute;top:10px;inset-inline-start:14px;font-size:13px;color:var(--c);opacity:.7}
+.layers b{font-size:24px;color:var(--c);font-weight:500}
+.layers span{font-size:16px;line-height:1.55}
+.layers small{direction:ltr;color:var(--mute);font-size:13px;letter-spacing:.03em}
+.layers strong{color:var(--c)}
+@media(max-width:700px){.layers{grid-template-columns:1fr}}
+.deck .mt{display:block;margin-top:-10px;font-size:14px;color:var(--mute);letter-spacing:.02em}.deck .mt strong{color:var(--c)}
+.fr .ef{display:block;font-style:normal;letter-spacing:.04em;font-size:max(7px,3.3cqw);color:var(--c);opacity:.85;margin-top:1cqw}
+.close2{display:grid;gap:10px;background:var(--paper);border-radius:16px;padding:14px 16px;border-inline-start:3px solid var(--bord)}
+.close2>b{color:var(--bord);font-weight:600}
+.close2 label{display:grid;gap:4px;font-size:15px}
+.close2 input{min-height:42px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff}
+.entry .tk{font-size:15px}.entry .tk b{color:var(--c);font-weight:600}
+.en-inl{direction:ltr;unicode-bidi:isolate;font-size:.92em;white-space:nowrap}
+.en-inl strong{color:var(--ink);font-weight:700}
+.he-big{font-size:1.25em;font-weight:600}
+.lead .ln{display:block}.lead .ln:first-of-type{margin-top:.5em}.lead .en-inl.ln{white-space:normal;margin:.2em 0}.lead .he-big.ln{margin:.15em 0 .5em}
+.head.c::before,.head.c::after{display:none}
+.head.c{padding-top:0}
+
+/* English (LTR) overrides */
+header .wrap{flex-direction:row}
+nav{margin-inline-end:0;margin-inline-start:auto}
+header::after,footer::before{background:linear-gradient(to right,var(--blue) 0 33.33%,var(--green) 33.33% 66.66%,var(--bord) 66.66%)}
+.fr q{font-size:max(11px,6.1cqw);line-height:1.4}
+.bk .nm{font-size:max(10px,8.6cqw);letter-spacing:.1em}
+.fr .tp{letter-spacing:.12em;text-transform:uppercase;font-size:max(7px,3.6cqw)}
+.lead .he-big.ln{font-size:1.1em}
+.kit .price .was{color:var(--mute);font-size:18px;margin-inline-start:6px}
+.kit .art.gift{height:250px;margin-inline:-6px}
+.gift .lid{position:absolute;left:5%;bottom:9%;width:33%;aspect-ratio:.74;background:var(--paper);border:1px solid #e6ded1;border-radius:14px;transform:rotate(-7deg);box-shadow:16px 22px 36px -24px #5a4a3a99;display:grid;place-items:center;align-content:center;gap:6px;padding:10px;z-index:1}
+.gift .lid::before{content:"";position:absolute;inset:7px;border:1px solid #e3dccf;border-radius:9px}
+.gift .lid .bf{width:62%}
+.gift .lid b{font-weight:400;font-size:10px;letter-spacing:.08em;white-space:nowrap}
+.gift .lid b i{font-style:normal}
+.gift .lid b i:nth-child(1){color:var(--blue)}
+.gift .lid b i:nth-child(2){color:var(--green)}
+.gift .lid b i:nth-child(3){color:var(--bord)}
+.gift .lid small{font-size:9px;letter-spacing:.32em;color:var(--mute)}
+.gift .decks{position:absolute;right:9%;bottom:24%;width:52%;height:70%;z-index:2}
+.gift .decks .card{position:absolute;bottom:0;width:34%;overflow:visible;box-shadow:-2px 2px 0 #eee8de,-4px 4px 0 #e7e0d4,-6px 6px 0 #eee8de,-7px 8px 0 #e2dacd,0 14px 20px -10px #5a4a3a88}
+.gift .decks .card:nth-child(1){right:62%;transform:rotate(-5deg)}
+.gift .decks .card:nth-child(2){right:33%;bottom:6%}
+.gift .decks .card:nth-child(3){right:4%;transform:rotate(5deg)}
+.gift .base{position:absolute;right:4%;bottom:0;width:62%;height:36%;background:linear-gradient(#f6f2ea,#efe9df);border:1px solid #e3dccf;border-radius:4px 4px 14px 14px;box-shadow:0 22px 34px -22px #5a4a3a99;z-index:3;display:grid;place-items:center}
+.gift .base::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:10px;border-radius:4px 4px 0 0;background:linear-gradient(#e6dfd3,#f3eee6)}
+.gift .belt{position:absolute;left:0;right:0;top:44%;display:grid;gap:3px}
+.gift .belt i{display:block;height:3px}
+.gift .belt i:nth-child(1){background:var(--blue)}
+.gift .belt i:nth-child(2){background:var(--green)}
+.gift .belt i:nth-child(3){background:var(--bord)}
+.gift .seal{position:relative;width:46px;height:46px;border-radius:50%;background:var(--paper);border:1px solid #e3dccf;display:grid;place-items:center;box-shadow:0 4px 10px -6px #5a4a3a88}
+.gift .seal .bf{width:76%}
+.gift .guide{position:absolute;left:33%;bottom:3%;width:12%;aspect-ratio:7/12;background:#fff;border-radius:6px;transform:rotate(14deg);box-shadow:0 10px 18px -12px #5a4a3a99;z-index:4;display:grid;place-items:center;align-content:center;gap:4px;padding:6px}
+.gift .guide i{display:block;width:70%;height:2px;background:#e3dccf;border-radius:2px}
+.gift .guide i:first-child{width:50%;background:var(--bord);opacity:.6}
+.gift .shadow{position:absolute;left:4%;right:2%;bottom:-6px;height:18px;border-radius:50%;background:radial-gradient(closest-side,#5a4a3a33,transparent);z-index:0}
+.th{font-size:clamp(30px,4.6vw,48px);font-weight:300;margin:0;color:var(--blue)}
+.eyebrow{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--bord);margin:0 0 6px}
+.tsteps .lnk{background:none;border:0;padding:0;font:inherit;color:var(--blue);text-decoration:underline;cursor:pointer}
+.fbf{display:grid;gap:18px;max-width:680px;margin:18px auto 0;background:var(--paper);padding:clamp(18px,3vw,32px);border-radius:22px}
+.fbf .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.fbf .two{grid-template-columns:1fr}}
+.fbf label{display:grid;gap:6px;font-size:16px}
+.fbf input:not([type=radio]):not([type=checkbox]),.fbf textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid #d8d2ca;border-radius:12px;background:#fff;width:100%;box-sizing:border-box}
+.fbf fieldset{border:0;padding:0;margin:0}.fbf legend{font-size:16px;margin-bottom:6px}
+.fbf .ch{display:flex;flex-wrap:wrap;gap:8px 18px}.fbf .ch label,.fbf label.ok{display:flex;align-items:center;gap:6px;font-size:15px}
+.fbf .ch label.oth input{width:auto;min-width:0;flex:1;padding:6px 10px}
+.fbf .row{display:flex;flex-wrap:wrap;gap:10px}
+.rates{display:grid;gap:12px}.rate{display:grid;gap:6px}.rate .sc{display:flex;gap:6px}
+.rate .sc label{display:block}.rate .sc input{position:absolute;opacity:0}.rate .sc span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid #d8d2ca;background:#fff;cursor:pointer;font-size:15px}
+.rate .sc input:checked+span{background:var(--c,var(--blue));color:#fff;border-color:transparent}.rate .sc input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.rate small{color:var(--mute);font-size:13px}
+.flag{background:none;border:0;font:inherit;font-size:13px;color:var(--mute);text-decoration:underline;cursor:pointer;margin-top:4px}.flag[aria-pressed=true]{color:var(--bord);text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="bf" role="img" aria-label="Kit mark"></span><span><b>Michal Shem Tov</b><small>The MAST card kit · tester edition</small></span></a>
+    <nav>
+      <a href="#start">Start here</a>
+      <a href="#try">Draw</a>
+      <a href="#guide-full">How to use</a>
+      <a href="#fb" class="btn b">Feedback</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section hidden class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="words"><span>Awakening</span><i>·</i><span>Release</span><i>·</i><span>Fulfillment</span></div>
+      <h1>Three decks.<b>One journey of change.</b></h1><span class="tri hero-tri" aria-hidden="true"><i></i><i></i><i></i></span>
+      <p class="lead">A card kit for insight and personal change, for people ready to meet their own truth. Tools for deepening the connection with ourselves, letting go of patterns that hold us back, and building a vision for a full, meaningful life. 111 cards in the three layers of the MAST method: Meta-Cognitive Awareness, Skills and Transformation.</p>
+      <div class="row">
+        <a class="btn" href="#try">Draw a card now</a>
+        <a class="btn ghost" href="#kits">Choose your kit</a>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <span class="bf"></span>
+      <div class="fan" id="fan"></div>
+    </div>
+  </div>
+</section>
+
+<section hidden class="band alt" id="decks">
+  <div class="wrap">
+    <div class="head c" style="--hc:var(--blue)">
+      <h2>A journey in three stations</h2>
+      <span class="tri" aria-hidden="true"><i></i><i></i><i></i></span>
+      <p class="lead">Every real change passes through three stations. First we wake up and see what is really happening. Then we let go of what is no longer ours. Only then is there room to make something new real. <span class="ln">These are exactly the three stages of the MAST method:</span><b class="he-big ln"><span style="color:var(--blue)"><strong>M</strong>eta-Cognitive <strong>A</strong>wareness</span> · <span style="color:var(--green)"><strong>S</strong>kills</span> · <span style="color:var(--bord)"><strong>T</strong>ransformation</span></b><span class="ln">Each deck walks with you through one station.</span></p>
+    </div>
+    <div class="decks" id="deckList"></div>
+    <div class="mx" aria-label="The MAST method">
+      <h3>And inside every station, the same movement in miniature</h3><span class="tri sm" aria-hidden="true"><i></i><i></i><i></i></span>
+      <p class="lead">MAST is the method Michal developed in her clinic, and it repeats at every level of the kit. Inside each deck, every topic comes as three cards that work together, like a good session: understand, practice, change.</p>
+      <ol class="layers">
+        <li style="--c:var(--blue)"><b>Awareness</b><span>A question that pauses you and sheds light on what is happening inside.</span><small><strong>M</strong>eta-Cognitive <strong>A</strong>wareness</small></li>
+        <li style="--c:var(--green)"><b>Skills</b><span>A small exercise for real life, because what we practice is what stays.</span><small><strong>S</strong>kills</small></li>
+        <li style="--c:var(--bord)"><b>Transformation</b><span>An image that opens a new picture of who you could be.</span><small><strong>T</strong>ransformation</small></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="start">
+  <div class="wrap">
+    <div class="head c" style="--hc:var(--blue)">
+      <p class="eyebrow">Tester edition · by invitation</p>
+      <h1 class="th">Thank you for testing the kit</h1>
+      <span class="tri" aria-hidden="true"><i></i><i></i><i></i></span>
+      <p class="lead">This is the full digital kit: three decks, 111 cards, 36 topics, built on the <b>MAST</b> method (<b>M</b>eta-Cognitive <b>A</b>wareness · <b>S</b>kills · <b>T</b>ransformation). Please use it a few times over a week or two, in a quiet moment, on your own or with clients. Then tell me how it went.</p>
+    </div>
+    <ol class="ritual tsteps">
+      <li style="--c:var(--blue)"><b>Begin with the opening card</b><span><button class="lnk" id="openCard">Draw the opening card</button></span></li>
+      <li style="--c:var(--green)"><b>Draw</b><span>A MAST draw, one card, or a journey. You can also pick a topic from the list</span></li>
+      <li style="--c:var(--bord)"><b>Mark</b><span>A card unclear or awkward in English? Tap "This card is unclear" under it</span></li>
+      <li style="--c:var(--blue)"><b>Tell me</b><span>At the end, fill in the <a href="#fb">feedback form</a>. It takes about 5 minutes</span></li>
+    </ol>
+    <p class="note" style="text-align:center;margin-top:14px">Everything you write in the journal stays on your device. Only the feedback form is sent, and only when you choose to send it.</p>
+  </div>
+</section>
+
+<section class="band" id="try">
+  <div class="wrap">
+    <div class="head c" style="--hc:var(--green)">
+      <h2>Draw cards</h2>
+      <span class="tri" aria-hidden="true"><i></i><i></i><i></i></span>
+      <p class="lead">Pause for a moment, take a breath and choose a deck. The card comes out face down. Tap it to reveal what is waiting for you.</p>
+    </div>
+    <ol class="ritual" aria-label="Before you begin">
+      <li style="--c:var(--blue)"><b>Pause</b><span>Three slow breaths, phone on silent</span></li>
+      <li style="--c:var(--green)"><b>Intend</b><span>Ask yourself quietly: what do I need today?</span></li>
+      <li style="--c:var(--bord)"><b>Draw</b><span>Choose a way to draw, without overthinking</span></li>
+      <li style="--c:var(--blue)"><b>Listen</b><span>Read slowly, let it resonate, and write</span></li>
+    </ol>
+    <div class="modes" role="group" aria-label="Type of draw">
+      <button id="m-depth" aria-pressed="true">MAST draw: three cards from one deck</button>
+      <button id="m-one" aria-pressed="false">One card</button>
+      <button id="m-three" aria-pressed="false">Journey: one card from each station</button>
+    </div>
+    <div class="link" id="linkSel" role="radiogroup" aria-label="How the three cards are chosen"><label><input type="radio" name="link" value="1" checked> Linked: one topic in three layers</label><label><input type="radio" name="link" value="0"> Random</label></div>
+    <div class="play">
+    <aside class="topics" aria-label="Draw by topic"><h3>Draw by topic</h3><p>Choose a topic and get its three cards: Awareness, Skills and Transformation.</p><div id="topicList"></div></aside>
+    <div class="playmain">
+    <div class="table" id="table"></div>
+    <p class="hint" id="hint"></p>
+    <div class="spread" id="spread"></div>
+    <p style="text-align:center;margin:14px 0 0"><button class="btn ghost" id="redo" hidden>Draw again</button></p>
+    <div class="guide" id="guide" aria-live="polite"></div>
+    </div></div>
+    <div class="reflect" id="reflect">
+      <label for="note">What comes up for you with these cards?</label>
+      <textarea id="note" placeholder="Write freely. Only you can see this."></textarea>
+      <div class="close2"><b>To close</b>
+        <label for="take">One sentence I take with me<input id="take" maxlength="200"></label>
+        <label for="step">One step I will take, and when<input id="step" maxlength="200"></label>
+      </div>
+      <div class="row">
+        <button class="btn" id="save">Save to journal</button>
+        <button class="btn ghost" id="again">New draw</button>
+        <span class="saved" id="saved" role="status"></span>
+      </div>
+    </div>
+    <details class="jr" id="jr"><summary id="jrSum">My journal</summary><div class="entries" id="entries"></div></details>
+    <p class="sample">All 111 cards are open in this version, and they are reshuffled with every draw.</p>
+  </div>
+</section>
+
+<section hidden class="band alt" id="kits">
+  <div class="wrap">
+    <div class="head c" style="--hc:var(--bord)">
+      <h2>Which kit is right for you?</h2>
+      <span class="tri" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+    <div class="kits">
+      <article class="kit" style="--c:var(--blue)">
+        <div class="art"><div class="phone"><div class="card" id="phoneCard"></div></div></div>
+        <h3>The digital kit</h3>
+        <p class="price"><b id="pD">Coming soon</b><small>Price to be announced · instant access</small></p>
+        <ul>
+          <li>All 111 cards from the three decks, on your phone and computer</li>
+          <li>MAST draw of three cards, a single card, or a journey through the stations</li>
+          <li>A personal journal for writing and keeping the cards you drew</li>
+          <li>Works well on Zoom, with clients and with groups</li>
+        </ul>
+        <a class="btn" href="#order" data-kit="digital">Get the digital kit</a>
+      </article>
+      <article class="kit" style="--c:var(--bord)">
+        <span class="tag" id="tag">First edition</span>
+        <div class="art gift" id="gift" role="img" aria-label="A sturdy gift box holding the three card decks: Awakening, Release and Fulfillment"></div>
+        <h3>The printed kit</h3>
+        <p class="price"><b id="pP">Coming soon</b><small>Price to be announced · shipped to your door</small></p>
+        <div class="stock"><span id="stockTxt"></span><span class="bar"><i id="stockBar"></i></span></div>
+        <ul>
+          <li>111 cards in three decks, on thick paper that feels good in your hands</li>
+          <li>A sturdy box and 6 guide cards for working alone, as a couple or in a group</li>
+          <li>Includes access to the digital kit</li>
+          <li>When the edition sells out, sign up and we'll let you know when the next one arrives</li>
+        </ul>
+        <a class="btn b" href="#order" data-kit="print" id="printBtn">Order the printed kit</a>
+      </article>
+    </div>
+    <p class="demo" style="text-align:center;margin-top:18px">Preview for the site owner: <button id="toggleStock">switch between "in stock" and "sold out"</button></p>
+  </div>
+</section>
+
+<section hidden class="band" id="order">
+  <div class="wrap ord">
+    <div>
+      <h2>Order</h2>
+      <span class="tri" aria-hidden="true" style="margin-top:10px"><i></i><i></i><i></i></span>
+      <div class="steps" style="--c:var(--green)">
+        <div><i></i><p><b>Fill in your details</b><span>Choose a kit and leave your name and phone, plus an address for the printed kit.</span></p></div>
+        <div><i></i><p><b>Send on WhatsApp</b><span>The message is ready. Just tap and send.</span></p></div>
+        <div><i></i><p><b>We get back to you</b><span>To confirm, arrange payment, and ship your kit or send your digital access.</span></p></div>
+      </div>
+    </div>
+    <div>
+      <form id="form" novalidate>
+        <div class="seg" role="radiogroup" aria-label="Kit type">
+          <label><input type="radio" name="kit" value="print" id="k-print" checked> Printed kit</label>
+          <label><input type="radio" name="kit" value="digital" id="k-digital"> Digital kit</label>
+        </div>
+        <p class="note" id="fLead"></p>
+        <div class="two">
+          <label>Full name<input id="f-name" autocomplete="name"></label>
+          <label>Phone<input id="f-phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+        </div>
+        <label>Email<input id="f-email" type="email" autocomplete="email"></label>
+        <div class="two ship">
+          <label>Shipping address<input id="f-addr" autocomplete="street-address"></label>
+          <label>City and country<input id="f-city" autocomplete="address-level2"></label>
+        </div>
+        <label class="ship">How many kits<select id="f-qty"><option>1</option><option>2</option><option>3</option></select></label>
+        <button class="btn b" type="submit" id="fBtn" style="justify-self:start"></button>
+        <p class="note" id="fErr" role="alert"></p>
+      </form>
+      <div class="done" id="done" role="status">
+        <h3 id="dTitle"></h3>
+        <p id="dText"></p>
+        <a class="btn wa" id="dWa" href="#" target="_blank" rel="noopener" style="justify-self:start">Send on WhatsApp</a>
+        <p class="note">Nothing is sent until you tap the button. You can also write directly to +972 58-787-7611.</p>
+        <button class="btn ghost" id="back" style="justify-self:start">Back to the form</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section hidden class="band" id="truth">
+  <div class="wrap about">
+    <div>
+      <h2>A card kit for people ready to meet their own truth</h2>
+      <span class="tri" aria-hidden="true" style="margin-top:10px"><i></i><i></i><i></i></span>
+      <p class="lead" style="margin-top:16px">There comes a moment in life when we realize that all the "right" answers we collected along the way, all the roles we took on and all the stories we told ourselves are no longer enough. That is the moment we are ready for a real journey inward.</p>
+      <p class="lead" style="margin-top:12px">This kit was made for anyone looking for more than another "empowering" tool: for those ready to meet themselves in the deep places, let go of what no longer serves them, and rebuild, this time from inner truth.</p>
+    </div>
+    <div class="fit">
+      <h3>Who is it for?</h3><span class="tri sm" aria-hidden="true"><i></i><i></i><i></i></span>
+      <ul>
+        <li style="--c:var(--blue)">For anyone ready to look beyond what "should be" and what is "acceptable"</li>
+        <li style="--c:var(--green)">For anyone who feels a strength inside, waiting to wake up</li>
+        <li style="--c:var(--bord)">For anyone who knows that the road to change runs through inner truth</li>
+        <li style="--c:var(--blue)">For anyone looking for a deep, precise tool for working with themselves or with others</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="fb">
+  <div class="wrap">
+    <div class="head c" style="--hc:var(--bord)"><h2>Feedback form</h2><span class="tri" aria-hidden="true"><i></i><i></i><i></i></span><p class="lead">There are no right answers, and honesty helps me most. Send it by email or WhatsApp, whichever is easier for you.</p></div>
+    <form class="fbf" id="fbForm">
+      <div class="two"><label>Name (optional)<input name="name" maxlength="60" autocomplete="name"></label><label>Country<input name="country" maxlength="60" autocomplete="country-name"></label></div>
+      <fieldset><legend>What do you do?</legend><div class="ch">
+        <label><input type="checkbox" name="role" value="Therapist / psychologist"> Therapist / psychologist</label><label><input type="checkbox" name="role" value="Coach"> Coach</label><label><input type="checkbox" name="role" value="Counselor / social worker"> Counselor / social worker</label><label><input type="checkbox" name="role" value="Group facilitator"> Group facilitator</label><label><input type="checkbox" name="role" value="Personal use"> Personal use</label><label class="oth">Other <input name="role_other" maxlength="60"></label></div></fieldset>
+      <fieldset><legend>Is English your first language?</legend><div class="ch">
+        <label><input type="radio" name="native" value="Yes"> Yes</label><label><input type="radio" name="native" value="No"> No</label></div></fieldset>
+      <fieldset><legend>How many times did you use the kit?</legend><div class="ch">
+        <label><input type="radio" name="times" value="Once"> Once</label><label><input type="radio" name="times" value="2 to 4"> 2 to 4</label><label><input type="radio" name="times" value="5 or more"> 5 or more</label></div></fieldset>
+      <fieldset><legend>How did you use it?</legend><div class="ch">
+        <label><input type="checkbox" name="how" value="On my own"> On my own</label><label><input type="checkbox" name="how" value="With clients"> With clients</label><label><input type="checkbox" name="how" value="As a couple"> As a couple</label><label><input type="checkbox" name="how" value="In a group"> In a group</label><label><input type="checkbox" name="how" value="Online sessions"> Online sessions</label></div></fieldset>
+      <div class="rates" id="rates"></div>
+      <label>A card or topic that touched you, and why<textarea name="touched" rows="3"></textarea></label>
+      <label>Cards that were unclear, or sounded translated<textarea name="unclear" id="unclear" rows="3" placeholder="Cards you marked will appear here automatically"></textarea></label>
+      <label>Anything that felt culturally off, or wouldn't work where you live?<textarea name="culture" rows="2"></textarea></label>
+      <label>What would you change or add?<textarea name="change" rows="3"></textarea></label>
+      <fieldset><legend>Would you buy the kit?</legend><div class="ch">
+        <label><input type="radio" name="buy" value="Yes, printed"> Yes, printed</label><label><input type="radio" name="buy" value="Yes, digital"> Yes, digital</label><label><input type="radio" name="buy" value="Maybe"> Maybe</label><label><input type="radio" name="buy" value="No"> No</label></div></fieldset>
+      <label>What would feel like a fair price, in your currency? (optional)<input name="price" maxlength="60" placeholder="e.g. $35 digital, $90 printed"></label>
+      <label>A sentence we may quote, if you like<textarea name="quote" rows="2"></textarea></label>
+      <label class="ok"><input type="checkbox" name="pub" value="1"> You may publish my sentence with my name (and profession, if I gave it)</label>
+      <label class="ok"><input type="checkbox" name="news" value="1"> Let me know when the English kit launches</label>
+      <div class="row"><button class="btn" type="submit" name="via" value="mail">Send by email</button><button class="btn wa" type="submit" name="via" value="wa">Send on WhatsApp</button><button class="btn ghost" type="submit" name="via" value="copy">Copy my answers</button></div>
+      <p class="saved" id="fbMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="band alt" id="how">
+  <div class="wrap">
+    <div class="head c" style="--hc:var(--blue)"><h2>Ways to use the cards</h2><span class="tri" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <div class="ways four">
+      <div style="--c:var(--blue)"><h3>A personal journey</h3><p>There is no right or wrong here. There is only your inner truth, waiting to be heard. In the morning with your first coffee, in the evening when the quiet lets you listen inward, or whenever something inside asks for attention.</p></div>
+      <div style="--c:var(--green)"><h3>For therapists</h3><p>The cards are partners in the deep dialogue that happens in the room. They can reach places words are sometimes afraid to go, and become the compass that leads to the real conversation.</p></div>
+      <div style="--c:var(--bord)"><h3>For couples</h3><p>Sometimes we need a mirror that shows what is really happening between us. Not to judge or fix, but to open a conversation that goes beyond "who's right" and arrives at real understanding.</p></div>
+      <div style="--c:var(--blue)"><h3>In groups</h3><p>There is a special power when people dare together. When one person opens their heart, it gives everyone permission to be more real, and a safe space forms for meeting ourselves through the mirror of others.</p></div>
+    </div>
+    <p class="tip"><b>A tip for every setting:</b> don't rush to "understand" or "solve." Let the questions resonate, let the images work quietly, and let insights grow at their own pace. Sometimes the silence after a card is exactly where real change begins.</p>
+  </div>
+</section>
+<section class="band" id="guide-full">
+  <div class="wrap">
+    <div class="head c" style="--hc:var(--green)"><h2>How to use the cards</h2><span class="tri" aria-hidden="true"><i></i><i></i><i></i></span><p class="lead">Step by step, for each setting you work in. These guidelines also come on the guide cards in the printed kit and in the digital kit.</p></div>
+    <div class="tabs"><div role="tablist" aria-label="Guidelines by setting" class="tl"><button role="tab" id="t-self" aria-selected="true" aria-controls="p-self">For myself</button><button role="tab" id="t-therapist" aria-selected="false" aria-controls="p-therapist">For therapists</button><button role="tab" id="t-couple" aria-selected="false" aria-controls="p-couple">For couples</button><button role="tab" id="t-group" aria-selected="false" aria-controls="p-group">For groups</button></div><div role="tabpanel" id="p-self" aria-labelledby="t-self"><ol><li>Draw a card at random, or from the station you're dealing with right now: Awakening, Release or Fulfillment.</li><li>Read the question, image or exercise slowly, and take a moment to settle into what the card is asking.</li><li>Look inward: what is your first reaction? If you like, write down your thoughts and feelings.</li><li>If the card has an exercise, try it today or this week, and come back to it if it felt meaningful.</li><li>Keep your insights in a journal over time, and notice how your thoughts and patterns change.</li></ol></div><div role="tabpanel" id="p-therapist" aria-labelledby="t-therapist" hidden><ol><li>Open with a random card to bring an element of surprise, or choose a card from one of the stations that fits where your client is.</li><li>Ask your client to read the card aloud, and to notice the first reaction that comes up.</li><li>Ask how the card connects to their life and their process. With an image card: how do they see it, and what does it mean to them?</li><li>If the card has an exercise, suggest trying it during the week and returning to it in the next session.</li><li>Use a series of cards to build a personal plan and to track changing patterns over time.</li></ol></div><div role="tabpanel" id="p-couple" aria-labelledby="t-couple" hidden><ol><li>Each of you draws a card, or you choose one together. You can agree on a shared station, for example Release when there is tension.</li><li>Take turns reading and sharing what came up. Listen to each other without judging or interrupting.</li><li>Ask each other: what are you learning from this card, and how does it relate to us?</li><li>If there is an exercise, do it together. With a Release card, for example: write down and let go of what no longer helps you, together.</li><li>With the Fulfillment cards, think about a shared vision: what do we want to create together, and what value will we invest in?</li></ol></div><div role="tabpanel" id="p-group" aria-labelledby="t-group" hidden><ol><li>Choose a card that fits the theme of the session, or a random card to open the conversation.</li><li>Read the card aloud, and ask each participant to share their first reaction.</li><li>Guide a discussion: how does the card connect to each person's life and to the group's theme?</li><li>If possible, do the card's exercise together, for example writing down a shared challenge and ways to meet it.</li><li>Encourage everyone to write down insights and return to them next time, to see what has changed.</li></ol></div></div>
+
+    <p class="tip" style="margin-top:22px"><b>When something difficult comes up:</b> stop. Take a few breaths, place a hand on your heart, and know that it's okay to set the card aside and come back to it another time. The cards are a tool for reflection, not a substitute for therapy. If distress comes up that is hard to hold alone, please reach out to a professional.</p>
+  </div>
+</section>
+
+<section hidden class="band" id="about">
+  <div class="wrap about">
+    <span class="bf" role="img" aria-label="The kit mark: a butterfly with two faces"></span>
+    <div>
+      <h2>About the kit and about Michal</h2>
+      <span class="tri" aria-hidden="true" style="margin-top:10px"><i></i><i></i><i></i></span>
+      <p class="lead" style="margin-top:16px">Michal Shem Tov is an emotional therapist and couples counselor, a lecturer and group facilitator, and the developer of the MAST method for emotional therapy. The cards were born from her clinical work: questions and images that helped people see themselves, let go, and set out on their way. The butterfly with two faces stands for meeting ourselves, and for the change that happens when we look inward.</p>
+      <div class="mast" aria-label="The MAST method">
+        <div><b>M</b><span><strong>M</strong>eta-Cognitive</span><small>thinking about our thinking</small></div>
+        <div><b>A</b><span><strong>A</strong>wareness</span><small>seeing what is</small></div>
+        <div><b>S</b><span><strong>S</strong>kills</span><small>practice that stays</small></div>
+        <div><b>T</b><span><strong>T</strong>ransformation</span><small>real change</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section hidden class="band alt" id="faq">
+  <div class="wrap">
+    <div class="head c" style="--hc:var(--green)"><h2>Frequently asked questions</h2><span class="tri" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <div class="faq">
+      <details><summary>How many cards are in the kit?</summary><p>111 cards in three decks: Awakening, Release and Fulfillment. Each deck holds the three layers of the MAST method: 13 Meta-Cognitive Awareness cards (questions), 12 Skills cards (exercises) and 12 Transformation cards (images).</p></details>
+      <details><summary>What's the difference between the digital and the printed kit?</summary><p>Both have the same cards. The digital kit is available right away on your phone and computer, with a personal journal. The printed kit comes in a box with 6 guide cards, and includes access to the digital version too.</p></details>
+      <details><summary>Do I need therapy experience to use the cards?</summary><p>No. The cards are for anyone who wants to pause and listen to themselves. Therapists and group facilitators will also find them a working tool with clients.</p></details>
+      <details><summary>What is a "topic"?</summary><p>Each deck has 12 topics, such as boundaries, masks or dreams, 36 in all. Every topic is a trio of cards: a Meta-Cognitive Awareness card, a Skills card and a Transformation card. You can choose a topic in advance, or draw and let the topic choose you. Each deck also has one opening card, a good place to start.</p></details>
+      <details><summary>What's the difference between a "MAST draw" and a "Journey"?</summary><p>In a Journey you draw one card from each station: Awakening, Release and Fulfillment, and so travel the whole road. In a MAST draw you stay in one station and draw an Awareness card, a Skills card and a Transformation card, moving through all three MAST layers on the same topic.</p></details>
+      <details><summary>What is the MAST method, and where does it come from?</summary><p>MAST (<strong>M</strong>eta-Cognitive <strong>A</strong>wareness · <strong>S</strong>kills · <strong>T</strong>ransformation) is Michal's way of working. First we switch off autopilot and look not only at what we think, but at how we think. Then we practice a skill, in a way that fits the person, until it becomes part of life. MAST grew out of years of clinical practice, added to long years of leading teams and working with all kinds of people. It doesn't replace CBT, ACT or other familiar approaches; it gives them an order. It is a working framework built on well-researched principles.</p></details>
+      <details><summary>Do the cards replace therapy?</summary><p>No. The cards invite reflection and practice, and they are not a substitute for professional support. If something feels too heavy, stop, breathe, and come back to it later or with someone you trust. If you are in distress, please reach out to a professional.</p></details>
+      <details><summary>Do you ship outside Israel?</summary><p>The printed kit ships from Israel. Leave your country in the order form and we'll get back to you with shipping options and costs. The digital kit works anywhere.</p></details>
+      <details><summary>What if the printed edition is sold out?</summary><p>Leave your details in the order form and we'll let you know as soon as the next edition arrives. In the meantime, you can start with the digital kit.</p></details>
+      <details><summary>Can I buy a kit as a gift?</summary><p>Of course. Mention in your message that it's a gift and where to send it, and we'll make sure it's wrapped accordingly.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="bf" role="img" aria-label="Kit mark"></span><span><b>Michal Shem Tov</b><small>Developer of the <strong>MAST</strong> method</small></span></a>
+    <span>WhatsApp: +972 58-787-7611 · <a href="https://michalshemtov.com">michalshemtov.com</a></span>
+  </div>
+</footer>
+
+<script>
+{% raw %}const DECKS=[{"id": "a", "name": "Awakening", "tp": "37 cards", "types": ["A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "S", "S", "S", "S", "S", "S", "S", "S", "S", "S", "S", "S"], "topics": [{"n": "Fear and protection", "k": [0, 26, 14]}, {"n": "Masks", "k": [1, 27, 13]}, {"n": "\"I have to\"", "k": [2, 28, 15]}, {"n": "The quiet within", "k": [3, 31, 16]}, {"n": "The \"no\" in the body", "k": [4, 25, 18]}, {"n": "Daring to dream", "k": [5, 30, 23]}, {"n": "Feelings", "k": [6, 33, 22]}, {"n": "Roles", "k": [8, 32, 20]}, {"n": "My script", "k": [9, 35, 17]}, {"n": "Self-criticism", "k": [10, 36, 21]}, {"n": "The body speaks", "k": [11, 29, 19]}, {"n": "My truth", "k": [12, 34, 24]}], "cards": [{"en": "Your fear has protected you since you were a child. What would happen if you peeked past it, and discovered you're no longer the child who needs protecting?"}, {"en": "How many times have you said “I'm fine” – so you wouldn't have to feel, so people would leave you alone, so no one would worry? And what is really hiding underneath?"}, {"en": "When you say “I have to” – whose voice is that, really? Yours, or someone else's that you learned to speak in?"}, {"en": "When did you last listen to the quiet inside, instead of the noise of everything you're “supposed” to be?"}, {"en": "Where in your body do you feel the “no” you don't dare say out loud?"}, {"en": "How much longer will you wait for someone to give you permission to be who you are? And what do you already know about yourself, without anyone's approval?"}, {"en": "If you stopped controlling your feelings and gave them room – what would you really feel?"}, {"en": "Before we begin: what in your life is asking for your attention right now, that you haven't yet stopped to listen to?"}, {"en": "What does it cost you to always be “the strong one,” “the responsible one,” the one everyone relies on?"}, {"en": "In which area of your life do you feel you're acting out a script someone else wrote?"}, {"en": "What story do you tell yourself about why you “can't,” “don't deserve it” or “aren't ready yet”? And what story would someone who loves you tell about you?"}, {"en": "When did your body last shout “enough” – and you kept going anyway? What was it trying to tell you?"}, {"en": "Which part of you is tired of being who everyone needs you to be? And what would it want to do, if it were allowed to rest?"}, {"en": "If your soul were a house with many rooms – in which rooms do you still not dare to turn on the light? Imagine walking into one of those rooms and switching on the light. What do you find there?"}, {"en": "If your fears are gatekeepers – are they still guarding you, or have they become your jailers? Imagine thanking them for keeping watch, and opening the gate yourself."}, {"en": "If your expectations of yourself are armor – does it protect you, or suffocate you? Imagine taking it off for a moment. How does your breath feel without it?"}, {"en": "If your thoughts are a river – are you swimming, or being swept along? Imagine climbing out onto the bank and watching the current from outside. What changes?"}, {"en": "If your life is a book – who is really holding the pen? Imagine taking the pen. What is the first sentence you write?"}, {"en": "If your boundaries are a fence – does it protect you, or fence you in? Imagine building a gate into it, one that only you decide when to open."}, {"en": "If your tears are waiting behind a locked gate – what would happen if you dared to open it? Imagine someone who loves you sitting beside you as the gate opens. What do you allow yourself to feel?"}, {"en": "If your roles are costumes – which ones are truly yours, and which do you wear only because it's expected of you? Imagine standing at your closet and choosing only what feels like you. What are you wearing?"}, {"en": "If your self-criticism is a shadow – is it really as big as it looks? Imagine moving the light. How small does the shadow shrink?"}, {"en": "If your feelings are small children – how many of them do you let come close and speak? Imagine sitting down on the floor and inviting the smallest one to come to you. What does it say?"}, {"en": "If your dreams are stars – do you gaze at them from afar, or dare to climb toward them? Imagine reaching out and touching one. How does it feel in your hand?"}, {"en": "If your truth is a seed buried in the earth – what does it need in order to dare to sprout? Imagine the first shoot breaking through the soil. What does it whisper to you?"}, {"en": "Take a moment of complete silence. Where in your body do you feel tension? Place your hand there and ask: “What are you trying to tell me?”", "e": "Now"}, {"en": "Write a letter to the child you once were. What was that child most afraid to say? What did they most want someone to hear?", "e": "Today"}, {"en": "Stand in front of the mirror and look yourself in the eyes for one full minute. What do you see beyond the mask?", "e": "Now"}, {"en": "Write down every “I have to” in your life. Next to each one, ask: “Is this really mine?”", "e": "Today"}, {"en": "Go for a walk alone. With every step, ask yourself: “What am I feeling right now?” No judging, no fixing.", "e": "Today"}, {"en": "Record yourself talking about your dreams (or write them down and read them aloud), then listen. What do you hear in your voice – fear? Apology? Shame?", "e": "Today"}, {"en": "Pick one day, and every hour, pause for a moment of honesty with yourself. What comes to light in those moments?", "e": "Today"}, {"en": "Write a “letter of release” to all the roles you've taken on. Which are truly yours, and which is it time to hand back?", "e": "Today"}, {"en": "Draw a “body map” of your feelings. Where do you feel fear? Anger? Longing? What are they telling you?", "e": "Today"}, {"en": "Give yourself a “day of truth” – a day when you let yourself feel everything, uncensored.", "e": "Today"}, {"en": "For one week, keep a journal of “what's really going on inside.” Which patterns keep coming back?", "e": "Over time"}, {"en": "Talk about your fears in front of the mirror, or film yourself and watch it later. What does your body say that your words are hiding?", "e": "Today"}], "open": 7}, {"id": "b", "name": "Release", "tp": "37 cards", "types": ["A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "S", "S", "S", "S", "S", "S", "S", "S", "S", "S", "S", "S"], "topics": [{"n": "Saying \"no\"", "k": [0, 32, 21]}, {"n": "Boundaries", "k": [4, 30, 16]}, {"n": "\"I have to\"", "k": [12, 31, 19]}, {"n": "Old stories", "k": [2, 28, 17]}, {"n": "Waiting for approval", "k": [1, 34, 14]}, {"n": "Outgrowing the child", "k": [3, 26, 22]}, {"n": "Fear of failure", "k": [5, 25, 20]}, {"n": "The hidden part", "k": [6, 35, 18]}, {"n": "Secrets", "k": [7, 27, 13]}, {"n": "Inner voices", "k": [11, 29, 15]}, {"n": "Control", "k": [9, 33, 24]}, {"n": "Old baggage", "k": [8, 36, 23]}], "cards": [{"en": "What have all the times you said “yes” when you wanted to say “no” cost you? And what small “no” can you allow yourself this week?"}, {"en": "Which part of you is still waiting for approval from someone who left your life long ago?"}, {"en": "What old story do you keep telling yourself, even though it stopped being true long ago?"}, {"en": "Where in your life are you still acting like the child you were, instead of the adult you've become?"}, {"en": "How many of the limits you've set for yourself are truly yours, and how many did you inherit from someone else?"}, {"en": "What would you dare to do, if the fear of failing didn't hold you back?"}, {"en": "Which part of your personality do you hide because someone once told you it “wasn't appropriate”?"}, {"en": "What do you keep secret for fear of being found out? And what might happen if someone knew – and accepted you anyway?"}, {"en": "Where in your life are you still dancing a dance that stopped being yours long ago?"}, {"en": "What does your need to always be “in control” cost you?"}, {"en": "Before we begin: what are you carrying with you today that isn't really yours anymore?"}, {"en": "What is your inner voice trying to tell you, that you're afraid to hear?"}, {"en": "Which “I have to” are you ready to let go of today?"}, {"en": "If your pain is a locked room – who is really imprisoned inside: you, or your fears? Imagine opening the door and letting the light in. What comes out first?"}, {"en": "If your family's expectations are a heavy coat – is it still cold enough to wear it? Imagine taking it off and hanging it on a hook. What do you feel in your shoulders?"}, {"en": "If your self-criticism is an old radio – when did you last check whether this station is still worth listening to? Imagine turning the dial to a new station. Whose voice do you hear there?"}, {"en": "If your old boundaries are shoes that are too small – how much longer will you keep walking in them, hurting? Imagine taking them off and stepping barefoot onto soft grass. Where do you feel like walking now?"}, {"en": "If your limiting beliefs are an old map – does your world still look like that? Imagine being handed a blank page and drawing a new map. What is the first place you mark?"}, {"en": "If the role that “suits you best” is a golden cage – who really locked you in? Imagine the key is already in your hand. What is your first step outside?"}, {"en": "If your demands on yourself are an endless shopping list – what would happen if you bought only what you truly need? Imagine a list of just three things. What's left on it?"}, {"en": "If the fear of disappointing is a giant shadow on the wall – what would happen if you turned on the light and saw how small it really is? Imagine standing in full light. What do you see on the wall now?"}, {"en": "If your silences are glass walls – do they protect you, or imprison you? Imagine opening a small window in them and saying one sentence. What is it?"}, {"en": "If your old patterns are a circular running track – where would you run if you stepped off it? Imagine leaving the track for a new path. What do you see along the way?"}, {"en": "If old resentment is a heavy bag – what would happen if you set it down for a moment and felt how tiring it is? Imagine walking on without it. How light is each step now?"}, {"en": "If your recurring thoughts are a revolving door – who is really turning it: you, or fear? Imagine stopping the door and stepping outside. What is waiting for you there?"}, {"en": "Stand in front of the mirror. Say out loud: “I release the need to be perfect.” Where in your body do you feel resistance?", "e": "Now"}, {"en": "Write a letter to all your fears. Sign it: “Thank you for protecting me. From today, I take responsibility for myself.”", "e": "Today"}, {"en": "Go out into nature. Find a big tree. Tell it everything you're afraid to tell anyone else.", "e": "Today"}, {"en": "Take the old picture of who you thought you were “supposed” to be, and tear it to pieces. How are you breathing now?", "e": "Now"}, {"en": "For one day, record or write down all your self-criticism. In the evening, listen to it or read it. Would you ever talk to your best friend that way?", "e": "Today"}, {"en": "Make a list of every “I have to.” Take a red marker and cross out everything that isn't truly yours.", "e": "Today"}, {"en": "Create a small ritual of release. Light a candle. With each breath, say: “I release the need for…”", "e": "Now"}, {"en": "Choose one day to say “no” to anything that doesn't feel 100% right. What do you discover about yourself?", "e": "Today"}, {"en": "Take a long walk. With every step, let go of one thing that no longer serves you.", "e": "Today"}, {"en": "Write yourself a letter of forgiveness for all the times you gave up on what you truly wanted.", "e": "Today"}, {"en": "Tell your truth, without filters – in a video, a recording, or a letter you'll never send. As if no one will ever hear it. What do you say?", "e": "Today"}, {"en": "Make a small fire (or light a candle). Write notes of everything you want to let go of. Let them burn.", "e": "Today"}], "open": 10}, {"id": "c", "name": "Fulfillment", "tp": "37 cards", "types": ["A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "S", "S", "S", "S", "S", "S", "S", "S", "S", "S", "S", "S"], "topics": [{"n": "Dreams", "k": [1, 26, 14]}, {"n": "Truth", "k": [11, 33, 16]}, {"n": "Strength", "k": [7, 27, 15]}, {"n": "Taking the stage", "k": [4, 31, 13]}, {"n": "Vision", "k": [3, 28, 21]}, {"n": "The next chapter", "k": [5, 29, 22]}, {"n": "Creating", "k": [6, 32, 19]}, {"n": "Courage", "k": [10, 30, 20]}, {"n": "An old dream", "k": [9, 34, 23]}, {"n": "A new story", "k": [12, 36, 17]}, {"n": "What the heart wants", "k": [0, 25, 24]}, {"n": "The inner voice", "k": [2, 35, 18]}], "cards": [{"en": "What does your heart truly want, beneath all the layers of “what will people say” and “what's possible”?"}, {"en": "If you knew you couldn't fail – which dream would you dare to pursue right now?"}, {"en": "Which voice inside you whispers the truth you're afraid to listen to?"}, {"en": "What story would you want people to tell about you when you're 80?"}, {"en": "Which part of your personality is waiting for you to give it a stage?"}, {"en": "If your life were a book – what would you want written in the next chapter?"}, {"en": "What do you most want to create in the world – something only you can create?"}, {"en": "What strength do you have that you're still afraid to use?"}, {"en": "Before we begin: if you didn't need anyone's permission – what would you start building?"}, {"en": "Which old dream refuses to die, despite all the times you tried to silence it?"}, {"en": "What next step does your heart already know, that fear is still trying to hide?"}, {"en": "Where in your life is it time to stop being “fine” and start being real?"}, {"en": "What new story do you want to start telling yourself?"}, {"en": "If your life is a stage – which role is it time to stop playing, and which is it time to begin? Imagine stepping onto the stage in your new role. What is your first line?"}, {"en": "If your dreams are wings – what would happen if you stopped clipping them and let them grow? Imagine your wings fully spread. Where are they taking you?"}, {"en": "If your strength is a fire – how much longer will you keep putting it out so others won't feel too much heat? Imagine the fire burning at full height, warming the people close to you. What does it light up?"}, {"en": "If your truth is a river – when will you stop building dams and let it flow? Imagine the water running free. Which parts of your life does it bring back to life?"}, {"en": "If your potential is a seed – what garden are you ready to plant today? Imagine that garden a year from now. What has grown there?"}, {"en": "If your inner voice is a compass – where is it trying to lead you? Imagine following the needle for one step. What do you see on the horizon?"}, {"en": "If your abilities are a rainbow of colors – which color is it time to stop hiding? Imagine wearing that color today. How do people see you?"}, {"en": "If your courage is a muscle – what workout does it need today? Imagine yourself after a month of training. What do you already dare to do?"}, {"en": "If your vision is a lighthouse – whose way can your light show? Imagine one ship finding its way thanks to you. Who is on board?"}, {"en": "If your path is a map – what new route are you ready to mark today? Imagine marking the first point on that route. Where is it?"}, {"en": "If your power is a wave – when will you stop being afraid of its height? Imagine riding the wave at its full height. What do you feel?"}, {"en": "If believing in yourself is a bridge – where is it time to cross to? Imagine you're already on the other side, looking back. What do you see?"}, {"en": "Create a morning ritual of strength: write down 3 things you're proud of in yourself, and add a new one every day.", "e": "Over time"}, {"en": "Record or write down your biggest dream. Listen to it or read it every morning for a whole month.", "e": "Over time"}, {"en": "Choose a symbol that stands for your strength. Put it somewhere you'll see it every day.", "e": "Today"}, {"en": "Write a letter to yourself from you, 5 years from now. What does your future self want to thank you for today?", "e": "Today"}, {"en": "Draw a “road map” for your dream. Celebrate every small step along the way as a victory.", "e": "Today"}, {"en": "Each day, note down one moment of courage. At the end of the month, read them all in one go.", "e": "Over time"}, {"en": "Choose a song that feels like your strength, and dance to it every morning.", "e": "Over time"}, {"en": "Film or record yourself talking about your vision as if it has already come true.", "e": "Now"}, {"en": "Write a manifesto of who you choose to be from today on. Read it aloud every evening.", "e": "Over time"}, {"en": "Make a “courage jar”: every day, drop in a note about something you dared to do.", "e": "Over time"}, {"en": "Choose an imaginary mentor. Write a letter from them to you, with everything they see in you.", "e": "Today"}, {"en": "Plan a 5-minute daily ritual to celebrate your small steps toward your dream.", "e": "Over time"}], "open": 8}];
+const ALLT={"a": ["Fear and protection", "Masks", "\"I have to\"", "The quiet within", "The \"no\" in the body", "Daring to dream", "Feelings", "Roles", "My script", "Self-criticism", "The body speaks", "My truth"], "b": ["Saying \"no\"", "Boundaries", "\"I have to\"", "Old stories", "Waiting for approval", "Outgrowing the child", "Fear of failure", "The hidden part", "Secrets", "Inner voices", "Control", "Old baggage"], "c": ["Dreams", "Truth", "Strength", "Taking the stage", "Vision", "The next chapter", "Creating", "Courage", "An old dream", "A new story", "What the heart wants", "The inner voice"]};{% endraw %}
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const WA='{{ site.data.settings.contact.whatsapp }}';
+const C={a:'var(--blue)',b:'var(--green)',c:'var(--bord)'};
+const T={a:'#dce6f4',b:'#dcebd6',c:'#f2dce1'};
+DECKS.forEach(d=>{d.c=C[d.id];d.t=T[d.id]});
+const lines=t=>{const out=[];for(const seg of t.split(/(?<=[.?!][”"]?)\s+(?=[A-Z“"(])|(?<=\s[–-])\s+/)){if(out.length&&(seg.length<18||out[out.length-1].length<18))out[out.length-1]+=' '+seg;else out.push(seg)}return '<span>'+out.map(esc).join('</span><span>')+'</span>'};
+const tx=(d,k)=>{const c=d.cards[k];return c?c.en:''};
+const L={A:{name:'Awareness',en:'<b>M</b>eta-Cognitive <b>A</b>wareness'},S:{name:'Skills',en:'<b>S</b>kills'},T:{name:'Transformation',en:'<b>T</b>ransformation'}};
+const TYPES=['A','S','T'];
+const mastLine=t=>TYPES.map(x=>`<span class="${x===t?'on':''}">${L[x].en}</span>`).join('<i>·</i>');
+const ft='<span class="ft">Michal Shem Tov · developer of the <b>MAST</b> method</span>';
+const corners='<i class="cor r"></i><i class="cor l"></i>';
+const back=d=>`<div class="card" style="--c:${d.c};--t:${d.t}">${corners}<div class="bk"><span class="bf"></span><span class="nm">${d.name}</span><span class="tp">${d.tp}</span></div><div class="bandc">${ft}</div></div>`;
+const front=(d,k,cls='')=>`<div class="card ${cls}" style="--c:${d.c};--t:${d.t}">${corners}<div class="fr"><span class="nm">${d.name}</span><span class="tp">${L[d.types[k]].name}${d.cards[k]&&d.cards[k].e?`<em class="ef">⏱ ${d.cards[k].e}</em>`:''}</span><span class="rl"></span><q>${lines(tx(d,k))}</q></div><div class="bandc"><span class="bf"></span><span class="mw">MAST</span><span class="en">${mastLine(d.types[k])}</span></div></div>`;
+
+$('#fan').innerHTML=DECKS.slice().reverse().map(back).join('');
+$('#phoneCard').outerHTML=front(DECKS[1],0);
+$('#gift').innerHTML=`<span class="shadow"></span><div class="lid"><span class="bf"></span><b><i>Awakening</i> · <i>Release</i> · <i>Fulfillment</i></b><small>MAST</small></div><div class="guide"><i></i><i></i><i></i><i></i></div><div class="decks">${DECKS.map(back).join('')}</div><div class="base"><span class="belt"><i></i><i></i><i></i></span><span class="seal"><span class="bf"></span></span></div>`;
+const blurbs=['Switching off autopilot and listening. Here we meet what has been pushed aside: our feelings, our fears, and the "have to"s that may not even be ours.','Recognizing the patterns, beliefs and roles that no longer serve us, and learning to set them down. Not by force, but gently and with compassion.','Once there is room, we can dream again. Here we build a vision from inner truth, and walk toward it one small step at a time.'];
+const tags=['Seeing what is really going on','Setting down what is no longer ours','Building what the heart wants'];
+const mt=['<strong>M</strong>eta-Cognitive <strong>A</strong>wareness','<strong>S</strong>kills','<strong>T</strong>ransformation'];
+$('#deckList').innerHTML=DECKS.map((d,i)=>`<div class="deck" style="--c:${d.c}">${back(d)}<h3>${d.name}</h3><span class="mt">${mt[i]}</span><em>${tags[i]}</em><p>${blurbs[i]}</p></div>`).join('');
+
+// draw
+const order={};
+const shuffle=d=>{const a=d.cards.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}order[d.id]=a};
+DECKS.forEach(shuffle);
+const OK='kit-en-order-v1';{const o=store.get(OK,{});DECKS.forEach(d=>{if(Array.isArray(o[d.id]))order[d.id]=o[d.id].filter(k=>k>=0&&k<d.cards.length)})}
+const next=d=>{if(!order[d.id]||!order[d.id].length){const last=store.get('kit-en-last-'+d.id,-1);shuffle(d);const a=order[d.id];if(a.length>1&&a[a.length-1]===last)[a[0],a[a.length-1]]=[a[a.length-1],a[0]]}const k=order[d.id].pop();store.set(OK,order);store.set('kit-en-last-'+d.id,k);return k};
+let mode='one',drawn=[],busy=false;
+$('#table').innerHTML=DECKS.map((d,i)=>`<div style="--c:${d.c}"><button class="stack" id="deck-${d.id}" data-i="${i}" aria-label="Shuffle and draw from ${d.name}">${back(d)+back(d)+back(d)}</button><div class="lbl">${d.name}</div></div>`).join('');
+const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const updateStacks=()=>{DECKS.forEach((d,i)=>$('#deck-'+d.id).classList.toggle('off',mode==='three'&&i!==(drawn.length>=3?0:drawn.length)));$('#redo').hidden=!drawn.length};
+const reset=()=>{drawn=[];$('#spread').innerHTML='';$('#guide').innerHTML='';$('#reflect').classList.remove('on');$('#note').value='';$('#take').value='';$('#step').value='';$('#saved').textContent='';updateStacks()};
+const HINT={one:'Choose a deck and tap it',three:'The journey begins with Awakening. Tap the first deck',depth:'Choose a station, and get one topic from it in three layers: Meta-Cognitive Awareness, Skills and Transformation'};
+const setMode=m=>{mode=m;if(typeof syncLink==='function')syncLink();['one','three','depth'].forEach(x=>$('#m-'+x).setAttribute('aria-pressed',m===x));reset();$('#hint').textContent=HINT[m];updateStacks()};
+const checkDone=()=>{const all=[...document.querySelectorAll('.flipc')];if(all.length&&all.every(c=>c.classList.contains('on'))&&(mode==='one'||all.length===3))$('#reflect').classList.add('on')};
+const TIPS={A:'Read the question twice, slowly. Write down the first answer that comes, without editing, then ask: and what else?',T:'Close your eyes for three breaths and let the image appear. What do you see? What do you feel in your body? And what is the image asking of you?',S:'Decide when you will do the exercise: today, tomorrow or this week, and write it in your journal. Afterwards, come back and note what you discovered.'};
+const showTip=(d,k)=>{const t=d.types[k];const g=$('#guide');if(g.querySelector(`[data-t="${t}"]`))return;g.insertAdjacentHTML('beforeend',`<div data-t="${t}" style="--c:${d.c}"><b>How to work with ${t==='A'?'an':'a'} ${L[t].name} card.</b> ${TIPS[t]}</div>`)};
+document.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[role=tab]').forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);$('#'+x.getAttribute('aria-controls')).hidden=!on})});
+let curTopic='';
+const nextTopic=d=>{const key='kit-en-topic-'+d.id;let q=store.get(key,[]).filter(x=>x<d.topics.length);if(!q.length){q=d.topics.map((_,x)=>x);for(let x=q.length-1;x>0;x--){const j=Math.floor(Math.random()*(x+1));[q[x],q[j]]=[q[j],q[x]]}}const x=q.pop();store.set(key,q);return d.topics[x]};
+const pickType=(d,t)=>{const key='kit-en-t-'+d.id+t;let q=store.get(key,[]).filter(k=>d.types[k]===t);if(!q.length){q=d.types.map((x,k)=>x===t?k:-1).filter(k=>k>=0);for(let i=q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q[i],q[j]]=[q[j],q[i]]}}const k=q.pop();store.set(key,q);return k};
+const deal=(d,i,k)=>{drawn.push({i,k});const n=drawn.length;
+  const sp=$('#spread');sp.style.setProperty('--n',mode==='one'?1:3);sp.classList.toggle('three',mode!=='one');
+  sp.insertAdjacentHTML('beforeend',`<div class="slot"><button class="flipc" id="card-${n}" aria-label="${d.name} card, tap to turn it over">${back(d)}${front(d,k,'f')}</button><p>${mode==='depth'?L[TYPES[n-1]].name+'. ':''}Tap to turn over</p></div>`);
+  const c=$('#card-'+n);
+  c.addEventListener('click',()=>{c.classList.add('on');showTip(d,k);c.setAttribute('aria-label',`${d.name}: ${tx(d,k)}`);c.nextElementSibling.textContent=mode==='depth'?L[TYPES[n-1]].name:'';checkDone()});
+  if(n===1)sp.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};
+async function draw(i,forced){
+  if(busy)return;const d=DECKS[i];
+  if(mode!=='three'||drawn.length>=3)reset();
+  if(mode==='three'&&i!==drawn.length)return;
+  busy=true;const st=$('#deck-'+d.id);st.classList.add('shuf');await wait(900);st.classList.remove('shuf');
+  if(mode==='depth'){const lk=forced!=null||document.querySelector('input[name=link]:checked').value==='1';if(lk){const tp=forced!=null?d.topics[forced]:nextTopic(d);curTopic=tp.n;for(const k of tp.k){deal(d,i,k);await wait(250)}}else{curTopic='';for(const t of TYPES){deal(d,i,pickType(d,t));await wait(250)}}}
+  else deal(d,i,next(d));
+  updateStacks();const n=drawn.length;
+  $('#hint').textContent=mode==='three'?(n<3?`Now ${DECKS[n].name}. Tap the next deck`:'Turn the three cards over, one after another'):mode==='depth'?`${d.name}${curTopic?' · Topic: '+curTopic:''}. Turn the cards over in order: Awareness, Skills, Transformation`:'Tap the card to turn it over';
+  busy=false;
+}
+document.querySelectorAll('.stack').forEach(b=>b.addEventListener('click',()=>draw(+b.dataset.i)));
+const lockSvg='<svg class="lock" viewBox="0 0 16 16" aria-label="In the full kit"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>';
+$('#topicList').innerHTML=DECKS.map((d,i)=>`<div class="tg" style="--c:${d.c}"><b>${d.name}</b><ul>${ALLT[d.id].map(n=>{const x=d.topics.findIndex(t=>t.n===n);return x>=0?`<li><button data-i="${i}" data-x="${x}"><span class="bf"></span>${esc(n)}</button></li>`:`<li class="lk" title="In the full kit"><span class="bf"></span>${esc(n)}${lockSvg}</li>`}).join('')}</ul></div>`).join('')+'<p class="lkn" hidden>'+lockSvg.replace(' aria-label="In the full kit"','')+' Locked here, open in the full kit</p>';
+document.querySelectorAll('#topicList button').forEach(b=>b.onclick=()=>{if(mode!=='depth')setMode('depth');draw(+b.dataset.i,+b.dataset.x);$('#table').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+const syncLink=()=>{$('#linkSel').hidden=mode!=='depth'};
+['one','three','depth'].forEach(x=>$('#m-'+x).onclick=()=>setMode(x));
+$('#redo').onclick=()=>{setMode(mode);$('#try').scrollIntoView({behavior:reduce?'auto':'smooth'})};
+$('#again').onclick=()=>{setMode(mode);$('#try').scrollIntoView({behavior:reduce?'auto':'smooth'})};
+
+// journal
+const JK='kit-en-journal-v1';
+const renderJ=()=>{const j=store.get(JK,[]);$('#jrSum').textContent=`My journal (${j.length})`;$('#entries').innerHTML=j.length?j.map((e,x)=>`<article class="entry" style="--c:${DECKS[e.cards[0].i].c}"><div class="d"><span>${esc(e.date)}</span><button data-x="${x}">Delete</button></div>${e.cards.map(c=>`<q><span>${DECKS[c.i].name}.</span> ${esc(tx(DECKS[c.i],c.k))}</q>`).join('')}${e.note?`<p>${esc(e.note)}</p>`:''}${e.take?`<p class="tk"><b>I take with me:</b> ${esc(e.take)}</p>`:''}${e.step?`<p class="tk"><b>My step:</b> ${esc(e.step)}</p>`:''}</article>`).join(''):'<p class="note" style="text-align:center">Nothing here yet. Draw a card, write, and save.</p>';
+  document.querySelectorAll('.entry .d button').forEach(b=>b.onclick=()=>{const j=store.get(JK,[]);j.splice(+b.dataset.x,1);store.set(JK,j);renderJ()})};
+$('#save').onclick=()=>{if(!drawn.length)return;const j=store.get(JK,[]);j.unshift({date:new Date().toLocaleDateString('en-US',{day:'numeric',month:'long',year:'numeric'}),cards:drawn.slice(),note:$('#note').value.trim(),take:$('#take').value.trim(),step:$('#step').value.trim()});store.set(JK,j);renderJ();$('#saved').textContent='Saved to your journal';$('#jr').open=true};
+renderJ();
+
+// kits + order
+const TOTAL=10;let stock=10;
+const kit=()=>document.querySelector('input[name=kit]:checked').value;
+const out=()=>stock<=0&&kit()==='print';
+const renderOrder=()=>{
+  const so=stock<=0;
+  $('#stockTxt').textContent=so?'Sold out, a new edition is on its way':`${stock} kits left in the first edition`;
+  $('#stockBar').style.setProperty('--w',(Math.max(stock,0)/TOTAL*100)+'%');
+  $('#tag').textContent=so?'Sold out':'First edition';
+  $('#printBtn').textContent=so?'Let me know when it\'s back':'Order the printed kit';
+  const p=kit()==='print';
+  $('#fLead').textContent=out()?'This edition is sold out. Leave your details and we\'ll let you know as soon as the next one arrives.':p?'A printed kit in a box, shipped to your door.':'Your digital access is sent once the order is confirmed.';
+  $('#fBtn').textContent=out()?'Let me know':'Continue';
+  document.querySelectorAll('.ship').forEach(e=>e.style.display=p&&!out()?'':'none')};
+document.querySelectorAll('input[name=kit]').forEach(r=>r.onchange=renderOrder);
+document.querySelectorAll('[data-kit]').forEach(a=>a.addEventListener('click',()=>{$('#k-'+a.dataset.kit).checked=true;renderOrder()}));
+$('#toggleStock').onclick=()=>{stock=stock>0?0:10;renderOrder()};
+$('#form').addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#f-'+id).value.trim();const p=kit()==='print',o=out();
+  if(!v('name')||!v('phone')||(p&&!o&&(!v('addr')||!v('city')))){$('#fErr').textContent=p&&!o?'Please fill in your name, phone, address and city':'Please fill in your name and phone';return}
+  $('#fErr').textContent='';
+  const who=`\nName: ${v('name')}\nPhone: ${v('phone')}${v('email')?'\nEmail: '+v('email'):''}`;
+  const msg=o?`Hi Michal, please let me know when the printed card kit (English) is back in stock.${who}`:p?`Hi Michal, I'd like to order ${v('qty')} printed card kit(s), English edition.${who}\nAddress: ${v('addr')}, ${v('city')}`:`Hi Michal, I'd like to buy the digital card kit, English edition.${who}`;
+  $('#dTitle').textContent=o?'You\'re on the list':'Almost done';
+  $('#dText').textContent=`Thank you, ${v('name')}. Tapping the button sends your details on WhatsApp, and we'll get back to you ${o?'when the next edition arrives':'to confirm and arrange payment'}.`;
+  $('#dWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+  $('#form').style.display='none';$('#done').classList.add('on')});
+$('#back').onclick=()=>{$('#done').classList.remove('on');$('#form').style.display=''};
+renderOrder();setMode('depth');
+
+// trial: opening card, unclear flags, feedback
+{const FL='kit-en-flags-v1';const MAIL='{{ site.data.settings.contact.email }}';
+const flags=()=>store.get(FL,[]);
+const syncUnclear=()=>{const u=$('#unclear');if(u&&!u.dataset.touched)u.value=flags().join('\n')};
+const RATES=[['clear','How clear was the wording?','not at all','very'],['natural','How natural did the English sound?','translated','fully natural'],['deep','How much did the cards touch you?','not at all','deeply'],['ease','How easy was the kit to use?','hard','very easy'],['again','How likely are you to use it again, or with clients?','unlikely','certainly']];
+const RC=['var(--blue)','var(--green)','var(--bord)','var(--blue)','var(--green)'];
+$('#rates').innerHTML=RATES.map(([n,q,lo,hi],x)=>`<div class="rate" style="--c:${RC[x]}" role="radiogroup" aria-label="${q}"><span>${q}</span><div class="sc">${[1,2,3,4,5].map(v=>`<label><input type="radio" name="${n}" value="${v}" aria-label="${v}"><span>${v}</span></label>`).join('')}</div><small>1 = ${lo} · 5 = ${hi}</small></div>`).join('');
+$('#unclear').addEventListener('input',e=>e.target.dataset.touched=1);
+syncUnclear();
+new MutationObserver(()=>{document.querySelectorAll('#spread .slot').forEach(sl=>{if(sl.querySelector('.flag'))return;const b=sl.querySelector('.flipc');if(!b||!b.classList.contains('on'))return;const t=b.getAttribute('aria-label');const f=document.createElement('button');f.className='flag';f.type='button';const lab=o=>o?'Marked as unclear':'This card is unclear';const on=flags().includes(t);f.setAttribute('aria-pressed',on);f.textContent=lab(on);f.onclick=()=>{let a=flags();if(a.includes(t))a=a.filter(x=>x!==t);else a.push(t);store.set(FL,a);const o=a.includes(t);f.setAttribute('aria-pressed',o);f.textContent=lab(o);syncUnclear()};sl.appendChild(f)})}).observe($('#spread'),{subtree:true,attributes:true,attributeFilter:['class'],childList:true});
+$('#openCard').onclick=()=>{setMode('one');const d=DECKS[0];deal(d,0,d.open);updateStacks();$('#hint').textContent='The opening card. Tap it to turn it over';$('#spread').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};
+$('#fbForm').onsubmit=e=>{e.preventDefault();const via=(e.submitter&&e.submitter.value)||'mail';const f=new FormData(e.target);const g=n=>(f.get(n)||'').toString().trim();
+  const L=['Feedback on the MAST card kit (English tester edition)'];const add=(k,v)=>{if(v)L.push(`${k}: ${v}`)};
+  add('Name',g('name'));add('Country',g('country'));add('Role',[...f.getAll('role'),g('role_other')].filter(Boolean).join(', '));add('English first language',g('native'));
+  add('Times used',g('times'));add('How',f.getAll('how').join(', '));
+  RATES.forEach(([n,q])=>add(q,g(n)&&g(n)+'/5'));
+  add('Touched me',g('touched'));add('Unclear',g('unclear'));add('Culturally off',g('culture'));add('Would change',g('change'));add('Would buy',g('buy'));add('Fair price',g('price'));add('Quote',g('quote'));if(g('quote'))add('May publish with name',f.get('pub')?'Yes':'No');if(f.get('news'))add('Launch updates','Yes');
+  if(L.length<3){$('#fbMsg').textContent='Please answer at least one question';return}
+  const txt=L.join('\n');
+  if(via==='copy'){(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>$('#fbMsg').textContent='Copied. Paste it into an email to '+MAIL+' or any message. Thank you!',()=>$('#fbMsg').textContent='Copying did not work here. Please use email or WhatsApp.');return}
+  if(via==='wa'){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt),'_blank','noopener');$('#fbMsg').textContent='WhatsApp opened with your answers. Just tap send. Thank you!';return}
+  location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Card kit feedback'+(g('name')?' from '+g('name'):''))+'&body='+encodeURIComponent(txt);
+  $('#fbMsg').textContent='Your email app opened with your answers. Just tap send. If nothing opened, use "Copy my answers" and email '+MAIL+'. Thank you!'};
+}
+}
+</script>
+</body>
+</html>
