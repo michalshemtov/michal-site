@@ -1,0 +1,1060 @@
+---
+layout: null
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מנור · מיתוג ועיצוב</title>
+<meta name="claude:search" content="דף מכירה ונחיתה צבעוני בעברית, עם מחולל ערכות יום הולדת לפי נושא ושם הילד, לעסק בוטיק של מיתוג ועיצוב בעבודת יד, עם סיפור העסק: מיתוג לחגים, לילדים, לאירועים כמו חתונה וחינה, לבית ולעסקים, עם דוגמאות לכל חג ואירוע וגלריית עבודות לפי קטגוריות, מהרעיון של הלקוח ועד הפקה, כמויות ומשלוח. מבקרים בוחרים חבילה או פריטים, מקבלים הערכת מחיר ולוח זמנים אוטומטיים ושולחים הזמנה בוואטסאפ ישירות למעצבת. עיצוב אלגנטי בגווני ורוד עתיק עם איור של ערכת מיתוג מונחת על שולחן, שלבי עבודה, גלריה ושאלות נפוצות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, precise, a studio that sweats the small things
+   PICTURE a flat-lay of a finished brand kit in antique pink: card, tag, stickers, invitation, kindergarten label, gift box, colour chips
+   COLOUR antique pink field, blush ground, deep mauve ink, wine accent, a thread of muted gold for the "detail"
+   TYPE Assistant (מיכל's font), heavy for titles */
+:root{color-scheme:light dark;
+--bg:light-dark(#faf7f2,#1c1416);--paper:light-dark(#fffdf9,#271c1f);--rose:light-dark(#d9a9a6,#5a3a3d);--rose2:light-dark(#ecd2ce,#3a2729);
+--ink:light-dark(#3a2226,#f6e7e5);--mute:light-dark(#76585c,#c9adaa);--wine:light-dark(#8c3346,#eaa0ae);--gold:light-dark(#a8834a,#d8b67c);--line:light-dark(#ebe1da,#402d30);--deep:light-dark(#4a2a31,#120c0d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px)}
+p{margin:0}a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(48px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin-inline:auto}
+.lead{color:var(--mute);margin-top:12px;max-width:40em;font-size:18px}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--rose) 94%,transparent);backdrop-filter:blur(8px)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;padding:10px max(5vw,16px)}
+.logo{font-weight:800;font-size:24px;text-decoration:none;margin-inline-end:auto;display:flex;align-items:center;gap:10px}
+.logo i{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-style:normal;font-size:17px}
+header nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+header nav a{text-decoration:none;font-weight:600;padding:8px 0;color:color-mix(in srgb,var(--ink) 80%,transparent)}
+header nav a:hover{color:var(--ink)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 26px;border-radius:999px;font:700 17px Assistant,sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;background:none;color:var(--ink)}
+.pri{background:var(--ink);color:var(--bg)}.pri:hover{background:var(--wine);color:#fff}
+.sec{border-color:var(--ink)}.sec:hover{background:var(--paper)}
+.btn svg{width:20px;height:20px;flex:none}
+
+.hero{background:var(--rose);padding-top:clamp(24px,4vw,56px);padding-bottom:0}
+.hero .wrap{display:grid;gap:24px;align-items:center}
+@media(min-width:880px){.hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.hero h1{font-size:clamp(40px,5.6vw,66px);letter-spacing:-.01em}
+.hero p{font-size:clamp(18px,1.8vw,21px);margin-top:18px;max-width:30em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .sec{border-color:var(--ink)}
+.kit{display:block;width:100%;height:auto;margin-bottom:-6px}
+.aud{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px;font-weight:700}
+.aud span{display:flex;align-items:center;gap:8px}
+.aud span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--wine)}
+
+.strip{background:var(--deep);color:#f6e3e0;padding:18px max(5vw,16px)}
+.strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px;font-weight:600}
+.strip b{color:#e7c38a;font-weight:700}
+
+.story{background:var(--paper);border-bottom:1px solid var(--line)}
+.story .wrap{display:grid;gap:30px 48px;align-items:center}
+@media(min-width:880px){.story .wrap{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+.story figure{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/5;max-height:560px}
+.story figure img{width:100%;height:100%;object-fit:cover;display:block}
+.story p{font-size:18px;margin-top:16px;max-width:36em}
+.vals{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.vals span{font-weight:700;padding:8px 18px;border-radius:999px;border:1.5px solid var(--wine);color:var(--wine)}
+.pick{background:var(--rose);padding:0 max(5vw,16px) clamp(28px,4vw,48px)}
+.pick p{font-weight:800;font-size:20px;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
+.tiles a{display:grid;gap:4px;text-decoration:none;background:var(--paper);border-radius:18px;padding:16px 18px;border:1.5px solid transparent;min-height:84px}
+.tiles a:hover{border-color:var(--wine)}
+.tiles b{font-size:22px;font-weight:800;color:var(--wine)}
+.tiles span{font-size:14px;color:var(--mute);line-height:1.4}
+.wgo{margin-top:16px}
+.hero{padding-bottom:clamp(20px,3vw,36px)}
+.kit{margin-bottom:0}
+.sale{background:light-dark(#fff,#1c1416);padding:clamp(40px,6vw,76px) max(5vw,16px)}
+.sale.alt{background:light-dark(#fbeef0,#241a1d)}
+.sw{max-width:880px;margin-inline:auto;text-align:center}
+.badge{display:inline-block;font-size:14px;font-weight:700;color:var(--wine);background:var(--paper);border:1.5px solid var(--rose);padding:5px 16px;border-radius:999px}
+.sh{font-size:clamp(38px,6.4vw,70px);margin-top:16px;line-height:1.05;color:var(--ink)}
+.sh span{display:block;color:var(--wine)}
+.ssub{color:var(--mute);font-size:clamp(17px,1.8vw,20px);margin:14px auto 0;max-width:34em}
+.collage{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,clamp(110px,17vw,190px));gap:8px;margin:28px 0 0;padding:8px;background:var(--paper);border-radius:26px;box-shadow:0 18px 50px color-mix(in srgb,var(--wine) 22%,transparent)}
+.collage img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.collage img:first-child{grid-row:span 2}
+.collage img:nth-child(4){grid-column:2/4}
+.from{margin-top:22px;color:var(--mute)}.from b{color:var(--wine);font-size:22px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 34px;margin-top:16px;border-radius:999px;background:linear-gradient(90deg,var(--wine),#c26a7f);color:#fff;font-weight:800;font-size:19px;text-decoration:none;box-shadow:0 10px 28px color-mix(in srgb,var(--wine) 35%,transparent)}
+.cta:hover{filter:brightness(1.08)}
+.cta.sm{min-height:44px;font-size:16px;padding:8px 22px;margin:0;box-shadow:none}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px}
+.ticks li,.vs li{display:flex;gap:8px;align-items:center;text-align:start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:600;font-size:15px}
+.ticks li::before,.yes li::before{content:"✓";color:#3c8a5a;font-weight:800}
+.s2{font-size:clamp(28px,4vw,42px);line-height:1.1}
+.kick{font-size:14px;font-weight:800;color:var(--wine);margin-bottom:6px}
+.srch{margin:22px auto 0;max-width:620px;display:flex;background:var(--paper);border:2px solid var(--rose);border-radius:999px;padding:6px 8px}
+.srch input{flex:1;border:0;background:transparent;font-size:17px;padding:10px 16px;min-height:48px}
+.srch input:focus{outline:none}.srch:focus-within{border-color:var(--wine)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.chips a{text-decoration:none;font-weight:700;font-size:15px;padding:7px 16px;border-radius:999px;background:var(--paper);border:1.5px solid var(--line)}
+.chips a:hover{border-color:var(--wine)}
+.chips a small{color:var(--mute);font-weight:600;margin-inline-start:6px}
+.chips p{color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:24px}
+.stats a{text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 12px}
+.stats b{display:block;font-size:34px;font-weight:800;color:var(--wine);line-height:1.1}
+.stats span{font-size:15px;color:var(--mute)}
+.reel{display:flex;gap:12px;margin-top:24px;scroll-snap-type:x mandatory;padding-bottom:8px}
+.reel figure{flex:none;width:min(70vw,240px);margin:0;scroll-snap-align:start;background:var(--paper);border-radius:18px;overflow:hidden;text-align:start}
+.reel img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.reel figcaption{padding:8px 12px;font-size:14px;font-weight:700}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:24px;text-align:start}
+.vs>div{border-radius:22px;padding:20px;background:var(--paper);border:1.5px solid var(--line)}
+.vs .yes{border:2px solid var(--wine);box-shadow:0 12px 34px color-mix(in srgb,var(--wine) 18%,transparent)}
+.vs h3{font-size:22px;margin-bottom:12px}.vs .yes h3{color:var(--wine)}
+.vs ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.vs li{background:var(--bg)}
+.no li::before{content:"✕";color:#b0606c;font-weight:800}
+.four{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px;counter-reset:f;text-align:start}
+.four li{counter-increment:f;display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 14px;background:var(--paper);border-radius:18px;padding:16px}
+.four li::before{content:counter(f);grid-row:span 2;width:40px;height:40px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.four b{font-size:18px}.four span{color:var(--mute);font-size:15px}
+.deals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:26px;text-align:start}
+.deal{background:var(--paper);border:1.5px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.deal .w{font-size:13px;font-weight:800;color:var(--wine)}
+.deal h3{font-size:24px}
+.deal ul{list-style:none;padding:0;margin:4px 0;display:grid;gap:4px;font-size:15px}
+.deal li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:4px 0}
+.deal .p{font-size:30px;font-weight:800;color:var(--wine);margin-top:auto}
+.deal .p small{font-size:14px;color:var(--mute);font-weight:600}
+.deal button{min-height:48px;border-radius:999px;border:0;background:var(--wine);color:#fff;font:800 16px Assistant,sans-serif;cursor:pointer}
+.deal button:hover{filter:brightness(1.1)}
+.fine2{font-size:13px;color:var(--mute);margin-top:14px}
+.hh{font-size:clamp(34px,4.6vw,56px);letter-spacing:-.01em}
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:20;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);font-size:15px}
+.bar b{color:var(--wine);font-size:18px}
+body{padding-bottom:76px}
+.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-top:24px}
+.clip{margin:0;background:var(--paper);border-radius:20px;overflow:hidden;position:relative}
+.clip svg{display:block;width:100%;height:auto}
+.clip figcaption{display:flex;align-items:center;gap:8px;padding:10px 14px;font-weight:800;font-size:15px;text-align:start}
+.clip i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.clip::after{content:"";position:absolute;top:10px;inset-inline-end:10px;width:30px;height:30px;border-radius:50%;background:rgba(58,34,38,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 2l5 3-5 3z' fill='white'/%3E%3C/svg%3E") center/12px no-repeat}
+.draw{stroke-dasharray:260;stroke-dashoffset:260;animation:dr 4s ease-in-out infinite}
+.draw2{stroke-dasharray:140;stroke-dashoffset:140;animation:dr2 4s ease-in-out infinite}
+@keyframes dr{0%{stroke-dashoffset:260}55%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:260}}
+@keyframes dr2{0%,45%{stroke-dashoffset:140}75%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:140}}
+.pen{animation:pen 4s ease-in-out infinite}
+@keyframes pen{0%{transform:translate(70px,140px)}20%{transform:translate(100px,75px)}40%{transform:translate(160px,110px)}55%{transform:translate(95px,120px)}75%{transform:translate(142px,80px)}90%,100%{transform:translate(70px,140px)}}
+.tint{animation:tint 4s steps(1) infinite;fill:#ecd2ce}
+@keyframes tint{0%{fill:#ecd2ce}25%{fill:#d9a9a6}50%{fill:#c9a36a}75%{fill:#d9a9a6}}
+.pop{transform-origin:120px 95px;animation:pop 4s ease-out infinite}
+@keyframes pop{0%,20%{opacity:0;transform:scale(.4)}35%,100%{opacity:1;transform:scale(1)}}
+.sw rect{transform-box:fill-box;transform-origin:center;animation:sw 4s ease-in-out infinite}
+.sw rect:nth-child(2){animation-delay:.2s}.sw rect:nth-child(3){animation-delay:.4s}.sw rect:nth-child(4){animation-delay:.6s}
+@keyframes sw{0%,100%{transform:translateY(0)}10%{transform:translateY(-8px)}20%{transform:translateY(0)}}
+.stick{transform-box:fill-box;transform-origin:center;animation:st 4s ease-in-out infinite}
+@keyframes st{0%{transform:translate(70px,-90px) rotate(-25deg)}40%{transform:translate(0,0) rotate(-6deg)}55%,90%{transform:translate(0,0) rotate(0)}100%{transform:translate(70px,-90px) rotate(-25deg);opacity:0}}
+.hand{animation:hd 4s ease-in-out infinite}
+@keyframes hd{0%{transform:translate(200px,40px)}40%{transform:translate(132px,138px)}55%{transform:translate(110px,140px)}70%{transform:translate(132px,136px)}85%,100%{transform:translate(220px,200px)}}
+.lid{animation:lid 4s ease-in-out infinite}
+@keyframes lid{0%{transform:translateY(-60px);opacity:0}30%,90%{transform:translateY(0);opacity:1}100%{opacity:0}}
+.bow{transform-box:fill-box;transform-origin:center bottom;animation:bow 4s ease-out infinite}
+@keyframes bow{0%,30%{transform:scale(0)}45%,90%{transform:scale(1)}100%{transform:scale(0)}}
+.tag{transform-box:fill-box;transform-origin:top left;animation:tg 4s ease-in-out infinite}
+@keyframes tg{0%,45%{opacity:0;transform:rotate(-30deg)}60%{opacity:1;transform:rotate(8deg)}70%,90%{opacity:1;transform:rotate(0)}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.clip *{animation:none!important}.draw,.draw2{stroke-dashoffset:0}.pen,.hand{display:none}}
+#start{position:relative;overflow:hidden}
+#start .sw{position:relative}
+.conf i{position:absolute;top:-20px;left:var(--x);width:10px;height:16px;border-radius:3px;background:var(--c);opacity:.8;transform:rotate(var(--r));animation:fall 7s linear infinite;animation-delay:var(--d)}
+.conf i:nth-child(odd){border-radius:50%;width:12px;height:12px}
+@keyframes fall{0%{transform:translateY(-20px) rotate(var(--r))}100%{transform:translateY(110vh) rotate(calc(var(--r) + 360deg))}}
+.badge{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--wine) 30%,transparent)}50%{box-shadow:0 0 0 8px transparent}}
+.cta{transition:transform .2s}.cta:hover{transform:translateY(-2px) scale(1.03)}
+#start .clips{margin-top:26px}
+.mq{background:var(--wine);color:#fff;overflow:hidden;padding:12px 0;white-space:nowrap;direction:ltr}
+.mq div{display:inline-flex;gap:0;animation:mq 40s linear infinite}
+.mq span{font-weight:800;font-size:17px;padding:0 18px;direction:rtl}
+.mq span::after{content:"✦";margin-inline-start:36px;color:#f2c66d}
+@keyframes mq{to{transform:translateX(-50%)}}
+.party{background:linear-gradient(180deg,light-dark(#fff3f6,#2a1b20),light-dark(#fde9ef,#231a1e));padding:clamp(40px,6vw,76px) max(5vw,16px)}
+.themes{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.themes button{min-height:46px;padding:6px 18px;border-radius:999px;border:2px solid transparent;background:var(--paper);color:var(--ink);font:800 16px Assistant,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.themes button i{width:16px;height:16px;border-radius:50%}
+.themes button[aria-pressed=true]{border-color:var(--wine);box-shadow:0 6px 18px color-mix(in srgb,var(--wine) 25%,transparent)}
+.pf{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:16px}
+.pf label{text-align:start}.pf input{width:180px}
+.mock{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:22px}
+.mock figure{margin:0;background:var(--paper);border-radius:20px;padding:10px 10px 6px;animation:flt 4s ease-in-out infinite}
+.mock figure:nth-child(2){animation-delay:.5s}.mock figure:nth-child(3){animation-delay:1s}.mock figure:nth-child(4){animation-delay:1.5s}.mock figure:nth-child(5){animation-delay:2s}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.mock svg{display:block;width:100%;height:auto}
+.mock figcaption{font-size:14px;font-weight:700;color:var(--mute);padding-top:4px}
+@media(prefers-reduced-motion:reduce){.conf,.mq div,.mock figure,.badge{animation:none!important}.conf{display:none}}
+.wnav{display:flex;gap:10px;margin-top:24px;padding-bottom:4px}
+.wnav a{flex:none;text-decoration:none;font-weight:700;padding:8px 18px;border-radius:999px;background:var(--rose2)}
+.wnav a:hover{background:var(--rose)}
+.world{display:grid;gap:22px 34px;padding-block:34px;border-bottom:1px solid var(--line);align-items:start}
+.world:last-child{border-bottom:0}
+@media(min-width:880px){.world{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr)}.wside{position:sticky;top:84px}}
+.wside figure{margin:0 0 16px;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:var(--rose2)}
+.wside img,.wside svg{width:100%;height:100%;object-fit:cover;display:block}
+.wside h3{font-size:clamp(30px,3.4vw,40px)}
+.wside p{color:var(--mute);margin-top:8px}
+.occ{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.occ div{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 18px 20px}
+.occ b{display:block;font-size:20px;margin-bottom:10px;color:var(--wine)}
+.occ ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.occ li{font-size:15px;font-weight:600;padding:3px 11px;border-radius:999px;background:var(--rose2)}
+.scroll{overflow-x:auto}
+.journey{background:var(--paper);border-block:1px solid var(--line)}
+.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:28px 22px;counter-reset:s}
+.steps li{position:relative;padding-top:58px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;top:0;inset-inline-start:0;width:44px;height:44px;border-radius:50%;background:var(--rose);display:grid;place-items:center;font-weight:800;font-size:19px}
+.steps li::after{content:"";position:absolute;top:22px;inset-inline-start:56px;inset-inline-end:-10px;border-top:1.5px dashed var(--gold)}
+.steps li:last-child::after{display:none}
+.steps h3{font-size:22px;margin-bottom:6px}
+.steps p{color:var(--mute);font-size:16px}
+.steps small{display:block;margin-top:8px;font-size:14px;font-weight:700;color:var(--wine)}
+
+.detail{display:grid;gap:36px;align-items:center}
+@media(min-width:880px){.detail{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.checks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.checks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
+.checks li::before{content:"";width:22px;height:22px;margin-top:3px;border-radius:50%;border:1.5px solid var(--wine);background:radial-gradient(circle,var(--wine) 0 4px,transparent 5px)}
+.checks b{display:block;font-size:18px}
+.checks span{color:var(--mute);font-size:16px}
+.proof{background:var(--paper);border-radius:22px;padding:22px;border:1px solid var(--line)}
+
+.plan{background:var(--rose)}
+.planner{display:grid;gap:22px;margin-top:32px;align-items:start}
+@media(min-width:980px){.planner{grid-template-columns:minmax(0,1fr) 380px}.sum{position:sticky;top:84px}}
+.box{background:var(--paper);border-radius:22px;padding:clamp(18px,2.4vw,30px)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{min-height:46px;padding:6px 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 16px Assistant,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.items{list-style:none;padding:0;margin:18px 0 0}
+.items li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.items b{font-size:17px}
+.items p{font-size:14px;color:var(--mute);grid-column:1}
+.qty{grid-row:1/span 2;grid-column:2;display:flex;align-items:center;gap:4px}
+.qty button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 20px Assistant,sans-serif;cursor:pointer}
+.qty button:hover{border-color:var(--wine)}
+.qty input{width:64px;height:44px;text-align:center;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:700 16px Assistant,sans-serif}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:22px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,textarea{font:16px Assistant,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px}
+textarea{min-height:90px;resize:vertical}
+.full{grid-column:1/-1}
+.st{font-size:20px;margin:26px 0 12px}.st:first-child{margin-top:0}
+.pkgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.pkgs button{all:unset;cursor:pointer;display:grid;gap:4px;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg)}
+.pkgs button:hover{border-color:var(--wine)}
+.pkgs button:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
+.pkgs b{font-size:17px}.pkgs small{font-size:14px;color:var(--mute)}.pkgs em{font-style:normal;font-weight:800;color:var(--wine)}
+.items .pr{font-weight:700;color:var(--wine);font-size:14px}
+select{font:16px Assistant,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px}
+.oid{font-size:14px;color:var(--mute);margin:2px 0 12px}
+#lines div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+#lines div span:last-child{white-space:nowrap;font-weight:700}
+#lines .minus span:last-child{color:var(--wine)}
+#lines .empty{color:var(--mute);border:0}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
+.tot b{font-size:34px;font-weight:800;color:var(--wine)}
+.dep{font-size:15px;color:var(--mute)}
+.tl{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.tl li{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:8px 12px;border-radius:12px;background:var(--bg)}
+.tl li b{white-space:nowrap}
+.tl .warn{background:var(--rose2);font-weight:700}
+.lnk{min-height:44px;font-size:15px;text-decoration:underline}
+.fine{font-size:13px;color:var(--mute);margin-top:10px}
+.sum h3{font-size:24px}
+.sum .btn{width:100%;margin-top:8px}
+.sum .ok{font-size:14px;color:var(--wine);min-height:22px;margin-top:6px;text-align:center}
+
+.gtabs{margin-top:26px}
+.gal{display:grid;gap:14px;margin-top:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.gal button{all:unset;cursor:pointer;display:block;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:var(--rose2)}
+.gal button:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.gal button:hover img{transform:scale(1.04)}
+.gal span{position:absolute;bottom:10px;inset-inline-start:10px;inset-inline-end:10px;width:fit-content;background:var(--paper);color:var(--ink);font-size:14px;font-weight:700;padding:3px 12px;border-radius:999px}
+dialog{border:0;padding:0;border-radius:18px;background:var(--paper);color:var(--ink);max-width:min(92vw,900px);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(30,15,18,.75)}
+dialog img{display:block;max-width:100%;max-height:80vh;margin:auto}
+dialog p{padding:12px 18px;font-weight:700}
+#lbx{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font-size:26px;cursor:pointer}
+.faq{display:grid;gap:10px;margin-top:28px;max-width:860px}
+details{background:var(--paper);border-radius:16px;border:1px solid var(--line)}
+summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--wine)}
+details[open] summary::after{content:"−"}
+details p{padding:0 20px 18px;color:var(--mute)}
+
+.contact{background:var(--deep);color:#f6e3e0}
+.contact .wrap{display:grid;gap:28px;align-items:center}
+@media(min-width:880px){.contact .wrap{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+.contact .lead{color:#d9bcb8}
+.clist{display:grid;gap:12px}
+.clist div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 18px;border:1px solid #6b4950;border-radius:14px}
+.clist span{color:#d9bcb8}
+.contact .pri{background:#f0cfcb;color:#3a2226}.contact .pri:hover{background:#fff}
+footer{background:var(--deep);color:#b99a97;font-size:14px;padding:18px max(5vw,16px) 28px;border-top:1px solid #5a3b41}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+/* punch */
+.sale{--pop:light-dark(#d64f7d,#f08fb0);--plum:light-dark(#4a1a36,#f6e7e5)}
+.sh{font-size:clamp(40px,6.6vw,74px);font-weight:800;color:var(--plum);letter-spacing:-.02em;margin-top:14px}
+.sh span{color:var(--pop)}
+.s2{color:var(--plum);font-weight:800;font-size:clamp(30px,4.4vw,48px)}
+.s2 span{color:var(--pop)}
+.sale .ssub{color:light-dark(#6d4a58,#d8bcc4)}
+.badge{background:light-dark(#fde7ef,#3a2229);border-color:var(--pop);color:var(--pop)}
+.cta{background:linear-gradient(90deg,#d64f7d,#e87aa0);box-shadow:0 12px 30px rgba(214,79,125,.35)}
+.cta.big{min-height:64px;font-size:21px;padding:14px 44px;width:min(100%,460px)}
+.kick{color:var(--pop);font-size:14px;letter-spacing:0}
+.hgrid{max-width:1180px;margin-inline:auto;display:grid;gap:28px;align-items:start;position:relative}
+.hmain{text-align:center;max-width:820px;margin-inline:auto}
+@media(min-width:1000px){.hgrid{grid-template-columns:minmax(0,1fr) 320px}.player{position:sticky;top:90px}}
+.player{background:var(--paper);border-radius:26px;padding:12px;border:2px solid light-dark(#f3c9d8,#4a2b35);box-shadow:0 18px 44px rgba(214,79,125,.18);max-width:340px;width:100%;margin-inline:auto}
+.ptabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px}
+.ptabs button{min-height:36px;padding:4px 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 14px Assistant,sans-serif;cursor:pointer}
+.ptabs button[aria-pressed=true]{background:#d64f7d;border-color:#d64f7d;color:#fff}
+.screen{position:relative;border-radius:18px;overflow:hidden;background:#fbf3f4}
+.screen svg{display:block;width:100%;height:auto}
+.cap{margin:0;padding:10px 12px 14px;font-weight:800;font-size:16px;text-align:center;color:#4a1a36;min-height:54px;background:#fff}
+.prog{position:absolute;bottom:0;inset-inline:0;height:4px;background:#f3d6df}
+.prog i{display:block;height:100%;width:100%;background:#d64f7d;transform-origin:right;animation:prog 12s linear infinite}
+@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sA,.sB,.sC{opacity:0;animation:scn 12s infinite}
+.sB{animation-delay:4s}.sC{animation-delay:8s}
+@keyframes scn{0%{opacity:0}3%,30%{opacity:1}33.3%,100%{opacity:0}}
+.pin{transform-box:fill-box;transform-origin:center;animation:pin 12s infinite}
+@keyframes pin{0%,2%{transform:scale(0)}6%,30%{transform:scale(1)}33%,100%{transform:scale(1)}}
+.ring{opacity:0;animation:ring 12s infinite}
+@keyframes ring{0%,10%{opacity:0}13%,30%{opacity:1}33%,100%{opacity:0}}
+.shake{transform-box:fill-box;transform-origin:center;animation:shk 1.2s ease-in-out infinite}
+@keyframes shk{0%,100%{transform:rotate(var(--r,0deg))}50%{transform:rotate(calc(var(--r,0deg) + 4deg))}}
+.spark{animation:spk 1.6s ease-in-out infinite}
+@keyframes spk{0%,100%{opacity:.2}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.sA,.sB{display:none}.sC{opacity:1;animation:none}.pin,.ring,.shake,.spark,.prog i{animation:none!important;opacity:1}}
+.sw.wide{max-width:1100px}
+.stats b{font-size:clamp(36px,5vw,48px);color:var(--pop)}
+.stats a{border:1.5px solid light-dark(#f3d6df,#4a2b35);box-shadow:0 6px 18px rgba(214,79,125,.08)}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px;margin-top:24px}
+.pg figure{margin:0;background:var(--paper);border-radius:20px;overflow:hidden;box-shadow:0 10px 26px rgba(74,26,54,.1);text-align:start}
+.pg img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.pg figcaption{padding:10px 14px;font-size:15px;font-weight:700;color:var(--plum)}
+.pg figcaption small{color:var(--pop);font-weight:800}
+.pain{background:light-dark(#fff6f8,#2a1b20);border:2px solid light-dark(#f3c9d8,#4a2b35);border-radius:24px;padding:clamp(20px,3vw,32px);text-align:start}
+.pain p{margin-top:12px;font-size:17px}
+.pain b{color:var(--pop)}
+.four.ph li{grid-template-columns:96px minmax(0,1fr)}
+.four.ph li::before{display:none}
+.four.ph img{grid-row:span 2;width:96px;height:96px;object-fit:cover;border-radius:14px}
+.four.ph li{counter-increment:f;position:relative}
+.four.ph li::after{content:counter(f);position:absolute;top:8px;inset-inline-start:8px;width:30px;height:30px;border-radius:50%;background:#d64f7d;color:#fff;display:grid;place-items:center;font-weight:800}
+.gifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:24px;text-align:start}
+.gifts div{background:linear-gradient(160deg,light-dark(#fff,#2a1b20),light-dark(#fde9ef,#241a1d));border:1.5px solid light-dark(#f3c9d8,#4a2b35);border-radius:22px;padding:20px;display:grid;gap:6px}
+.gifts em{font-style:normal;font-size:44px;font-weight:800;color:var(--pop);line-height:1}
+.gifts b{font-size:20px;color:var(--plum)}
+.gifts span{color:var(--mute);font-size:15px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:26px;text-align:start;align-items:start}
+.tier{background:var(--paper);border:1.5px solid var(--line);border-radius:26px;padding:22px;display:grid;gap:10px}
+.tier.hot{border:3px solid #d64f7d;box-shadow:0 18px 40px rgba(214,79,125,.22)}
+.tier .lbl{justify-self:start;font-size:13px;font-weight:800;background:#d64f7d;color:#fff;padding:3px 12px;border-radius:999px}
+.tier h3{font-size:26px;color:var(--plum)}
+.tier .pr{font-size:42px;font-weight:800;color:var(--pop);line-height:1}
+.tier .pr small{font-size:15px;color:var(--mute);font-weight:600}
+.tier ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.tier li{display:flex;justify-content:space-between;gap:10px;font-size:15px;border-bottom:1px dashed var(--line);padding:5px 0}
+.tier li span:first-child::before{content:"✓ ";color:#3c8a5a;font-weight:800}
+.tier button{min-height:54px;border-radius:999px;border:0;background:linear-gradient(90deg,#d64f7d,#e87aa0);color:#fff;font:800 18px Assistant,sans-serif;cursor:pointer}
+.tier:not(.hot) button{background:var(--plum);color:var(--paper)}
+.deal button{background:#d64f7d}
+.bar .cta.sm{background:linear-gradient(90deg,#d64f7d,#e87aa0)}
+.collage{position:relative}
+.stk{position:absolute;z-index:2;bottom:-34px;inset-inline-start:-10px;display:grid;justify-items:center;gap:4px;width:150px}
+.stk svg{width:130px;height:130px;filter:drop-shadow(0 8px 14px rgba(74,26,54,.28))}
+.stk svg.go{animation:stick .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stick{0%{transform:scale(1.5) rotate(-25deg) translateY(-30px);opacity:0}100%{transform:none;opacity:1}}
+.stk label{order:2;font-size:13px;font-weight:800;color:#d64f7d}
+.stk input{order:3;width:130px;min-height:40px;text-align:center;font-weight:800;border-radius:999px;border:2px solid #d64f7d;background:#fff;color:#4a1a36}
+@media(max-width:700px){.stk{position:static;margin:-50px auto 0;grid-column:1/-1}}
+.collage{margin-bottom:46px}
+@media(prefers-reduced-motion:reduce){.stk svg.go{animation:none}}
+.party{position:relative;overflow:hidden;padding-top:clamp(28px,4vw,56px)}
+.party .sw{position:relative}
+.party .pf input{font-size:20px;font-weight:800;text-align:center;border:2px solid #d64f7d;border-radius:999px;background:#fff;color:#4a1a36}
+.party .sh{--plum:light-dark(#4a1a36,#f6e7e5)}
+.party .sh{color:var(--plum)}.party .sh span{color:light-dark(#d64f7d,#f08fb0)}
+.party .cta{background:linear-gradient(90deg,#d64f7d,#e87aa0);font-size:20px;min-height:60px;padding:12px 40px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <a class="logo" href="#party"><i>מ</i>מנור · מיתוג ועיצוב</a>
+  <nav>
+   <a href="#party">מסיבות ילדים</a>
+   <a href="#story">הסיפור</a>
+   <a href="#for">מה אני ממתגת</a>
+   <a href="#journey">איך זה עובד</a>
+   <a href="#plan">הזמנה ומחירים</a>
+   <a href="#work">עבודות</a>
+   <a href="#contact">צור קשר</a>
+  </nav>
+ </div>
+</header>
+
+<section class="party" id="party">
+ <div class="conf" aria-hidden="true"><i style="--x:4%;--d:0s;--c:#e8a0b4;--r:10deg"></i><i style="--x:14%;--d:1.2s;--c:#c9a36a;--r:40deg"></i><i style="--x:26%;--d:0.6s;--c:#8c3346;--r:-20deg"></i><i style="--x:72%;--d:0.3s;--c:#e8a0b4;--r:30deg"></i><i style="--x:84%;--d:1.6s;--c:#c9a36a;--r:-35deg"></i><i style="--x:94%;--d:0.9s;--c:#d9a9a6;--r:15deg"></i><i style="--x:50%;--d:2s;--c:#8c3346;--r:60deg"></i><i style="--x:62%;--d:1.4s;--c:#f2c66d;--r:-10deg"></i></div>
+ <div class="sw">
+  <p class="badge">מנור · מיתוג ועיצוב בעבודת יד</p>
+  <h1 class="sh">יום הולדת בעולם<span>שהילד הכי אוהב</span></h1>
+  <p class="ssub">כתבו את השם, בחרו נושא, וראו מיד איך תיראה הערכה: שקית חטיפים, תווית לבקבוק, טופר לעוגה, קופסת הפתעה והזמנה.</p>
+  <div class="pf">
+   <label>שם הילד או הילדה<input id="kname" value="נועה" maxlength="12" autocomplete="off"></label>
+   <label>גיל<input id="kage" type="number" min="1" max="18" value="5" inputmode="numeric"></label>
+  </div>
+  <div class="themes" id="themes" role="group" aria-label="נושא המסיבה"></div>
+  <div class="mock" id="mock"></div>
+  <a class="cta" href="#plan" id="kgo">אני רוצה ערכה כזאת</a>
+  <p class="fine2">הדמיה להמחשה. כל ערכה מעוצבת מאפס לפי הנושא שבוחרים, ואפשר לבקש כל נושא שהילד אוהב.</p>
+ </div>
+</section>
+
+<section class="sale" id="start">
+ <div class="conf" aria-hidden="true"><i style="--x:4%;--d:0s;--c:#e8a0b4;--r:10deg"></i><i style="--x:14%;--d:1.2s;--c:#c9a36a;--r:40deg"></i><i style="--x:26%;--d:0.6s;--c:#8c3346;--r:-20deg"></i><i style="--x:72%;--d:0.3s;--c:#e8a0b4;--r:30deg"></i><i style="--x:84%;--d:1.6s;--c:#c9a36a;--r:-35deg"></i><i style="--x:94%;--d:0.9s;--c:#d9a9a6;--r:15deg"></i><i style="--x:50%;--d:2s;--c:#8c3346;--r:60deg"></i><i style="--x:62%;--d:1.4s;--c:#f2c66d;--r:-10deg"></i></div>
+ <div class="hgrid">
+  <div class="hmain">
+   <p class="badge">עסק בוטיק · עבודת יד · מחברה לחברה</p>
+   <h2 class="sh">כל פרט מקבל שם.<span>וכל חגיגה מקבלת קו משלה</span></h2>
+   <p class="ssub">חגים, ילדים, אירועים, הבית והעסק. את בוחרת צבעים, קו וסגנון, ואני מעצבת הכול בשבילך, עד המדבקה האחרונה.</p>
+   <div class="collage">
+    <div class="stk" aria-live="polite"><label for="nm">נסי: כתבי שם</label><input id="nm" value="נועה" maxlength="12" autocomplete="off"><svg id="stk" viewBox="0 0 140 140" role="img" aria-label="מדבקה עם השם"></svg></div>
+    <img src="img/248226.jpg" alt="סל פסח משפחתי ממותג">
+    <img src="img/248219.jpg" alt="מארז שוקולדים ממותג לעסק">
+    <img src="img/248228.jpg" alt="מדבקות לצנצנות תבלינים">
+    <img src="img/248215.jpg" alt="שקיות סוכריות לבר מצווה">
+   </div>
+   <p class="from">חבילות החל מ־<b id="fromP"></b> · מענה אישי בוואטסאפ</p>
+   <a class="cta big" href="#tiers">אני רוצה מיתוג משלי</a>
+   <ul class="ticks"><li>עיצוב אישי לכל פרויקט</li><li>הגהה לפני כל הדפסה</li><li>הכול בעבודת יד</li><li>מחיר ולוח זמנים מיד</li></ul>
+  </div>
+  <aside class="player" aria-label="איך זה עובד, באנימציה">
+   <div class="ptabs" id="ptabs" role="group" aria-label="בחירת סיפור"></div>
+   <div class="screen"><svg id="story" viewBox="0 0 300 300" role="img" aria-label="לפני ואחרי"></svg><p class="cap" id="cap"></p><div class="prog"><i></i></div></div>
+   <p class="fine2">אנימציה להמחשה, ובקרוב סרטונים אמיתיים.</p>
+  </aside>
+ </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div><span>חינה</span><span>שבת חתן</span><span>פסח</span><span>ראש השנה</span><span>יום הולדת</span><span>מסיבת רווקות</span><span>מגירת תבלינים</span><span>אבא ואמא של שבת</span><span>חתונה</span><span>בר מצווה</span><span>ריטריט</span><span>מארזי חג</span><span>סוף שנה בגן</span><span>לוגו לעסק</span><span>חינה</span><span>שבת חתן</span><span>פסח</span><span>ראש השנה</span><span>יום הולדת</span><span>מסיבת רווקות</span><span>מגירת תבלינים</span><span>אבא ואמא של שבת</span><span>חתונה</span><span>בר מצווה</span><span>ריטריט</span><span>מארזי חג</span><span>סוף שנה בגן</span><span>לוגו לעסק</span></div></div>
+
+<section class="sale alt">
+ <div class="sw">
+  <h2 class="s2">מה חוגגים אצלך?</h2>
+  <p class="ssub">כתבי חג, אירוע או משהו לבית, ואראה לך מה אפשר למתג.</p>
+  <div class="srch"><input id="q" type="search" placeholder="למשל חינה, פסח, תבלינים, יום הולדת" autocomplete="off" aria-label="חיפוש אירוע או חג"></div>
+  <div class="chips" id="res"></div>
+ </div>
+</section>
+
+<section class="sale">
+ <div class="sw">
+  <p class="kick">לא רק מדבקה</p>
+  <h2 class="s2">כל מה שאפשר למתג <span>אצלי</span></h2>
+  <div class="stats" id="stats"></div>
+ </div>
+</section>
+
+<section class="sale alt">
+ <div class="sw wide">
+  <p class="kick">מהסטודיו של מנור</p>
+  <h2 class="s2">עבודות אמיתיות. <span>אותו יחס שתקבלי</span></h2>
+  <div class="pg" id="pg"></div>
+ </div>
+</section>
+
+<section class="sale">
+ <div class="sw">
+  <div class="pain">
+   <h2 class="s2">עוד אירוע, ועוד ריצה <span>בין חמישה ספקים?</span></h2>
+   <p>הזמנה אצל מעצבת אחת, מדבקות בבית דפוס, שקיות מחנות אחרת וקישוטים מעוד מקום. כל אחד בגוון אחר, כל אחד עם לוח זמנים משלו, ואת באמצע מתאמת בין כולם.</p>
+   <p><b>אצלי זה מקום אחד, קו אחד ומחיר אחד שרואים מראש.</b></p>
+  </div>
+  <div class="vs">
+   <div class="no"><h3>לבד</h3><ul><li>מעצבת, דפוס וספק אריזות בנפרד</li><li>צבעים שלא מתאימים בין הפריטים</li><li>טעות בשם מתגלה רק באירוע</li><li>ריצה ברגע האחרון</li></ul></div>
+   <div class="yes"><h3>עם מנור</h3><ul><li>כתובת אחת מהרעיון ועד המסירה</li><li>קו עיצוב אחד לכל הפריטים</li><li>הגהה ואישור לפני כל הדפסה</li><li>לוח זמנים מחושב מראש</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="sale alt">
+ <div class="sw">
+  <h2 class="s2">מהרעיון לשולחן <span>ב־4 צעדים</span></h2>
+  <ol class="four ph">
+   <li><img src="img/248218.jpg" alt="" loading="lazy"><b>בוחרים עולם וחבילה</b><span>או בונים לבד, ורואים מחיר מיד.</span></li>
+   <li><img src="img/248222.jpg" alt="" loading="lazy"><b>בוחרים צבע, קו וסגנון</b><span>שמות, אווירה ותאריך. מה שהילד אוהב, מה שמתאים לבית.</span></li>
+   <li><img src="img/248228.jpg" alt="" loading="lazy"><b>אני מעצבת ומדביקה</b><span>רואים הכול על המסך ומאשרים לפני הדפסה.</span></li>
+   <li><img src="img/248226.jpg" alt="" loading="lazy"><b>מקבלים מוכן וארוז</b><span>באיסוף או במשלוח, בזמן.</span></li>
+  </ol>
+ </div>
+</section>
+
+<section class="sale">
+ <div class="sw wide">
+  <p class="kick">כלול בכל הזמנה</p>
+  <h2 class="s2">מה מקבלים <span>מעבר לעיצוב</span></h2>
+  <div class="gifts">
+   <div><em>#1</em><b>הגהה ואישור</b><span>כל שם, תאריך ומידה נבדקים לפני שמשהו יוצא לדפוס.</span></div>
+   <div><em>#2</em><b>לוח זמנים אישי</b><span>מחושב לאחור מתאריך האירוע, בלי הפתעות.</span></div>
+   <div><em>#3</em><b>קו עיצוב אחד</b><span>כל הפריטים באותם צבעים, גופן וסגנון.</span></div>
+   <div><em>#4</em><b>אריזה מוכנה</b><span>הכול מגיע ממוין וארוז, מוכן לשים על השולחן.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="sale alt" id="tiers">
+ <div class="sw wide">
+  <p class="kick">לילדים</p>
+  <h2 class="s2">ערכת יום הולדת <span>בנושא שהילד אוהב</span></h2>
+  <div class="tiers" id="tr"></div>
+ </div>
+</section>
+
+<section class="sale" id="deals">
+ <div class="sw wide">
+  <p class="kick">עוד חבילות מוכנות</p>
+  <h2 class="s2">בחרי חבילה, <span>והשאר עליי</span></h2>
+  <div class="deals" id="dl"></div>
+  <p class="fine2">המחירים הם הערכה לפני מע״מ, והמחיר הסופי נקבע בשיחה.</p>
+ </div>
+</section>
+
+<section class="band hero" id="top">
+ <div class="wrap">
+  <div>
+   <h2 class="hh">מהרעיון שבראש שלך, ועד המדבקה האחרונה על הקופסה</h2>
+   <p>מיתוג לחגים, לילדים, לאירועים, לבית ולעסקים. אני מלווה אותך מהשיחה הראשונה, דרך העיצוב והאישורים, ועד בחירת החומרים, הכמויות וההפקה. את רק צריכה לדעת מה את אוהבת.</p>
+   <div class="ctas">
+    <a class="btn pri" href="#plan">מתחילים לתכנן</a>
+    <a class="btn sec" href="#work">לראות עבודות</a>
+   </div>
+   
+  </div>
+
+  <svg class="kit" viewBox="0 0 640 520" role="img" aria-label="ערכת מיתוג מונחת על שולחן: כרטיס ביקור, תגית, מדבקות, הזמנה, שלט לגן, קופסת מתנה ודוגמיות צבע">
+   <defs>
+    <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#c9a36a"/><stop offset="1" stop-color="#9c7840"/></linearGradient>
+    <linearGradient id="boxg" x1="0" x2="1"><stop offset="0" stop-color="#f3dcd8"/><stop offset="1" stop-color="#e2bdb8"/></linearGradient>
+    <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.4" fill="#c58e92"/></pattern>
+   </defs>
+   <!-- table shadow layer -->
+   <g fill="#b98584" opacity=".55">
+    <rect x="48" y="78" width="250" height="330" rx="6" transform="rotate(-6 173 243)" />
+    <rect x="330" y="292" width="200" height="190" rx="8" transform="rotate(5 430 387)"/>
+    <rect x="300" y="62" width="168" height="98" rx="6" transform="rotate(8 384 111)"/>
+   </g>
+   <!-- envelope + invitation -->
+   <g transform="rotate(-6 165 235)">
+    <rect x="38" y="66" width="250" height="330" rx="6" fill="#efd3cf"/>
+    <path d="M38 66 L163 190 L288 66" fill="#e3bdb8"/>
+    <rect x="62" y="96" width="202" height="282" rx="4" fill="#fffaf8"/>
+    <rect x="74" y="108" width="178" height="258" rx="2" fill="none" stroke="url(#gold)" stroke-width="1.5"/>
+    <text x="163" y="168" text-anchor="middle" font-family="Assistant,sans-serif" font-size="15" fill="#8c3346" font-weight="600">את מוזמנת</text>
+    <text x="163" y="214" text-anchor="middle" font-family="Assistant,sans-serif" font-size="34" fill="#3a2226" font-weight="800">חגיגה</text>
+    <path d="M118 236 h90" stroke="url(#gold)" stroke-width="1.5"/>
+    <circle cx="163" cy="236" r="4" fill="url(#gold)"/>
+    <rect x="104" y="258" width="118" height="7" rx="3.5" fill="#ecd2ce"/>
+    <rect x="118" y="274" width="90" height="7" rx="3.5" fill="#ecd2ce"/>
+    <rect x="98" y="312" width="130" height="34" rx="17" fill="#d9a9a6"/>
+    <text x="163" y="334" text-anchor="middle" font-family="Assistant,sans-serif" font-size="13" fill="#3a2226" font-weight="700">אישור הגעה</text>
+   </g>
+   <!-- business card -->
+   <g transform="rotate(8 380 108)">
+    <rect x="296" y="56" width="168" height="98" rx="6" fill="#4a2a31"/>
+    <circle cx="430" cy="92" r="20" fill="none" stroke="url(#gold)" stroke-width="1.6"/>
+    <text x="430" y="99" text-anchor="middle" font-family="Assistant,sans-serif" font-size="20" fill="#e7c38a" font-weight="800">מ</text>
+    <rect x="316" y="118" width="70" height="6" rx="3" fill="#d9a9a6"/>
+    <rect x="316" y="132" width="44" height="6" rx="3" fill="#8b6066"/>
+    <path d="M296 62 a6 6 0 0 1 6 -6 h162" stroke="#6b4950" stroke-width="2" fill="none"/>
+   </g>
+   <!-- colour chips -->
+   <g transform="rotate(-14 545 170)">
+    <rect x="500" y="76" width="66" height="200" rx="6" fill="#fffaf8"/>
+    <rect x="506" y="82" width="54" height="42" rx="3" fill="#d9a9a6"/>
+    <rect x="506" y="128" width="54" height="42" rx="3" fill="#ecd2ce"/>
+    <rect x="506" y="174" width="54" height="42" rx="3" fill="#8c3346"/>
+    <rect x="506" y="220" width="54" height="42" rx="3" fill="#4a2a31"/>
+    <circle cx="533" cy="270" r="3" fill="#c9a6a3"/>
+   </g>
+   <!-- kindergarten cubby label -->
+   <g transform="rotate(4 420 236)">
+    <rect x="336" y="196" width="168" height="78" rx="39" fill="#fffaf8" stroke="#ecd2ce" stroke-width="2"/>
+    <circle cx="465" cy="235" r="24" fill="#ecd2ce"/>
+    <path d="M454 240 a11 11 0 0 1 4 -18 a13 13 0 0 1 22 6 a8 8 0 0 1 -2 16 z" fill="#fffaf8"/>
+    <text x="400" y="244" text-anchor="middle" font-family="Assistant,sans-serif" font-size="24" fill="#3a2226" font-weight="800">נועה</text>
+   </g>
+   <!-- gift box -->
+   <g>
+    <rect x="322" y="298" width="200" height="176" rx="8" fill="url(#boxg)" transform="rotate(5 422 386)"/>
+    <g transform="rotate(5 422 386)">
+     <rect x="322" y="298" width="200" height="40" rx="8" fill="#d9a9a6"/>
+     <rect x="410" y="298" width="24" height="176" fill="#8c3346"/>
+     <rect x="322" y="306" width="200" height="22" fill="none"/>
+     <circle cx="470" cy="410" r="30" fill="#fffaf8"/>
+     <circle cx="470" cy="410" r="24" fill="none" stroke="url(#gold)" stroke-width="1.4"/>
+     <text x="470" y="417" text-anchor="middle" font-family="Assistant,sans-serif" font-size="18" fill="#8c3346" font-weight="800">מ</text>
+     <path d="M422 298 c-30 -34 -58 -10 -36 4 z M422 298 c30 -34 58 -10 36 4 z" fill="#8c3346"/>
+     <path d="M322 474 h200" stroke="#c99a96" stroke-width="2"/>
+    </g>
+   </g>
+   <!-- hang tag with string -->
+   <path d="M152 430 c30 -10 50 10 92 -6" stroke="#a8834a" stroke-width="1.6" fill="none"/>
+   <g transform="rotate(-18 210 452)">
+    <path d="M186 416 h70 a6 6 0 0 1 6 6 v76 a6 6 0 0 1 -6 6 h-70 l-18 -22 v-44 z" fill="#4a2a31"/>
+    <circle cx="180" cy="460" r="5" fill="#d9a9a6"/>
+    <text x="224" y="468" text-anchor="middle" font-family="Assistant,sans-serif" font-size="16" fill="#f0cfcb" font-weight="700">תודה</text>
+   </g>
+   <!-- round stickers -->
+   <g>
+    <circle cx="96" cy="452" r="34" fill="#9a6e70" opacity=".4" transform="translate(4 5)"/>
+    <circle cx="96" cy="452" r="34" fill="url(#dots)"/>
+    <circle cx="96" cy="452" r="34" fill="#fffaf8" opacity=".55"/>
+    <circle cx="96" cy="452" r="24" fill="#d9a9a6"/>
+    <text x="96" y="459" text-anchor="middle" font-family="Assistant,sans-serif" font-size="17" fill="#3a2226" font-weight="800">מזל טוב</text>
+    <circle cx="40" cy="384" r="20" fill="#8c3346"/>
+    <circle cx="40" cy="384" r="14" fill="none" stroke="#e7c38a" stroke-width="1.2"/>
+   </g>
+   <!-- pencil -->
+   <g transform="rotate(-32 560 420)">
+    <rect x="480" y="414" width="140" height="14" rx="2" fill="#fffaf8"/>
+    <rect x="480" y="414" width="14" height="14" fill="#c9a36a"/>
+    <path d="M620 414 l20 7 l-20 7 z" fill="#ecd2ce"/>
+    <path d="M634 419 l6 2 l-6 2 z" fill="#3a2226"/>
+   </g>
+  </svg>
+ </div>
+</section>
+
+<nav class="pick" aria-label="בחירת עולם"><div class="wrap"><p>מה את מתכננת?</p><div class="tiles"><a href="#hag"><b>חגים</b><span>ראש השנה, סוכות, חנוכה, פסח</span></a><a href="#kids"><b>ילדים</b><span>ימי הולדת, אבא ואמא של שבת, גן</span></a><a href="#events"><b>אירועים</b><span>שבת חתן, חינה, חתונה, רווקות</span></a><a href="#home"><b>לבית</b><span>תבלינים, מזווה, אמבטיה</span></a><a href="#biz"><b>עסקים</b><span>לוגו, אריזות, מארזים</span></a></div></div></nav>
+
+
+<section class="band" id="for">
+ <div class="wrap">
+  <h2>חמישה עולמות, אותה ירידה לפרטים</h2>
+  <p class="lead">כל פרויקט מקבל שפה אחת שעוברת על כל פריט: הצבע, הגופן, הנייר והגימור מתאימים זה לזה, מהלוגו ועד התגית הקטנה.</p>
+  
+  <article class="world" id="hag">
+   <div class="wside"><figure><img src="img/248226.jpg" alt="סל פסח משפחתי" loading="lazy"></figure><h3>חגים</h3><p>כל חג מקבל קו עיצוב משלו, מהשולחן המשפחתי ועד המארזים לעובדים וללקוחות.</p><a class="btn pri wgo" href="#plan" data-w="חגים">להזמנה וחבילות</a></div>
+   <div class="occ"><div><b>ראש השנה</b><ul><li>מארזי דבש ורימון</li><li>כרטיסי ברכה</li><li>תגיות לשולחן החג</li><li>מתנות לעובדים</li></ul></div><div><b>סוכות</b><ul><li>שלט כניסה לסוכה</li><li>קישוטים ופוסטרים</li><li>מפיות ותגיות</li><li>ערכה לאירוח בסוכה</li></ul></div><div><b>חנוכה</b><ul><li>מארזי סופגניות ושוקולד</li><li>מדבקות לסביבונים</li><li>כרטיסי ברכה</li><li>הזמנה למסיבת חנוכה</li></ul></div><div><b>ט״ו בשבט</b><ul><li>מארזי פירות יבשים</li><li>תגיות לעציצים</li><li>שקיות ממותגות</li></ul></div><div><b>פורים</b><ul><li>משלוחי מנות ממותגים</li><li>תגיות ומדבקות</li><li>הזמנה למסיבת פורים</li></ul></div><div><b>פסח</b><ul><li>סל פסח משפחתי</li><li>כיסוי מצות ושקית אפיקומן</li><li>תוויות יין אישיות</li><li>קופסת מצות עם שם המשפחה</li></ul></div><div><b>שבועות</b><ul><li>מדבקות למארזי גבינות</li><li>זרים ותגיות לגן</li><li>כרטיסי ברכה</li></ul></div></div>
+  </article>
+  <article class="world" id="kids">
+   <div class="wside"><figure><svg viewBox="0 0 400 300" role="img" aria-label="שלטי שמות לתאים בגן"><rect width="400" height="300" fill="#ecd2ce"/><rect x="50" y="60" width="140" height="64" rx="32" fill="#fffaf8"/><text x="108" y="101" text-anchor="middle" font-family="Assistant" font-weight="800" font-size="22" fill="#3a2226">יואב</text><circle cx="166" cy="92" r="15" fill="#d9a9a6"/><rect x="210" y="60" width="140" height="64" rx="32" fill="#fffaf8"/><text x="268" y="101" text-anchor="middle" font-family="Assistant" font-weight="800" font-size="22" fill="#3a2226">מאיה</text><circle cx="326" cy="92" r="15" fill="#8c3346" opacity=".7"/><path d="M50 170 h300" stroke="#d9a9a6" stroke-width="10" stroke-linecap="round"/><g fill="#8c3346"><path d="M80 170 l12 -26 l12 26z"/><path d="M150 170 l12 -26 l12 26z"/><path d="M220 170 l12 -26 l12 26z"/><path d="M290 170 l12 -26 l12 26z"/></g><rect x="130" y="200" width="140" height="70" rx="8" fill="#4a2a31"/><path d="M160 214 l10 18 l10 -14 l10 14 l10 -14 l10 14 l10 -18 v34 h-60z" fill="#e7c38a"/></svg></figure><h3>ילדים</h3><p>רגעים קטנים שהילדים זוכרים: הכתר, השם על התא, השקית שחוזרת הביתה.</p><a class="btn pri wgo" href="#plan" data-w="ילדים">להזמנה וחבילות</a></div>
+   <div class="occ"><div><b>ימי הולדת</b><ul><li>הזמנה</li><li>שלט ברוכים הבאים</li><li>כתר וקישוט לכיסא</li><li>מדבקות לשקיות הפתעה</li></ul></div><div><b>אבא ואמא של שבת</b><ul><li>תעודה אישית</li><li>שלט לפינת השבת</li><li>שקית או מארז עם שם הילד</li></ul></div><div><b>גן ובית ספר</b><ul><li>שלטי שמות לתאים ולקולבים</li><li>מדבקות שם לציוד</li><li>מתנות סוף שנה</li><li>מתנה לגננת</li></ul></div><div><b>לידה, ברית ובריתה</b><ul><li>כרטיס לידה</li><li>שלט שם לחדר</li><li>מתנות קטנות לאורחים</li></ul></div><div><b>בר ובת מצווה</b><ul><li>הזמנות</li><li>שקיות סוכריות ממותגות</li><li>שילוט לאירוע</li><li>מזכרות לאורחים</li></ul></div><div><b>חדר ילדים</b><ul><li>שלט שם לדלת</li><li>קופסאות צעצועים עם שמות</li><li>פוסטר אישי</li></ul></div></div>
+  </article>
+  <article class="world" id="events">
+   <div class="wside"><figure><img src="img/248215.jpg" alt="שקיות סוכריות לבר מצווה" loading="lazy"></figure><h3>אירועים</h3><p>שפה אחת שעוברת מההזמנה, דרך השילוט ועד המזכרת שהאורחים לוקחים הביתה.</p><a class="btn pri wgo" href="#plan" data-w="אירועים">להזמנה וחבילות</a></div>
+   <div class="occ"><div><b>שבת חתן</b><ul><li>הזמנה</li><li>חוברת שירים וברכת המזון</li><li>שקיות סוכריות</li><li>מארזי אירוח לחדרים</li></ul></div><div><b>חינה</b><ul><li>הזמנה</li><li>שילוט ופינת צילום</li><li>מתנות לאורחים</li><li>תגיות ומדבקות</li></ul></div><div><b>חתונה</b><ul><li>הזמנות</li><li>שלט כניסה וסידורי ישיבה</li><li>מספרי שולחן ותפריטים</li><li>מזכרות לאורחים</li></ul></div><div><b>מסיבת רווקות</b><ul><li>הזמנה</li><li>ערכה ממותגת לכל חברה</li><li>שלט ופינת צילום</li><li>מתנה לכלה</li></ul></div><div><b>ריטריטים וסדנאות</b><ul><li>בקבוקים ומחברות ממותגים</li><li>תגי שם</li><li>מתנות למשתתפות</li><li>שילוט לחלל</li></ul></div><div><b>חנוכת בית וימי הולדת</b><ul><li>מארזי שוקולד</li><li>תוויות יין אישיות</li><li>הזמנות</li><li>נרות עם טקסט אישי</li></ul></div></div>
+  </article>
+  <article class="world" id="home">
+   <div class="wside"><figure><img src="img/248228.jpg" alt="מדבקות לצנצנות תבלינים" loading="lazy"></figure><h3>לבית</h3><p>בית מסודר שנראה כמו מגזין: כל צנצנת, קופסה ומגירה עם שם, באותו עיצוב.</p><a class="btn pri wgo" href="#plan" data-w="לבית">להזמנה וחבילות</a></div>
+   <div class="occ"><div><b>תבלינים</b><ul><li>מדבקות לצנצנות</li><li>מכסים ממותגים</li><li>סידור מגירה מלא</li></ul></div><div><b>מזווה</b><ul><li>צנצנות לקמח, סוכר ואורז</li><li>קטניות ופסטות</li><li>דגנים וחטיפים</li></ul></div><div><b>קפה ותה</b><ul><li>קופסאות לקפסולות ושקיות תה</li><li>צנצנות סוכר וקפה</li><li>פינת קפה מעוצבת</li></ul></div><div><b>מקרר ומקפיא</b><ul><li>קופסאות אחסון עם שמות</li><li>מדבקות תאריך</li><li>סלסלות ממותגות</li></ul></div><div><b>אמבטיה וכביסה</b><ul><li>בקבוקי סבון ושמפו</li><li>אבקות ומרככים</li><li>צנצנות לצמר גפן</li></ul></div><div><b>ארונות ומגירות</b><ul><li>קופסאות לבגדים ולמצעים</li><li>קופסאות צעצועים</li><li>ארגון חדר עבודה</li></ul></div><div><b>כניסה לבית</b><ul><li>שלט שם משפחה לדלת</li><li>מגנטים ולוח משפחתי</li><li>מפות ומגבות עם שם</li></ul></div></div>
+  </article>
+  <article class="world" id="biz">
+   <div class="wside"><figure><img src="img/248219.jpg" alt="מארז שוקולדים ממותג לעסק" loading="lazy"></figure><h3>עסקים</h3><p>מהלוגו ועד המדבקה על האריזה, כך שהלקוח מזהה אותך בכל נקודת מגע.</p><a class="btn pri wgo" href="#plan" data-w="עסקים">להזמנה וחבילות</a></div>
+   <div class="occ"><div><b>זהות מותגית</b><ul><li>לוגו</li><li>צבעים וגופנים</li><li>ספר מותג קצר</li><li>רענון ללוגו קיים</li></ul></div><div><b>דפוס</b><ul><li>כרטיסי ביקור</li><li>פליירים וקטלוגים</li><li>מחירונים</li><li>כרטיסי מועדון</li></ul></div><div><b>אריזה</b><ul><li>מדבקות למוצרים</li><li>קופסאות ושקיות</li><li>נייר עטיפה</li><li>כרטיסי תודה</li></ul></div><div><b>דיגיטל</b><ul><li>תבניות לאינסטגרם</li><li>כיסויי היילייטס</li><li>מצגות</li><li>חתימת מייל</li></ul></div><div><b>מתנות לעובדים וללקוחות</b><ul><li>מארזי שוקולד</li><li>מארזי חג</li><li>מגנטים ומחברות</li></ul></div><div><b>חנות ושילוט</b><ul><li>שלט לחנות</li><li>תפריטים</li><li>מדבקות לחלון</li><li>תגיות מחיר</li></ul></div><div><b>כנסים ואירועי חברה</b><ul><li>תגי שם</li><li>באנרים ורולאפים</li><li>ערכות למשתתפים</li></ul></div></div>
+  </article>
+ </div>
+</section>
+
+<section class="band story" id="story">
+ <div class="wrap">
+  <figure><img src="img/248220.jpg" alt="צנצנות עם מדבקות בעיצוב אחיד" loading="lazy"></figure>
+  <div>
+   <h2>הכול התחיל מאהבה לפרטים</h2>
+   <p>זה עסק קטן ובוטיקי, שנולד מהרגע שבו הבנתי שאני לא מסוגלת לעבור ליד צנצנת בלי לדמיין עליה תווית יפה. התחלתי בשביל עצמי, אחר כך בשביל חברה שביקשה מתנה, ואז עוד חברה שראתה ורצתה גם. ככה, מחברה לחברה ומדבר לדבר, זה הפך לעסק.</p>
+   <p>כל פריט עובר דרך הידיים שלי. אני מעצבת, מדביקה, אורזת ובודקת שהמדבקה ישרה ושהשם כתוב נכון. אין כאן פס ייצור ואין תבנית מוכנה, יש מישהי שמכניסה לכל דבר קצת נשמה.</p>
+   <div class="vals"><span>עסק בוטיק</span><span>הכול בעבודת יד</span><span>מחברה לחברה</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band journey" id="journey">
+ <div class="wrap">
+  <h2>את מביאה רעיון. אני דואגת לכל השאר</h2>
+  <p class="lead">ליווי אחד מתחילתו ועד סופו, כך שלא צריך לרדוף אחרי מעצבת, בית דפוס וספק אריזות בנפרד.</p>
+  <ol class="steps">
+   <li><h3>שיחת היכרות</h3><p>מספרת מה החלום, למי זה מיועד, מה התקציב ועד מתי צריך.</p><small>יוצאים עם כיוון ברור</small></li>
+   <li><h3>לוח השראה</h3><p>צבעים, גופנים, חומרים ודוגמאות, כדי שנדבר באותה שפה לפני שמעצבים.</p><small>מאשרים יחד את הקו</small></li>
+   <li><h3>עיצוב ותיקונים</h3><p>הצעה ראשונה, סבבי תיקונים מסודרים, וכל פריט נבדק מול כל האחרים.</p><small>הכול על המסך לפני הדפוס</small></li>
+   <li><h3>חומרים וכמויות</h3><p>בוחרים נייר, גימור, גדלים וכמויות לכל פריט, עם המלצה לפי השימוש.</p><small>הצעת מחיר מפורטת</small></li>
+   <li><h3>הפקה ובקרה</h3><p>הגהה לפני הדפסה, מעקב מול הספקים ובדיקה של כל משלוח שמגיע.</p><small>בלי הפתעות ברגע האחרון</small></li>
+   <li><h3>מסירה</h3><p>הכול מגיע ארוז, ממוין ומוכן לשימוש, יחד עם הקבצים הסופיים שלך.</p><small>ומתחילים לחגוג</small></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="detail">
+ <div class="wrap detail">
+  <div>
+   <h2>הפרטים הקטנים הם כל הסיפור</h2>
+   <p class="lead">מה שנראה פשוט בסוף הוא תוצאה של הרבה בדיקות בדרך.</p>
+   <ul class="checks">
+    <li><div><b>צבע אחד בכל מקום</b><span>הוורוד בהזמנה זהה לוורוד במדבקה ובשלט, גם כשהם מודפסים אצל ספקים שונים.</span></div></li>
+    <li><div><b>הגהה לפני כל הדפסה</b><span>איות, שמות, תאריכים ומידות נבדקים לפני שמשהו יוצא לדפוס.</span></div></li>
+    <li><div><b>כמויות שמתאימות למציאות</b><span>חישוב לפי מספר הילדים, האורחים או הלקוחות, עם מרווח קטן לטעויות.</span></div></li>
+    <li><div><b>לוח זמנים לאחור</b><span>מתחילים מתאריך האירוע וקובעים מתי כל שלב חייב להיות סגור.</span></div></li>
+   </ul>
+  </div>
+  <div class="proof">
+   <svg viewBox="0 0 460 340" role="img" aria-label="דף הגהה עם סימוני מידות וצבע">
+    <rect width="460" height="340" rx="14" fill="var(--rose2)"/>
+    <rect x="70" y="40" width="250" height="250" rx="4" fill="#fffaf8"/>
+    <g stroke="var(--gold)" stroke-width="1" stroke-dasharray="4 4"><path d="M70 30 v-14 M320 30 v-14 M60 40 h-14 M60 290 h-14"/></g>
+    <path d="M70 22 h250" stroke="var(--gold)" stroke-width="1.2"/><text x="195" y="16" text-anchor="middle" font-family="Assistant" font-size="13" fill="var(--mute)" font-weight="700">10 ס״מ</text>
+    <path d="M52 40 v250" stroke="var(--gold)" stroke-width="1.2"/><text x="40" y="170" text-anchor="middle" font-family="Assistant" font-size="13" fill="var(--mute)" font-weight="700" transform="rotate(-90 40 170)">10 ס״מ</text>
+    <circle cx="195" cy="140" r="58" fill="#d9a9a6"/>
+    <circle cx="195" cy="140" r="46" fill="none" stroke="#fffaf8" stroke-width="1.5"/>
+    <text x="195" y="152" text-anchor="middle" font-family="Assistant" font-size="38" fill="#3a2226" font-weight="800">מ</text>
+    <rect x="125" y="222" width="140" height="10" rx="5" fill="#ecd2ce"/>
+    <rect x="150" y="242" width="90" height="10" rx="5" fill="#ecd2ce"/>
+    <circle cx="265" cy="227" r="18" fill="none" stroke="#8c3346" stroke-width="2"/>
+    <path d="M281 218 l58 -30" stroke="#8c3346" stroke-width="1.5"/>
+    <rect x="336" y="160" width="104" height="44" rx="8" fill="#fffaf8"/>
+    <text x="388" y="188" text-anchor="middle" font-family="Assistant" font-size="13" fill="#8c3346" font-weight="700">לבדוק איות</text>
+    <g><rect x="342" y="236" width="30" height="30" rx="4" fill="#d9a9a6"/><rect x="376" y="236" width="30" height="30" rx="4" fill="#8c3346"/><rect x="410" y="236" width="30" height="30" rx="4" fill="#4a2a31"/></g>
+    <path d="M342 280 l10 10 l20 -22" stroke="#8c3346" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="410" y="292" text-anchor="middle" font-family="Assistant" font-size="13" fill="var(--mute)" font-weight="700">צבע מאושר</text>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="band plan" id="plan">
+ <div class="wrap">
+  <h2>מזמינים בארבעה צעדים</h2>
+  <p class="lead" style="color:var(--ink)">בוחרים עולם, מתחילים מחבילה מוכנה או בונים לבד, ומקבלים מיד הערכת מחיר ולוח זמנים. ההזמנה נשלחת אליי בוואטסאפ, מסודרת עם מספר הזמנה, ואני חוזרת לאשר.</p>
+  <div class="planner">
+   <div class="box">
+    <h3 class="st">1. איזה עולם?</h3>
+    <div class="tabs" id="tabs" role="group" aria-label="עולם"></div>
+    <h3 class="st">2. חבילה מוכנה, או לבחור לבד</h3>
+    <div class="pkgs" id="pkgs"></div>
+    <ul class="items" id="items"></ul>
+    <h3 class="st">3. פרטים</h3>
+    <div class="fields">
+     <label>שם מלא<input id="f-name" autocomplete="name"></label>
+     <label>שם הגן, העסק או האירוע<input id="f-proj" autocomplete="off"></label>
+     <label>תאריך יעד<input id="f-date" type="date"></label>
+     <label>איך מקבלים?<select id="f-ship"><option value="pick">איסוף עצמי</option><option value="ship">משלוח עד הבית</option></select></label>
+     <label>צבעים ואווירה<input id="f-vibe" placeholder="למשל ורוד עתיק וזהב, עדין ונקי" autocomplete="off"></label>
+     <label>שמות שיופיעו על הפריטים<input id="f-names" placeholder="למשל משפחת כהן, נועה, יואב" autocomplete="off"></label>
+     <label class="full">ספרי על הרעיון<textarea id="f-idea" placeholder="מה חשוב לך שירגישו? יש השראה שאהבת?"></textarea></label>
+    </div>
+   </div>
+   <aside class="box sum" aria-live="polite">
+    <h3>4. ההזמנה שלך</h3>
+    <p class="oid" id="oid"></p>
+    <div id="lines"></div>
+    <div class="tot"><span>הערכה כוללת</span><b id="tot">0 ₪</b></div>
+    <p class="dep" id="dep"></p>
+    <ol class="tl" id="tl"></ol>
+    <button class="btn pri" id="send" type="button">שליחת ההזמנה בוואטסאפ</button>
+    <button class="btn sec" id="copy" type="button">העתקת הסיכום</button>
+    <button class="btn lnk" id="reset" type="button">התחלה מחדש</button>
+    <p class="ok" id="ok"></p>
+    <p class="fine">המחירים הם הערכה ראשונית לפני מע״מ, לא כוללים את תכולת המארזים (שוקולד, יין, אוכל) אלא אם כתוב אחרת. המחיר הסופי נקבע אחרי שיחה קצרה.</p>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="work">
+ <div class="wrap">
+  <h2>מהסטודיו</h2>
+  <p class="lead">עבודות אמיתיות: שמחות, ריטריטים, מארזי מתנה, פסח ומטבחים מסודרים עד הצנצנת האחרונה.</p>
+  <div class="tabs gtabs" id="gtabs" role="group" aria-label="סינון עבודות"></div>
+  <div class="gal" id="gal"></div>
+ </div>
+</section>
+<dialog id="lb" aria-label="תמונה מוגדלת"><button type="button" id="lbx" aria-label="סגירה">×</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
+
+<section class="band journey" id="faq">
+ <div class="wrap">
+  <h2>שאלות שחוזרות</h2>
+  <div class="faq">
+   <details><summary>כמה זמן מראש כדאי לפנות?</summary><p>תלוי בהיקף. כדאי לפנות מוקדם ככל האפשר, ובשיחת ההיכרות נבנה לוח זמנים לאחור מתאריך היעד, כולל זמן לתיקונים ולהפקה.</p></details>
+   <details><summary>אפשר להזמין רק עיצוב, בלי הפקה?</summary><p>כן. אפשר לקבל את הקבצים המוכנים להדפסה ולהפיק לבד, או להשאיר לי גם את ההפקה מול הספקים.</p></details>
+   <details><summary>יש כמות מינימלית? ויש הנחות?</summary><p>אין מינימום קשיח. מ־50 יחידות מאותו פריט יש 10% הנחה, ומ־100 יחידות 15%, והמתכנן מחשב את זה לבד.</p></details><details><summary>איך משלמים?</summary><p>מקדמה של 50% כשמאשרים את ההזמנה, והיתרה במסירה.</p></details><details><summary>ומה אם האירוע כבר מחר?</summary><p>אם התאריך קרוב מזמן העבודה הרגיל, המתכנן מציע מסלול אקספרס בתוספת 20%, ואני אגיד בכנות אם זה אפשרי.</p></details>
+   <details><summary>כמה סבבי תיקונים יש?</summary><p>מספר הסבבים נקבע מראש בהצעת המחיר, כדי שיהיה ברור לשתינו מה כלול.</p></details>
+   <details><summary>אפשר להתחיל מלוגו קיים?</summary><p>בהחלט. אפשר לבנות סביבו שפה גרפית שלמה, או לרענן אותו בעדינות כך שישתלב בכל המוצרים.</p></details>
+  </div>
+  <p class="note">התשובות כתובות כטיוטה, ומנור תעדכן אותן לפי איך שהיא עובדת.</p>
+ </div>
+</section>
+
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <div>
+   <h2>יש לך רעיון? בואי נעשה ממנו משהו יפה</h2>
+   <p class="lead">ספרי לי מה את מתכננת, ונקבע שיחת היכרות קצרה.</p>
+   <div class="ctas"><a class="btn pri" href="#plan">לתכנן הזמנה</a><a class="btn sec" style="border-color:#f0cfcb;color:#f6e3e0" href="https://wa.me/972524850808" target="_blank" rel="noopener">לכתוב לי בוואטסאפ</a></div>
+  </div>
+  <div class="clist">
+   <div><b>וואטסאפ וטלפון</b><a href="https://wa.me/972524850808" target="_blank" rel="noopener" style="color:#f0cfcb;font-weight:700;direction:ltr">052-4850808</a></div>
+   <div><b>אינסטגרם</b><span>קישור יתווסף כאן</span></div>
+   <div><b>פייסבוק</b><span>קישור יתווסף כאן</span></div>
+   <div><b>אזור שירות</b><span>יתווסף כאן</span></div>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap"><span>מנור · מיתוג ועיצוב לחגים, לילדים, לאירועים, לבית ולעסקים</span><span>נבנה באהבה, במתנה</span></div></footer>
+<div class="bar" id="bar"><span>מנור · חבילות החל מ־<b id="fromB"></b></span><a class="cta sm" href="#deals">לצפייה בחבילות</a></div>
+
+<script>
+{
+const W={
+ 'חגים':{fee:250,lead:21,items:[['מארז חג ממותג','קופסה, מדבקה וכרטיס, בלי התכולה',28,'יח׳',20],['כרטיסי ברכה','עם שם המשפחה או העסק',6,'יח׳',50],['סל פסח משפחתי','כיסוי מצות, אפיקומן, קופסה ותווית יין',480,'סט',1],['תוויות יין אישיות','לכל בקבוק',8,'יח׳',10],['משלוחי מנות','תגית ומדבקה ממותגות',4,'יח׳',30],['שלט וקישוט לסוכה','סט מעוצב',140,'סט',1]],
+  pk:[['שולחן חג משפחתי','סל פסח ותוויות יין',{'סל פסח משפחתי':1,'תוויות יין אישיות':6}],['מתנות חג לעובדים','30 מארזים וכרטיסים',{'מארז חג ממותג':30,'כרטיסי ברכה':30}],['משלוחי מנות לגן','30 משלוחים ממותגים',{'משלוחי מנות':30}]]},
+ 'ילדים':{fee:200,lead:10,items:[['הזמנה דיגיטלית','קובץ מעוצב לוואטסאפ',120,'קובץ',1],['כתר וקישוט לכיסא','ליום הולדת בגן או בבית',90,'סט',1],['טופר לעוגה','שם וגיל, בנושא שבחרתם',60,'יח׳',1],['שקיות הפתעה','שקית עם מדבקה או תגית שם',4,'יח׳',25],['תוויות לבקבוקים','שם ונושא על כל בקבוק',3,'יח׳',25],['קופסאות הפתעה','קופסה ממותגת עם שם',9,'יח׳',25],['אבא ואמא של שבת','תעודה ושקית אישית',35,'ערכה',1],['שלטי שמות לגן','לתאים ולקולבים',12,'יח׳',25],['מתנות סוף שנה','אריזה ותגית לכל ילד',9,'יח׳',25]],
+  pk:[['ערכת יום הולדת בסיסית','הזמנה ו־25 שקיות',{'הזמנה דיגיטלית':1,'שקיות הפתעה':25}],['ערכת יום הולדת מלאה','הזמנה, כתר, טופר, שקיות, תוויות וקופסאות',{'הזמנה דיגיטלית':1,'כתר וקישוט לכיסא':1,'טופר לעוגה':1,'שקיות הפתעה':25,'תוויות לבקבוקים':25,'קופסאות הפתעה':25}],['פתיחת שנה בגן','שלטי שמות לכל הילדים',{'שלטי שמות לגן':25}],['סוף שנה','25 מתנות ממותגות',{'מתנות סוף שנה':25}]]},
+ 'אירועים':{fee:450,lead:30,items:[['הזמנה דיגיטלית','קובץ מעוצב לוואטסאפ',180,'קובץ',1],['הזמנות מודפסות','כולל מעטפה',8,'יח׳',150],['שלט כניסה','שלט גדול לקבלת האורחים',260,'יח׳',1],['סידורי ישיבה','לוח מעוצב',350,'יח׳',1],['מספרי שולחן','לפי מספר השולחנות',14,'יח׳',20],['שקיות סוכריות','לשבת חתן או בר מצווה',4,'יח׳',100],['ערכה לרווקות','לכל חברה',45,'ערכה',10],['מזכרות לאורחים','נר, מגנט או מתנה קטנה',12,'יח׳',150]],
+  pk:[['שבת חתן','הזמנה ו־100 שקיות סוכריות',{'הזמנה דיגיטלית':1,'שקיות סוכריות':100}],['חתונה או חינה','הזמנות, שילוט ומספרי שולחן',{'הזמנות מודפסות':150,'שלט כניסה':1,'סידורי ישיבה':1,'מספרי שולחן':20}],['מסיבת רווקות','הזמנה ו־10 ערכות',{'הזמנה דיגיטלית':1,'ערכה לרווקות':10}]]},
+ 'לבית':{fee:150,lead:10,items:[['מדבקות לתבלינים','מדבקה לצנצנת קיימת',3,'יח׳',30],['צנצנת עם מדבקה','צנצנת זכוכית ומכסה',19,'יח׳',30],['צנצנות מזווה גדולות','קמח, סוכר, אורז, קטניות',32,'יח׳',10],['קופסאות קפה ותה','כולל מדבקות',35,'יח׳',4],['בקבוקים לאמבטיה וכביסה','בקבוק ומדבקה',26,'יח׳',6],['שלט לדלת','שם המשפחה',150,'יח׳',1]],
+  pk:[['מגירת תבלינים','30 צנצנות עם מדבקות',{'צנצנת עם מדבקה':30}],['מזווה מסודר','10 צנצנות גדולות ו־20 מדבקות',{'צנצנות מזווה גדולות':10,'מדבקות לתבלינים':20}],['אמבטיה וכביסה','6 בקבוקים ממותגים',{'בקבוקים לאמבטיה וכביסה':6}]]},
+ 'עסקים':{fee:0,lead:21,items:[['לוגו ושפה גרפית','צבעים, גופנים וקובצי מקור',1800,'פרויקט',1],['ספר מותג קצר','איך משתמשים במיתוג',900,'פרויקט',1],['כרטיסי ביקור','עיצוב והפקה, 250 יח׳ בחבילה',380,'חבילה',1],['מדבקות למוצרים','מדבקה עגולה ממותגת',1.5,'יח׳',200],['מארזי מתנה','לעובדים וללקוחות, בלי התכולה',38,'יח׳',30],['תבניות לרשתות','סט של 6 פוסטים וסטוריז',650,'סט',1],['פלייר או מחירון','עיצוב לקובץ דפוס',450,'יח׳',1]],
+  pk:[['עסק חדש','לוגו, כרטיסים ותבניות',{'לוגו ושפה גרפית':1,'כרטיסי ביקור':1,'תבניות לרשתות':1}],['אריזה ממותגת','500 מדבקות ומארזים',{'מדבקות למוצרים':500,'מארזי מתנה':30}],['מתנות לחג','30 מארזים ממותגים',{'מארזי מתנה':30}]]}
+};
+const PHONE='972524850808',SHIP=35;
+const KEY='manor-plan-v4';
+const blank=()=>({tab:'חגים',q:{},name:'',proj:'',date:'',ship:'pick',vibe:'',names:'',idea:'',id:''});
+let st=blank();
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(!W[st.tab])st.tab='חגים';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const k=(t,n)=>t+'|'+n;
+const nis=v=>Math.round(v).toLocaleString('he-IL')+' ₪';
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const parse=v=>{if(!v)return null;const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=d=>d.toLocaleDateString('he-IL',{weekday:'short',day:'numeric',month:'numeric'});
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+function newId(){const d=today();return 'MN-'+String(d.getDate()).padStart(2,'0')+String(d.getMonth()+1).padStart(2,'0')+'-'+Math.floor(100+Math.random()*900)}
+if(!st.id)st.id=newId();
+
+function tabs(){$('tabs').innerHTML=Object.keys(W).map(t=>`<button type="button" aria-pressed="${t===st.tab}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}
+function pkgs(){
+ const w=W[st.tab];
+ $('pkgs').innerHTML=w.pk.map(([n,d,q],i)=>{const v=w.items.reduce((a,[nm,,pr])=>a+(q[nm]||0)*pr,0)+w.fee;return `<button type="button" data-i="${i}"><b>${esc(n)}</b><small>${esc(d)}</small><em>בערך ${nis(v)}</em></button>`}).join('');
+}
+function items(){
+ $('items').innerHTML=W[st.tab].items.map(([n,d,pr,u,s])=>{const v=st.q[k(st.tab,n)]||0;return `<li><b>${esc(n)}</b><p>${esc(d)} · <span class="pr">${nis(pr)} ל${esc(u)}</span></p><div class="qty"><button type="button" data-n="${esc(n)}" data-d="-1" aria-label="פחות ${esc(n)}">−</button><input inputmode="numeric" aria-label="כמות ${esc(n)}" data-n="${esc(n)}" value="${v||''}" placeholder="0"><button type="button" data-n="${esc(n)}" data-d="1" data-s="${s}" aria-label="עוד ${esc(n)}">+</button></div></li>`}).join('');
+}
+function calc(){
+ const L=[];let sub=0,disc=0,lead=0;
+ for(const [t,w] of Object.entries(W)){
+  let any=false;
+  for(const [n,,pr,u] of w.items){const q=st.q[k(t,n)]||0;if(!q)continue;any=true;const line=q*pr;sub+=line;L.push([`${n} × ${q}`,line,t]);if(u==='יח׳'){const r=q>=100?.15:q>=50?.1:0;disc+=line*r}}
+  if(any){if(w.fee){L.push([`עיצוב קו גרפי · ${t}`,w.fee,t]);sub+=w.fee}lead=Math.max(lead,w.lead)}
+ }
+ const ship=L.length&&st.ship==='ship'?SHIP:0;
+ const due=parse(st.date),now=today();
+ let rush=0,tl=[];
+ if(lead&&due){
+  const days=Math.round((due-now)/864e5);
+  if(days<lead){rush=Math.round((sub-disc)*.2)}
+  const brief=now,appr=add(due,-Math.ceil(lead*.6)),prod=add(due,-Math.ceil(lead*.25));
+  tl=[['שיחת היכרות ותשלום מקדמה',brief<add(now,2)?'השבוע':fmt(brief)],['אישור עיצוב סופי',appr<now?'מיד':fmt(appr)],['הפקה ואריזה',prod<now?'מיד':fmt(prod)],['מוכן אצלך',fmt(due)]];
+  if(days<lead)tl.unshift([`פחות מ־${lead} ימים: מסלול אקספרס`,'+20%','warn']);
+ }else if(lead){tl=[[`זמן עבודה מומלץ`,`${lead} ימים לפחות`]]}
+ const total=sub-disc+rush+ship;
+ return {L,sub,disc,rush,ship,total,tl,lead};
+}
+function text(c){
+ let s=`היי מנור! הזמנה חדשה מהאתר ✨\nמספר הזמנה: ${st.id}\n`;
+ if(st.name)s+=`\nשם: ${st.name}`;
+ if(st.proj)s+=`\nפרויקט: ${st.proj}`;
+ if(st.date){const [y,m,d]=st.date.split('-');s+=`\nתאריך יעד: ${d}.${m}.${y}`}
+ s+=`\nקבלה: ${st.ship==='ship'?'משלוח':'איסוף עצמי'}`;
+ if(st.vibe)s+=`\nאווירה: ${st.vibe}`;
+ if(st.names)s+=`\nשמות על הפריטים: ${st.names}`;
+ s+='\n\nמה הוזמן:\n'+(c.L.length?c.L.map(([n,v])=>`• ${n}: ${nis(v)}`).join('\n'):'עוד לא נבחרו פריטים');
+ if(c.disc)s+=`\nהנחת כמות: −${nis(c.disc)}`;
+ if(c.rush)s+=`\nאקספרס: ${nis(c.rush)}`;
+ if(c.ship)s+=`\nמשלוח: ${nis(c.ship)}`;
+ s+=`\n\nהערכה כוללת: ${nis(c.total)} (מקדמה 50%: ${nis(c.total/2)})`;
+ if(st.idea)s+=`\n\nהרעיון:\n${st.idea}`;
+ return s;
+}
+function render(){
+ const c=calc();
+ $('oid').textContent='מספר הזמנה '+st.id;
+ $('lines').innerHTML=c.L.length?c.L.map(([n,v])=>`<div><span>${esc(n)}</span><span>${nis(v)}</span></div>`).join('')+(c.disc?`<div class="minus"><span>הנחת כמות (מ־50 יח׳)</span><span>−${nis(c.disc)}</span></div>`:'')+(c.rush?`<div><span>אקספרס</span><span>${nis(c.rush)}</span></div>`:'')+(c.ship?`<div><span>משלוח</span><span>${nis(c.ship)}</span></div>`:''):'<div class="empty">בחרי חבילה או פריטים, והמחיר יתעדכן כאן.</div>';
+ $('tot').textContent=nis(c.total);
+ $('dep').textContent=c.total?`מקדמה לאישור ההזמנה: ${nis(c.total/2)}, והיתרה במסירה.`:'';
+ $('tl').innerHTML=c.tl.map(([a,b,w])=>`<li${w?' class="warn"':''}><span>${esc(a)}</span><b>${esc(b)}</b></li>`).join('');
+ save();
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.tab=b.dataset.t;tabs();pkgs();items();render()});
+$('pkgs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=W[st.tab],q=w.pk[+b.dataset.i][2];for(const [n] of w.items)st.q[k(st.tab,n)]=q[n]||0;items();render();$('ok').textContent='החבילה נכנסה להזמנה, אפשר לשנות כמויות'});
+$('items').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const key=k(st.tab,b.dataset.n);let v=st.q[key]||0;const d=+b.dataset.d;v=d>0&&!v?+b.dataset.s:Math.max(0,v+d);st.q[key]=v;b.parentNode.querySelector('input').value=v||'';render()});
+$('items').addEventListener('input',e=>{if(e.target.tagName!=='INPUT')return;const v=parseInt(e.target.value.replace(/\D/g,''),10)||0;st.q[k(st.tab,e.target.dataset.n)]=v;render()});
+for(const f of ['name','proj','date','ship','vibe','names','idea']){const el=$('f-'+f);el.value=st[f]||(f==='ship'?'pick':'');el.addEventListener(f==='ship'?'change':'input',()=>{st[f]=el.value;render()})}
+$('send').addEventListener('click',()=>{const c=calc();if(!c.L.length){$('ok').textContent='עוד לא נבחרו פריטים';return}const a=document.createElement('a');a.href=`https://wa.me/${PHONE}?text=`+encodeURIComponent(text(c));a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();$('ok').textContent='נפתח וואטסאפ עם ההזמנה, רק ללחוץ שליחה'});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text(calc()));$('ok').textContent='הסיכום הועתק'}catch(e){$('ok').textContent='ההעתקה לא עבדה בדפדפן הזה'}});
+$('reset').addEventListener('click',()=>{st=blank();st.id=newId();for(const f of ['name','proj','date','vibe','names','idea'])$('f-'+f).value='';$('f-ship').value='pick';tabs();pkgs();items();render();$('ok').textContent=''});
+document.addEventListener('click',e=>{const a=e.target.closest('.wgo');if(!a)return;if(W[a.dataset.w]){st.tab=a.dataset.w;tabs();pkgs();items();render()}});
+tabs();pkgs();items();render();
+
+const work=[
+ ['אירועים','248215','שקיות סוכריות ממותגות לבר מצווה'],
+ ['אירועים','248216','נרות מעוצבים עם טקסט אישי'],
+ ['אירועים','248217','בקבוקים ממותגים לריטריט, עם תגית לכל משתתפת'],
+ ['אירועים','248229','מתנות אישיות עם תמונות ושמות'],
+ ['עסקים','248218','קופסת מתנה ממותגת עם מסר אישי'],
+ ['עסקים','248219','מארז שוקולדים ממותג לעסק'],
+ ['אירועים','248230','מארז שוקולדים לחנוכת בית'],
+ ['חגים','248226','סל פסח משפחתי בקו עיצוב אחד'],
+ ['חגים','248222','כיסוי מצות רקום עם שם המשפחה'],
+ ['חגים','248223','שקית אפיקומן עם הדפס זהב'],
+ ['חגים','248224','קופסת מצות שקופה עם שם המשפחה'],
+ ['חגים','248225','תווית יין אישית לחג'],
+ ['לבית','248228','מדבקות לצנצנות תבלינים'],
+ ['לבית','248227','מגירת תבלינים מסודרת עד הסוף'],
+ ['לבית','248220','צנצנות עם מדבקות בעיצוב אחיד'],
+ ['לבית','248221','מארז צנצנות ממותגות כמתנה']
+];
+let gcat='הכול';
+const gcats=['הכול',...['חגים','ילדים','אירועים','לבית','עסקים'].filter(c=>work.some(w=>w[0]===c))];
+function gal(){
+ $('gtabs').innerHTML=gcats.map(c=>`<button type="button" aria-pressed="${c===gcat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+ $('gal').innerHTML=work.filter(w=>gcat==='הכול'||w[0]===gcat).map(([c,f,t])=>`<button type="button" data-f="${f}" data-t="${esc(t)}"><img src="img/${f}.jpg" alt="${esc(t)}" loading="lazy"><span>${esc(t)}</span></button>`).join('');
+}
+$('gtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gcat=b.dataset.c;gal()});
+$('gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('lbi').src='img/'+b.dataset.f+'.jpg';$('lbi').alt=b.dataset.t;$('lbc').textContent=b.dataset.t;try{$('lb').showModal()}catch(err){}});
+$('lbx').addEventListener('click',()=>$('lb').close());
+$('lb').addEventListener('click',e=>{if(e.target===$('lb'))$('lb').close()});
+gal();
+{
+const pv=(w,q)=>W[w].items.reduce((a,[n,,pr])=>a+(q[n]||0)*pr,0)+W[w].fee;
+const all=[];for(const w of Object.keys(W))W[w].pk.forEach((p,i)=>all.push([w,i,p,pv(w,p[2])]));
+const min=Math.min(...all.map(x=>x[3]));
+$('fromP').textContent=nis(min);$('fromB').textContent=nis(min);
+const pick=(w,i)=>{const q=W[w].pk[i][2];st.tab=w;for(const [n] of W[w].items)st.q[k(w,n)]=q[n]||0;tabs();pkgs();items();render();$('ok').textContent='החבילה נכנסה להזמנה, אפשר לשנות כמויות';$('plan').scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+const lines=(w,q)=>W[w].items.filter(([nm])=>q[nm]).map(([nm,,pr])=>`<li><span>${esc(nm)} × ${q[nm]}</span><span>${nis(q[nm]*pr)}</span></li>`).join('')+(W[w].fee?`<li><span>עיצוב קו גרפי בנושא שבחרתם</span><span>${nis(W[w].fee)}</span></li>`:'');
+$('tr').innerHTML=[0,1].map(i=>{const [n,d,q]=W['ילדים'].pk[i];return `<div class="tier${i?' hot':''}">${i?'<span class="lbl">הכי שלם</span>':''}<h3>${esc(n)}</h3><p class="pr">${nis(pv('ילדים',q))} <small>בערך, ל־25 ילדים</small></p><ul>${lines('ילדים',q)}</ul><button type="button" data-w="ילדים" data-i="${i}">אני רוצה את ה${i?'מלאה':'בסיסית'}</button></div>`}).join('');
+const feat=[['אירועים',0],['לבית',0],['חגים',0],['אירועים',2],['עסקים',0],['לבית',2]];
+$('dl').innerHTML=feat.map(([w,i])=>{const [n,d,q]=W[w].pk[i];return `<div class="deal"><span class="w">${esc(w)}</span><h3>${esc(n)}</h3><ul>${lines(w,q)}</ul><p class="p">${nis(pv(w,q))} <small>בערך</small></p><button type="button" data-w="${esc(w)}" data-i="${i}">לבחור את החבילה</button></div>`}).join('');
+for(const id of ['tr','dl'])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.w,+b.dataset.i)});
+const occ=[...document.querySelectorAll('.world')].flatMap(a=>[...a.querySelectorAll('.occ>div')].map(d=>({id:a.id,w:a.querySelector('h3').textContent,n:d.querySelector('b').textContent,t:d.textContent})));
+const pop=['פסח','חינה','שבת חתן','ימי הולדת','תבלינים','מסיבת רווקות','אבא ואמא של שבת','זהות מותגית'];
+function show(){const v=$('q').value.trim();const r=v?occ.filter(o=>o.t.includes(v)||o.w.includes(v)):occ.filter(o=>pop.includes(o.n));$('res').innerHTML=r.length?r.slice(0,14).map(o=>`<a href="#${o.id}">${esc(o.n)}<small>${esc(o.w)}</small></a>`).join(''):`<p>לא מצאתי, אבל כנראה שאפשר. <a href="#contact">כתבי לי</a></p>`}
+$('q').addEventListener('input',show);show();
+const S=[[Object.keys(W).length,'עולמות','#for'],[occ.length,'חגים, אירועים ותחומים','#for'],[document.querySelectorAll('.occ li').length,'סוגי פריטים לדוגמה','#for'],[all.length,'חבילות מוכנות','#deals'],[6,'נושאים למסיבות ילדים','#party'],[work.length,'עבודות אמיתיות בגלריה','#work']];
+$('stats').innerHTML=S.map(([n,t,h])=>`<a href="${h}"><b>${n}</b><span>${t}</span></a>`).join('');
+const occOf={'248215':'בר מצווה','248216':'אירוע','248217':'ריטריט','248229':'מתנה לחברות','248218':'מתנה','248219':'עסק','248230':'חנוכת בית','248226':'פסח','248222':'פסח','248223':'פסח','248224':'פסח','248225':'פסח','248228':'מטבח','248227':'מטבח','248220':'מטבח','248221':'מתנה'};
+$('pg').innerHTML=work.slice().sort((a,b)=>['248226','248215','248228','248219','248217','248230','248222','248229'].indexOf(b[1])-['248226','248215','248228','248219','248217','248230','248222','248229'].indexOf(a[1])).map(([c,f,t])=>`<figure><img src="img/${f}.jpg" alt="${esc(t)}" loading="lazy"><figcaption>${esc(t)} · <small>${esc(occOf[f]||c)}</small></figcaption></figure>`).join('');
+
+/* ---- story player ---- */
+const T=(x,y,t,sz,c,extra='')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Assistant,sans-serif" font-weight="800" font-size="${sz}" fill="${c}" ${extra}>${t}</text>`;
+const jar=(x,y,lid,body,label,txt,r=0,h=52)=>`<g class="${r?'shake':''}" style="--r:${r}deg" transform="translate(${x} ${y}) rotate(${r})"><rect x="-15" y="${-h/2-8}" width="30" height="10" rx="3" fill="${lid}"/><rect x="-17" y="${-h/2}" width="34" height="${h}" rx="7" fill="${body}" stroke="#d9c7c3"/>${label?`<circle cx="0" cy="2" r="12" fill="${label}"/>`:''}${txt?T(0,6,txt,8,'#3a2226'):''}</g>`;
+const bag=(x,y,f,a,txt,r=0,mot='')=>`<g class="${r?'shake':''}" style="--r:${r}deg" transform="translate(${x} ${y}) rotate(${r})"><path d="M-24 -34 h48 l-3 5 l3 5 v54 l-3 5 l3 5 h-48 l3 -5 l-3 -5 v-54 l3 -5 z" fill="${f}" stroke="${a}" stroke-width="2"/>${mot}${txt?T(0,22,txt,12,'#4a1a36'):''}</g>`;
+const card=(x,y,w,h,f,a,t1,t2,r=0)=>`<g class="${r?'shake':''}" style="--r:${r}deg" transform="translate(${x} ${y}) rotate(${r})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="5" fill="${f}" stroke="${a}" stroke-width="2"/>${t1?T(0,t2?-2:5,t1,13,a):''}${t2?T(0,14,t2,9,a):''}</g>`;
+const crown=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-12 6 L-9 -6 L-4 0 L0 -9 L4 0 L9 -6 L12 6 Z" fill="#f2c66d" stroke="#c99a3a"/></g>`;
+const sw=(cs,y)=>cs.map((c,i)=>`<circle class="pin" style="animation-delay:${4+i*.15}s" cx="${70+i*32}" cy="${y}" r="12" fill="${c}"/>`).join('')+`<circle class="ring" style="animation-delay:4s" cx="70" cy="${y}" r="17" fill="none" stroke="#4a1a36" stroke-width="2.5"/>`;
+const chips=(arr,y)=>arr.map((t,i)=>`<g class="pin" style="animation-delay:${4.6+i*.15}s"><rect x="${30+i*82}" y="${y-14}" width="74" height="28" rx="14" fill="#fff" stroke="#ecd2ce"/>${T(67+i*82,y+5,t,12,'#4a1a36')}</g>`).join('')+`<rect class="ring" style="animation-delay:4.6s" x="27" y="${y-17}" width="80" height="34" rx="17" fill="none" stroke="#d64f7d" stroke-width="2.5"/>`;
+const mid=(c,line,style)=>`<g class="sB">${T(150,34,'בוחרים צבע, קו וסגנון',17,'#4a1a36')}${T(150,62,'הגוונים שלך',11,'#9a7480')}${sw(c,84)}${T(150,128,'הקו שלך',11,'#9a7480')}${chips(line,150)}${T(150,196,'הסגנון שלך',11,'#9a7480')}${chips(style,218)}</g>`;
+const ST={
+ 'ילדים':{cap:['שקיות לבנות, בלונים מכל הבא ליד','בוחרים צבע, קו וסגנון, מה שהילד אוהב','ערכה שלמה בעולם שלו, עם השם שלו'],
+  a:`${bag(80,150,'#fff','#bbb','',-12)}${bag(150,165,'#fff','#bbb','',8)}${bag(220,145,'#fff','#bbb','',-6)}<circle cx="60" cy="60" r="16" fill="#7fb3e6"/><circle cx="240" cy="70" r="14" fill="#9be07a"/><circle cx="150" cy="55" r="15" fill="#f5d04f"/>${T(150,262,'לפני',18,'#9a7480')}`,
+  m:mid(['#e75a8c','#f2c66d','#b58be0','#7fd3ff'],['עדין','שמח','קלאסי'],['נסיכות','חלל','דינו']),
+  c:`${bag(78,150,'#fde4ee','#e75a8c','נועה',0,crown(0,-8,1.3))}<g transform="translate(150 150)"><rect x="-10" y="-58" width="20" height="12" rx="3" fill="#e75a8c"/><rect x="-18" y="-46" width="36" height="86" rx="10" fill="#eef5f8" stroke="#cfdfe5"/><rect x="-18" y="-16" width="36" height="34" fill="#fde4ee"/>${crown(0,-2,1)}${T(0,14,'נועה',10,'#5a1f3a')}</g>${bag(222,150,'#fde4ee','#e75a8c','בת 5',0,crown(0,-8,1.3))}<circle cx="150" cy="56" r="22" fill="#f2c66d"/>${T(150,65,'5',26,'#5a1f3a')}<g class="spark" fill="#f2c66d"><path d="M40 70 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z"/><path d="M262 210 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z"/></g>${T(150,262,'אחרי',18,'#d64f7d')}`},
+ 'מטבח':{cap:['ארון מבולגן, כל צנצנת בגודל אחר','בוחרים צבע, קו וסגנון למטבח שלך','תבלינים מסודרים, כיף לבשל'],
+  a:`<rect x="30" y="50" width="240" height="190" rx="8" fill="#f1e7df" stroke="#d8c6b8"/><path d="M30 145 h240" stroke="#d8c6b8" stroke-width="4"/>${jar(65,110,'#d6a54a','#fff3c4','','',-14,44)}${jar(110,105,'#c0392b','#eaf2e0','','',8,56)}${jar(160,115,'#2d6db3','#fbe5d8','','',-6,36)}${jar(215,108,'#888','#fff','','',12,50)}${jar(80,200,'#3c8a5a','#f8f3d8','','',10,40)}${jar(140,198,'#d6a54a','#fff','','',-10,58)}${jar(200,205,'#c0392b','#f1f1f1','','',4,34)}${jar(245,198,'#2d6db3','#fff3c4','','',-16,46)}${T(150,272,'לפני',18,'#9a7480')}`,
+  m:mid(['#2b2b2b','#fff','#d9a9a6','#c9a36a'],['מינימלי','כתב יד','קלאסי'],['שחור לבן','כפרי','פסטל']),
+  c:`<rect x="30" y="50" width="240" height="190" rx="8" fill="#fbf7f4" stroke="#e5d8d2"/><path d="M30 145 h240" stroke="#e5d8d2" stroke-width="4"/>${['כמון','פפריקה','כורכום','אורגנו','קינמון'].map((t,i)=>jar(58+i*46,110,'#2b2b2b','#f4efe9','#fff',t)).join('')}${['זעתר','פלפל','שום','מלח','בהרט'].map((t,i)=>jar(58+i*46,200,'#2b2b2b','#f4efe9','#fff',t)).join('')}<g class="spark" fill="#c9a36a"><path d="M262 42 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z"/></g>${T(150,272,'אחרי',18,'#d64f7d')}`},
+ 'עסק':{cap:['כרטיס בצבע אחד, שקית באחר, מדבקה בשלישי','בוחרים צבע, קו וסגנון לעסק','קו אחד אחיד, המקצועיות שלך יוצאת החוצה'],
+  a:`${card(90,95,110,64,'#e8f0ff','#2d6db3','הסטודיו','050-0000000',-10)}${bag(220,120,'#fff6c9','#d6a54a','',12)}<circle cx="90" cy="200" r="30" fill="#c6f0d0" stroke="#3c8a5a" stroke-width="2"/>${T(90,205,'SALE',12,'#3c8a5a')}${card(205,205,90,50,'#ffe1e1','#c0392b','תפריט','',8)}${T(150,272,'לפני',18,'#9a7480')}`,
+  m:mid(['#4a2a31','#d9a9a6','#c9a36a','#fff'],['מודרני','אלגנטי','שובב'],['יוקרתי','נקי','חם']),
+  c:`${card(88,92,110,64,'#4a2a31','#e7c38a','הסטודיו שלך','שם · טלפון')}${bag(220,112,'#fbeeee','#8c3346','',0,`<circle cx="0" cy="-6" r="13" fill="#4a2a31"/>${T(0,-1,'מ',13,'#e7c38a')}`)}<circle cx="88" cy="200" r="30" fill="#fbeeee" stroke="#8c3346" stroke-width="2"/><circle cx="88" cy="200" r="22" fill="none" stroke="#c9a36a"/>${T(88,205,'מ',18,'#8c3346')}${card(205,205,90,50,'#fbeeee','#8c3346','תפריט','')}<g class="spark" fill="#c9a36a"><path d="M150 150 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z"/></g>${T(150,272,'אחרי',18,'#d64f7d')}`},
+ 'חתונה':{cap:['הזמנה אחת, שלט אחר, מספרים מהחנות','בוחרים צבע, קו וסגנון לאירוע','שפה אחת מההזמנה ועד המזכרת'],
+  a:`${card(85,110,90,120,'#fff','#2d6db3','הזמנה','',-8)}${card(210,100,110,70,'#ffe9a8','#b35d2d','ברוכים הבאים','',6)}${card(120,215,50,50,'#d8f0e5','#3c8a5a','7','',12)}${card(215,210,50,50,'#e9e0ff','#6a4bb3','8','',-10)}${T(150,272,'לפני',18,'#9a7480')}`,
+  m:mid(['#fffaf8','#d9a9a6','#c9a36a','#8c3346'],['עדין','רומנטי','קלאסי'],['בוהו','זהב','פרחוני']),
+  c:`${card(85,110,90,120,'#fffaf8','#a8834a','שירה & דן','12.06')}${card(210,100,110,70,'#fffaf8','#a8834a','ברוכים הבאים','שירה & דן')}${card(120,215,50,50,'#fffaf8','#a8834a','7','')}${card(215,210,50,50,'#fffaf8','#a8834a','8','')}<g class="spark" fill="#c9a36a"><path d="M262 160 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z"/><path d="M40 180 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z"/></g>${T(150,272,'אחרי',18,'#d64f7d')}`},
+ 'פסח':{cap:['שולחן חג עם מה שיש בבית','בוחרים צבע, קו וסגנון לחג','שולחן משפחתי בקו אחד, עם השם שלכם'],
+  a:`<ellipse cx="150" cy="170" rx="120" ry="60" fill="#f1ece6"/><circle cx="105" cy="160" r="38" fill="#fff" stroke="#ccc"/>${card(190,150,60,90,'#fff','#999','','',10)}<g transform="translate(240 120) rotate(-8)"><rect x="-10" y="-46" width="20" height="92" rx="8" fill="#5a2230"/><rect x="-10" y="-8" width="20" height="24" fill="#eee"/></g>${T(150,272,'לפני',18,'#9a7480')}`,
+  m:mid(['#fffaf8','#c9a36a','#8c3346','#e5e0d6'],['מסורתי','מודרני','כתב יד'],['זהב','פשתן','לבן']),
+  c:`<ellipse cx="150" cy="170" rx="120" ry="60" fill="#f6efe6"/><circle cx="105" cy="160" r="40" fill="#fffaf8" stroke="#c9a36a" stroke-width="3"/>${T(105,152,'משפחת',11,'#a8834a')}${T(105,170,'כהן',16,'#a8834a')}${card(190,150,60,90,'#efe8dc','#a8834a','אפיקומן','')}<g transform="translate(240 120)"><rect x="-10" y="-46" width="20" height="92" rx="8" fill="#3a1a24"/><rect x="-10" y="-8" width="20" height="28" fill="#fffaf8"/>${T(0,9,'חג',8,'#a8834a')}</g><g class="spark" fill="#c9a36a"><path d="M150 60 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z"/></g>${T(150,272,'אחרי',18,'#d64f7d')}`}
+};
+let cur='ילדים',capT=null;
+function play(){
+ const d=ST[cur];
+ $('ptabs').innerHTML=Object.keys(ST).map(t=>`<button type="button" aria-pressed="${t===cur}" data-t="${t}">${t}</button>`).join('');
+ $('story').innerHTML=`<rect width="300" height="300" fill="#fbf3f4"/><g class="sA">${d.a}</g>${d.m}<g class="sC">${d.c}</g>`;
+ $('story').setAttribute('aria-label',d.cap.join('. '));
+ const pr=document.querySelector('.prog i');pr.style.animation='none';void pr.offsetWidth;pr.style.animation='';
+ let i=0;$('cap').textContent=d.cap[0];clearInterval(capT);
+ if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)capT=setInterval(()=>{i=(i+1)%3;$('cap').textContent=d.cap[i]},4000);else $('cap').textContent=d.cap[2];
+}
+$('ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.t;play()});
+play();
+}
+{
+const TH={
+ 'נסיכות':{bg:'#fde4ee',a:'#e75a8c',b:'#f2c66d',c:'#b58be0',ink:'#5a1f3a',m:'<path d="M8 40 L14 18 L24 30 L30 12 L36 30 L46 18 L52 40 Z" fill="#f2c66d" stroke="#c99a3a" stroke-width="2"/><circle cx="30" cy="12" r="4" fill="#e75a8c"/><circle cx="14" cy="18" r="3" fill="#b58be0"/><circle cx="46" cy="18" r="3" fill="#b58be0"/><rect x="8" y="40" width="44" height="7" rx="2" fill="#e8b94a"/>'},
+ 'חלל':{bg:'#1f2a5a',a:'#ff8a3d',b:'#ffd45c',c:'#7fd3ff',ink:'#ffffff',m:'<circle cx="18" cy="20" r="9" fill="#7fd3ff"/><ellipse cx="18" cy="20" rx="15" ry="4" fill="none" stroke="#ffd45c" stroke-width="2"/><path d="M38 52 C34 40 36 24 44 12 C52 24 54 40 50 52 Z" fill="#fff"/><circle cx="44" cy="30" r="4" fill="#7fd3ff"/><path d="M38 52 l-5 6 l7 -2 z M50 52 l5 6 l-7 -2 z" fill="#ff8a3d"/><path d="M41 54 h6 l-3 8 z" fill="#ffd45c"/>'},
+ 'דינוזאורים':{bg:'#e3f4dc',a:'#4f9d3a',b:'#ff9f43',c:'#8fd16a',ink:'#234a1c',m:'<path d="M6 46 C10 30 22 28 30 30 C34 18 44 12 52 16 C56 18 56 24 50 24 L46 26 C46 34 44 44 38 48 L36 56 L31 56 L31 49 L22 49 L22 56 L17 56 L16 48 C12 48 8 48 6 46 Z" fill="#4f9d3a"/><circle cx="50" cy="19" r="1.8" fill="#fff"/><path d="M30 30 l3 -6 l3 5 l3 -6 l3 5" fill="none" stroke="#ff9f43" stroke-width="3" stroke-linejoin="round"/>'},
+ 'חד קרן':{bg:'#f6ecff',a:'#c37be6',b:'#ff9ec7',c:'#7fd8d0',ink:'#4a2563',m:'<path d="M6 50 A24 24 0 0 1 54 50" fill="none" stroke="#ff9ec7" stroke-width="5"/><path d="M12 50 A18 18 0 0 1 48 50" fill="none" stroke="#ffd45c" stroke-width="5"/><path d="M18 50 A12 12 0 0 1 42 50" fill="none" stroke="#7fd8d0" stroke-width="5"/><path d="M30 6 L36 32 L24 32 Z" fill="#f2c66d"/><path d="M26 22 l8 -3 M25 27 l10 -3" stroke="#fff" stroke-width="2"/>'},
+ 'מתחת לים':{bg:'#dff5f7',a:'#1f9bb3',b:'#ff8f7a',c:'#7fd8e6',ink:'#0f4552',m:'<path d="M6 34 C10 20 34 16 44 28 L54 20 L52 36 L56 46 L44 40 C34 50 12 48 6 34 Z" fill="#1f9bb3"/><circle cx="16" cy="30" r="2.4" fill="#fff"/><path d="M20 4 v8 M16 8 h8" stroke="#7fd8e6" stroke-width="2"/><circle cx="34" cy="8" r="3" fill="none" stroke="#7fd8e6" stroke-width="2"/><path d="M4 56 q7 -6 14 0 t14 0 t14 0 t14 0" fill="none" stroke="#ff8f7a" stroke-width="3"/>'},
+ 'פרפרים':{bg:'#fff1e6',a:'#ff7aa2',b:'#ffc14d',c:'#9b8cf2',ink:'#5b2a3c',m:'<path d="M30 30 C18 6 2 12 8 26 C2 34 14 46 30 32 Z" fill="#ff7aa2"/><path d="M30 30 C42 6 58 12 52 26 C58 34 46 46 30 32 Z" fill="#9b8cf2"/><rect x="28" y="18" width="4" height="30" rx="2" fill="#5b2a3c"/><path d="M30 18 q-4 -8 -8 -10 M30 18 q4 -8 8 -10" stroke="#5b2a3c" stroke-width="2" fill="none"/><circle cx="16" cy="24" r="3" fill="#ffc14d"/><circle cx="44" cy="24" r="3" fill="#ffc14d"/>'}
+};
+let th='נסיכות';
+const F='font-family="Assistant,sans-serif" font-weight="800"';
+function m(t,x,y,sz){return `<g transform="translate(${x} ${y}) scale(${sz/60})">${TH[t].m}</g>`}
+function draw(){
+ const T=TH[th],n=esc($('kname').value.trim()||'השם'),g=esc(String(Math.max(1,Math.min(18,parseInt($('kage').value,10)||5))));
+ const dark=th==='חלל';const lab=dark?'#2c3a78':'#fff';
+ const it=[
+ ['שקית חטיפים',`<svg viewBox="0 0 160 200"><path d="M30 14 h100 l-6 10 l6 10 v136 l-6 10 l6 10 h-100 l6 -10 l-6 -10 v-136 l6 -10 z" fill="${T.bg}" stroke="${T.a}" stroke-width="3"/><path d="M30 34 h100 M30 170 h100" stroke="${T.a}" stroke-dasharray="4 4"/>${m(th,50,46,60)}<text x="80" y="138" text-anchor="middle" ${F} font-size="26" fill="${T.ink}">${n}</text><circle cx="80" cy="158" r="0" /><text x="80" y="162" text-anchor="middle" ${F} font-size="16" fill="${T.a}">חוגגת ${g}</text></svg>`],
+ ['תווית לבקבוק',`<svg viewBox="0 0 160 200"><rect x="66" y="8" width="28" height="18" rx="4" fill="${T.a}"/><path d="M62 26 h36 v18 c18 8 18 20 18 30 v104 a12 12 0 0 1 -12 12 h-48 a12 12 0 0 1 -12 -12 v-104 c0 -10 0 -22 18 -30 z" fill="#e8f2f6" stroke="#c9d9df" stroke-width="2"/><rect x="44" y="82" width="72" height="84" fill="${T.bg}"/><rect x="44" y="82" width="72" height="8" fill="${T.a}"/><rect x="44" y="158" width="72" height="8" fill="${T.a}"/>${m(th,62,92,36)}<text x="80" y="148" text-anchor="middle" ${F} font-size="18" fill="${T.ink}">${n}</text></svg>`],
+ ['טופר לעוגה',`<svg viewBox="0 0 160 200"><rect x="20" y="150" width="120" height="40" rx="8" fill="${T.bg}" stroke="${T.a}" stroke-width="2"/><path d="M20 160 q10 10 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#fff" stroke-width="5"/><path d="M58 150 v-40 M102 150 v-40" stroke="${T.ink}" stroke-width="3"/><text x="80" y="104" text-anchor="middle" ${F} font-size="34" fill="${T.a}" stroke="${lab}" stroke-width="1">${n}</text><circle cx="80" cy="38" r="26" fill="${T.b}"/><text x="80" y="50" text-anchor="middle" ${F} font-size="34" fill="${T.ink}">${g}</text>${m(th,112,14,34)}</svg>`],
+ ['קופסת הפתעה',`<svg viewBox="0 0 160 200"><path d="M30 80 h100 v100 h-100 z" fill="${T.bg}" stroke="${T.a}" stroke-width="3"/><path d="M24 62 h112 v22 h-112 z" fill="${T.a}"/><rect x="72" y="62" width="16" height="118" fill="${T.b}"/><path d="M80 62 c-24 -30 -46 -6 -26 2 z M80 62 c24 -30 46 -6 26 2 z" fill="${T.b}"/>${m(th,38,100,44)}<text x="112" y="150" text-anchor="middle" ${F} font-size="16" fill="${T.ink}">${n}</text></svg>`],
+ ['הזמנה',`<svg viewBox="0 0 160 200"><rect x="16" y="10" width="128" height="180" rx="10" fill="${T.bg}" stroke="${T.a}" stroke-width="3"/>${m(th,54,22,52)}<text x="80" y="102" text-anchor="middle" ${F} font-size="13" fill="${T.a}">בואו לחגוג עם</text><text x="80" y="132" text-anchor="middle" ${F} font-size="28" fill="${T.ink}">${n}</text><text x="80" y="156" text-anchor="middle" ${F} font-size="15" fill="${T.ink}">בת ${g}!</text><rect x="44" y="166" width="72" height="14" rx="7" fill="${T.a}"/></svg>`]
+ ];
+ $('mock').innerHTML=it.map(([c,v])=>`<figure>${v}<figcaption>${c}</figcaption></figure>`).join('');
+ $('themes').innerHTML=Object.keys(TH).map(t=>`<button type="button" aria-pressed="${t===th}" data-t="${esc(t)}"><i style="background:${TH[t].a}"></i>${esc(t)}</button>`).join('');
+}
+$('themes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;th=b.dataset.t;draw()});
+$('kname').addEventListener('input',draw);$('kage').addEventListener('input',draw);
+$('kgo').addEventListener('click',()=>{const w='ילדים',q=W[w].pk[1][2];st.tab=w;for(const [n] of W[w].items)st.q[k(w,n)]=q[n]||0;st.vibe='נושא: '+th;st.names=$('kname').value.trim()+', גיל '+$('kage').value;$('f-vibe').value=st.vibe;$('f-names').value=st.names;tabs();pkgs();items();render();$('ok').textContent='ערכת יום הולדת בנושא '+th+' נכנסה להזמנה'});
+draw();
+}
+{
+let st2=0;const cols=[['#d64f7d','#fde4ee'],['#4a2a31','#f0cfcb'],['#c9a36a','#fffaf8'],['#8c3346','#fbeeee']];
+function stk(anim){const n=esc($('nm').value.trim()||'השם שלך');const [a,b]=cols[st2%cols.length];const sz=n.length>7?18:n.length>4?24:30;
+$('stk').innerHTML=`<circle cx="70" cy="70" r="64" fill="${b}"/><circle cx="70" cy="70" r="64" fill="none" stroke="${a}" stroke-width="4"/><circle cx="70" cy="70" r="54" fill="none" stroke="${a}" stroke-width="1.2" stroke-dasharray="3 4"/><text x="70" y="${70+sz/3}" text-anchor="middle" font-family="Assistant,sans-serif" font-weight="800" font-size="${sz}" fill="${a}">${n}</text><path d="M48 34 l4 -8 l4 8 M84 34 l4 -8 l4 8" stroke="${a}" stroke-width="2" fill="none"/><text x="70" y="108" text-anchor="middle" font-family="Assistant,sans-serif" font-weight="700" font-size="10" fill="${a}">by Manor</text>`;
+if(anim){const s=$('stk');s.classList.remove('go');void s.getBoundingClientRect();s.classList.add('go')}}
+let tm;$('nm').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{st2++;stk(true);const k=$('kname');if(k){k.value=$('nm').value;k.dispatchEvent(new Event('input'))}},350)});
+$('stk').addEventListener('click',()=>{st2++;stk(true)});
+stk(false);
+}
+}
+</script>
+</body>
+</html>
