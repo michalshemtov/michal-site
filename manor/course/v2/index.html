@@ -14,7 +14,7 @@ sitemap: false
 <meta property="og:description" content="12 פרקים, 38 שיעורים ופרויקט גמר. מנור מסלם מלמדת את השיטה שלה, צעד אחר צעד.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Frank+Ruhl+Libre:wght@400;700;900&family=Karantina:wght@400;700&family=Rubik:wght@500;800&family=Suez+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200;300;400;600;700;800&family=Frank+Ruhl+Libre:wght@400;700;900&family=Karantina:wght@400;700&family=Rubik:wght@500;800&family=Suez+One&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#faf7f2;--paper:#fffdf9;--soft:#ecd3d1;--ink:#2e1a1e;--mute:#7a6064;--accent:#8c3346;--gold:#b08a4e;
@@ -30,7 +30,7 @@ img{max-width:100%;display:block}
 a{color:inherit}
 ::selection{background:var(--accent);color:var(--bg)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
-.display{font-family:var(--display);font-weight:var(--dw);line-height:.98;letter-spacing:-.025em}
+.display{font-family:var(--display);font-weight:var(--dw);line-height:1.05;letter-spacing:0}
 .kicker{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;display:inline-flex;align-items:center;gap:12px}
 .kicker::before{content:"";width:34px;height:2px;background:currentColor}
 section{position:relative;padding:clamp(80px,11vw,150px) 0}
@@ -56,7 +56,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 /* hero */
 .hero{min-height:100vh;padding:120px 0 60px;display:flex;align-items:center}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,64px);align-items:center}
-.hero h1{font-size:clamp(68px,10.5vw,168px);margin:18px 0 0}
+.hero h1{font-size:clamp(64px,9.6vw,156px);margin:18px 0 0;line-height:1.02}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .hero h1 .ln>span{display:inline-block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
 .hero h1 .ln:nth-child(2)>span{animation-delay:.12s}
@@ -109,9 +109,9 @@ svg .tbody{font-family:var(--body);font-weight:700}
 /* ticker */
 .ticker{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--paper)}
 .ticker .run{display:flex;gap:46px;width:max-content;animation:tick 48s linear infinite}
-.ticker span{font-family:var(--display);font-weight:var(--dw);font-size:clamp(30px,4vw,52px);white-space:nowrap;line-height:1.1}
-.ticker span:nth-child(odd){color:transparent;-webkit-text-stroke:1.2px var(--ink)}
-.ticker span.dot{color:var(--gold);-webkit-text-stroke:0}
+.ticker span{font-family:'Assistant',sans-serif;font-weight:300;font-size:clamp(28px,3.4vw,46px);white-space:nowrap;line-height:1.3;letter-spacing:0;color:var(--ink)}
+.ticker span:nth-child(4n+1){color:var(--accent);font-weight:600}
+.ticker span.dot{color:var(--gold);font-weight:400}
 @keyframes tick{to{transform:translateX(50%)}}
 
 /* manifesto */
@@ -162,6 +162,30 @@ svg .tbody{font-family:var(--body);font-weight:700}
 .compare .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--paper);color:var(--accent);display:grid;place-items:center;font-size:24px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
 .compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .cmp-note{text-align:center;color:var(--mute);margin-top:16px;font-weight:700}
+
+/* motion pack */
+.obj{animation:drop 1s var(--ease) both}
+.o-jar{animation-delay:.35s}.o-bottle{animation-delay:.5s}.o-card{animation-delay:.65s}.o-tag{animation-delay:.8s}.o-box{animation-delay:.95s}
+@keyframes drop{0%{opacity:0;translate:0 -120px;rotate:-14deg}60%{opacity:1;translate:0 10px;rotate:3deg}100%{translate:0 0;rotate:0deg}}
+.obj.pop svg{animation:pop .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{0%{scale:.9}100%{scale:1}}
+.obj svg{animation:float 6s ease-in-out infinite}
+.o-bottle svg{animation-delay:-1.5s}.o-card svg{animation-delay:-3s}.o-tag svg{animation-delay:-2s;transform-origin:50% 0;animation-name:swing}.o-box svg{animation-delay:-4s}
+@keyframes float{50%{translate:0 -10px}}
+@keyframes swing{50%{rotate:4deg}}
+.split .ch{display:inline-block;opacity:0;translate:0 .6em;rotate:8deg;transition:opacity .6s var(--ease),translate .8s var(--ease),rotate .8s var(--ease);transition-delay:calc(var(--i)*22ms)}
+.split.in .ch{opacity:1;translate:0 0;rotate:0deg}
+.pic{animation:none}
+.board.in .pic{animation:fly .9s var(--ease) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes fly{from{opacity:0;translate:0 -160%;scale:1.3}}
+.thread{position:absolute;top:0;left:0;width:100%;pointer-events:none;z-index:0}
+.thread path{fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;opacity:.3}
+main,section,.ticker,footer{position:relative;z-index:1}
+.btn{will-change:transform}
+.cursor-dot{position:fixed;z-index:120;width:12px;height:12px;border-radius:50%;background:var(--accent);pointer-events:none;translate:-50% -50%;transition:width .25s,height .25s,background .25s;mix-blend-mode:multiply}
+.cursor-dot.big{width:64px;height:64px;background:color-mix(in srgb,var(--accent) 22%,transparent)}
+@media (hover:none){.cursor-dot{display:none}}
+
 @media (max-width:980px){.lvl-head{grid-template-columns:1fr}.pillars{grid-template-columns:1fr}.compare{aspect-ratio:4/3}}
 
 /* lab */
@@ -291,7 +315,7 @@ svg .tbody{font-family:var(--body);font-weight:700}
 .faq p{margin:0 0 20px;color:var(--mute);max-width:44em}
 
 footer{padding:80px 0 120px;text-align:center;border-top:1px solid var(--line)}
-footer .big{font-family:var(--display);font-weight:var(--dw);font-size:clamp(60px,12vw,190px);line-height:.9;color:transparent;-webkit-text-stroke:1.3px var(--ink)}
+footer .big{font-family:'Assistant',sans-serif;font-weight:200;font-size:clamp(54px,10vw,160px);line-height:1.1;color:var(--accent)}
 footer p{color:var(--mute);margin:20px 0 0}
 
 .dock{position:fixed;bottom:18px;left:50%;transform:translate(-50%,140%);z-index:60;display:flex;align-items:center;gap:16px;background:var(--ink);color:var(--bg);padding:8px 8px 8px 22px;border-radius:999px;box-shadow:0 20px 50px rgba(0,0,0,.25);transition:transform .6s var(--ease);white-space:nowrap}
@@ -335,6 +359,8 @@ footer p{color:var(--mute);margin:20px 0 0}
 </head>
 <body>
 
+<svg class="thread" id="thread" aria-hidden="true"><path id="threadp"/></svg>
+<div class="cursor-dot" id="cdot" aria-hidden="true"></div>
 <nav class="nav" id="nav">
   <a class="mark" href="#top"><b>מנור</b><span>קורס המיתוג</span></a>
   <a class="btn btn-solid" href="#offer">להצטרפות</a>
@@ -388,6 +414,24 @@ footer p{color:var(--mute);margin:20px 0 0}
 </header>
 
 <div class="ticker" aria-hidden="true"><div class="run" id="run"></div></div>
+
+<section class="studio" id="studio">
+  <div class="wrap">
+    <div class="studio-top">
+      <div>
+        <span class="kicker reveal">מהשולחן שלי</span>
+        <h2 class="display reveal">שם אחד הופך חפץ למתנה.</h2>
+        <p class="reveal">נרות, גרביים, סטים לשבת, סלי תבלינים, משלוחי מנות ובקבוקי יין. כל אחד מהם עבר את אותן ארבע תנועות שתלמדי כאן.</p>
+      </div>
+      <div class="reel reveal">
+        <div class="reel-frame"><video id="rv" src="../media/manor-reel.mp4" poster="../media/reel-poster.jpg" autoplay muted playsinline preload="metadata" aria-label="סרטון קצר מעבודות של מנור"></video></div>
+        <button class="reel-pp" id="rpp" type="button" aria-label="עצירת הסרטון">❚❚</button>
+        <div class="reel-tabs"><button class="chip" aria-pressed="true" data-r="0">מהסטודיו</button><button class="chip" aria-pressed="false" data-r="1">חמישה עולמות</button></div>
+      </div>
+    </div>
+    <div class="board reveal" id="board"></div>
+  </div>
+</section>
 
 <section class="manifesto">
   <div class="wrap">
@@ -450,23 +494,7 @@ footer p{color:var(--mute);margin:20px 0 0}
   </div>
 </section>
 
-<section class="studio" id="studio">
-  <div class="wrap">
-    <div class="studio-top">
-      <div>
-        <span class="kicker reveal">מהשולחן שלי</span>
-        <h2 class="display reveal">שם אחד הופך חפץ למתנה.</h2>
-        <p class="reveal">נרות, גרביים, סטים לשבת, סלי תבלינים, משלוחי מנות ובקבוקי יין. כל אחד מהם עבר את אותן ארבע תנועות שתלמדי כאן.</p>
-      </div>
-      <div class="reel reveal">
-        <div class="reel-frame"><video id="rv" src="../media/manor-reel.mp4" poster="../media/reel-poster.jpg" autoplay muted playsinline preload="metadata" aria-label="סרטון קצר מעבודות של מנור"></video></div>
-        <button class="reel-pp" id="rpp" type="button" aria-label="עצירת הסרטון">❚❚</button>
-        <div class="reel-tabs"><button class="chip" aria-pressed="true" data-r="0">מהסטודיו</button><button class="chip" aria-pressed="false" data-r="1">חמישה עולמות</button></div>
-      </div>
-    </div>
-    <div class="board reveal" id="board"></div>
-  </div>
-</section>
+
 <div class="lightbox" id="lb" role="dialog" aria-modal="true"><figure><img alt=""><p></p></figure></div>
 
 <section id="curriculum" style="padding-top:0">
@@ -679,9 +707,28 @@ M.forEach(function(m,i){var ls=m[1].split('|'),el=document.createElement('div');
 var cmp=document.getElementById('cmp'),cr=cmp.querySelector('input');function cut(){cmp.style.setProperty('--cut',cr.value+'%')}cr.addEventListener('input',cut);cut();
 if(!RM&&'IntersectionObserver'in window){var swept=false;new IntersectionObserver(function(e){if(e[0].isIntersecting&&!swept){swept=true;var t0=performance.now();(function a(t){var k=Math.min(1,(t-t0)/1800),v=50+Math.sin(k*Math.PI*2)*30*(1-k);cr.value=v;cut();if(k<1)requestAnimationFrame(a)})(t0)}},{threshold:.5}).observe(cmp)}
 
+
+/* motion pack */
+// headline split: letters rise in
+document.querySelectorAll('h2.display').forEach(function(h){h.classList.add('split');var i=0;
+ (function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}var ww=document.createElement('span');ww.style.whiteSpace='nowrap';ww.style.display='inline-block';ww.textContent=w;ww.className='ch';ww.style.setProperty('--i',i++);f.appendChild(ww)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})})(h)});
+// pop the mockups when the name changes
+var popT;nm.addEventListener('input',function(){clearTimeout(popT);objs.forEach(function(o,k){o.classList.remove('pop');void o.offsetWidth;setTimeout(function(){o.classList.add('pop')},k*60)})});
+// board pics fly in
+[].slice.call(board.querySelectorAll('.pic')).forEach(function(d,i){d.style.setProperty('--i',i)});
+// magnetic buttons
+if(!RM&&matchMedia('(hover:hover)').matches){document.querySelectorAll('.btn').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.35)+'px)'});b.addEventListener('mouseleave',function(){b.style.transform=''})});
+ var cd=document.getElementById('cdot');addEventListener('mousemove',function(e){cd.style.left=e.clientX+'px';cd.style.top=e.clientY+'px';cd.classList.toggle('big',!!e.target.closest('a,button,.pic,.chip,input,.compare'))})}
+else document.getElementById('cdot').remove();
+// gold thread that sews itself down the page as you scroll
+var th=document.getElementById('thread'),tp=document.getElementById('threadp'),tl=0;
+function buildThread(){var H=document.body.scrollHeight,W=innerWidth;th.setAttribute('viewBox','0 0 '+W+' '+H);th.style.height=H+'px';var d='M'+(W*.92)+' 0',y=0,k=0;while(y<H){var y2=y+520,x1=k%2?W*.06:W*.94,x2=k%2?W*.94:W*.06;d+=' C'+x1+' '+(y+180)+' '+x2+' '+(y+340)+' '+(k%2?W*.9:W*.1)+' '+y2;y=y2;k++}tp.setAttribute('d',d);tl=tp.getTotalLength();tp.style.strokeDasharray=tl;sew()}
+function sew(){var p=(scrollY+innerHeight*.7)/document.body.scrollHeight;tp.style.strokeDashoffset=tl*(1-Math.min(1,p))}
+if(!RM){buildThread();addEventListener('scroll',sew,{passive:true});addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(buildThread,250)});setTimeout(buildThread,1500)}
+
 /* reveal, nav, dock */
 var io='IntersectionObserver'in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15}):null;
-document.querySelectorAll('.reveal,.sign').forEach(function(e){io?io.observe(e):e.classList.add('in')});
+document.querySelectorAll('.reveal,.sign,.split').forEach(function(e){io?io.observe(e):e.classList.add('in')});
 var nav=document.getElementById('nav'),dock=document.getElementById('dock'),offer=document.getElementById('offer');
 addEventListener('scroll',function(){nav.classList.toggle('solid',scrollY>40);var r=offer.getBoundingClientRect();dock.classList.toggle('on',scrollY>innerHeight*.9&&!(r.top<innerHeight&&r.bottom>0))},{passive:true});
 setName();
