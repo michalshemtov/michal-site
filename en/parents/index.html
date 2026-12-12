@@ -1,0 +1,261 @@
+---
+layout: default
+lang: en
+title: "Being Parents | Family at its best"
+description: "A digital kit for parents of children of all ages: first recognize what kind of moment it is, then choose a tool. The situation map, encouragement instead of praise, repair after a blowup, anxiety, family meetings and SOS buttons. Coming soon: join the waitlist."
+accent: green
+---
+{% assign wl = site.data.settings.parents_waitlist %}
+{% assign wl_form = site.data.settings.forms.community %}
+{% assign org_form = site.data.settings.forms.community %}
+<style>
+.px{--ink:#3a2d29;--soft:#7b6a61;--bg:#f7efe8;--paper:#fffaf5;--wine:#7a2e3a;--nude:#e8d5c6;--line:#e6d6c9;--tint:#f3e6dc;background:var(--bg);color:var(--ink)}
+.px *{box-sizing:border-box}
+.px .w{width:min(1080px,calc(100% - 36px));margin:auto}
+.px .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,5vw,60px);align-items:center;padding:clamp(30px,6vw,72px) 0 clamp(24px,4vw,48px)}
+.px .eb{color:var(--wine);font-weight:700;font-size:.95rem}
+.px .soon{display:inline-block;background:var(--wine);color:#fff;border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:800;margin-inline-start:6px}
+.px h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;margin:6px 0 4px}
+.px .h1b{color:var(--wine);font-weight:800;font-size:clamp(1.3rem,3vw,1.7rem);margin:0 0 14px}
+.px .lead{font-size:1.2rem;color:var(--soft);max-width:48ch}
+.px .acts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:22px}
+.px .btn{display:inline-block;background:var(--wine);color:#fff;font-weight:800;text-decoration:none;padding:13px 24px;border-radius:999px;min-height:48px;border:0;font:inherit;font-weight:800;cursor:pointer}
+.px .btn:hover{background:#5e2230}
+.px .btn.ghost{background:transparent;color:var(--wine);border:1.5px solid var(--wine)}
+.px .fine{font-size:.92rem;color:var(--soft)}
+.px .map{background:var(--paper);border-radius:24px;box-shadow:0 16px 40px rgba(90,55,40,.16);padding:22px 22px 18px;border:8px solid #fff}
+.px .map h3{margin:0 0 2px;color:var(--wine);font-size:1.25rem}
+.px .map ol{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px;counter-reset:q}
+.px .map li{counter-increment:q;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;background:#fff;border-radius:14px;padding:10px 12px}
+.px .map li::before{content:counter(q);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--wine);font-weight:800}
+.px .map li b{display:block}
+.px .map li span{font-size:.92rem;color:var(--soft)}
+.px section.b{padding:clamp(26px,5vw,56px) 0;border-top:1px solid var(--line)}
+.px h2{font-size:clamp(1.6rem,3.6vw,2.4rem);margin:0 0 14px}
+.px .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.px .grid li{background:var(--paper);border-radius:14px;padding:16px 18px;border-inline-start:5px solid var(--wine)}
+.px .grid b{display:block;color:var(--wine);margin-bottom:4px}
+.px .tools{display:grid;gap:14px}
+.px .tool{background:var(--paper);border-radius:18px;padding:20px 22px;box-shadow:0 4px 16px rgba(90,55,40,.07)}
+.px .tool h3{margin:0 0 6px;font-size:1.3rem}
+.px .tool .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.px .tool .two div{background:var(--tint);border-radius:12px;padding:12px 14px}
+.px .tool .two b{display:block;color:var(--wine);font-size:.9rem}
+.px .goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0 0}
+.px .goals div{background:#fff;border-radius:12px;padding:10px 12px;font-size:.95rem}
+.px .goals b{display:block;color:var(--wine)}
+.px .sos-btns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.px .sos-btns button{min-height:46px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font:inherit;font-weight:700;cursor:pointer}
+.px .sos-btns button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+.px .sos{background:#fff;border:2px solid var(--wine);border-radius:18px;padding:18px 20px}
+.px .sos h3{margin:0 0 8px;color:var(--wine)}
+.px .sos p{margin:6px 0}
+.px .ages{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.px .ages div{background:var(--paper);border-radius:14px;padding:14px 16px}
+.px .ages b{display:block;font-size:1.15rem;color:var(--wine)}
+.px .signup{background:var(--wine);color:#fffaf5;border-radius:20px;padding:clamp(22px,5vw,46px);display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.px .signup h2{color:#fffaf5}
+.px .signup .fine{color:#f1d9dc}
+.px .form{display:grid;gap:8px}
+.px .form input[type=text],.px .form input[type=email]{width:100%;border:0;border-radius:12px;padding:10px 12px;min-height:48px;font:inherit;background:#fffaf5;color:var(--ink)}
+.px .form label.c{display:flex;gap:8px;align-items:flex-start;font-size:.85rem}
+.px .form label.c input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:#fff}
+.px .signup .btn{background:#fffaf5;color:var(--wine)}
+.px .signup a{color:#fff}
+.px .org{background:var(--paper);border-radius:20px;padding:clamp(20px,4vw,36px);display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start}
+.px .org .form input[type=text],.px .org .form input[type=email]{border:1.5px solid var(--line);background:#fff}
+.px .org .form label.c input{accent-color:var(--wine)}
+.px .thanks{font-weight:700}
+.px details.faq{background:var(--paper);border-radius:14px;padding:12px 18px;margin:8px 0}
+.px details.faq summary{font-weight:800;cursor:pointer;min-height:32px}
+@media(max-width:760px){.px .hero,.px .signup,.px .org{grid-template-columns:1fr}.px .tool .two{grid-template-columns:1fr}}
+</style>
+<div class="px">
+<div class="w">
+<section class="hero">
+<div>
+<p class="eb">A digital kit for parents · Michal Shem Tov <span class="soon">Coming soon</span></p>
+<h1>Being Parents</h1>
+<p class="h1b">Family at its best</p>
+<p class="lead">There's no single parenting response that's always right. There's the response that fits the moment. This kit teaches you to first recognize what kind of moment it is, and only then choose a tool. For parents of children of all ages, with a shared core and age-specific tracks.</p>
+<div class="acts"><a class="btn" href="#join">Join the waitlist</a><a class="btn ghost" href="#sos">Try the SOS buttons</a></div>
+<p class="fine" style="margin-top:10px">The kit opens after the launch of I DO. Everyone on the list gets an email on opening day.</p>
+<p class="fine">The kit itself will be in Hebrew.</p>
+</div>
+<div class="map" aria-label="The situation map">
+<h3>The situation map</h3>
+<p class="fine" style="margin:0">Four questions before you react</p>
+<ol>
+<li><div><b>Is there danger here, or a line that must not be crossed?</b><span>Stop it first, understand it later.</span></div></li>
+<li><div><b>Is your child flooded?</b><span>Calm first, teach later.</span></div></li>
+<li><div><b>Is a skill missing?</b><span>Teach and practice, don't punish.</span></div></li>
+<li><div><b>Is this a power struggle?</b><span>Step out of the ring, and keep your authority without having to win.</span></div></li>
+</ol>
+</div>
+</section>
+</div>
+
+<div class="w">
+<section class="b">
+<h2>Why another kit for parents?</h2>
+<p class="lead">Parents usually know what they want. The hard part is the moment of truth, at 7:30 in the morning or 9 at night, when there's no time to think and we slip into yelling or giving in. Most courses teach one method. Here you learn to recognize what's happening right now, and to choose from several approaches the one that fits this child, at this age, in this moment.</p>
+</section>
+
+<section class="b">
+<h2>What's in the kit</h2>
+<ul class="grid">
+<li><b>The parent before the child</b>Parental burnout, self-regulation when you're about to boil over, triggers from the home we grew up in, and repair after a blowup.</li>
+<li><b>Reading your child</b>Behavior is a message. Temperament, developmental stages, need vs. want, and encouragement instead of praise.</li>
+<li><b>The situation map</b>The heart of the kit: four kinds of moments, and what your child is trying to achieve through behavior, based on Rudolf Dreikurs's model.</li>
+<li><b>Boundaries without battles</b>Present authority, natural and logical consequences, and how to say "no" and stick to it.</li>
+<li><b>Big feelings</b>Tantrums, co-regulation, and anxiety: how to reduce the accommodations that feed it.</li>
+<li><b>Everyday minefields</b>Mornings, sleep, meals, homework, screens and sibling fights. A short lesson for each.</li>
+<li><b>Two parents, one home</b>A united front, the mental load, parenting after separation, and a weekly family meeting.</li>
+<li><b>Home in unusual times</b>Sirens, reserve duty, evacuation, a new baby and loss. And when to turn to a professional.</li>
+<li><b>SOS buttons</b>About 30 short answers for the most common moments, readable in a minute. A separate tab, available at 10 p.m.</li>
+</ul>
+<p class="fine" style="margin-top:12px">Every lesson includes a short video, a worksheet and a task for the week, each at two levels: <b>The goal</b>, what you do when you have the energy, and <b>A small step</b>, what you do when you don't.</p>
+</section>
+
+<section class="b">
+<h2>Five tools you'll meet in the kit</h2>
+<div class="tools">
+<div class="tool">
+<h3>What is your child trying to achieve?</h3>
+<p>Rudolf Dreikurs, a student of Alfred Adler, described four goals behind challenging behavior. The best clue for spotting them is actually what the parent feels in that moment.</p>
+<div class="goals">
+<div><b>Attention</b>The parent feels bothered and irritated</div>
+<div><b>Power</b>The parent feels challenged and wants to win</div>
+<div><b>Revenge</b>The parent feels hurt</div>
+<div><b>Giving up</b>The parent feels helpless</div>
+</div>
+<div class="two"><div><b>The goal</b>Identify the goal by how I feel, and respond to the need beneath the behavior, not to the behavior itself.</div><div><b>A small step</b>Next time, just notice and name the feeling: irritated, fighting, hurt or hopeless. Don't change anything yet.</div></div>
+</div>
+<div class="tool">
+<h3>Encouragement instead of praise</h3>
+<p>Praise judges the result: "What a beautiful drawing, you're a genius." Encouragement describes the effort, the process and the contribution: "I saw how long you worked on the colors." A child who grows up on encouragement learns that their worth doesn't depend on the next grade.</p>
+<div class="two"><div><b>The goal</b>Replace most of the "good job"s with a description of what we saw and what it meant to us.</div><div><b>A small step</b>Once a day, instead of "good job", describe in one sentence what you saw.</div></div>
+</div>
+<div class="tool">
+<h3>Repair after a blowup</h3>
+<p>Every parent yells sometimes. What matters is what happens afterward. Repair teaches a child that you can make a mistake and fix it, and that's an important lesson in itself.</p>
+<div class="two"><div><b>The goal</b>Go back to your child when you're both calm, take responsibility for your part, and keep the boundary in place: "I yelled, and that wasn't okay of me. And still, ___ doesn't happen in our home."</div><div><b>A small step</b>Make the repair today, in two sentences. No speech, and no apologizing ten times.</div></div>
+</div>
+<div class="tool">
+<h3>Fewer accommodations for anxiety</h3>
+<p>When a child is afraid, parents do everything to spare them the fear: answering for them, staying until they fall asleep, skipping an outing. It calms things down now, and teaches the anxiety that it's right. In the SPACE program developed by Prof. Eli Lebowitz at Yale University, guiding parents alone reduced children's anxiety about as much as treating the child directly.</p>
+<div class="two"><div><b>The goal</b>Replace relief with an expression of confidence: "I can see this is scary. And you have the strength to handle it." Then reduce one accommodation, gradually.</div><div><b>A small step</b>Pick one accommodation and count how many times a day it happens this week. Just notice.</div></div>
+</div>
+<div class="tool">
+<h3>The family meeting</h3>
+<p>Twenty minutes a week when everyone at home has a voice. Open with a round of thanks, go over one topic, decide by agreement, and finish with something fun. Kids who take part in decisions cooperate more with what was decided.</p>
+<div class="two"><div><b>The goal</b>A regular meeting every week, same day and same time, with rotating roles.</div><div><b>A small step</b>One ten-minute meeting this week: just a round of thanks and planning one fun thing. For the round of thanks, you'll find ideas in <a href="{{ '/en/self/gratitude/' | relative_url }}">the big gratitude bank</a>.</div></div>
+</div>
+</div>
+</section>
+
+<section class="b" id="sos">
+<h2>SOS buttons: a taste</h2>
+<p class="lead">A parent who yelled tonight isn't looking for a course right now. They're looking for what to do tomorrow morning. Here are three of the roughly 30 answers in the kit.</p>
+<div class="sos-btns" role="group" aria-label="Choose a situation">
+<button type="button" data-s="0" aria-pressed="true">My child doesn't listen to me</button>
+<button type="button" data-s="1" aria-pressed="false">A tantrum in the middle of the supermarket</button>
+<button type="button" data-s="2" aria-pressed="false">I yelled, and now I feel awful</button>
+</div>
+<div class="sos" id="sos-box" aria-live="polite">
+<h3 data-k="t">My child doesn't listen to me</h3>
+<p><b>What's going on:</b> <span data-k="w"></span></p>
+<p><b>The goal:</b> <span data-k="a"></span></p>
+<p><b>A small step:</b> <span data-k="s"></span></p>
+<p><b>When to look deeper:</b> <span data-k="d"></span></p>
+</div>
+</section>
+
+<section class="b">
+<h2>For all ages</h2>
+<p class="lead" style="margin-bottom:14px">One core for everyone, and age tracks you choose inside. With several kids, you can follow several tracks.</p>
+<div class="ages">
+<div><b>0 to 3</b>Sleep, crying, biting, the first "no", starting daycare.</div>
+<div><b>3 to 6</b>Tantrums, potty training, fears, jealousy of a new baby.</div>
+<div><b>6 to 12</b>Homework, friends, first screens, responsibility and money.</div>
+<div><b>12 to 18</b>Connection without control, privacy vs. supervision, social media, and when to really worry.</div>
+</div>
+</section>
+
+<section class="b" id="join">
+<div class="signup">
+<div>
+<h2>The waitlist</h2>
+<p>Everyone on the list gets an email the day the kit opens, before anyone else. Until then, every now and then, a small tool for parents.</p>
+<p class="fine">No spam, and you can leave anytime. The kit and the emails are in Hebrew.</p>
+</div>
+<div>
+<form class="form" data-f data-type="Parent" action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8" target="px-frame">
+<input type="hidden" name="form_id" value="{{ wl_form }}">
+<input type="hidden" name="encoding" value="utf-8">
+<input name="fields[subscribers_name]" type="text" autocomplete="name" placeholder="Name" required aria-label="Name">
+<input name="fields[subscribers_email]" type="email" dir="ltr" autocomplete="email" placeholder="Email" required aria-label="Email">
+<label class="c"><input type="checkbox" required> <span>I agree to receive emails from Michal Shem Tov about the kit's opening and content for parents. <a href="{{ '/en/privacy/' | relative_url }}">Privacy policy</a></span></label>
+<button class="btn" type="submit">Join the list</button>
+</form>
+<p class="thanks" hidden>You're on the list. On opening day, the email will be in your inbox.</p>
+</div>
+</div>
+</section>
+
+<section class="b" id="orgs">
+<div class="org">
+<div>
+<h2>For municipalities, schools and community centers</h2>
+<p>An evening lecture reaches dozens of parents. A digital kit reaches hundreds, including fathers and parents who work evenings. Municipalities and organizations will be able to buy access in bulk and distribute it to parents, and school counselors and preschool teachers will be able to point a parent to a specific SOS button.</p>
+<p class="fine">Leave your details, and when the kit opens you'll get a full proposal for bulk purchase by email.</p>
+</div>
+<div>
+<form class="form" data-f data-type="Organization" action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8" target="px-frame">
+<input type="hidden" name="form_id" value="{{ org_form }}">
+<input type="hidden" name="encoding" value="utf-8">
+<input name="fields[subscribers_name]" type="text" autocomplete="name" placeholder="Name and role" required aria-label="Name and role">
+<input name="fields[subscribers_email]" type="email" dir="ltr" autocomplete="email" placeholder="Organization email" required aria-label="Organization email">
+<label class="c"><input type="checkbox" required> <span>I agree to receive the organizations proposal and updates from Michal Shem Tov by email. <a href="{{ '/en/privacy/' | relative_url }}">Privacy policy</a></span></label>
+<button class="btn" type="submit">Get the proposal</button>
+</form>
+<p class="thanks" hidden>Thank you. The proposal will reach your inbox when the kit opens.</p>
+</div>
+</div>
+</section>
+<iframe name="px-frame" title="Sign-up" hidden></iframe>
+
+<section class="b">
+<h2>Questions</h2>
+<details class="faq"><summary>When does the kit open?</summary><p>After the launch of <a href="{{ '/en/ido/' | relative_url }}">I DO | The marriage kit</a>. Everyone on the waitlist gets an email on opening day.</p></details>
+<details class="faq"><summary>How much will it cost?</summary><p>The price will be set closer to the opening, and people on the list will hear about it first.</p></details>
+<details class="faq"><summary>Is it a course?</summary><p>It's a kit: short recorded lessons, worksheets, written SOS buttons and materials for home. You can go through one chapter a week, or jump straight to whatever's burning.</p></details>
+<details class="faq"><summary>Does it replace parent guidance or therapy?</summary><p>No. The kit gives you language and tools, and many parents will find it's enough. When a difficulty persists, affects daily functioning, or something worries you, it's right to turn to a professional. Every SOS button says when it's worth looking deeper. There's also personal <a href="{{ '/en/parenting/' | relative_url }}">parent guidance</a>.</p></details>
+<details class="faq"><summary>How is the kit connected to the MAST method?</summary><p>The kit is built on the MAST method (<strong>M</strong>eta-Cognitive <strong>A</strong>wareness · <strong>S</strong>kills · <strong>T</strong>ransformation): awareness, skill and change. Awareness: what's going on inside me in the moment of the blowup, and which thought triggers my reaction. Skill: one tool that fits my child and me, practiced at home in small steps. Transformation: when the new response comes out on its own, even at 7:30 in the morning. <a href="{{ '/en/mast/' | relative_url }}">More about the method</a></p></details>
+<details class="faq"><summary>Where does the MAST method come from?</summary><p>MAST grew out of years of clinical practice, on top of many years of leading teams and working with all kinds of people. It doesn't replace CBT, ACT or other established approaches. It gives them structure. It's a framework built on well-researched principles. <a href="{{ '/en/mast/' | relative_url }}">More about the method</a></p></details>
+<p class="fine" style="margin-top:14px">The kit is a guidance tool. It is not therapy and not a substitute for therapy. In an emergency in Israel: Magen David Adom (ambulance) 101, police 100, and for emotional support ERAN 1201. Outside Israel, contact your local emergency services.</p>
+</section>
+</div>
+</div>
+<script>
+(function(){
+var S=[
+{t:'My child doesn\'t listen to me',w:'Usually it isn\'t rudeness. A request called out from the kitchen to a child sitting in front of a screen simply doesn\'t register. And when every request turns into an argument, it\'s already a power struggle: your child is testing who decides.',a:'One request, clear, up close, once. If nothing happens, act instead of repeating yourself: come closer, turn it off, walk them through it.',s:'This week, before every request, go to your child physically, wait for eye contact, and only then ask. Just that.',d:'If they don\'t respond even when you call their name up close, or the staff at preschool or school describe the same thing, it\'s worth checking hearing and attention.'},
+{t:'A tantrum in the middle of the supermarket',w:'Your child\'s brain is flooded, and the part responsible for self-control simply isn\'t available right now. Explanations or threats won\'t reach them. And everyone staring only raises the parent\'s pulse.',a:'Calm yourself first, and only then your child. Stay close, say little and say it quietly, and keep your child and the people around you safe. Leave the talk about what happened for home, when everyone is calm.',s:'Prepare one sentence for this moment in advance, for example "I\'m here, I\'m waiting for you to calm down", and say only that. And let go of the looks from the people around you. They\'re not your child\'s parents.',d:'When tantrums are very long, daily, include self-harm, or stay intense past age 6.'},
+{t:'I yelled, and now I feel awful',w:'Every parent yells sometimes. What matters is what happens after the yelling. Repair teaches a child that you can make a mistake and fix it, and that\'s an important lesson in itself.',a:'Go back to your child when you\'re both calm, take responsibility for your part, and keep the boundary in place: "I yelled, and that wasn\'t okay of me. And still, this doesn\'t happen in our home."',s:'Make the repair today, in two sentences. No speech, and no apologizing ten times.',d:'If the yelling is daily and feels out of control, or turns into humiliation or physical force. That\'s a sign to get professional help, and getting it is a responsible thing to do.'}];
+var box=document.getElementById('sos-box');
+function show(i){var x=S[i];box.querySelectorAll('[data-k]').forEach(function(e){e.textContent=x[e.getAttribute('data-k')]});
+  document.querySelectorAll('.sos-btns button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')==String(i))})}
+document.querySelectorAll('.sos-btns button').forEach(function(b){b.onclick=function(){show(+b.getAttribute('data-s'))}});
+show(0);
+var GF={id:'{{ wl.form_id }}',n:'{{ wl.entry_name }}',e:'{{ wl.entry_email }}',t:'{{ wl.entry_type }}'};
+document.querySelectorAll('.px form[data-f]').forEach(function(f){f.addEventListener('submit',function(ev){
+  var done=function(){f.hidden=true;f.nextElementSibling.hidden=false};
+  if(GF.id&&GF.n&&GF.e){ev.preventDefault();var fd=new FormData();
+    fd.append(GF.n,f.querySelector('[name="fields[subscribers_name]"]').value);
+    fd.append(GF.e,f.querySelector('[name="fields[subscribers_email]"]').value);
+    if(GF.t)fd.append(GF.t,f.getAttribute('data-type'));
+    fetch('https://docs.google.com/forms/d/e/'+GF.id+'/formResponse',{method:'POST',mode:'no-cors',body:fd}).then(done,done);return}
+  setTimeout(done,400)})});
+})();
+</script>

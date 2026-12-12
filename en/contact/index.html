@@ -1,0 +1,19 @@
+---
+layout: default
+lang: en
+accent: blue
+title: "Contact"
+description: "Contact Michal Shem Tov on WhatsApp or by email."
+---
+{% assign c = site.data.settings.contact %}
+<section class="hero contact-center">
+  <div class="wrap narrow">
+    <p class="eyebrow">Contact</p>
+    <h1>Every process starts with one message</h1>
+    <p class="lead">For a first session: pick a time and send a request in one click. For anything else: WhatsApp or email.</p>
+    <p><a class="btn" href="{{ '/en/booking/' | relative_url }}">Book a session</a></p>
+    <p><a href="https://wa.me/{{ c.whatsapp }}">Send a WhatsApp message</a></p>
+    <p>Email: <a href="mailto:{{ c.email }}">{{ c.email }}</a></p>
+    {% include en/social.html %}
+  </div>
+</section>

@@ -1,0 +1,82 @@
+---
+layout: default
+lang: en
+accent: blue
+title: "Talks, workshops and shows"
+description: "Michal Shem Tov: talks, workshops and shows for organizations, conferences and groups. Funny, deep and full of insight, with tools from the therapy room."
+---
+{% assign c = site.data.settings.contact %}
+{% assign s = site.data.settings.products %}
+
+<section class="hero">
+  <div class="wrap narrow">
+    <p class="eyebrow">Talks | Workshops | Sessions for organizations and groups</p>
+    <h1>Laugh, be moved, and leave with tools.</h1>
+    <p class="lead">Michal Shem Tov is a former stand-up comedian who is now an emotional therapist. The humor and the experience come from the stage, and the tools come from the clinic. It isn't a stand-up show, and it isn't a heavy lecture either: it's a funny, deep and human session that the audience leaves with something in hand.</p>
+    <p class="lead"><strong>20 years of talks:</strong> for municipalities, organizations, schools, conferences and countless other places.</p>
+    <p class="note">Talks and workshops are given in Hebrew.</p>
+    <a class="btn" href="#lecture-form">Ask about a talk</a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <figure class="side-photo"><img src="{{ '/assets/img/michal-portrait.jpg' | relative_url }}" alt="Michal Shem Tov" loading="lazy"></figure>
+    <p>Michal brings insights from life and from the clinic, with a career behind her and plenty of techniques and tools that work in real life.</p>
+    <h2>Talk topics</h2>
+    <ul class="chips">
+      <li>I forgot how much I'm worth</li>
+      <li>Using awareness and emotions as a tool for success</li>
+      <li>Protecting and managing your energy</li>
+      <li>How to stop being afraid of fear</li>
+      <li>Becoming the adult I dreamed of being</li>
+      <li>Emotional balance in an unbalanced world</li>
+      <li>Growing through crisis and loss</li>
+      <li>Real life: the resilience edition</li>
+      <li>The story behind the world of sales</li>
+      <li>What holds us back, and what sets us free</li>
+      <li>Creating harmony in the family</li>
+      <li>It's all about relationships</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <p class="pull">Michal is part of a new generation of speakers who combine rare authenticity, a sense of humor and professional tools from the therapy room, and bravely open up complex subjects, taking them apart and presenting them with humor and grace.</p>
+    <p>Humor, honesty and tools from the therapy room, even on complex subjects.</p>
+    <p>Michal is an emotional therapist, couples counselor, parent guide and addiction counselor. Her sessions suit young people and adults, religious and secular audiences, women, men, couples and groups.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>What it looks like from the audience</h2>
+    {% include en/video.html id="HmUBxYsbVys" title="A talk, a show, and a mix of both" shape="vertical" %}
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Prices</h2>
+    <div class="route-grid three">
+      <div class="route"><span class="route-title">Talk</span><span class="route-sub">Suitable for men and teens too. From ILS {{ s.lectures.lecture_price_from }}.</span></div>
+      <a class="route" href="{{ '/en/retreat/' | relative_url }}"><span class="route-title">Women's mini-retreat</span><span class="route-sub">From ILS {{ s.retreat.single_price }} per participant, 10 to 15 participants only.</span></a>
+      <a class="route" href="{{ '/en/therapy/' | relative_url }}"><span class="route-title">Emotional therapy</span><span class="route-sub">Addiction, relationships, functioning well day to day, managing emotional resources, parent guidance and more.</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="lecture-form">
+  <div class="wrap narrow">
+    <h2>Ask about a talk</h2>
+    <p>Send a WhatsApp message with the details already laid out to fill in: organization, approximate date and number of participants.</p>
+    {% capture lwa %}https://wa.me/{{ c.whatsapp }}?text={{ "Hi Michal, I'd like details about a talk.
+Organization or event:
+Approximate date:
+Number of participants:
+Audience (women, men, mixed, teens):" | url_encode | replace: "+", "%20" }}{% endcapture %}
+    <p><a class="btn" href="{{ lwa }}">Message on WhatsApp</a></p>
+    <p>Or by <a href="mailto:{{ c.email }}">email</a>.</p>
+  </div>
+</section>

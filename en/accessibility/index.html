@@ -1,0 +1,32 @@
+---
+layout: default
+lang: en
+accent: wine
+title: "Accessibility statement"
+description: "The accessibility statement for Michal Shem Tov's website."
+---
+{% assign c = site.data.settings.contact %}
+<section>
+  <div class="wrap narrow legal">
+    <h1>Accessibility statement</h1>
+    <p>We want everyone to be able to use this website comfortably. The site was built in line with Israeli Standard IS 5568, which is based on the WCAG 2.0 guidelines at level AA, and in line with the Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations.</p>
+    <h2>What we've done on the site</h2>
+    <ul>
+      <li>A clear heading structure, and full support for Hebrew and right-to-left text.</li>
+      <li>You can navigate the whole site with a keyboard, and there's a "Skip to content" link at the top of every page.</li>
+      <li>Sufficient color contrast between text and background.</li>
+      <li>Alternative text for meaningful images.</li>
+      <li>You can enlarge the text through your browser settings without breaking the content.</li>
+      <li>If you've turned on "reduce motion" on your device, you won't see the gentle background animations.</li>
+      <li>Every form field has a clear label.</li>
+    </ul>
+    <h2>What isn't fully accessible yet</h2>
+    <p>Some links on the site lead to pages on external systems, such as landing pages, payment pages and the learning platform. Their accessibility is the responsibility of those systems.</p>
+    <h2>Ran into a problem?</h2>
+    <p>If something on the site isn't accessible to you, we'd love to know so we can fix it.</p>
+    <p>Accessibility coordinator: Michal Shem Tov<br>
+      Email: <a href="mailto:{{ c.email }}">{{ c.email }}</a><br>
+      WhatsApp: <a href="https://wa.me/{{ c.whatsapp }}">{{ c.phone }}</a></p>
+    <p class="note">Statement last updated: December 8, 2026</p>
+  </div>
+</section>

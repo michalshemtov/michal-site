@@ -1,30 +1,41 @@
+{%- assign en = false -%}{%- if page.lang == 'en' -%}{%- assign en = true -%}{%- endif -%}
+{%- assign alt_url = page.alt_lang_url -%}{%- assign alt_label = page.alt_lang_label -%}{%- assign alt_lang = page.alt_lang -%}
+{%- if en -%}
+  {%- unless alt_url -%}{%- assign alt_url = page.url | remove_first: '/en' -%}{%- endunless -%}
+  {%- assign alt_lang = 'he' -%}{%- assign alt_label = alt_label | default: 'עברית' -%}
+{%- else -%}
+  {%- unless alt_url -%}{%- assign en_try = page.url | prepend: '/en' -%}{%- assign en_page = site.pages | where: 'url', en_try | first -%}{%- if en_page -%}{%- assign alt_url = en_try -%}{%- assign alt_lang = 'en' -%}{%- assign alt_label = 'English' -%}{%- endif -%}{%- endunless -%}
+{%- endif -%}
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+{% if en %}<html lang="en" dir="ltr">{% else %}<html lang="he" dir="rtl">{% endif %}
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
-  <meta name="description" content="{{ page.description | default: site.description }}">
+  {% if en %}{% assign site_title = "Michal Shem Tov | Emotional & Couples Therapist" %}{% assign site_desc = "Therapy, couples counseling, parent guidance, talks and workshops. Some difficulties are simply skills that haven't developed yet, and skills can be learned." %}{% else %}{% assign site_title = site.title %}{% assign site_desc = site.description %}{% endif %}
+  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site_title }}</title>
+  <meta name="description" content="{{ page.description | default: site_desc }}">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="he_IL">
-  <meta property="og:title" content="{{ page.title | default: site.title }}">
-  <meta property="og:description" content="{{ page.description | default: site.description }}">
+  <meta property="og:locale" content="{% if en %}en_US{% else %}he_IL{% endif %}">
+  <meta property="og:title" content="{{ page.title | default: site_title }}">
+  <meta property="og:description" content="{{ page.description | default: site_desc }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
-  {% if page.alt_lang_url %}<link rel="alternate" hreflang="he" href="{{ page.url | absolute_url }}">
-  <link rel="alternate" hreflang="{{ page.alt_lang }}" href="{{ page.alt_lang_url | absolute_url }}">
+  {% if alt_url %}<link rel="alternate" hreflang="{% if en %}en{% else %}he{% endif %}" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" hreflang="{{ alt_lang }}" href="{{ alt_url | absolute_url }}">
   {% endif %}<meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:site_name" content="מיכל שם טוב">
+  <meta property="og:site_name" content="{% if en %}Michal Shem Tov{% else %}מיכל שם טוב{% endif %}">
   <meta property="og:image" content="{{ page.og_image | default: '/assets/img/og-share-v2.jpg' | absolute_url }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <link rel="stylesheet" href="{{ '/assets/css/theme-lp.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  {% if en %}<link rel="stylesheet" href="{{ '/assets/css/ltr.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
 </head>
 <body class="lp-theme accent-{{ page.accent | default: 'wine' }}">
+{% if en %}{% include en/header.html %}{% else %}
   <a class="skip" href="#main">דילוג לתוכן</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -32,7 +43,7 @@
       {% assign gift_until = site.data.settings.vision_banner_until | default: "2027-01-01" %}
       {% assign capsule_on = false %}{% if site.data.settings.capsule.join_link and site.data.settings.capsule.join_link != "" %}{% assign capsule_on = true %}{% endif %}
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel" onclick="var p=document.getElementById('menu-panel');var o=p.classList.toggle('open');this.setAttribute('aria-expanded',o)">תפריט</button>
-      {% if page.alt_lang_label %}<a class="lang-pill" href="{{ page.alt_lang_url | relative_url }}" lang="{{ page.alt_lang }}" hreflang="{{ page.alt_lang }}"><img src="{{ '/assets/img/kit-butterfly.webp' | relative_url }}" alt="" width="26" height="17">{{ page.alt_lang_label }}</a>{% endif %}
+      {% if alt_label %}<a class="lang-pill" href="{{ alt_url | relative_url }}" lang="{{ alt_lang }}" hreflang="{{ alt_lang }}"><img src="{{ '/assets/img/kit-butterfly.webp' | relative_url }}" alt="" width="26" height="17">{{ alt_label }}</a>{% endif %}
       <nav id="nav" class="main-nav" aria-label="ניווט ראשי">
         <a class="nav-gift" data-until="{{ gift_until }}" href="{{ '/vision-2027/' | relative_url }}">מתנה · השנה שלי 2027</a>
         <a class="nav-kit" href="{{ '/journey/' | relative_url }}">🦋 ערכת הקלפים · חדש</a>
@@ -96,11 +107,13 @@
     </div>
   </header>
 
+{% endif %}
   <main id="main">
     {{ content }}
-    {% include capsule-join.html %}
+    {% unless en %}{% include capsule-join.html %}{% endunless %}
   </main>
 
+{% if en %}{% include en/footer.html %}{% else %}
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <img class="footer-logo" src="{{ '/assets/img/logo-icon.png' | relative_url }}" alt="" width="72" height="59">
@@ -114,6 +127,7 @@
       </p>
     </div>
   </footer>
+{% endif %}
   <script>document.querySelectorAll('[data-launch]').forEach(function(g){try{if(new Date()>=new Date(g.getAttribute('data-launch')+'T00:00:00+02:00'))g.remove()}catch(e){}});</script>
 </body>
 </html>

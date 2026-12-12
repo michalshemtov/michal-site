@@ -1,0 +1,35 @@
+{% comment %} English version of lead-capsule.html: the email signup only (the Capsule WhatsApp group is Hebrew-only, so it is never offered here).
+Same JS API as the Hebrew include, so tool pages can call LeadCapsule.offer(...) / block() / refresh() / capsule() unchanged. {% endcomment %}
+{% assign lc_form = site.data.settings.forms.freetools | default: site.data.settings.forms.community %}
+<div class="lc-wrap" id="lc">
+  <div class="lc-box">
+    <h3 class="lc-h">Want to hear from me?</h3>
+    <p class="lc-p">Every now and then I send tools, exercises and gifts like this one, straight to your inbox. No spam, and you can leave anytime.</p>
+    <form class="lc-form" action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8" target="lc-frame">
+      <input type="hidden" name="form_id" value="{{ lc_form }}">
+      <input type="hidden" name="encoding" value="utf-8">
+      <input name="fields[subscribers_name]" type="text" autocomplete="name" placeholder="Name" required aria-label="Name">
+      <input name="fields[subscribers_email]" type="email" autocomplete="email" placeholder="Email" required aria-label="Email">
+      <label class="lc-consent"><input type="checkbox" required> <span>I agree to receive content and updates by email from Michal Shem Tov. You can unsubscribe anytime. <a href="/en/privacy/">Privacy policy</a></span></label>
+      <button class="btn" type="submit">Yes, please</button>
+    </form>
+    <p class="lc-thanks" hidden><b>Thank you, you're signed up.</b> My first email is already on its way.</p>
+    <iframe name="lc-frame" title="Sign up" hidden></iframe>
+  </div>
+</div>
+<style>
+.lc-wrap{display:grid;gap:14px;margin:18px 0}
+.lc-box{background:#fffaf5;border-radius:18px;padding:18px 20px;box-shadow:0 4px 16px rgba(90,55,40,.08);border:1.5px dashed #7a2e3a}
+.lc-h{color:#7a2e3a;margin:2px 0 6px;font-size:21px}
+.lc-form{display:grid;gap:8px;margin-top:8px}
+.lc-form input[type=text],.lc-form input[type=email]{width:100%;border:1.5px solid #e6d6c9;border-radius:12px;padding:10px 12px;background:#fff;min-height:48px;font:inherit}
+.lc-consent{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:#7b6a61}
+.lc-consent input{width:20px;height:20px;accent-color:#7a2e3a;flex:none;margin-top:2px}
+</style>
+<script>
+(function(){
+var f=document.querySelector('#lc .lc-form');
+if(f)f.addEventListener('submit',function(){setTimeout(function(){f.hidden=true;document.querySelector('#lc .lc-thanks').hidden=false},400)});
+window.LeadCapsule={offer:function(t,after){var w=document.getElementById('lc');if(after&&w&&after.nextElementSibling!==w)after.insertAdjacentElement('afterend',w)},block:function(){},refresh:function(){},capsule:function(){}};
+})();
+</script>

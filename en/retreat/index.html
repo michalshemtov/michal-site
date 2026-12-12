@@ -1,0 +1,159 @@
+---
+layout: default
+lang: en
+accent: green
+title: "The Capsule | Meeting you"
+description: "An intimate evening for women, a capsule event: a single evening in a limited edition. Four hours of conversation, depth, laughter, practical tools and a desert view. Up to 15 participants."
+---
+{% assign r = site.data.settings.products.retreat %}
+
+<div class="retreat-page">
+<section class="hero rt-hero2">
+  <div class="wrap rt-grid">
+    <div class="rt-text">
+    <img class="retreat-logo rt-logo-sm" src="{{ '/assets/img/retreat-logo.png' | relative_url }}" alt="Mini-retreat, Michal Shem Tov" width="96">
+    <p class="eyebrow">A mini-retreat for women | A capsule event</p>
+    <h1>It's time to meet you</h1>
+    <p class="lead">The mini-retreat is an intimate evening for women, built as a carefully crafted experience. A space for conversation, depth, laughter, practical tools and an extraordinary view.</p>
+    <ul class="checks">
+      <li>A capsule event: a single evening in a limited edition, happening when it happens. First come, first served</li>
+      <li>4 hours of quality, enjoyable time together</li>
+      <li>10 to 15 participants only</li>
+      <li>An intimate, lovingly prepared atmosphere, with wine and food</li>
+      <li>The evening is held in Hebrew</li>
+    </ul>
+    <p class="pull">{% if r.next_date != "" %}Next evening: {{ r.next_date }}, Eshkolot{% else %}The next available date will be announced soon.{% endif %} Places are limited.</p>
+    <a class="btn" href="{{ r.buy_link }}">Secure checkout</a>
+    </div>
+    <figure class="rt-art"><img src="{{ '/assets/img/michal-retreat.jpg' | relative_url }}" alt="Michal Shem Tov leading a mini-retreat evening" width="900" height="1125" fetchpriority="high"></figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>We thought of everything</h2>
+    <p>Beyond a fun, pampering and enjoyable evening, the mini-retreat is built down to the last detail to give you an intimate experience in Michal's unique style, and to accompany each participant at her own pace. It's a journey of mutual enrichment: getting to know how our inner world is built, learning to strengthen the positive influences on our quality of life and neutralize the negative ones, and relating to the world through our own needs.</p>
+  </div>
+</section>
+
+<section class="approach">
+  <div class="wrap narrow">
+    <h2>Why we created the mini-retreat</h2>
+    <p>A mini-retreat that combines pleasure, experience and expanding awareness, with tools from the worlds of therapy and coaching. After years of experience, we've refined an evening for you unlike any gathering you've known.</p>
+    <p>This evening is for women who never stop. We live in a race. Week after week, month after month: caring, working, managing, moving on. And every time someone asks "how are you?" we answer "fine" and move on.</p>
+    <p>But what if we don't have to wait until we fall apart? What if we can stop now, glass of wine in hand, with real women, with a view that lets you breathe deeper, and simply be?</p>
+    <p>"Meeting you" was born from a simple belief: you can grow and have a truly enjoyable, empowering experience at any time. Not later, not when the kids grow up and not after you've finished everything, but now.</p>
+    <p class="pull">Because now is the only time there is.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>The topic stays a secret until the last moment</h2>
+    <p>The idea behind the secrecy is quite simple: you get the list of possible topics in advance, but the evening's topic itself is revealed just before we meet.</p>
+    <p>Because we want to move you, stay fresh and not rely on anything formulaic. We weave varied content for you that will surprise you.</p>
+    <p>Some evenings also include a "surprise guest": stand-up, styling, portrait photography and other surprises. All so that you have an experience that stays with you.</p>
+  </div>
+</section>
+
+<section class="approach">
+  <div class="wrap">
+    <h2>So what's waiting for you?</h2>
+    <div class="route-grid">
+      <div class="route"><span class="route-title">A view and a sunset</span><span class="route-sub">Desert, quiet and air that gives you room to breathe.</span></div>
+      <div class="route"><span class="route-title">A small, intimate group</span><span class="route-sub">10 to 15 women only.</span></div>
+      <div class="route"><span class="route-title">A talk and facilitation by Michal</span><span class="route-sub">Depth, laughter and tools you can use right away.</span></div>
+      <div class="route"><span class="route-title">A different surprise every time</span><span class="route-sub">No two evenings are the same.</span></div>
+      <div class="route"><span class="route-title">Practical tools to apply</span><span class="route-sub">Not only insights. Tools that work.</span></div>
+      <div class="route"><span class="route-title">Treats, snacks and surprises</span><span class="route-sub">Food, drinks and wine. All so you can enjoy yourself.</span></div>
+      <div class="route"><span class="route-title">An experience that stays with you</span><span class="route-sub">And echoes long after.</span></div>
+      <div class="route"><span class="route-title">Quality time for yourself</span><span class="route-sub">A few hours that are only yours.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Moments from the mini-retreat</h2>
+    <div class="rt-gallery">
+      <figure class="g-wide"><img src="{{ '/assets/img/retreat-view.jpg' | relative_url }}" alt="A set table facing a desert view at sunset" width="1400" height="812" loading="lazy"></figure>
+      <figure><img src="{{ '/assets/img/retreat-circle.jpg' | relative_url }}" alt="Participants sitting in a conversation circle" width="1400" height="933" loading="lazy"></figure>
+      <figure><img src="{{ '/assets/img/retreat-writing.jpg' | relative_url }}" alt="Participants writing during an exercise" width="1400" height="933" loading="lazy"></figure>
+      <figure><img src="{{ '/assets/img/retreat-gifts.jpg' | relative_url }}" alt="Mini-retreat gifts: a box of chocolates and satin bags" width="1400" height="933" loading="lazy"></figure>
+      <figure><img src="{{ '/assets/img/retreat-food.jpg' | relative_url }}" alt="A table of food and snacks" width="1400" height="933" loading="lazy"></figure>
+      <figure class="g-wide"><img src="{{ '/assets/img/retreat-group.jpg' | relative_url }}" alt="Group photo of the mini-retreat participants" width="1400" height="728" loading="lazy"></figure>
+    </div>
+    <div class="video-grid">
+      {% for v in site.data.settings.videos.retreat %}{% include en/video.html id=v.id shape=v.shape %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="rt-dusk">
+  <div class="wrap narrow poem rt-poem">
+    <h2>So, what did we agree on?</h2>
+    <p>One evening, in a limited edition.<br>It happens when it happens.<br>You leave the city.<br>The view opens up.<br>The air changes.<br>And you simply breathe.</p>
+    <p>A desert sunset, a glass of wine, conversations that go deep. Women who understand, and time that finally belongs to you.</p>
+    <p class="pull">It isn't therapy. It isn't another workshop.</p>
+    <p>It's a mini-retreat that will make you think differently, and simply be. With yourself, with real women, and with the most photogenic view there is.</p>
+    <p class="note">Location: Eshkolot, southern Israel. <a href="{{ r.waze }}">Navigate with Waze</a></p>
+  </div>
+</section>
+
+<section class="approach" id="prices">
+  <div class="wrap">
+    <h2>Invest in yourself, or give it as a gift</h2>
+    <p>You can buy it as a gift for your mother, a friend or your partner.</p>
+    <div class="product-grid">
+      <article class="product ido">
+        <p class="eyebrow">Single evening</p>
+        <p class="price">ILS {{ r.single_price }}</p>
+        <ul class="checks">
+          <li>Entry to one evening</li>
+          <li>A talk and facilitation by Michal</li>
+          <li>Food, drinks, wine, treats and snacks</li>
+          <li>Practical tools to take with you</li>
+        </ul>
+        <a class="btn" href="{{ r.buy_link }}">Secure checkout</a>
+      </article>
+      <article class="product rt-wine">
+        <p class="eyebrow">A pack of 3 evenings</p>
+        <p class="price">ILS {{ r.pack_price }}</p>
+        <ul class="checks">
+          <li>Entry to 3 evenings of your choice</li>
+          <li>Flexible dates and cancellation terms</li>
+          <li>A talk and facilitation by Michal</li>
+          <li>Food, drinks, wine, treats and snacks</li>
+          <li>Practical tools to take with you</li>
+        </ul>
+        <a class="btn light" href="{{ r.buy_link }}">Secure checkout</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Who am I?</h2>
+    <p class="eyebrow">Michal Shem Tov</p>
+    <p>An emotional therapist and couples counselor. For years I have been accompanying women through processes of growth, boundaries, relationships, parenting and self.</p>
+    <p>I created "Meeting you" because I saw again and again how much we give up on ourselves. Not out of selflessness, but out of habit.</p>
+    <p>I wanted to create a space where it's OK to be different. Not a one-off. Not crammed. Just every now and then, when the group opens up, a few hours to be and to experience.</p>
+  </div>
+</section>
+
+<section class="approach">
+  <div class="wrap narrow">
+    <h2>Registration and cancellation policy</h2>
+    <ul class="checks">
+      <li>Registration is confirmed once payment is made.</li>
+      <li>Cancellation up to 7 days before the evening: full refund.</li>
+      <li>Cancellation between 7 days and 72 hours before the evening: 50% refund.</li>
+      <li>Cancellation within 72 hours of the evening: no refund.</li>
+      <li>You can transfer your ticket to another participant.</li>
+      <li>Packs of several evenings can be used on future available dates.</li>
+    </ul>
+    <a class="btn" href="{{ r.buy_link }}">Secure checkout</a>
+  </div>
+</section>
+</div>

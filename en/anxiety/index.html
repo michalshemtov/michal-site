@@ -1,0 +1,76 @@
+---
+layout: default
+lang: en
+title: "Take a Breath · First aid for anxiety"
+description: "A short digital kit for the moment anxiety rises: breathing, grounding, naming the feeling, stepping back from your thoughts, and one small step. For your phone and for print, ILS 39."
+accent: blue
+---
+<style>
+.ax{--ink:#3a2d29;--soft:#7b6a61;--bg:#f7efe8;--paper:#fffaf5;--wine:#7a2e3a;--nude:#e8d5c6;--line:#e6d6c9;background:var(--bg);color:var(--ink)}
+.ax *{box-sizing:border-box}
+.ax .w{width:min(1080px,calc(100% - 36px));margin:auto}
+.ax .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,5vw,60px);align-items:center;padding:clamp(30px,6vw,72px) 0 clamp(24px,4vw,48px)}
+.ax .eb{color:var(--wine);font-weight:700;font-size:.95rem}
+.ax h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;margin:6px 0 10px}
+.ax .lead{font-size:1.2rem;color:var(--soft);max-width:46ch}
+.ax .acts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:22px}
+.ax .btn{display:inline-block;background:var(--wine);color:#fff;font-weight:800;text-decoration:none;padding:13px 24px;border-radius:999px;min-height:48px}
+.ax .btn:hover{background:#5e2230}
+.ax .price{font-weight:800;font-size:1.15rem}
+.ax .phone{justify-self:center;width:min(300px,80vw);aspect-ratio:9/16;background:var(--paper);border-radius:34px;box-shadow:0 16px 40px rgba(90,55,40,.18);border:8px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
+.ax .phone .ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff 0 40%,#f1ddd0 41%);border:2px solid var(--nude);animation:br 10s ease-in-out infinite}
+.ax .phone .ring b{color:var(--wine);font-size:1.3rem}
+@keyframes br{0%,100%{transform:scale(.75)}40%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.ax .phone .ring{animation:none}}
+.ax section.b{padding:clamp(26px,5vw,56px) 0;border-top:1px solid var(--line)}
+.ax h2{font-size:clamp(1.6rem,3.6vw,2.4rem);margin:0 0 14px}
+.ax .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.ax .grid li{background:var(--paper);border-radius:14px;padding:16px 18px;border-inline-start:5px solid var(--wine)}
+.ax .grid b{display:block;color:var(--wine);margin-bottom:4px}
+.ax .offer{background:var(--wine);color:#fffaf5;border-radius:20px;padding:clamp(22px,5vw,46px);display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.ax .offer h2{color:#fffaf5}
+.ax .offer .big{font-size:clamp(2.6rem,7vw,3.8rem);font-weight:800;line-height:1}
+.ax .offer .btn{background:#fffaf5;color:var(--wine)}
+.ax .fine{font-size:.92rem;color:var(--soft)}
+.ax .offer .fine{color:#f1d9dc}
+@media(max-width:760px){.ax .hero,.ax .offer{grid-template-columns:1fr}}
+</style>
+{% assign P = site.data.settings.products.anxiety %}
+<div class="ax">
+<div class="w">
+<section class="hero">
+<div>
+<p class="eb">A digital kit · Michal Shem Tov</p>
+<h1>Take a Breath</h1>
+<p class="eb" style="font-size:1.25rem;margin:-2px 0 12px">First aid for anxiety</p>
+<p class="lead">Your heart is pounding, your thoughts are racing, and you have zero energy for reading articles. The kit walks you out of the wave, one step at a time: breathing, coming back to your body, naming the feeling, getting some space from the thought, and one small step. Five minutes, on your phone.</p>
+<div class="acts"><a class="btn" href="{{ P.buy_link }}">Buy now</a><span class="price">ILS {{ P.price }} · one-time payment</span></div>
+<p class="fine" style="margin-top:10px">An interactive tool for your phone, a personal journal and a pocket card to print. The kit itself is currently in Hebrew.</p>
+</div>
+<div class="phone" aria-hidden="true"><div class="ring"><b>Breathe out</b></div><p style="margin:0;color:var(--soft)">Breathe in for 4 seconds<br>Breathe out for 6 seconds</p></div>
+</section>
+</div>
+<div class="w">
+<section class="b">
+<h2>What's in the kit</h2>
+<ul class="grid">
+<li><b>Right now</b>Six steps for an anxious moment, with a breathing timer, the 5-4-3-2-1 exercise and an intensity check before and after.</li>
+<li><b>Understand</b>Why your body reacts this way, why it's a wave that passes, and why avoidance feeds anxiety.</li>
+<li><b>Emotion map</b>When what looks like anxiety is really anger, shame or loneliness: what the feeling is trying to say, and what the small step is.</li>
+<li><b>Journal</b>What set it off, what helped, and how strong it was. After a few weeks you start to see a pattern.</li>
+<li><b>Pocket card</b>All the steps on one card to print or screenshot, for the moment you have no energy to go looking.</li>
+</ul>
+</section>
+<section class="b">
+<h2>Two levels for every exercise</h2>
+<p class="lead">Every tool has <b>the goal</b>, what you do when you have the energy, and <b>a small step</b>, what you do when you don't. The small step counts too. The exercises are based on CBT and ACT, and I picked them from what I give my own clients between sessions.</p>
+</section>
+<section class="b">
+{% include en/mast-note.html text="First you notice what's happening in your body and your thoughts, then you practice one small step, and what you practice again and again becomes part of how you respond. Fear is okay. The only thing that sets you back is avoidance." %}
+<div class="offer">
+<div><h2>Take a Breath · First aid for anxiety</h2><p>Instant access to the kit, with no time limit. The kit itself is currently in Hebrew.</p><p class="fine">The kit is first aid. It isn't therapy and it doesn't replace therapy. If anxiety keeps coming back or limits your life, it's worth reaching out to a professional. In an emergency in Israel: ERAN 1201, Magen David Adom 101.</p></div>
+<div><div class="big">ILS {{ P.price }}</div><a class="btn" style="margin-top:12px" href="{{ P.buy_link }}">Buy now</a></div>
+</div>
+</section>
+</div>
+</div>

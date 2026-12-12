@@ -1,0 +1,84 @@
+---
+layout: default
+lang: en
+title: "I'm Here Too · A kit for family caregivers"
+description: "A digital kit for family members holding up someone they love: a family member with an addiction, an aging parent, an eating disorder. Boundaries, guilt, burnout, and what to say. ILS 49."
+accent: green
+---
+<style>
+.fx{--ink:#3a2d29;--soft:#7b6a61;--bg:#f7efe8;--paper:#fffaf5;--wine:#7a2e3a;--nude:#e8d5c6;--line:#e6d6c9;background:var(--bg);color:var(--ink)}
+.fx *{box-sizing:border-box}
+.fx .w{width:min(1080px,calc(100% - 36px));margin:auto}
+.fx .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,5vw,60px);align-items:center;padding:clamp(30px,6vw,72px) 0 clamp(24px,4vw,48px)}
+.fx .eb{color:var(--wine);font-weight:700;font-size:.95rem}
+.fx h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;margin:6px 0 10px}
+.fx .lead{font-size:1.2rem;color:var(--soft);max-width:46ch}
+.fx .acts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:22px}
+.fx .btn{display:inline-block;background:var(--wine);color:#fff;font-weight:800;text-decoration:none;padding:13px 24px;border-radius:999px;min-height:48px}
+.fx .btn:hover{background:#5e2230}
+.fx .price{font-weight:800;font-size:1.15rem}
+.fx .phone{justify-self:center;width:min(300px,80vw);aspect-ratio:9/16;background:var(--paper);border-radius:34px;box-shadow:0 16px 40px rgba(90,55,40,.18);border:8px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
+.fx .phone .ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff 0 40%,#f1ddd0 41%);border:2px solid var(--nude);animation:br 10s ease-in-out infinite}
+.fx .phone .ring b{color:var(--wine);font-size:1.3rem}
+@keyframes br{0%,100%{transform:scale(.75)}40%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.fx .phone .ring{animation:none}}
+.fx section.b{padding:clamp(26px,5vw,56px) 0;border-top:1px solid var(--line)}
+.fx h2{font-size:clamp(1.6rem,3.6vw,2.4rem);margin:0 0 14px}
+.fx .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.fx .grid li{background:var(--paper);border-radius:14px;padding:16px 18px;border-inline-start:5px solid var(--wine)}
+.fx .grid b{display:block;color:var(--wine);margin-bottom:4px}
+.fx .offer{background:var(--wine);color:#fffaf5;border-radius:20px;padding:clamp(22px,5vw,46px);display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.fx .offer h2{color:#fffaf5}
+.fx .offer .big{font-size:clamp(2.6rem,7vw,3.8rem);font-weight:800;line-height:1}
+.fx .offer .btn{background:#fffaf5;color:var(--wine)}
+.fx .fine{font-size:.92rem;color:var(--soft)}
+.fx .offer .fine{color:#f1d9dc}
+@media(max-width:760px){.fx .hero,.fx .offer{grid-template-columns:1fr}}
+</style>
+{% assign P = site.data.settings.products.family %}
+<div class="fx">
+<div class="w">
+<section class="hero">
+<div>
+<p class="eb">A digital kit · Michal Shem Tov</p>
+<h1>I'm Here Too</h1>
+<p class="eb" style="font-size:1.25rem;margin:-2px 0 12px">A kit for family caregivers</p>
+<p class="lead">When someone you love is dealing with addiction, aging or an eating disorder, the whole family revolves around them. Nobody asks how you're doing, and nobody explains what you're supposed to say. This kit is for you.</p>
+<div class="acts"><a class="btn" href="{{ P.buy_link }}">Buy now</a><span class="price">ILS {{ P.price }} · one-time payment</span></div>
+<p class="fine" style="margin-top:10px">A phone tool with all the modules, plus a weekly plan to print. The kit itself is currently in Hebrew.</p>
+</div>
+<div class="phone" aria-hidden="true"><div class="ring"><b>Me too</b></div><p style="margin:0;color:var(--soft)">One boundary<br>One kind of help<br>One thing just for me</p></div>
+</section>
+</div>
+<div class="w">
+<section class="b">
+<h2>What's in the kit</h2>
+<ul class="grid">
+<li><b>Where I am</b>A short check-in on how much you're carrying. Not a test, a snapshot you can come back to every month.</li>
+<li><b>The core</b>What all family caregivers share: guilt, boundaries, asking for help, burnout, what to say instead of criticizing, and loneliness.</li>
+<li><b>My situation</b>A module for each situation: what's important to know, what to say and what not to, what isn't your job, and where to turn.</li>
+<li><b>My plan</b>Three things for the week: one boundary, one kind of help, and one thing that's just yours. Ready to print.</li>
+</ul>
+</section>
+<section class="b">
+<h2>The modules</h2>
+<div class="mods">
+<div><b>A family member with an addiction</b>Based on CRAFT, the most researched approach for families of people with addictions: how to stop cushioning without cutting them off, and how to talk about treatment.</div>
+<div><b>An aging parent</b>The shift in roles, sharing the load between siblings, how to talk with a parent who has dementia, and your rights.</div>
+<div><b>An eating disorder</b>Based on the Maudsley parent guidance: what to say at the table, what not to say, and how to protect the relationship.</div>
+</div>
+<p class="fine" style="margin-top:12px">More modules are on the way.</p>
+</section>
+<section class="b">
+<h2>Two levels for everything</h2>
+<p class="lead">Every tool has <b>the goal</b>, what you do when you have the energy, and <b>a small step</b>, what you do when you don't. In this kit, the small step is sometimes all that's possible, and that's okay.</p>
+</section>
+<section class="b">
+{% include en/mast-note.html text="First you understand what's happening to you under all that load, then you practice one step at a time, until setting a boundary or asking for help no longer feels foreign." %}
+<div class="offer">
+<div><h2>I'm Here Too · A kit for family caregivers</h2><p>Instant access to all the modules, with no time limit. The kit itself is currently in Hebrew.</p><p class="fine">The kit is guidance for family members. It isn't therapy and it doesn't replace therapy. In an emergency in Israel: ERAN 1201, Magen David Adom 101, Police 100.</p></div>
+<div><div class="big">ILS {{ P.price }}</div><a class="btn" style="margin-top:12px" href="{{ P.buy_link }}">Buy now</a></div>
+</div>
+</section>
+</div>
+</div>

@@ -1,0 +1,163 @@
+---
+layout: default
+lang: en
+accent: green
+title: "Couples counseling"
+description: "Couples counseling with Michal Shem Tov, emotional therapist and couples counselor. Recurring fights, money, families of origin, overload, intimacy. In the clinic in southern Israel or on Zoom."
+---
+{% assign c = site.data.settings.contact %}
+{% capture wa %}https://wa.me/{{ c.whatsapp }}?text={{ "Hi Michal, we'd like to book a couples counseling session." | url_encode | replace: "+", "%20" }}{% endcapture %}
+
+<section class="hero">
+  <div class="wrap narrow">
+    <p class="eyebrow">Couples counseling | In the clinic in southern Israel or on Zoom</p>
+    <h1>Couples don't fight about the dishes in the sink.</h1>
+    <p class="lead">They fight about what the dishes in the sink say about them: who sees whom, who carries more, and who has already stopped asking. In couples counseling we take apart the loop that keeps repeating (fights, distance, infidelity), understand what each of you is trying to say, and learn to say it so it can be heard.</p>
+    <a class="btn" href="{{ '/en/booking/' | relative_url }}?t=couples">Book a session</a>
+  </div>
+</section>
+
+<section class="approach">
+  <div class="wrap">
+    <h2>What was said, and what we really meant</h2>
+    <div class="said-grid">
+      <div class="said"><p class="said-label">What was said</p><p class="said-q">"You never ask how my day was."</p><p class="said-label">What I really meant</p><p class="said-a">"I miss us. The conversations we used to have."</p></div>
+      <div class="said"><p class="said-label">What was said</p><p class="said-q">"Forget it, I can't deal with this right now."</p><p class="said-label">What I really meant</p><p class="said-a">"I'm overwhelmed, and I'm afraid that if we talk now it'll end in an explosion."</p></div>
+      <div class="said"><p class="said-label">What was said</p><p class="said-q">"Do whatever you want."</p><p class="said-label">What I really meant</p><p class="said-a">"It matters to me that you choose me, without my having to ask."</p></div>
+    </div>
+    <p class="center-line">A loop that keeps repeating, whether it's fighting, distance or infidelity, is usually the same event that hasn't yet managed to play out all the way.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What couples come to talk about</h2>
+    <div class="route-grid">
+      <div class="route"><span class="route-title">The fight that keeps coming back</span><span class="route-sub">Same argument, same words, same ending. And sometimes you no longer remember how it started.</span></div>
+      <div class="route"><span class="route-title">Communication</span><span class="route-sub">Talking a lot and not being heard, or not talking at all to keep the peace.</span></div>
+      <div class="route"><span class="route-title">Money</span><span class="route-sub">Who spends, who saves, who decides. And what each of you brought from home about money.</span></div>
+      <div class="route"><span class="route-title">Families of origin</span><span class="route-sub">Boundaries with parents, holidays, help that comes with a price, and loyalty pulling in two directions.</span></div>
+      <div class="route"><span class="route-title">The load and who does what</span><span class="route-sub">Not only who does what, but who remembers, who plans and who holds it all in their head.</span></div>
+      <div class="route"><span class="route-title">Sex and intimacy</span><span class="route-sub">Closeness worn down by routine, gaps in desire, and conversations that are hard to start.</span></div>
+      <div class="route"><span class="route-title">Expectations vs. reality</span><span class="route-sub">The gap between what you imagined and what actually happens, and between what each of you thought was obvious.</span></div>
+      <div class="route"><span class="route-title">Life transitions</span><span class="route-sub">A wedding, a baby, a move, a job change. Every change like that shifts something in the relationship too.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="approach">
+  <div class="wrap narrow">
+    <h2>What we do with it in the clinic</h2>
+    <p>I work with couples on what's happening between them now, and on tools they can take home. A few of the things we work on:</p>
+    <ul class="distinctions single">
+      <li><strong>Event vs. interpretation.</strong> He was late. That's the event. "He doesn't care about me" is the interpretation. Most fights are fought over the interpretation, and that's why they never end.</li>
+      <li><strong>Willing vs. able.</strong> Sometimes your partner wants to, but doesn't yet know how. That's the difference between "he doesn't care" and "he hasn't learned yet".</li>
+      <li><strong>Wound meets wound.</strong> When one partner's hurt lands exactly on the other's sore spot, a small fight becomes a big one. Once you recognize that meeting point, you can stop it.</li>
+      <li><strong>Fighting well.</strong> There will be fights. The question is whether they bring you closer or push you apart, and whether you know how to stop halfway and come back to the conversation.</li>
+      <li><strong>Regulation during conflict.</strong> When the body is flooded, the conversation is no longer a conversation. You learn to recognize that moment and take a break that has an end.</li>
+      <li><strong>Deposits in the emotional bank account.</strong> The small everyday gestures that decide how much credit the relationship has on the day something goes wrong.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>From the clinic, in short</h2>
+    <div class="video-grid">
+      {% for v in site.data.settings.videos.couples %}{% include en/video.html id=v.id shape=v.shape %}{% endfor %}
+    </div>
+    {% if site.data.settings.podcast.couples %}
+    <h3 class="podcast-h">From the podcast</h3>
+    <div class="video-grid podcast-grid">
+      {% for v in site.data.settings.podcast.couples %}{% include en/video.html drive=v.drive %}{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Distinctions that help couples</h2>
+    <ul class="distinctions">
+      <li>A <strong>boundary</strong> is not <strong>control</strong>.</li>
+      <li><strong>Love</strong> is not <strong>fear of loss</strong>.</li>
+      <li><strong>Understanding your partner</strong> is not <strong>justifying every behavior</strong>.</li>
+      <li><strong>Responsibility</strong> is not <strong>blame</strong>.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="approach">
+  <div class="wrap narrow">
+    <h2>Three questions we start from</h2>
+    <ol class="steps single">
+      <li><strong>What do you want to happen?</strong> Not what bothers you, but how you'd like it to look.</li>
+      <li><strong>Have you said it out loud?</strong> Often each of you is sure the other already knows.</li>
+      <li><strong>What is in your hands to change?</strong> Each of you in your own part, without waiting for the other to go first.</li>
+    </ol>
+    <p class="pull">You leave every session with one thing to try at home. Because understanding in the clinic is a start, and the change happens in the next conversation in the kitchen.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Who it's for</h2>
+    <div class="route-grid">
+      <div class="route"><span class="route-title">Couples in crisis</span><span class="route-sub">When the fights take up more room than the relationship, and it's no longer clear how to get out.</span></div>
+      <div class="route"><span class="route-title">Couples who are doing well</span><span class="route-sub">And want to learn to fight well before the next argument gets stuck.</span></div>
+      <div class="route"><span class="route-title">When only one of you wants to come</span><span class="route-sub">You can start alone. A change in one partner moves something in the relationship too.</span></div>
+      <div class="route"><span class="route-title">Before the wedding</span><span class="route-sub">You can come to the clinic, and there's also <a href="{{ '/en/ido/' | relative_url }}">I DO | The marriage kit</a>, to learn at home at your own pace.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="approach">
+  <div class="wrap narrow">
+    <h2>How to start</h2>
+    <ol class="steps single">
+      <li>Pick a time on the <a href="{{ '/en/booking/' | relative_url }}?t=couples">booking page</a> and send a request in one click.</li>
+      <li>We set up an introductory session, to see what brings you and whether we're a good fit.</li>
+      <li>Sessions take place on Zoom or in the clinic in southern Israel.</li>
+      <li>There's no commitment to a series of sessions.</li>
+    </ol>
+    <a class="btn" href="{{ wa }}">Send Michal a message</a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Questions about couples counseling</h2>
+    <details class="faq">
+      <summary>Is couples counseling only for couples in crisis?</summary>
+      <p>No. Some couples come after a crisis, and some come precisely when things are good, because they want to know what to do before the next argument gets stuck. It's much easier to learn to fight well when there isn't years' worth of unsettled accounts on the table.</p>
+    </details>
+    <details class="faq">
+      <summary>Can we start if only one of us wants to come?</summary>
+      <p>You can book an individual introductory session even when your partner is still undecided. We'll look at what's happening in the relationship from your point of view, what can be done right now, and what you'd want to explore together if you both decide to come later.</p>
+    </details>
+    <details class="faq">
+      <summary>What do we do when we keep going back to the same fight?</summary>
+      <p>We can start from one fight that happened this week. We'll go over the moment the conversation turned: what each of you heard, what was hard to say and at what point you could have stopped. From there we'll pick one way to try at home, like agreeing in advance when you'll come back to the conversation after taking a break.</p>
+    </details>
+    <details class="faq">
+      <summary>Will the counselor take sides?</summary>
+      <p>No. In couples counseling we don't look for who's right. We look at what's happening between you, and what each of you can do differently in your own part. Responsibility is not blame.</p>
+    </details>
+    <details class="faq">
+      <summary>Can we do couples counseling on Zoom?</summary>
+      <p>Yes. Sessions take place on Zoom or in the clinic in southern Israel, and in the introductory session we'll see together what suits you best.</p>
+    </details>
+    <details class="faq">
+      <summary>Does what's said in the clinic stay in the clinic?</summary>
+      <p>Yes. Counseling is completely confidential and free of judgment.</p>
+    </details>
+    <details class="faq">
+      <summary>What is the MAST method?</summary>
+      <p>The MAST method (<strong>M</strong>eta-Cognitive <strong>A</strong>wareness · <strong>S</strong>kills · <strong>T</strong>ransformation) is my way of working. First we stop the autopilot and look not only at what we think, but how. Then we practice a skill, in a way that fits the person, until it becomes part of life. <a href="{{ '/en/mast/' | relative_url }}">More about the method</a></p>
+    </details>
+    <details class="faq">
+      <summary>How does MAST work in couples counseling?</summary>
+      <p>Awareness: seeing the loop that repeats, and telling apart what happened from the interpretation each of you gave it. Skills: practicing a different way to ask, to listen and to stop a fight halfway. Transformation: when the new way comes out on its own, even in the next conversation in the kitchen. <a href="{{ '/en/mast/' | relative_url }}">More about the method</a></p>
+    </details>
+  </div>
+</section>

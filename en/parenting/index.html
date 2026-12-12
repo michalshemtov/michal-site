@@ -1,0 +1,117 @@
+---
+layout: default
+lang: en
+accent: green
+title: "Parent guidance"
+description: "Parent guidance with an adaptive approach, with Michal Shem Tov: boundaries, meltdowns, screens, siblings, adolescence and transitions. In the clinic in southern Israel or on Zoom."
+---
+{% assign c = site.data.settings.contact %}
+{% capture wa %}https://wa.me/{{ c.whatsapp }}?text={{ "Hi Michal, I'd like to book a parent guidance session." | url_encode | replace: "+", "%20" }}{% endcapture %}
+
+<section class="hero">
+  <div class="wrap narrow">
+    <p class="eyebrow">Parent guidance | An adaptive approach</p>
+    <h1>No single parenting method fits every child.</h1>
+    <p class="lead">There is a parent who learns to adapt to the child in front of them, to their age and to the stage the family is in. What worked with the eldest won't necessarily work with the middle one, and what worked at five no longer works at twelve. And that's OK. It isn't failure, it's a sign you need a different tool.</p>
+    <a class="btn" href="{{ '/en/booking/' | relative_url }}?t=parenting">Book a session</a>
+  </div>
+</section>
+
+<section class="approach">
+  <div class="wrap narrow">
+    <h2>So what is the adaptive approach?</h2>
+    <p>Adaptive means able to adjust. Instead of choosing one method and fitting every family into it, the adaptive approach knows many ways to raise children, and picks from them what fits your particular home: the child, the parents, the situation and the stage of life.</p>
+    <p>And there's another idea in it that I love: the ability to adapt to change is a skill. It isn't a trait you're born with or without. Parents can develop it, and children can be taught it. And that's exactly what they'll need in a world that changes faster than any of us can get used to.</p>
+    <p class="pull">The goal isn't a child who listens the first time. The goal is a home that can cope even when something changes.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What parents come to talk about</h2>
+    <div class="route-grid">
+      <div class="route"><span class="route-title">Boundaries and authority</span><span class="route-sub">How to set a boundary without shouting, and hold it without feeling like you're at war.</span></div>
+      <div class="route"><span class="route-title">Meltdowns and anger</span><span class="route-sub">What to do in the moment itself, and what to do afterwards, once everyone has calmed down.</span></div>
+      <div class="route"><span class="route-title">Screens</span><span class="route-sub">How much, when, and how to cut back without starting a war every evening.</span></div>
+      <div class="route"><span class="route-title">Routine</span><span class="route-sub">Mornings, bedtimes, homework. The small places where most of your energy wears away.</span></div>
+      <div class="route"><span class="route-title">Siblings</span><span class="route-sub">Fights, jealousy, comparisons, and what the parent's role is when the kids fight.</span></div>
+      <div class="route"><span class="route-title">Adolescence</span><span class="route-sub">How to stay connected with someone who closes the door, and where the line runs between privacy and supervision.</span></div>
+      <div class="route"><span class="route-title">Transitions and changes</span><span class="route-sub">A new school, a move, parents separating, times of uncertainty.</span></div>
+      <div class="route"><span class="route-title">When the parents don't agree</span><span class="route-sub">Two parents, two homes they grew up in, and two views on how to raise kids. How to reach one line.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="approach">
+  <div class="wrap">
+    <h2>Every age and its challenge</h2>
+    <div class="route-grid three">
+      <div class="route"><span class="route-title">Early childhood</span><span class="route-sub">Lots of emotion and few words. This is where we build routine, security, and the ability to calm down with a parent's help.</span></div>
+      <div class="route"><span class="route-title">School age</span><span class="route-sub">Friends, school, responsibility. This is where kids practice independence and learn to cope with frustration and failure.</span></div>
+      <div class="route"><span class="route-title">Adolescence</span><span class="route-sub">Fewer instructions, more conversation. The parent's role shifts from managing to accompanying, and that's not an easy transition for the parent either.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>What the process looks like</h2>
+    <ol class="steps single">
+      <li><strong>Getting to know you.</strong> What's going on at home, what already works, and what's most exhausting right now.</li>
+      <li><strong>Choosing one goal.</strong> Not the whole house at once. We start from one place that will make a difference.</li>
+      <li><strong>Fitting a tool.</strong> Out of many approaches, whatever fits your child and you as parents.</li>
+      <li><strong>Practicing at home.</strong> Between sessions. Because understanding in the clinic is a start, and change happens at 7:30 in the morning.</li>
+      <li><strong>Keeping what has changed.</strong> We identify what worked, so you know how to return to it even without me.</li>
+    </ol>
+    <a class="btn" href="{{ wa }}">Send Michal a message</a>
+  </div>
+</section>
+
+<section class="approach">
+  <div class="wrap">
+    <h2>Videos on parenting</h2>
+    <div class="video-grid">
+      {% for v in site.data.settings.videos.parenting %}{% include en/video.html id=v.id shape=v.shape %}{% endfor %}
+    </div>
+    {% if site.data.settings.podcast.parenting %}
+    <h3 class="podcast-h">From the podcast</h3>
+    <div class="video-grid podcast-grid">
+      {% for v in site.data.settings.podcast.parenting %}{% include en/video.html drive=v.drive %}{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Questions about parent guidance</h2>
+    <details class="faq">
+      <summary>Do we need to bring our child?</summary>
+      <p>Parent guidance is work with the parents. You're the ones with your child every day, so the change goes through you. If there's a need to meet the child too, we'll decide on it together.</p>
+    </details>
+    <details class="faq">
+      <summary>Can just one parent come?</summary>
+      <p>Yes. When one parent changes the way they respond, something shifts in the whole house. And if later you both want to come, we'll continue together.</p>
+    </details>
+    <details class="faq">
+      <summary>We don't agree on how to raise our kids. Is this right for us?</summary>
+      <p>Very much so. Most parents don't agree on everything, and that's natural. Each of you brings the home you grew up in. The goal isn't for you to think the same, but for your child to meet one clear line. And if the gap touches other places in your relationship, there's also <a href="{{ '/en/couples/' | relative_url }}">couples counseling</a>.</p>
+    </details>
+    <details class="faq">
+      <summary>Is it only for when there's a problem?</summary>
+      <p>No. Some parents come during a hard time, and some come before a transition, like a new school or approaching adolescence, because they want to arrive at it prepared.</p>
+    </details>
+    <details class="faq">
+      <summary>Is Zoom possible?</summary>
+      <p>Yes. Sessions take place on Zoom or in the clinic in southern Israel, and there's no commitment to a series of sessions.</p>
+    </details>
+    <details class="faq">
+      <summary>What is the MAST method?</summary>
+      <p>The MAST method (<strong>M</strong>eta-Cognitive <strong>A</strong>wareness · <strong>S</strong>kills · <strong>T</strong>ransformation) is my way of working. First we stop the autopilot and look not only at what we think, but how. Then we practice a skill, in a way that fits the person, until it becomes part of life. <a href="{{ '/en/mast/' | relative_url }}">More about the method</a></p>
+    </details>
+    <details class="faq">
+      <summary>How does MAST relate to parent guidance?</summary>
+      <p>Awareness: what the parent goes through in the moment of the blow-up, and which thought triggers the reaction. Skills: one tool that fits your child and you, practiced at home. Transformation: when the new response comes out on its own, even at 7:30 in the morning. <a href="{{ '/en/mast/' | relative_url }}">More about the method</a></p>
+    </details>
+  </div>
+</section>

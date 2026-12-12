@@ -29,7 +29,7 @@ window.SelfCheck=function(cfg){
   var Q=cfg.questions,O=cfg.options,ans=new Array(Q.length),i=0;
   var intro=$('intro'),quiz=$('quiz'),result=$('result');
   function show(){
-    $('qn').textContent='שאלה '+(i+1)+' מתוך '+Q.length;
+    $('qn').textContent=(document.documentElement.lang==='en'?'Question '+(i+1)+' of '+Q.length:'שאלה '+(i+1)+' מתוך '+Q.length);
     $('pbar').style.width=(i/Q.length*100)+'%';
     $('qt').textContent=G(Q[i].t);
     var box=$('ans');box.innerHTML='';
@@ -50,5 +50,5 @@ window.SelfCheck.bars=function(el,items,max){
     var t=document.createElement('div');t.className='t';var f=document.createElement('i');t.appendChild(f);d.append(b,t);el.appendChild(d);
     setTimeout(function(){f.style.width=(it.value/max*100)+'%'},60)});
 };
-window.SelfCheck.two=function(parent,aim,small){var two=document.createElement('div');two.className='two';[['השאיפה',aim],['צעד קטן',small]].forEach(function(x){var d=document.createElement('div');var b=document.createElement('b');b.textContent=x[0];d.append(b,document.createTextNode(G(x[1])));two.appendChild(d)});parent.appendChild(two)};
+window.SelfCheck.two=function(parent,aim,small){var two=document.createElement('div');two.className='two';(document.documentElement.lang==='en'?[['The aspiration',aim],['A small step',small]]:[['השאיפה',aim],['צעד קטן',small]]).forEach(function(x){var d=document.createElement('div');var b=document.createElement('b');b.textContent=x[0];d.append(b,document.createTextNode(G(x[1])));two.appendChild(d)});parent.appendChild(two)};
 })();

@@ -1,0 +1,382 @@
+---
+layout: null
+lang: en
+---
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Big Gratitude Bank · Ideas for Saying Thank You | Michal Shem Tov</title>
+<meta name="description" content="A free generator of ways to say thank you: to your partner, parents, kids, siblings, friends, at work and to yourself. A message, a note, a gesture or a moment together, as an aspiration or a small step.">
+<meta property="og:title" content="The Big Gratitude Bank | Michal Shem Tov"><meta property="og:description" content="Hundreds of ways to say thank you, by who it's for and how much energy you have today."><meta property="og:image" content="https://michalshemtov.com/assets/img/og-share-v2.jpg">
+<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="he_IL">
+<link rel="alternate" hreflang="en" href="https://michalshemtov.com/en/self/gratitude/">
+<link rel="alternate" hreflang="he" href="https://michalshemtov.com/self/gratitude/">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/js/selfcheck.css">
+<style>
+header{background:radial-gradient(520px 260px at 20% 0%,#f3dccd,transparent 70%)}
+.top .end{display:inline-flex;align-items:center;gap:10px}
+.langpill{font-size:13px;font-weight:800;border:1.5px solid var(--wine);border-radius:999px;padding:1px 10px;font-family:Assistant,Arial,sans-serif}
+.tabs{display:flex;gap:8px;justify-content:center;margin:4px 0 14px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--wine);background:transparent;color:var(--wine);font-weight:800}
+.tabs button[aria-selected=true]{background:var(--wine);color:#fff}
+.lbl{font-weight:800;margin:14px 0 4px}
+.lvl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lvl button{min-height:58px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);text-align:left;padding:8px 14px}
+.lvl button b{display:block}.lvl button span{font-size:13.5px;color:var(--soft)}
+.lvl button.sel{border-color:var(--wine);background:#fbf1ea}
+.note-card{position:relative;margin:18px 0 10px;background:#fffdf8;border-radius:22px 6px 22px 6px;padding:26px 22px 18px;box-shadow:0 10px 28px rgba(90,55,40,.14);min-height:170px;transform:rotate(.6deg);transition:transform .25s,opacity .25s}
+.note-card::before{content:"";position:absolute;top:-10px;inset-inline-end:40%;width:80px;height:22px;background:rgba(232,213,198,.85);transform:rotate(-3deg);border-radius:3px}
+.note-card.flip{opacity:0;transform:rotate(-2deg) translateY(8px)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tags i{font-style:normal;font-size:12.5px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--tint);color:var(--wine)}
+.idea{font-size:21px;font-weight:700;line-height:1.45;margin:0}
+.idea.msg{font-family:inherit;border-inline-start:4px solid var(--nude);padding-inline-start:12px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts .btn{padding:10px 18px;min-height:46px;font-size:16px}
+.icon-b{display:inline-flex;align-items:center;gap:6px}
+.icon-b svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn.alt.on{background:var(--wine);color:#fff}
+.balance{display:flex;align-items:center;gap:14px;background:var(--paper);border-radius:18px;padding:14px 18px;box-shadow:0 4px 16px rgba(90,55,40,.08)}
+.balance .coin{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff,#efdccf);border:2px solid var(--nude);font-weight:800;font-size:22px;color:var(--wine)}
+.list{padding:0;margin:8px 0}
+.list li{list-style:none;background:var(--paper);border-radius:12px;padding:10px 14px;margin:8px 0;display:flex;gap:10px;align-items:flex-start}
+.list li small{display:block;color:var(--soft);font-size:13px}
+.list li button{margin-inline-start:auto;background:none;border:0;color:var(--soft);min-height:36px;font-size:14px;text-decoration:underline}
+.empty{color:var(--soft)}
+.mastline{font-size:15px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head><body>
+<header>
+<div class="top"><a href="/en/self/">← All tools</a><span class="end"><span class="brand">Michal Shem Tov · Emotional Therapist</span><a class="langpill" href="/self/gratitude/" lang="he" dir="rtl" hreflang="he">עברית</a></span></div>
+<h1>The Big Gratitude Bank</h1>
+<p class="sub">"Thanks for everything" goes in one ear and out the other. A thank-you with one specific detail sticks. Choose who, how and how much energy you have today, and get an idea.</p>
+</header>
+<main>
+<div class="tabs" role="tablist">
+<button role="tab" id="t-gen" aria-selected="true" aria-controls="p-gen">Generator</button>
+<button role="tab" id="t-bank" aria-selected="false" aria-controls="p-bank">My bank <span id="bcount"></span></button>
+</div>
+
+<section id="p-gen" role="tabpanel" aria-labelledby="t-gen">
+<p class="lbl">Who for?</p>
+<div class="chips" id="who"></div>
+<p class="lbl">How?</p>
+<div class="chips" id="how"></div>
+<p class="lbl">How much energy do you have today?</p>
+<div class="lvl" id="lvl">
+<button type="button" data-l="s" class="sel"><b>A small step</b><span>One minute, no prep</span></button>
+<button type="button" data-l="a"><b>The aspiration</b><span>When you have the time and the will to invest</span></button>
+</div>
+
+<div class="note-card" id="card" aria-live="polite">
+<div class="tags" id="ctags"></div>
+<p class="idea" id="idea"></p>
+</div>
+<div class="acts">
+<button class="btn" id="next" type="button">Another idea</button>
+<button class="btn alt icon-b" id="done" type="button"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Done it, deposit in the bank</button>
+<button class="btn alt icon-b" id="fav" type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Save</button>
+<a class="btn alt icon-b" id="wa" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/></svg>Send on WhatsApp</a>
+<button class="btn alt" id="copy" type="button" hidden>Copy</button>
+</div>
+<p class="note" id="fill" hidden>Wherever you see ___, fill in a real detail. The detail is what makes the thank-you yours.</p>
+
+<div class="box" style="margin-top:22px">
+<h2>Why gratitude</h2>
+<p>In a well-known study by Robert Emmons and Michael McCullough, people who wrote down once a week what they were grateful for reported, after ten weeks, more optimism and fewer physical complaints than people who wrote down hassles. Relationship researcher Sara Algoe found that gratitude said out loud, not just felt, brings people closer: it helps us notice the people who are good for us, and it strengthens the bond.</p>
+<p>And what I see in my clinic: gratitude isn't a feeling you wait for. It's a skill. At first you have to look for the moment and remind yourself to say something. After a few weeks, your eye finds it on its own.</p>
+<p class="mastline">In the <a href="/en/mast/">MAST</a> method (<strong>M</strong>eta-Cognitive <strong>A</strong>wareness · <strong>S</strong>kills · <strong>T</strong>ransformation): awareness is noticing the thought "that's a given," skill is saying thank you with a detail, and transformation is when it starts coming out on its own. <a href="/en/mast/">What is the MAST method?</a></p>
+</div>
+</section>
+
+<section id="p-bank" role="tabpanel" aria-labelledby="t-bank" hidden>
+<div class="balance"><div class="coin" id="bal">0</div><div><b>Deposits in the bank</b><p class="note" id="balnote">Every thank-you you really said goes in here.</p></div></div>
+<h2 style="margin-top:20px">What I've deposited</h2>
+<ul class="list" id="deps"></ul>
+<h2 style="margin-top:20px">Ideas I saved</h2>
+<ul class="list" id="favs"></ul>
+<p class="note">Everything is saved only on this device. Nobody else can see your bank.</p>
+</section>
+
+{% include en/lead-capsule.html %}
+
+<div class="help" style="margin-top:20px">
+<b>Good to know:</b> Gratitude strengthens good relationships, but it's no substitute for talking about what hurts. If there is harm or fear in a relationship, gratitude is not the place to start. Reach out for professional help. In an emergency in Israel, ERAN emotional first aid: <a href="tel:1201">1201</a>. Elsewhere, call your local emergency or crisis line.
+</div>
+</main>
+<div class="foot">Michal Shem Tov · Emotional Therapist &amp; Couples Counselor · <a href="/en/">Website</a></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="/assets/js/selfcheck.js"></script>
+<script>
+(function(){
+/* Who: z=partner p=parents k=kids a=siblings f=friends w=at work o=everyday people s=myself
+   How: m=message (the text itself, can be sent) n=note d=gesture r=moment together
+   Level: s=small step a=aspiration */
+var WHO=[['z','My partner'],['p','My parents'],['k','My kids'],['a','Siblings'],['f','Friends'],['w','At work'],['o','Everyday people'],['s','Myself']];
+var HOW=[['m','Message'],['n','Note'],['d','Gesture'],['r','Moment together']];
+var D=[
+['z','m','s','Thanks for the coffee this morning. It was the first thing that felt good today.'],
+['z','m','s','I noticed you took out the trash without me asking. Thank you.'],
+['z','m','s','Thanks for listening to me all the way through yesterday, without fixing or solving.'],
+['z','m','s','I had a rough day, and coming home to a hug made all the difference. Thank you.'],
+['z','m','s','Thanks for laughing at my joke. We both know it was terrible.'],
+['z','m','s','Lots of little things go by without me saying a word. So here it is, for ___: thank you.'],
+['z','m','s','Thanks for holding down the house this week, when I had nothing left.'],
+['z','m','s','Thanks for putting the kids to bed tonight. I got an hour of quiet, and it was gold.'],
+['z','m','a','Some things have become a given between us. I wanted to say they are not a given for me: ___, ___ and ___.'],
+['z','m','a','I was thinking about our year, and about three moments when I felt we were a team: ___, ___, ___. Thank you for each one.'],
+['z','m','a','Even on the day we argued, I wanted to say thanks for something that has nothing to do with the fight: ___. The fight doesn\'t erase it.'],
+['z','n','s','Leave a note on the mirror in the morning: "Thanks for yesterday."'],
+['z','n','s','A small note in a coat pocket or bag, with one sentence about something good from this week.'],
+['z','n','s','A note on the pillow: "I saw how much you put into today. Thank you."'],
+['z','n','a','A couple\'s gratitude jar: for a month, each of you drops in one small note a day, and at the end of the month you open it and read them together.'],
+['z','n','a','A handwritten letter, one page, about one moment this year when you felt you were truly a team.'],
+['z','n','a','Five notes hidden around the house, each with a different thank-you. One in the sock drawer, one next to the coffee.'],
+['z','d','s','Do the chore your partner likes least, without announcing it and without waiting for thanks.'],
+['z','d','s','Make your partner\'s usual drink, without being asked.'],
+['z','d','s','Put your phone aside, screen down, when they tell you about their day.'],
+['z','d','s','Fill up the gas or charge the car before your partner needs it.'],
+['z','d','a','Take over a regular chore for a whole week and say: "This week it\'s on me. Thanks for all the times it wasn\'t."'],
+['z','d','a','An evening at home that\'s all about what your partner loves: the food, the movie, the quiet or the music.'],
+['z','d','a','Arrange a babysitter and a free morning, just to say thanks for a busy stretch.'],
+['z','r','s','Before bed, each of you says one thing the other did today that was good.'],
+['z','r','s','Tell friends, while your partner can hear, about something they did that mattered to you.'],
+['z','r','a','A "looking back" evening: go through the year\'s photos together and say one thank-you for each month.'],
+['z','r','a','A long walk just to ask: "What did I do this year that was good for you? And what did you do that was good for me?"'],
+
+['p','m','s','Thanks for Friday dinner. That taste is home.'],
+['p','m','s','Today I remembered something you taught me: ___. Thank you.'],
+['p','m','s','Thanks for always picking up the phone, even when it\'s just to chat.'],
+['p','m','s','I wanted to say thanks for all the rides to after-school activities. Only now do I realize how much time that took.'],
+['p','m','s','Thanks for helping with the kids this week. Without you it wouldn\'t have worked.'],
+['p','m','s','Today I saw ___ and it reminded me of home. Thanks for that memory.'],
+['p','m','a','Things I got from home that are still with me today: ___, ___, ___. Thank you.'],
+['p','m','a','Not everything was simple, and still there are things I want to say thank you for: ___.'],
+['p','m','a','On their birthday: three good childhood memories, instead of "happy birthday and good health."'],
+['p','n','s','Hide a thank-you note in their wallet or a drawer at the end of a visit.'],
+['p','n','s','A note on their fridge: "Thanks for the home I had."'],
+['p','n','a','A birthday card with a list of ten things I learned from them, from the smallest to the biggest.'],
+['p','d','s','Call just to ask how they are, without asking for anything.'],
+['p','d','s','Send them a photo of the grandkids doing something they taught them.'],
+['p','d','s','Ask for the recipe of the dish you grew up on, and say thanks for it.'],
+['p','d','a','Cook the dish you grew up on together, and ask them to tell where the recipe came from.'],
+['p','d','a','Fix something in their home that has been waiting for months.'],
+['p','d','a','Print an album from the photos on their phone, and bring it on your next visit.'],
+['p','r','a','Record a conversation where your parents talk about their childhood, and give them the recording as a gift.'],
+['p','r','a','A family memory book: each sibling writes a thank-you page, and you bind it together.'],
+['p','r','s','On your next visit, ask: "What was hardest for you when I was little?" and say thank you for the answer.'],
+
+['k','m','s','Thanks for helping me tidy up. Together it went fast.'],
+['k','m','s','I noticed you waited patiently while I was on the phone. Thank you.'],
+['k','m','s','Thanks for telling me the truth. That\'s not always easy.'],
+['k','m','s','Thanks for playing with the little ones. I saw how much they loved it.'],
+['k','m','s','I had fun with you today. Thanks for the time together.'],
+['k','m','s','Thanks for letting me know you got there. It puts my mind at ease.'],
+['k','m','s','Thanks for bringing your plate to the kitchen. That\'s exactly what helps me.'],
+['k','m','a','What I saw in you this year: ___. And what it did for me: ___.'],
+['k','n','s','A note in the lunchbox: "Thanks for the calm morning."'],
+['k','n','s','A little drawing and a note on the pillow: "Thanks for your help today."'],
+['k','n','a','A gratitude board on the fridge: everyone in the family writes one thank-you a day with a marker, and on the weekend you read them together.'],
+['k','n','a','A birthday letter: what I saw in you this year, no grades and no achievements. Just who is growing up right in front of my eyes.'],
+['k','d','s','Ask your child to teach you something they\'re good at, and say thanks for the lesson.'],
+['k','d','s','Tell the grandparents, while your child can hear, about something they did that helped everyone.'],
+['k','d','s','Say thanks for the effort, not the result: "I saw how long you worked on that."'],
+['k','d','a','Ten minutes a day of "our time," just the two of you, as a thank-you for a challenging week.'],
+['k','d','a','Give them real responsibility for something at home, and say thanks when it\'s done: "Because of you, the plants are alive."'],
+['k','r','s','At dinner, ask: "What\'s the nicest thing someone did for you today? And what did you do for someone?"'],
+['k','r','a','A weekly family meeting that opens with a round of thanks: everyone thanks someone else for something from the week.'],
+['k','r','a','A family gratitude jar, and at the end of the month you read all the notes together.'],
+['k','r','s','Before bed: "One thank-you from you, one thank-you from me."'],
+
+['a','m','s','Today I remembered ___ from when we were kids. Thanks for being there with me.'],
+['a','m','s','Thanks for taking care of Mom and Dad this week. It\'s not a given.'],
+['a','m','s','Nobody else in the world remembers the same things I do. Thank you for being my sibling.'],
+['a','m','s','Thanks for looking out for me when we were little, even when it was annoying.'],
+['a','m','s','I found a photo of us from ___. Thanks for all those years.'],
+['a','m','a','Things I learned from you without you noticing: ___, ___, ___.'],
+['a','m','a','You know what? We didn\'t always get along. And still, I\'ve wanted to thank you for ___ for a long time.'],
+['a','n','s','Send an old photo of the two of you with one sentence.'],
+['a','n','a','A handwritten birthday letter to your sibling, with one memory nobody else remembers.'],
+['a','d','s','Take on the next errand for your parents, and say: "This time it\'s on me."'],
+['a','d','a','Take your sibling\'s kids for a few hours, so they get some time to themselves.'],
+['a','d','a','Organize a siblings-only get-together, no partners and no kids, just you.'],
+['a','r','s','Start a siblings WhatsApp group just for good memories. One photo a week.'],
+['a','r','a','Travel together to a place from your childhood, and say thanks there for one thing.'],
+
+['f','m','s','I saw something today that reminded me of you, and I remembered how lucky I am to have you.'],
+['f','m','s','Thanks for the talk yesterday. I came out of it lighter.'],
+['f','m','s','Thanks for coming. It meant more to me than I said at the time.'],
+['f','m','s','Thanks for asking how the test went. I noticed you remembered.'],
+['f','m','s','I\'ve never said this, so here goes: because of you, ___.'],
+['f','m','s','Thanks for recommending ___. It was exactly what I needed.'],
+['f','m','a','A one-minute voice message: what this friendship gives me, and why I\'d never give it up.'],
+['f','m','a','Send five friends one sentence each: what they have added to my life.'],
+['f','n','s','A postcard in the mail. Actual mail, with a stamp.'],
+['f','n','s','A note inside a book you lend: "Thanks for being here." Or simply: "Thanks for everything, and especially for ___."'],
+['f','n','a','A one-page thank-you letter to a friend from twenty years ago.'],
+['f','d','s','Cook something and bring it over for no reason.'],
+['f','d','s','Remember an important date, an interview, a test or a hard day, and ask afterward how it went.'],
+['f','d','s','Recommend them out loud: to another friend, online, or their business.'],
+['f','d','a','Show up to help with a move or a renovation, without being asked.'],
+['f','d','a','Buy tickets to a show they love, "because you were there for me this year."'],
+['f','r','a','A friends\' night where everyone shares a moment when someone in the group helped them.'],
+['f','r','s','Next time you meet, say one sentence out loud about what they give you. Even if it\'s awkward.'],
+
+['w','m','s','Thanks for the help with ___. You saved me an hour.'],
+['w','m','s','I wanted to say your comment in the meeting helped me see it differently.'],
+['w','m','s','Thanks for covering for me on Tuesday.'],
+['w','m','s','Thanks for your patience explaining it again. Now it\'s clear.'],
+['w','m','a','A short email to your manager about a teammate\'s great work, with a specific example.'],
+['w','m','a','A thank-you in front of everyone at the meeting, with one detail about exactly what helped and why.'],
+['w','n','s','A note on their screen or desk: "Thanks for today."'],
+['w','n','a','A personal thank-you card at the end of a project for everyone who was part of it, with a different sentence for each person.'],
+['w','d','s','Bring coffee to whoever is staying late.'],
+['w','d','s','Learn the name of the person who cleans or guards your building, and thank them by name.'],
+['w','d','a','Write a LinkedIn recommendation without being asked.'],
+['w','d','a','Breakfast for the team after a busy stretch.'],
+['w','r','a','A regular round of thanks at the end of the weekly team meeting: everyone thanks one other person.'],
+['w','r','s','At the end of a busy day, stop by whoever helped and say thanks face to face, not in the chat.'],
+
+['o','m','s','Say good morning and thank you to the bus driver, and wait for the smile.'],
+['o','m','s','Thank the preschool teacher for one specific thing your child talks about at home.'],
+['o','m','s','Write a good Google review for a small business that did a great job.'],
+['o','m','s','Thank the neighbors who took in your package: "You saved my day."'],
+['o','m','a','An end-of-year letter to a teacher, with an example of one thing that changed for your child thanks to this year.'],
+['o','m','a','Look up a teacher or mentor from the past and send a message: "Because of you, ___."'],
+['o','n','s','In summer, leave cold water out for delivery people, with a "thank you" note.'],
+['o','n','s','A note for the building\'s cleaning staff: "We noticed. Thank you."'],
+['o','d','s','Pay for the coffee of the person behind you in line.'],
+['o','d','a','Bring a cake to the clinic or preschool staff, with a note from the kids.'],
+['o','d','a','Write a thank-you letter to management about one staff member, by name and with details. A letter like that goes into their employee file.'],
+['o','r','s','Look the cashier in the eye and say thank you using the name on their tag.'],
+
+['s','d','s','Before bed, write down three good things that happened today, even tiny ones.'],
+['s','d','s','Stop for three breaths and find one thing that is okay right now, in this moment.'],
+['s','d','s','Notice the thought "that\'s nothing, anyone would have done it," and swap it for "that\'s something, and I did it."'],
+['s','d','s','Thank yourself for something hard you did today, even if it was just getting out of bed.'],
+['s','d','s','Take a photo of something beautiful you saw today, for a "thank you" album on your phone.'],
+['s','d','a','A gratitude journal for a whole month, and at the end of the month read it from the beginning.'],
+['s','d','a','Buy yourself flowers, for no reason.'],
+['s','n','a','A letter to your body: thank it for what it does for you every day, even when you don\'t listen to it.'],
+['s','n','a','A letter to yourself from a year ago: thanks for one decision that did you good.'],
+['s','n','s','A note on the mirror: "Thanks for keeping going even when it was hard."'],
+['s','r','s','At the end of the week: what was the best moment, and who was there? Maybe they deserve a message.'],
+['s','r','a','A half-hour walk, no phone, and find ten things you\'re glad exist.'],
+['s','d','s','Drink your first coffee without a screen, and say thanks for those few minutes.'],
+['s','d','s','Mark one thing in your calendar that you pulled off this week, even if it looks small.'],
+['s','d','a','Pick one day a week with no "I should have." Only what did get done.'],
+['s','n','s','Write in the notes on your phone: "Today I was good to myself when ___."'],
+['s','r','a','Close the year with a list of twenty people who were good to you this year, and send three of them a message.'],
+['s','d','s','Before getting out of bed, think of one person you could thank today.'],
+['s','d','a','Set a daily reminder on your phone at a fixed time: "What am I grateful for today?"'],
+
+['a','m','s','Thanks for coming over to help on the weekend. Without you I\'d have drowned in dishes.'],
+['a','m','s','Thanks for always having a funny explanation for every family argument.'],
+['a','m','s','Thanks for telling me the truth when nobody else dared.'],
+['a','m','s','Thanks for the late-night talk. You\'re the only one I could tell.'],
+['a','n','s','A note in their bag at the end of a family meal: "Thanks for us being us."'],
+['a','d','s','Send your sibling a song you used to listen to together as kids.'],
+['a','d','s','Call on a day that\'s hard for them, without them asking.'],
+['a','d','a','Cook Mom\'s or Grandma\'s dish together, and say thanks for what you both got from the same home.'],
+['a','r','s','At a family meal, raise a glass and say one sentence of thanks to your sibling, in front of everyone.'],
+['a','m','a','A letter that starts with "If you weren\'t my sibling, I\'d choose you as a friend, because ___."'],
+
+['w','m','s','Thanks for sending the summary. You got us all organized.'],
+['w','m','s','Thanks for stopping me before I sent that email.'],
+['w','m','s','Just wanted to say it\'s great working with you.'],
+['w','m','s','Thanks for the feedback you gave me so gently. I took it on board.'],
+['w','n','s','A note on a coworker\'s coffee mug: "Thanks for yesterday."'],
+['w','d','s','Pass on a compliment you heard about someone, straight to them.'],
+['w','d','a','Give full credit in the presentation to whoever did the work, by name.'],
+['w','d','a','Take someone new on the team out to lunch, and thank them for what you\'ve already learned from them.'],
+['w','r','s','Open a meeting with the question: "Who helped someone this week?"'],
+['w','m','a','A message to a coworker from a previous job: "I still use what you taught me: ___. Thank you."'],
+
+['o','m','s','Tell your doctor in one sentence what helped in your treatment.'],
+['o','m','s','Send the preschool teacher a photo of your child at home, doing something they learned from them.'],
+['o','m','s','Thank your child\'s coach for a specific kind of patience you noticed.'],
+['o','m','a','Write to your city or town about an employee who went out of their way to help you. Letters like that almost never arrive.'],
+['o','n','s','A note for the mail carrier in your mailbox: "Thanks for coming in all kinds of weather."'],
+['o','n','a','A thank-you card for the neighbors at the end of the year, with one thing you noticed they do for the building.'],
+['o','d','s','Let someone in a hurry go ahead of you in line, and thank whoever did that for you.'],
+['o','d','s','Leave a bigger tip and a sentence: "Your service made our evening."'],
+['o','d','a','Bring fruit to the school security guard, on behalf of the whole class.'],
+['o','r','s','At the end of a call with a customer service rep, name what helped: "Thank you, your patience helped."'],
+
+['f','m','s','Thanks for texting me exactly when I needed it.'],
+['f','m','s','Thanks that with us it\'s never "why didn\'t you call."'],
+['f','m','s','Thanks for the laughs yesterday. I haven\'t laughed like that in ages.'],
+['f','n','s','Stick a note on their door on your way to work.'],
+['f','d','s','Send a small delivery of coffee or cake on one of their busy days.'],
+['f','r','a','A weekend together, like old times, "because this year you were there."'],
+
+['p','m','s','Thanks for watching the kids today. They came home happy, and I got to breathe.'],
+['p','m','s','Thanks for your patience when I was a teenager. Today I know how much it cost you.'],
+['p','n','s','Leave a drawing by the grandkids on their table with the words "thank you."'],
+['p','d','s','Ask for advice on something they know a lot about, and tell them afterward that it helped.'],
+['p','r','a','An evening with an old movie they loved, and ask what they remember from those days.'],
+
+['k','m','s','Thanks for holding the door for me. I noticed.'],
+['k','m','s','Thanks for giving your turn to your sister or brother. That was generous.'],
+['k','d','s','Describe what you saw, instead of "good job": "You put away all the toys by yourself, now there\'s room to play."'],
+['k','d','a','Put a photo in their room of a moment when they helped someone, with a "thank you" note.'],
+['k','n','s','A note inside their notebook: "Thanks for your patience this morning."'],
+
+['z','m','s','Thanks for noticing I was tired and taking the kids out for a while.'],
+['z','m','s','Thanks for calling exactly when you said you would. It makes me feel secure.'],
+['z','n','s','Stick a note on the steering wheel: "Have a good drive. And thanks for this morning."'],
+['z','d','a','Go back to the place of your first date, and say thanks there for three things since then.'],
+['s','d','s','Stop in the middle of a busy day and tell yourself: "So far I\'ve done ___. That\'s not nothing."'],
+['o','m','s','At the end of a parent-teacher meeting, tell your child\'s teacher one sentence: "They talk about you at home. Thank you."'],
+['z','r','s','In the middle of the day, send a photo of something that reminds you of a good moment you shared.']
+];
+var $=function(id){return document.getElementById(id)};
+var st={who:'z',how:'',lvl:'s'},cur=null,lastIdx=-1;
+var K='gratitude_bank_en';
+function load(){try{return JSON.parse(localStorage.getItem(K))||{d:[],f:[]}}catch(e){return {d:[],f:[]}}}
+function save(b){try{localStorage.setItem(K,JSON.stringify(b))}catch(e){}}
+var bank=load();
+function chips(box,items,key,allLabel){box.innerHTML='';
+  var list=allLabel?[['',allLabel]].concat(items):items;
+  list.forEach(function(it){var b=document.createElement('button');b.type='button';b.textContent=it[1];b.dataset.v=it[0];
+    if(st[key]===it[0])b.classList.add('sel');
+    b.onclick=function(){st[key]=it[0];box.querySelectorAll('button').forEach(function(x){x.classList.toggle('sel',x===b)});pick()};box.appendChild(b)})}
+function pool(){return D.filter(function(x){return x[0]===st.who&&(!st.how||x[1]===st.how)&&x[2]===st.lvl})}
+function nameOf(arr,v){for(var i=0;i<arr.length;i++)if(arr[i][0]===v)return arr[i][1];return ''}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},1800)}
+function pick(){var p=pool();
+  if(!p.length){st.how='';chips($('how'),HOW,'how','All');p=pool()}
+  var i,tries=0;do{i=Math.floor(Math.random()*p.length);tries++}while(p.length>1&&D.indexOf(p[i])===lastIdx&&tries<10);
+  cur=p[i];lastIdx=D.indexOf(cur);var c=$('card');c.classList.add('flip');
+  setTimeout(function(){render();c.classList.remove('flip')},180)}
+function render(){if(!cur)return;
+  var msg=cur[1]==='m'&&cur[0]!=='o';
+  $('ctags').innerHTML='';[nameOf(WHO,cur[0]),nameOf(HOW,cur[1]),cur[2]==='s'?'A small step':'The aspiration'].forEach(function(t){var i=document.createElement('i');i.textContent=t;$('ctags').appendChild(i)});
+  $('idea').textContent=msg?'"'+cur[3]+'"':cur[3];$('idea').classList.toggle('msg',msg);
+  $('wa').hidden=!msg;$('copy').hidden=!msg;if(msg)$('wa').href='https://wa.me/?text='+encodeURIComponent(cur[3]);
+  $('fill').hidden=cur[3].indexOf('___')<0;
+  var on=bank.f.indexOf(lastIdx)>=0;$('fav').classList.toggle('on',on);$('fav').setAttribute('aria-pressed',on)}
+function counts(){$('bcount').textContent=bank.d.length?'('+bank.d.length+')':'';$('bal').textContent=bank.d.length;
+  $('balnote').textContent=bank.d.length?(bank.d.length<5?'A good start. Every thank-you you really said goes in here.':'Your eye is already starting to find the moments on its own.'):'Every thank-you you really said goes in here.'}
+function li(text,sub,onrm){var l=document.createElement('li');var d=document.createElement('div');d.textContent=text;if(sub){var s=document.createElement('small');s.textContent=sub;d.appendChild(s)}l.appendChild(d);
+  if(onrm){var b=document.createElement('button');b.type='button';b.textContent='Remove';b.onclick=onrm;l.appendChild(b)}return l}
+function drawBank(){var d=$('deps'),f=$('favs');d.innerHTML='';f.innerHTML='';
+  if(!bank.d.length)d.appendChild(Object.assign(document.createElement('li'),{className:'empty',textContent:'No deposits yet. Pick an idea, do it, and tap "Done it."'}));
+  bank.d.slice().reverse().forEach(function(x){var it=D[x.i];if(it)d.appendChild(li(it[3],nameOf(WHO,it[0])+' · '+new Date(x.t).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})))});
+  if(!bank.f.length)f.appendChild(Object.assign(document.createElement('li'),{className:'empty',textContent:'You haven\'t saved any ideas yet.'}));
+  bank.f.forEach(function(i){var it=D[i];if(it)f.appendChild(li(it[3],nameOf(WHO,it[0]),function(){bank.f=bank.f.filter(function(v){return v!==i});save(bank);drawBank();render()}))})}
+function tab(which){var g=which==='gen';$('p-gen').hidden=!g;$('p-bank').hidden=g;$('t-gen').setAttribute('aria-selected',g);$('t-bank').setAttribute('aria-selected',!g);if(!g)drawBank()}
+$('t-gen').onclick=function(){tab('gen')};$('t-bank').onclick=function(){tab('bank')};
+chips($('who'),WHO,'who');chips($('how'),HOW,'how','All');
+document.querySelectorAll('#lvl button').forEach(function(b){b.onclick=function(){st.lvl=b.dataset.l;document.querySelectorAll('#lvl button').forEach(function(x){x.classList.toggle('sel',x===b)});pick()}});
+$('next').onclick=pick;
+$('done').onclick=function(){bank.d.push({i:lastIdx,t:Date.now()});save(bank);counts();toast('Deposited in the bank. '+bank.d.length+' so far');pick()};
+$('fav').onclick=function(){var k=bank.f.indexOf(lastIdx);if(k>=0)bank.f.splice(k,1);else{bank.f.push(lastIdx);toast('Saved to your bank')}save(bank);render()};
+$('copy').onclick=function(){var t=cur[3];(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Copied')},function(){toast('Couldn\'t copy. You can select and copy it by hand')})};
+counts();pick();
+})();
+</script>
+</body></html>
