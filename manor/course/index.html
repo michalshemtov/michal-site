@@ -9,449 +9,780 @@ sitemap: false
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>קורס המיתוג של מנור · כל פרט מקבל שם</title>
-<meta name="claude:search" content="דף מכירה בעברית לקורס דיגיטלי במיתוג בעבודת יד לאירועים, חגים, ימי הולדת, לבית ולעסקים קטנים. מציג סילבוס של 11 מודולים בתיבות נפתחות, הדגמה אינטראקטיבית של פלטת צבעים 60-30-10 עם מדבקת שם, מה מקבלים, שאלות נפוצות וכפתור רכישה במחיר השקה. עיצוב בגווני ורוד עתיק, בורדו וזהב על רקע שמנת.">
-<meta name="description" content="קורס המיתוג של מנור: מיתוג בעבודת יד לאירועים, חגים, ימי הולדת, לבית ולעסקים קטנים. מהרעיון ועד המדבקה האחרונה על השולחן.">
+<meta name="description" content="קורס המיתוג של מנור מסלם: השיטה שלה למיתוג בעבודת יד לאירועים, חגים, ילדים, בית ועסקים קטנים. מהשיחה הראשונה ועד השולחן הערוך.">
 <meta property="og:title" content="קורס המיתוג של מנור · כל פרט מקבל שם">
-<meta property="og:description" content="11 מודולים, 34 שיעורים, דפי עבודה ופרויקט גמר. מנור מלמדת איך היא עובדת, צעד אחר צעד.">
+<meta property="og:description" content="12 פרקים, 38 שיעורים ופרויקט גמר. מנור מסלם מלמדת את השיטה שלה, צעד אחר צעד.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200;300;400;600;700;800&family=Frank+Ruhl+Libre:wght@400;700;900&family=Karantina:wght@400;700&family=Rubik:wght@500;800&family=Suez+One&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#faf7f2;--paper:#fffdf9;--ink:#3a2226;--mute:#76585c;--line:#ebe1da;--pink:#e8c4c4;--rose:#d9a9a6;--wine:#8c3346;--gold:#a8834a;--pop:#d64f7d}
+:root{
+  --bg:#faf7f2;--paper:#fffdf9;--soft:#ecd3d1;--ink:#2e1a1e;--mute:#7a6064;--accent:#8c3346;--gold:#b08a4e;
+  --display:'Assistant',sans-serif;--dw:800;
+  --body:'Assistant',system-ui,sans-serif;
+  --line:color-mix(in srgb,var(--ink) 14%,transparent);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Assistant,system-ui,sans-serif;font-size:18px;line-height:1.65}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased;transition:background .8s var(--ease),color .8s var(--ease);overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
-.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:14px;letter-spacing:.04em;color:var(--wine);background:#f6e6e4;border:1px solid #efd3d0;padding:6px 14px;border-radius:999px}
-h1,h2,h3{line-height:1.15;margin:0 0 .4em}
-h1{font-size:clamp(40px,7vw,78px);font-weight:800;letter-spacing:-.01em}
-h1 em{font-style:normal;color:var(--wine);position:relative;white-space:nowrap}
-h1 em::after{content:"";position:absolute;inset-inline:0;bottom:.08em;height:.18em;background:var(--pink);z-index:-1;border-radius:4px}
-h2{font-size:clamp(30px,4.4vw,46px);font-weight:800}
-h3{font-size:22px;font-weight:700}
-.lead{font-size:clamp(19px,2.2vw,23px);color:var(--mute);max-width:36ch}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--wine);color:#fff;text-decoration:none;font-weight:800;font-size:19px;padding:16px 30px;border-radius:999px;box-shadow:0 10px 26px rgba(140,51,70,.28);transition:transform .2s,box-shadow .2s;border:0;cursor:pointer;font-family:inherit}
-.btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(140,51,70,.34)}
-.btn.ghost{background:transparent;color:var(--wine);box-shadow:none;border:2px solid var(--wine)}
-.price-tag{display:inline-flex;align-items:baseline;gap:8px;font-weight:800}
-.price-tag s{color:var(--mute);font-weight:400;font-size:.8em}
-section{padding:clamp(56px,9vw,110px) 0}
-.by{display:flex;align-items:center;gap:12px;margin:18px 0 26px;font-weight:600}
-.by .av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--gold));display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px}
+::selection{background:var(--accent);color:var(--bg)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.display{font-family:var(--display);font-weight:var(--dw);line-height:1.05;letter-spacing:0}
+.kicker{font-size:13px;font-weight:800;letter-spacing:0;color:var(--gold);text-transform:uppercase;display:inline-flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:34px;height:2px;background:currentColor}
+section{position:relative;padding:clamp(80px,11vw,150px) 0}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+/* grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.06;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,4vw,48px);transition:background .4s,padding .4s}
+.nav.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);padding-block:12px;border-bottom:1px solid var(--line)}
+.mark{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.mark b{font-family:var(--display);font-weight:var(--dw);font-size:26px;line-height:1}
+.mark span{font-size:13px;color:var(--mute);letter-spacing:0}
+.btn{display:inline-flex;align-items:center;gap:12px;border:0;cursor:pointer;text-decoration:none;font:inherit;font-weight:800;border-radius:999px;padding:16px 30px;transition:transform .35s var(--ease),background .35s,color .35s,box-shadow .35s}
+.btn-solid{background:var(--accent);color:var(--bg);box-shadow:0 14px 30px color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn-solid:hover{transform:translateY(-3px) rotate(-1.5deg)}
+.btn-line{border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--bg)}
+.btn small{font-weight:600;opacity:.8}
+.nav .btn{padding:10px 20px;font-size:15px}
 
 /* hero */
-.hero{padding-top:clamp(28px,5vw,56px)}
-.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,64px);align-items:center}
-.hero .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.collage{position:relative;aspect-ratio:1/1.05}
-.collage figure{position:absolute;margin:0;border-radius:18px;overflow:hidden;box-shadow:0 18px 46px rgba(80,30,40,.18);border:6px solid #fff;background:#fff}
-.collage figure img{width:100%;height:100%;object-fit:cover}
-.collage .a{inset:0 22% 30% 0;transform:rotate(-3deg)}
-.collage .b{inset:34% 0 0 30%;transform:rotate(3deg)}
-.collage .sticker{position:absolute;left:4%;bottom:6%;background:var(--paper);border:2px dashed var(--gold);border-radius:14px;padding:12px 18px;transform:rotate(-6deg);font-weight:800;color:var(--wine);box-shadow:0 10px 24px rgba(0,0,0,.08);z-index:2;font-size:20px}
-.collage .sticker small{display:block;font-weight:600;color:var(--mute);font-size:13px}
-.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding:0;list-style:none}
-.facts li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:600;font-size:15px}
-.facts b{color:var(--wine)}
+.hero{min-height:100vh;padding:120px 0 60px;display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(64px,9.6vw,156px);margin:18px 0 0;line-height:1.02}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}
+.hero h1 .ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes rise{to{transform:none}}
+.hero h1 em{font-style:normal;color:var(--accent);position:relative}
+.hero h1 em::after{content:"";position:absolute;inset:auto -4% 4% -4%;height:.12em;background:var(--gold);transform:scaleX(0);transform-origin:right;animation:draw 1s .9s var(--ease) forwards}
+@keyframes draw{to{transform:scaleX(1)}}
+.hero .lede{font-size:clamp(18px,1.6vw,21px);max-width:34em;color:var(--mute);margin:28px 0 30px}
+.hero .lede b{color:var(--ink)}
+.namer{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.namer label{font-size:14px;font-weight:700;color:var(--mute)}
+.namer .field{position:relative}
+.namer input{font-family:var(--display);font-weight:var(--dw);font-size:30px;width:220px;padding:6px 18px 8px;border:2px dashed var(--accent);border-radius:14px;background:var(--paper);color:var(--accent);outline:none;transition:border-style .2s}
+.namer input:focus{border-style:solid}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.tools{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+.tool h4{margin:0 0 8px;font-size:12px;letter-spacing:0;color:var(--mute);font-weight:800}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.3s var(--ease)}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip i{display:flex;width:30px;height:14px;border-radius:4px;overflow:hidden}
+.chip i b{flex:1}
+.tool-note{font-size:13px;color:var(--gold);font-weight:700;margin-top:10px}
 
-/* promise */
-.promise{background:var(--paper);border-block:1px solid var(--line)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:30px}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px}
-.card .n{font-size:14px;font-weight:800;color:var(--gold)}
-.card p{margin:0;color:var(--mute)}
+/* stage with mockups */
+.stage{position:relative;aspect-ratio:1/1.02;perspective:1200px}
+.table{position:absolute;inset:4% 2%;border-radius:46% 54% 50% 50%/52% 48% 52% 48%;background:radial-gradient(circle at 40% 35%,var(--soft),color-mix(in srgb,var(--soft) 55%,var(--bg)) 70%);transform-style:preserve-3d;transition:transform .6s var(--ease)}
+.obj{position:absolute;filter:drop-shadow(0 22px 28px color-mix(in srgb,var(--ink) 22%,transparent));transition:transform .6s var(--ease)}
+.obj svg{width:100%;height:auto;overflow:visible}
+.o-bottle{width:23%;right:9%;top:12%}
+.o-jar{width:30%;left:10%;top:6%}
+.o-card{width:38%;left:30%;top:42%}
+.o-tag{width:22%;right:6%;top:58%}
+.o-box{width:28%;left:4%;top:56%}
+.stage .hint{position:absolute;bottom:-6px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute);font-weight:700}
+svg text{font-family:var(--display);font-weight:var(--dw)}
+svg .tbody{font-family:var(--body);font-weight:700}
 
-/* palette demo */
-.lab{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);align-items:center}
-.lab-board{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 14px 40px rgba(80,30,40,.08)}
-.swatches{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.swatches button{flex:1 1 120px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px;cursor:pointer;font-family:inherit;font-weight:700;font-size:14px;color:var(--ink);display:flex;align-items:center;gap:8px}
-.swatches button[aria-pressed=true]{border-color:var(--wine)}
-.swatches i{display:flex;border-radius:6px;overflow:hidden;width:44px;height:18px;flex:none}
-.swatches i span{flex:1}
-.mock{border-radius:16px;padding:28px 22px;text-align:center;transition:background .4s;position:relative;overflow:hidden}
-.mock .label{display:inline-block;padding:18px 26px;border-radius:999px;transition:all .4s}
-.mock .label strong{display:block;font-size:30px;font-weight:800;line-height:1}
-.mock .label small{font-weight:600;letter-spacing:.12em;font-size:12px}
-.mock .bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:20px}
-.mock .bar span{transition:background .4s}
-.namefield{display:flex;gap:10px;margin-top:14px}
-.namefield input{flex:1;font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff}
-.legend{font-size:14px;color:var(--mute);margin-top:10px}
+/* stamps */
+.hero{position:relative;cursor:crosshair}
+.hero .wrap{position:relative;z-index:2}
+.hero a,.hero button,.hero input{cursor:pointer}.hero input{cursor:text}
+.stamp-n{position:absolute;z-index:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1);padding:10px 22px;border-radius:999px;background:var(--accent);color:var(--bg);font-family:var(--display);font-weight:var(--dw);font-size:26px;box-shadow:0 10px 24px color-mix(in srgb,var(--ink) 25%,transparent),inset 0 0 0 3px color-mix(in srgb,var(--bg) 30%,transparent);pointer-events:none;animation:stampin .45s cubic-bezier(.3,1.6,.5,1) both;transition:opacity .5s}
+.stamp-n:nth-of-type(3n){background:var(--gold)}.stamp-n:nth-of-type(3n+1){background:var(--paper);color:var(--accent);border:2px dashed var(--accent)}
+.stamp-n.out{opacity:0}
+@keyframes stampin{from{transform:translate(-50%,-50%) rotate(var(--r)) scale(2.2);opacity:0}}
+.hint-stamp{font-size:13px;color:var(--mute);font-weight:700;margin-top:6px}
+/* ticker */
+.ticker{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--paper)}
+.ticker .run{display:flex;gap:46px;width:max-content;animation:tick 48s linear infinite}
+.ticker span{font-family:'Assistant',sans-serif;font-weight:300;font-size:clamp(28px,3.4vw,46px);white-space:nowrap;line-height:1.3;letter-spacing:0;color:var(--ink)}
+.ticker span:nth-child(4n+1){color:var(--accent);font-weight:600}
+.ticker span.dot{color:var(--gold);font-weight:400}
+@keyframes tick{to{transform:translateX(50%)}}
+
+/* manifesto */
+.manifesto p{font-family:var(--display);font-weight:var(--dw);font-size:clamp(32px,4.6vw,66px);line-height:1.15;margin:30px 0 0;max-width:20em}
+.manifesto .w{color:color-mix(in srgb,var(--ink) 16%,transparent);transition:color .35s}
+.manifesto .w.on{color:var(--ink)}
+.manifesto .w.hl.on{color:var(--accent)}
+.sign{margin-top:36px;display:flex;align-items:center;gap:16px;font-weight:700;color:var(--mute)}
+.sign svg{width:120px;height:46px}
+.sign path{stroke:var(--accent);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 2.2s var(--ease)}
+.sign.in path{stroke-dashoffset:0}
+
+/* method */
+.method-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.method-head h2{font-size:clamp(44px,6vw,92px);margin:16px 0 0}
+.method-head p{max-width:26em;color:var(--mute);margin:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:60px;border-top:1.5px solid var(--ink)}
+.step{padding:28px 22px 30px;border-inline-start:1px solid var(--line);position:relative;overflow:hidden;cursor:default;min-height:330px}
+.step:first-child{border-inline-start:0}
+.step .n{font-family:var(--display);font-weight:var(--dw);font-size:96px;line-height:.8;color:transparent;-webkit-text-stroke:1.4px var(--accent);transition:.5s var(--ease)}
+.step h3{font-family:var(--display);font-weight:var(--dw);font-size:32px;margin:26px 0 10px;line-height:1.05}
+.step p{color:var(--mute);margin:0;font-size:16.5px}
+.step::before{content:"";position:absolute;inset:0;background:var(--accent);transform:translateY(101%);transition:transform .6s var(--ease);z-index:-1}
+.step:hover::before{transform:none}
+.step:hover,.step:hover p{color:var(--bg)}
+.step:hover .n{color:var(--bg);-webkit-text-stroke-color:var(--bg)}
+
+
+/* next level */
+.lvl-head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.lvl-head h2{font-size:clamp(48px,7vw,116px);margin:14px 0 0}
+.lvl-head h2 em{font-style:normal;color:var(--accent)}
+.lvl-head p{color:var(--mute);margin:0}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.pillar{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:34px 30px;transition:transform .5s var(--ease)}
+.pillar:hover{transform:translateY(-8px) rotate(-1deg)}
+.pillar .big{font-family:var(--display);font-weight:var(--dw);font-size:clamp(40px,4.4vw,64px);line-height:1;color:var(--accent)}
+.pillar p{margin:14px 0 0;color:var(--mute)}
+.compare{position:relative;margin-top:70px;border-radius:36px;overflow:hidden;aspect-ratio:16/8;user-select:none;touch-action:pan-y;background:var(--paper)}
+.compare .side{position:absolute;inset:0;display:grid;place-items:center}
+.compare .before{background:#e9e7e4;filter:grayscale(1)}
+.compare .after{background:radial-gradient(circle at 50% 60%,var(--soft),var(--bg) 75%);clip-path:inset(0 0 0 var(--cut,50%))}
+.compare svg{width:min(88%,900px);height:auto;overflow:visible}
+.compare .lab2{position:absolute;top:22px;font-weight:800;font-size:14px;letter-spacing:0;padding:8px 16px;border-radius:999px}
+.compare .before .lab2{left:24px;background:#fff;color:#777}
+.compare .after .lab2{right:24px;background:var(--accent);color:var(--bg)}
+.compare .handle{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;background:var(--paper);transform:translateX(-1px);pointer-events:none}
+.compare .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--paper);color:var(--accent);display:grid;place-items:center;font-size:24px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp-note{text-align:center;color:var(--mute);margin-top:16px;font-weight:700}
+
+/* motion pack */
+.obj{animation:drop 1s var(--ease) both}
+.o-jar{animation-delay:.35s}.o-bottle{animation-delay:.5s}.o-card{animation-delay:.65s}.o-tag{animation-delay:.8s}.o-box{animation-delay:.95s}
+@keyframes drop{0%{opacity:0;translate:0 -120px;rotate:-14deg}60%{opacity:1;translate:0 10px;rotate:3deg}100%{translate:0 0;rotate:0deg}}
+.obj.pop svg{animation:pop .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{0%{scale:.9}100%{scale:1}}
+.obj svg{animation:float 6s ease-in-out infinite}
+.o-bottle svg{animation-delay:-1.5s}.o-card svg{animation-delay:-3s}.o-tag svg{animation-delay:-2s;transform-origin:50% 0;animation-name:swing}.o-box svg{animation-delay:-4s}
+@keyframes float{50%{translate:0 -10px}}
+@keyframes swing{50%{rotate:4deg}}
+.split .ch{display:inline-block;opacity:0;translate:0 .6em;rotate:8deg;transition:opacity .6s var(--ease),translate .8s var(--ease),rotate .8s var(--ease);transition-delay:calc(var(--i)*22ms)}
+.split.in .ch{opacity:1;translate:0 0;rotate:0deg}
+.pic{animation:none}
+.board.in .pic{animation:fly .9s var(--ease) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes fly{from{opacity:0;translate:0 -160%;scale:1.3}}
+.thread{position:absolute;top:0;left:0;width:100%;pointer-events:none;z-index:0}
+.thread path{fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;opacity:.3}
+main,section,.ticker,footer{position:relative;z-index:1}
+.btn{will-change:transform}
+.cursor-dot{position:fixed;z-index:120;width:12px;height:12px;border-radius:50%;background:var(--accent);pointer-events:none;translate:-50% -50%;transition:width .25s,height .25s,background .25s;mix-blend-mode:multiply}
+.cursor-dot.big{width:64px;height:64px;background:color-mix(in srgb,var(--accent) 22%,transparent)}
+@media (hover:none){.cursor-dot{display:none}}
+
+
+/* living studio layer */
+#paint{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.tools-float{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.tf{position:absolute;width:var(--w,70px);opacity:.9;animation:drift var(--t,14s) ease-in-out infinite;animation-delay:var(--d,0s);filter:drop-shadow(0 12px 16px color-mix(in srgb,var(--ink) 18%,transparent))}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(var(--r0,-12deg))}33%{transform:translate(var(--dx,18px),-22px) rotate(var(--r1,6deg))}66%{transform:translate(calc(var(--dx,18px)*-1),12px) rotate(var(--r0,-12deg))}}
+h2.display{position:relative}
+h2.display::after{content:"";position:absolute;z-index:-1;inset:auto auto -.08em 0;right:0;width:min(100%,9em);height:.42em;background:var(--soft);opacity:.75;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M4 22c40-14 90-16 140-12s96 10 150 4 70-12 102-6c-4 8-30 16-70 18s-110 0-160-2-110 8-160 6z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M4 22c40-14 90-16 140-12s96 10 150 4 70-12 102-6c-4 8-30 16-70 18s-110 0-160-2-110 8-160 6z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+ transform:scaleX(0);transform-origin:right;transition:transform 1.1s .35s var(--ease)}
+h2.display.in::after{transform:scaleX(1)}
+.lab h2.display::after{background:var(--accent);opacity:.5}
+.paint-hint{position:absolute;bottom:18px;right:clamp(20px,4vw,48px);z-index:2;font-size:13px;font-weight:700;color:var(--mute);display:flex;align-items:center;gap:8px}
+.paint-hint i{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.2}}
+
+@media (max-width:980px){.lvl-head{grid-template-columns:1fr}.pillars{grid-template-columns:1fr}.compare{aspect-ratio:4/3}}
+
+/* lab */
+.lab{background:var(--ink);color:var(--bg);border-radius:clamp(28px,4vw,56px);margin:0 clamp(10px,2vw,24px);padding:clamp(60px,8vw,110px) 0}
+.lab .kicker{color:var(--gold)}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.lab h2{font-size:clamp(48px,6.4vw,100px);margin:14px 0 18px}
+.lab p{color:color-mix(in srgb,var(--bg) 72%,transparent)}
+.ratio{display:flex;height:64px;border-radius:14px;overflow:hidden;margin:26px 0 12px;transition:.6s var(--ease)}
+.ratio div{display:flex;align-items:end;padding:8px 10px;font-weight:800;font-size:13px;transition:flex .8s var(--ease),background .6s}
+.verdict{font-weight:800;font-size:15px;color:var(--gold);min-height:1.7em}
+.switch{display:inline-flex;align-items:center;gap:12px;margin-top:14px;cursor:pointer;font-weight:700;user-select:none}
+.switch input{appearance:none;width:52px;height:30px;border-radius:99px;background:color-mix(in srgb,var(--bg) 25%,transparent);position:relative;cursor:pointer;transition:.3s}
+.switch input::after{content:"";position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:var(--bg);transition:.35s var(--ease)}
+.switch input:checked{background:var(--gold)}
+.switch input:checked::after{right:26px}
+.invite{background:var(--c60,#faf7f2);color:var(--c10,#8c3346);border-radius:10px;aspect-ratio:5/7;max-width:400px;margin-inline:auto;position:relative;padding:12% 10%;text-align:center;box-shadow:0 40px 80px rgba(0,0,0,.35);transform:rotate(2deg);transition:background .6s,transform .6s var(--ease)}
+.invite:hover{transform:rotate(0) scale(1.02)}
+.invite .frame{position:absolute;inset:5%;border:2px solid var(--c30,#e8c4c4);border-radius:6px;pointer-events:none;transition:.6s}
+.invite small{display:block;font-weight:800;letter-spacing:0;font-size:12px;color:var(--c30,#e8c4c4);filter:brightness(.8)}
+.invite .nm{font-family:var(--display);font-weight:var(--dw);font-size:clamp(54px,7vw,86px);line-height:1;margin:22px 0 8px}
+.invite .band{height:56px;margin:22px -10% 0;background:var(--c30,#e8c4c4);transition:.6s}
+.invite .meta{margin-top:20px;font-weight:700;font-size:15px;opacity:.85}
+.invite .seal{position:absolute;bottom:7%;left:50%;width:58px;height:58px;margin-left:-29px;border-radius:50%;background:var(--c10,#8c3346);color:var(--c60);display:grid;place-items:center;font-family:var(--display);font-weight:var(--dw);font-size:26px;transition:.6s}
+.invite.chaos{transform:rotate(-3deg)}
+
+/* studio */
+.studio-top{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.studio h2{font-size:clamp(46px,6vw,92px);margin:14px 0 18px}
+.studio p{color:var(--mute);max-width:30em}
+.reel{position:relative;justify-self:center;width:min(100%,360px)}
+.reel-frame{border-radius:26px;overflow:hidden;aspect-ratio:4/5;background:#222;border:7px solid var(--paper);box-shadow:0 30px 70px color-mix(in srgb,var(--ink) 30%,transparent);transform:rotate(-3deg);transition:transform .6s var(--ease)}
+.reel:hover .reel-frame{transform:rotate(0)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.reel-tabs{display:flex;gap:8px;justify-content:center;margin-top:20px}
+.reel-pp{position:absolute;bottom:20px;left:18px;width:38px;height:38px;border-radius:50%;border:0;background:color-mix(in srgb,var(--paper) 88%,transparent);color:var(--accent);cursor:pointer;font-size:12px}
+.board{position:relative;height:clamp(560px,62vw,760px);margin-top:70px;border-radius:36px;background:color-mix(in srgb,var(--soft) 45%,var(--bg));overflow:hidden;touch-action:pan-y}
+.board::before{content:"השולחן של מנור. גררי, הזיזי, לחצי פעמיים כדי להגדיל.";position:absolute;top:22px;right:28px;font-size:14px;font-weight:800;color:var(--mute);letter-spacing:0}
+.pic{position:absolute;width:clamp(130px,16vw,210px);background:var(--paper);padding:9px 9px 34px;border-radius:4px;box-shadow:0 14px 30px color-mix(in srgb,var(--ink) 20%,transparent);cursor:grab;touch-action:none;user-select:none;transition:box-shadow .3s,transform .25s}
+.pic:active{cursor:grabbing;box-shadow:0 30px 60px color-mix(in srgb,var(--ink) 30%,transparent)}
+.pic img{aspect-ratio:4/5;object-fit:cover;width:100%;pointer-events:none}
+.pic span{position:absolute;bottom:7px;left:0;right:0;text-align:center;font-family:var(--display);font-weight:var(--dw);font-size:15px;color:var(--ink)}
+.lightbox{position:fixed;inset:0;z-index:90;background:color-mix(in srgb,var(--ink) 88%,transparent);display:none;place-items:center;padding:30px;cursor:zoom-out}
+.lightbox.on{display:grid}
+.lightbox img{max-height:84vh;border-radius:10px;box-shadow:0 40px 80px rgba(0,0,0,.4)}
+.lightbox p{color:var(--bg);text-align:center;font-family:var(--display);font-weight:var(--dw);font-size:26px;margin:16px 0 0}
 
 /* curriculum */
-.curr{display:grid;gap:12px;margin-top:30px}
-details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0 22px;transition:box-shadow .2s}
-details[open]{box-shadow:0 10px 28px rgba(80,30,40,.08)}
-summary{cursor:pointer;list-style:none;display:flex;gap:16px;align-items:center;padding:18px 0;font-weight:700;font-size:19px}
-summary::-webkit-details-marker{display:none}
-summary .num{flex:none;width:42px;height:42px;border-radius:12px;background:#f6e6e4;color:var(--wine);display:grid;place-items:center;font-weight:800}
-summary .meta{margin-inline-start:auto;font-size:14px;color:var(--mute);font-weight:600;white-space:nowrap}
-details ul{margin:0 0 18px;padding-inline-start:58px;color:var(--mute)}
-details li{margin:4px 0}
-details .task{margin:0 0 20px 0;padding:12px 16px;border-radius:12px;background:var(--bg);font-size:16px;margin-inline-start:58px}
-details .task b{color:var(--wine)}
+.curr-head h2{font-size:clamp(46px,6vw,92px);margin:14px 0 14px}
+.curr-head p{color:var(--mute);max-width:34em}
+.index{margin-top:50px;border-top:1.5px solid var(--ink)}
+.mod{border-bottom:1px solid var(--line)}
+.mod button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:90px 1fr auto 40px;align-items:center;gap:16px;padding:24px 4px;cursor:pointer;transition:padding .4s var(--ease)}
+.mod button:hover{padding-inline-start:18px}
+.mod .no{font-family:var(--display);font-weight:var(--dw);font-size:42px;color:var(--gold);line-height:1}
+.mod .tt{font-family:var(--display);font-weight:var(--dw);font-size:clamp(26px,3vw,42px);line-height:1.05}
+.mod .ct{font-size:14px;color:var(--mute);font-weight:700}
+.mod .pl{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);position:relative;transition:.4s var(--ease)}
+.mod .pl::before,.mod .pl::after{content:"";position:absolute;top:50%;left:50%;width:12px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.mod .pl::after{transform:translate(-50%,-50%) rotate(90deg);transition:.4s var(--ease)}
+.mod.open .pl{background:var(--ink);color:var(--bg);transform:rotate(180deg)}
+.mod.open .pl::after{transform:translate(-50%,-50%) rotate(0)}
+.mod .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.mod.open .body{grid-template-rows:1fr}
+.mod .body>div{overflow:hidden}
+.mod ol{margin:0;padding:0 106px 8px 0;list-style:none;counter-reset:l}
+.mod li{counter-increment:l;padding:6px 0;display:flex;gap:14px;font-size:17px}
+.mod li::before{content:counter(l,decimal-leading-zero);font-weight:800;color:var(--gold);font-size:13px;padding-top:4px}
+.mod .task{margin:6px 106px 28px 0;padding:14px 18px;border-radius:12px;background:color-mix(in srgb,var(--soft) 50%,var(--bg));font-size:16px}
+.mod .task b{color:var(--accent)}
+.peek{position:fixed;z-index:40;width:220px;aspect-ratio:4/5;border-radius:14px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.7) rotate(-6deg);transition:opacity .3s,transform .4s var(--ease);box-shadow:0 30px 60px color-mix(in srgb,var(--ink) 30%,transparent)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}
+.peek img{width:100%;height:100%;object-fit:cover}
 
-/* for whom */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
-.split .box{border-radius:20px;padding:28px;border:1px solid var(--line);background:var(--paper)}
-.split .box.yes{background:#fbf1ef;border-color:#efd3d0}
-.split ul{margin:0;padding:0;list-style:none}
-.split li{padding:8px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px}
-.split li:last-child{border:0}
-.split li::before{content:"✦";color:var(--gold);flex:none}
-
-/* gallery strip */
-.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.strip img{aspect-ratio:3/4;object-fit:cover;border-radius:14px;width:100%}
+/* who */
+.who{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px)}
+.who .col{padding:clamp(30px,4vw,50px);border-radius:30px;background:var(--paper);border:1px solid var(--line)}
+.who .col.dark{background:var(--accent);color:var(--bg);border:0}
+.who h3{font-family:var(--display);font-weight:var(--dw);font-size:clamp(32px,3.6vw,50px);margin:0 0 20px;line-height:1}
+.who ul{margin:0;padding:0;list-style:none}
+.who li{padding:14px 0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);font-size:17.5px}
 
 /* manor */
-.manor{background:var(--paper);border-block:1px solid var(--line)}
-.manor .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,60px);align-items:center}
-.manor blockquote{margin:0;font-size:clamp(22px,2.6vw,28px);font-weight:600;line-height:1.45}
-.manor blockquote::before{content:"״";color:var(--gold);font-size:1.6em;line-height:0;vertical-align:-.3em;margin-inline-end:4px}
-.manor .photo{border-radius:22px;overflow:hidden;aspect-ratio:4/5;border:6px solid #fff;box-shadow:0 18px 46px rgba(80,30,40,.16)}
-.manor .photo img{width:100%;height:100%;object-fit:cover}
+.teacher{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,80px);align-items:center}
+.teacher .ph{position:relative}
+.teacher .ph img{border-radius:200px 200px 24px 24px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.teacher .ph .stamp{position:absolute;bottom:-26px;left:-14px;width:130px;height:130px;animation:wob 6s ease-in-out infinite}
+.teacher .ph .stamp text{font-family:var(--body);font-weight:800;font-size:11.5px;letter-spacing:0;fill:var(--accent)}
+@keyframes wob{50%{transform:rotate(-10deg) translateY(-6px)}}
+.teacher h2{font-size:clamp(46px,6vw,92px);margin:14px 0 24px}
+.teacher blockquote{margin:0 0 24px;font-family:var(--display);font-weight:var(--dw);font-size:clamp(24px,2.4vw,34px);line-height:1.3;color:var(--accent)}
+.teacher p{color:var(--mute)}
 
 /* get */
-.get{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:28px;padding:0;list-style:none}
-.get li{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;font-weight:600}
-.get li span{display:block;font-size:28px;margin-bottom:6px}
+.get{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:50px;border-top:1.5px solid var(--ink)}
+.get div{padding:28px 24px 34px;border-bottom:1px solid var(--line);border-inline-start:1px solid var(--line)}
+.get div:nth-child(3n+1){border-inline-start:0}
+.get b{display:block;font-family:var(--display);font-weight:var(--dw);font-size:54px;line-height:1;color:var(--accent)}
+.get span{display:block;margin-top:10px;font-weight:700}
 
 /* offer */
 .offer{text-align:center}
-.offer .box{max-width:620px;margin:26px auto 0;background:var(--paper);border:2px solid var(--wine);border-radius:26px;padding:clamp(26px,5vw,44px);box-shadow:0 22px 60px rgba(140,51,70,.14);position:relative}
-.offer .ribbon{position:absolute;top:-16px;inset-inline:0;margin:auto;width:max-content;background:var(--gold);color:#fff;font-weight:800;padding:6px 18px;border-radius:999px;font-size:15px}
-.offer .big{font-size:clamp(56px,10vw,92px);font-weight:800;color:var(--wine);line-height:1}
-.offer .big small{font-size:.4em}
-.offer ul{text-align:start;list-style:none;padding:0;margin:22px 0 28px}
-.offer li{padding:6px 0;display:flex;gap:10px}
-.offer li::before{content:"✓";color:var(--wine);font-weight:800}
-.fine{font-size:14px;color:var(--mute);margin-top:14px}
+.ticket{position:relative;max-width:560px;margin:44px auto 0;background:var(--paper);border-radius:28px;padding:56px clamp(24px,5vw,56px) 46px;box-shadow:0 40px 90px color-mix(in srgb,var(--ink) 18%,transparent);transform:rotate(-1.5deg);transition:transform .6s var(--ease)}
+.ticket:hover{transform:rotate(0)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:58%;width:36px;height:36px;border-radius:50%;background:var(--bg)}
+.ticket::before{right:-18px}.ticket::after{left:-18px}
+.ticket .cut{border-top:2px dashed var(--line);margin:30px -10px}
+.ticket .for{font-size:14px;font-weight:800;letter-spacing:0;color:var(--mute)}
+.ticket .who-name{font-family:var(--display);font-weight:var(--dw);font-size:44px;color:var(--accent);line-height:1.1}
+.ticket .price{font-family:var(--display);font-weight:var(--dw);font-size:clamp(110px,14vw,170px);line-height:.85;margin:16px 0 4px}
+.ticket .price small{font-size:.35em;vertical-align:top}
+.ticket ul{list-style:none;padding:0;margin:0 0 30px;text-align:right}
+.ticket li{padding:8px 0;border-bottom:1px solid var(--line);font-weight:600}
+.ticket .btn{width:100%;justify-content:center;font-size:19px;padding:20px}
+.ticket .fine{font-size:14px;color:var(--mute);margin:16px 0 0}
+.offer h2{font-size:clamp(48px,7vw,110px);margin:14px 0 0}
 
 /* faq */
-.faq details{background:transparent;border-radius:0;border:0;border-bottom:1px solid var(--line);padding:0}
-.faq summary{font-size:18px}
-.faq p{margin:0 0 18px;color:var(--mute)}
+.faq{max-width:860px}
+.faq h2{font-size:clamp(42px,5vw,76px);margin:14px 0 30px}
+.faq details{border-top:1px solid var(--line);padding:6px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 0;font-family:var(--display);font-weight:var(--dw);font-size:clamp(22px,2.2vw,28px);display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold);transition:transform .4s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 20px;color:var(--mute);max-width:44em}
 
-footer{padding:40px 0 110px;text-align:center;color:var(--mute);font-size:15px}
-.sticky{position:fixed;inset-inline:0;bottom:0;background:rgba(255,253,249,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:14px;align-items:center;justify-content:center;z-index:10;transform:translateY(110%);transition:transform .3s}
-.sticky.show{transform:none}
-.sticky .btn{padding:11px 22px;font-size:17px}
-.sticky .t{font-weight:700}
+footer{padding:80px 0 120px;text-align:center;border-top:1px solid var(--line)}
+footer .big{font-family:'Assistant',sans-serif;font-weight:200;font-size:clamp(54px,10vw,160px);line-height:1.1;color:var(--accent)}
+footer p{color:var(--mute);margin:20px 0 0}
 
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-@media (max-width:820px){
-  .hero .grid,.lab,.manor .grid,.split{grid-template-columns:1fr}
-  .collage{max-width:440px;margin:10px auto 0;width:100%}
-  .strip{grid-template-columns:repeat(3,1fr)}.strip img:nth-child(n+4){display:none}
-  summary .meta{display:none}
-  .sticky .t{display:none}
+.dock{position:fixed;bottom:18px;left:50%;transform:translate(-50%,140%);z-index:60;display:flex;align-items:center;gap:16px;background:var(--ink);color:var(--bg);padding:8px 8px 8px 22px;border-radius:999px;box-shadow:0 20px 50px rgba(0,0,0,.25);transition:transform .6s var(--ease);white-space:nowrap}
+.dock.on{transform:translate(-50%,0)}
+.dock .t{font-weight:700;font-size:15px;padding-inline-start:16px}
+.dock .btn{padding:11px 22px;font-size:15px;background:var(--bg);color:var(--ink);box-shadow:none}
+
+@media (max-width:980px){
+  .hero-grid,.lab-grid,.studio-top,.teacher{grid-template-columns:1fr}
+  .stage{max-width:520px;margin:10px auto 0;width:100%}
+  .steps{grid-template-columns:1fr 1fr}
+  .step{min-height:0}
+  .step:nth-child(3){border-inline-start:0}
+  .get{grid-template-columns:1fr 1fr}
+  .get div:nth-child(3n+1){border-inline-start:1px solid var(--line)}
+  .get div:nth-child(odd){border-inline-start:0}
+  .who{grid-template-columns:1fr}
+  .teacher .ph{max-width:380px}
 }
-
-/* studio: reel + marquee of Manor's work */
-.studio{padding-top:0;overflow:hidden}
-.studio-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,64px);align-items:center}
-.reel{position:relative;justify-self:center;width:min(100%,380px)}
-.reel-frame{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:4/5;background:#2a1a1e;border:8px solid #fff;box-shadow:0 30px 70px rgba(80,30,40,.25);transform:rotate(-2.5deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.reel:hover .reel-frame{transform:rotate(0) scale(1.02)}
-.reel-frame video{width:100%;height:100%;object-fit:cover;display:block}
-.reel-toggle{position:absolute;bottom:12px;left:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:var(--wine);font-size:12px;cursor:pointer}
-.reel-tag{position:absolute;top:-14px;right:-10px;background:var(--wine);color:#fff;font-weight:800;padding:8px 16px;border-radius:999px;transform:rotate(4deg);box-shadow:0 10px 22px rgba(140,51,70,.3);font-size:15px}
-.reel-dots{display:flex;gap:8px;justify-content:center;margin-top:18px}
-.reel-dots button{border:1px solid rgba(140,51,70,.25);background:#fff;color:var(--wine);font:inherit;font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;cursor:pointer;transition:.3s}
-.reel-dots button[aria-selected=true]{background:var(--wine);color:#fff;border-color:var(--wine)}
-.studio-copy h2 em{font-style:normal;color:var(--wine);background:linear-gradient(transparent 62%,#f3d9d6 62%)}
-.studio .hint{color:var(--gold);font-weight:700}
-.marquee{margin-top:clamp(28px,4vw,48px);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.marquee .track{display:flex;gap:16px;width:max-content;animation:drift 140s linear infinite}
-.marquee:hover .track{animation-play-state:paused}
-.tile{margin:0;position:relative;width:clamp(200px,22vw,280px);aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#eee;box-shadow:0 10px 28px rgba(80,30,40,.12)}
-.tile:nth-child(even){margin-top:34px}
-.tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.tile:hover img{transform:scale(1.12)}
-.tile figcaption{position:absolute;inset:auto 0 0 0;padding:28px 14px 12px;color:#fff;font-weight:800;background:linear-gradient(transparent,rgba(40,14,22,.72));transform:translateY(45%);opacity:.0;transition:.45s}
-.tile figcaption small{display:block;font-weight:600;font-size:12px;opacity:.85;letter-spacing:.04em}
-.tile:hover figcaption,.tile:focus-within figcaption{transform:none;opacity:1}
-@keyframes drift{to{transform:translateX(50%)}}
-@media (max-width:820px){.studio-grid{grid-template-columns:1fr}.reel{width:min(80%,320px)}.tile figcaption{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.marquee .track{animation:none;overflow-x:auto;width:auto}.reel-frame{transform:none}}
+@media (max-width:620px){
+  .tf:nth-child(1),.tf:nth-child(2){display:none}.tf{--w:54px!important}.paint-hint{display:none}
+  body{font-size:17px}
+  .nav .mark span{display:none}
+  .steps{grid-template-columns:1fr}
+  .step{border-inline-start:0;border-bottom:1px solid var(--line)}
+  .mod button{grid-template-columns:52px 1fr 34px}
+  .mod .ct{display:none}
+  .mod .no{font-size:30px}
+  .mod ol{padding-right:66px}.mod .task{margin-right:0}
+  .get{grid-template-columns:1fr}
+  .get div{border-inline-start:0!important}
+  .dock .t{display:none}.dock{padding-inline-start:8px}
+  .board::before{left:20px;right:20px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .hero h1 .ln>span{transform:none}
+  .hero h1 em::after{transform:none}
+}
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap grid">
-    <div class="reveal">
-      <span class="eyebrow">✦ קורס המיתוג של מנור</span>
-      <h1>כל פרט <em>מקבל שם.</em></h1>
-      <p class="lead">מנור מלמדת איך היא ממתגת אירועים, חגים, ימי הולדת, מטבחים ועסקים קטנים בעבודת יד. מההודעה הראשונה בוואטסאפ ועד השולחן המוכן.</p>
-      <div class="by"><span class="av" aria-hidden="true">מ</span><span>הקורס נכתב ומועבר על ידי <b>מנור</b>, מעצבת מיתוג בוטיק</span></div>
-      <div class="cta">
-        <a class="btn buy" href="#offer">אני רוצה להצטרף · <span class="price-tag">1 ₪</span></a>
-        <a class="btn ghost" href="#curriculum">מה לומדים?</a>
+<svg class="thread" id="thread" aria-hidden="true"><path id="threadp"/></svg>
+<div class="cursor-dot" id="cdot" aria-hidden="true"></div>
+<nav class="nav" id="nav">
+  <a class="mark" href="#top"><b>מנור</b><span>קורס המיתוג</span></a>
+  <a class="btn btn-solid" href="#offer">להצטרפות</a>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="paint" aria-hidden="true"></canvas>
+  <div class="tools-float" aria-hidden="true">
+    <svg class="tf" style="--w:120px;top:14%;left:44%;--t:16s;--r0:-28deg;--r1:-14deg" viewBox="0 0 200 40"><rect x="70" y="14" width="126" height="12" rx="6" fill="var(--ink)"/><rect x="50" y="12" width="26" height="16" rx="2" fill="var(--gold)"/><path d="M50 12C30 10 10 16 2 20c8 4 28 10 48 8z" fill="var(--accent)"/></svg>
+    <svg class="tf" style="--w:110px;top:70%;left:46%;--t:13s;--d:-4s;--r0:24deg;--r1:40deg" viewBox="0 0 200 30"><rect x="30" y="6" width="150" height="18" fill="var(--gold)"/><rect x="180" y="6" width="16" height="18" fill="var(--soft)"/><path d="M30 6L4 15l26 9z" fill="#e9d8bf"/><path d="M12 12l-8 3 8 3z" fill="var(--ink)"/></svg>
+    <svg class="tf" style="--w:120px;top:84%;left:6%;--t:18s;--d:-7s;--r0:-8deg;--r1:4deg" viewBox="0 0 200 50"><path d="M6 10l6 6-6 6 6 6-6 6 6 6h176l-6-6 6-6-6-6 6-6-6-6 6-6z" fill="var(--soft)" opacity=".9"/><path d="M30 18h140M30 30h110" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 6" opacity=".5"/></svg>
+    <svg class="tf" style="--w:84px;top:6%;left:4%;--t:15s;--d:-2s;--r0:12deg;--r1:-6deg" viewBox="0 0 100 120"><g transform="rotate(-18 50 100)"><rect x="34" y="10" width="32" height="96" rx="6" fill="var(--paper)" stroke="var(--line)"/><rect x="34" y="10" width="32" height="40" rx="6" fill="var(--accent)"/></g><g transform="rotate(0 50 100)"><rect x="34" y="10" width="32" height="96" rx="6" fill="var(--paper)" stroke="var(--line)"/><rect x="34" y="10" width="32" height="40" rx="6" fill="var(--soft)"/></g><g transform="rotate(18 50 100)"><rect x="34" y="10" width="32" height="96" rx="6" fill="var(--paper)" stroke="var(--line)"/><rect x="34" y="10" width="32" height="40" rx="6" fill="var(--gold)"/></g></svg>
+    <svg class="tf" style="--w:70px;top:48%;left:2%;--t:12s;--d:-5s;--r0:-30deg;--r1:-10deg" viewBox="0 0 100 100"><circle cx="24" cy="76" r="14" fill="none" stroke="var(--accent)" stroke-width="6"/><circle cx="56" cy="84" r="14" fill="none" stroke="var(--accent)" stroke-width="6"/><path d="M32 66L84 8M48 72L70 6" stroke="var(--mute)" stroke-width="6" stroke-linecap="round"/></svg>
+  </div>
+  <div class="paint-hint" aria-hidden="true"><i></i>הסטודיו פתוח. העבירי אצבע ותציירי</div>
+    <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">קורס המיתוג של מנור מסלם</span>
+      <h1 class="display">
+        <span class="ln"><span>כל פרט</span></span>
+        <span class="ln"><span>מקבל</span></span>
+        <span class="ln"><span><em>שם.</em></span></span>
+      </h1>
+      <p class="lede">השיטה שלי למיתוג בעבודת יד, מסודרת לשיעורים. <b>אירועים, חגים, ילדים, בית ועסקים קטנים</b>, מהשיחה הראשונה עם הלקוחה ועד השולחן הערוך.</p>
+      <div class="namer">
+        <label for="nm">איזה שם נמתג עכשיו?</label>
+        <span class="field"><input id="nm" maxlength="12" value="נועה" autocomplete="off" spellcheck="false"></span>
       </div>
-      <ul class="facts">
-        <li><b>11</b> מודולים</li>
-        <li><b>34</b> שיעורים קצרים</li>
-        <li><b>11</b> דפי עבודה</li>
-        <li>פרויקט גמר עם משוב</li>
-        <li>גישה בקצב שלך</li>
-      </ul>
+      <div class="ctas">
+        <a class="btn btn-solid" href="#offer">להצטרפות לקורס <small>₪1 בהשקה</small></a>
+        <a class="btn btn-line" href="#curriculum">לסילבוס המלא</a>
+      </div>
+      <div class="tools">
+        <div class="tool"><h4>פלטה</h4><div class="chips" id="pals"></div></div>
+        <div class="tool"><h4>גופן כותרות</h4><div class="chips" id="fonts"></div></div>
+      </div>
+      <p class="tool-note">הדף כולו מתמתג מחדש יחד איתך. ככה נראית מערכת. ועכשיו לחצי בכל מקום פנוי למעלה.</p>
     </div>
-    <div class="collage reveal" aria-hidden="true">
-      <figure class="a"><img src="../img/248215.jpg" alt=""></figure>
-      <figure class="b"><img src="../img/248220.jpg" alt=""></figure>
-      <div class="sticker">מהרעיון ועד המדבקה<small>מערכת שלמה, לא פריטים</small></div>
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="table" id="tbl">
+        <div class="obj o-jar" data-d="18">
+          <svg viewBox="0 0 200 240"><rect x="40" y="6" width="120" height="30" rx="8" fill="var(--gold)"/><rect x="22" y="34" width="156" height="196" rx="30" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><rect x="22" y="160" width="156" height="70" rx="0" fill="var(--soft)" opacity=".55"/><circle cx="100" cy="122" r="56" fill="var(--bg)" stroke="var(--accent)" stroke-width="3"/><circle cx="100" cy="122" r="48" fill="none" stroke="var(--gold)" stroke-width="1" stroke-dasharray="3 4"/><text class="tbody" x="100" y="100" text-anchor="middle" font-size="11" fill="var(--mute)">המזווה של</text><text data-name x="100" y="138" text-anchor="middle" font-size="30" fill="var(--accent)">נועה</text></svg>
+        </div>
+        <div class="obj o-bottle" data-d="26">
+          <svg viewBox="0 0 120 300"><rect x="44" y="4" width="32" height="26" rx="5" fill="var(--accent)"/><path d="M40 30h40v30c0 10 26 18 26 44v176c0 10-8 16-16 16H30c-8 0-16-6-16-16V104c0-26 26-34 26-44z" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><rect x="14" y="140" width="92" height="96" fill="var(--soft)"/><rect x="14" y="140" width="92" height="8" fill="var(--accent)"/><text data-name x="60" y="196" text-anchor="middle" font-size="26" fill="var(--accent)">נועה</text><text class="tbody" x="60" y="222" text-anchor="middle" font-size="10" fill="var(--ink)">חוגגת 6</text></svg>
+        </div>
+        <div class="obj o-card" data-d="34">
+          <svg viewBox="0 0 240 300"><rect x="4" y="4" width="232" height="292" rx="6" fill="var(--paper)"/><rect x="16" y="16" width="208" height="268" rx="3" fill="none" stroke="var(--gold)" stroke-width="1.5"/><text class="tbody" x="120" y="70" text-anchor="middle" font-size="11" fill="var(--mute)">הזמנה</text><text data-name x="120" y="140" text-anchor="middle" font-size="54" fill="var(--accent)">נועה</text><rect x="16" y="168" width="208" height="38" fill="var(--soft)"/><text class="tbody" x="120" y="192" text-anchor="middle" font-size="13" fill="var(--ink)">חוגגת שש, ואתם מוזמנים</text><circle cx="120" cy="248" r="18" fill="var(--accent)"/><text x="120" y="256" text-anchor="middle" font-size="20" fill="var(--bg)" data-initial>נ</text></svg>
+        </div>
+        <div class="obj o-tag" data-d="22">
+          <svg viewBox="0 0 120 190"><path d="M60 0 C40 20 80 20 60 40" stroke="var(--gold)" stroke-width="2" fill="none"/><path d="M20 40h80l14 22v116c0 6-4 10-10 10H16c-6 0-10-4-10-10V62z" fill="var(--accent)"/><circle cx="60" cy="58" r="7" fill="var(--bg)"/><text x="60" y="122" text-anchor="middle" font-size="22" fill="var(--bg)" data-name>נועה</text><text class="tbody" x="60" y="150" text-anchor="middle" font-size="10" fill="var(--bg)" opacity=".8">תודה שבאת</text></svg>
+        </div>
+        <div class="obj o-box" data-d="14">
+          <svg viewBox="0 0 200 170"><path d="M10 50h180v110H10z" fill="var(--soft)"/><path d="M4 30h192v28H4z" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><rect x="88" y="30" width="24" height="130" fill="var(--gold)"/><path d="M100 30c-30-30-50-10-30 0m30 0c30-30 50-10 30 0" stroke="var(--gold)" stroke-width="6" fill="none"/><rect x="26" y="82" width="52" height="52" rx="26" fill="var(--paper)"/><text data-initial x="52" y="117" text-anchor="middle" font-size="28" fill="var(--accent)">נ</text></svg>
+        </div>
+      </div>
+      <div class="hint">חמישה פריטים, שם אחד, שפה אחת</div>
     </div>
   </div>
 </header>
 
-<section class="promise">
+<div class="ticker" aria-hidden="true"><div class="run" id="run"></div></div>
+
+<section class="studio" id="studio">
   <div class="wrap">
-    <h2 class="reveal">מיתוג הוא לא לוגו.<br>זה הרגע שבו מישהו מרגיש שחשבו עליו.</h2>
-    <p class="lead reveal" style="max-width:60ch">אורחת מרימה בקבוק מים בבר מצווה ורואה עליו את שם הילד, באותו צבע של ההזמנה שקיבלה לפני חודש. היא לא תדע להסביר למה היא מחייכת. בקורס הזה מנור מלמדת בדיוק איך יוצרים את הרגע הזה, שוב ושוב.</p>
-    <div class="cards">
-      <div class="card reveal"><div class="n">01 · להקשיב</div><h3>בריף וקונספט</h3><p>שאלון ללקוחה, לוח השראה, ומשפט קונספט אחד שמכריע כל החלטה.</p></div>
-      <div class="card reveal"><div class="n">02 · לעצב</div><h3>שפה ויזואלית</h3><p>פלטה 60–30–10, זוגות פונטים בעברית, ואלמנט חתימה שמחבר הכול.</p></div>
-      <div class="card reveal"><div class="n">03 · לייצר</div><h3>מהמסך לשולחן</h3><p>קבצים מוכנים להדפסה, נייר, חיתוך, הרכבה וצילום שמוכר.</p></div>
-      <div class="card reveal"><div class="n">04 · למכור</div><h3>להפוך את זה לעסק</h3><p>תמחור בלי להתבייש, חבילות, מקדמות, ותבניות הודעה ללקוחות.</p></div>
+    <div class="studio-top">
+      <div>
+        <span class="kicker reveal">מהשולחן שלי</span>
+        <h2 class="display reveal">שם אחד הופך חפץ למתנה.</h2>
+        <p class="reveal">נרות, גרביים, סטים לשבת, סלי תבלינים, משלוחי מנות ובקבוקי יין. כל אחד מהם עבר את אותן ארבע תנועות שתלמדי כאן.</p>
+      </div>
+      <div class="reel reveal">
+        <div class="reel-frame"><video id="rv" src="media/manor-reel.mp4" poster="media/reel-poster.jpg" autoplay muted playsinline preload="metadata" aria-label="סרטון קצר מעבודות של מנור"></video></div>
+        <button class="reel-pp" id="rpp" type="button" aria-label="עצירת הסרטון">❚❚</button>
+        <div class="reel-tabs"><button class="chip" aria-pressed="true" data-r="0">מהסטודיו</button><button class="chip" aria-pressed="false" data-r="1">חמישה עולמות</button></div>
+      </div>
+    </div>
+    <div class="board reveal" id="board"></div>
+  </div>
+</section>
+
+<section class="manifesto">
+  <div class="wrap">
+    <span class="kicker reveal">למה הקורס הזה קיים</span>
+    <p id="mf">מיתוג הוא לא לוגו. הוא הרגע שבו אורחת מרימה בקבוק מים, רואה עליו את שם הילד באותו גוון של ההזמנה שקיבלה לפני חודש, ומחייכת בלי לדעת למה. את הרגע הזה אני בונה כל שבוע. בקורס הזה אני מלמדת אותך לבנות אותו בעצמך.</p>
+    <div class="sign reveal" id="sign"><svg viewBox="0 0 120 46"><path d="M8 34c10-22 18-24 20-8 2 14 6 12 12-6 4-12 10-12 10 2 0 10 6 10 12 0 5-9 9-9 11 0 2 8 8 9 14 0 4-6 10-8 18-2"/></svg><span>מנור מסלם</span></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="method-head">
+      <div><span class="kicker reveal">השיטה</span><h2 class="display reveal">ארבע תנועות.<br>כל פרויקט.</h2></div>
+      <p class="reveal">לא עוד השראה מפינטרסט. שיטת עבודה אחת, שחוזרת על עצמה בחינה, בפסח, בבר מצווה ובמזווה של לקוחה, ונותנת תוצאה עקבית בכל פעם.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">01</div><h3>להקשיב</h3><p>שיחת בריף של עשר שאלות, לוח השראה שמכריע ולא מבלבל, ומשפט קונספט אחד שכל החלטה נמדדת מולו.</p></div>
+      <div class="step reveal"><div class="n">02</div><h3>להחליט</h3><p>פלטה ביחס 60–30–10, זוג גופנים עבריים שעובד, ואלמנט חתימה אחד שמחבר עשרים פריטים לשפה אחת.</p></div>
+      <div class="step reveal"><div class="n">03</div><h3>לייצר</h3><p>קובץ שיוצא נכון מהמדפסת בפעם הראשונה, נייר שמתאים לפריט, חיתוך והרכבה בפס ייצור, וצילום שמוכר.</p></div>
+      <div class="step reveal"><div class="n">04</div><h3>לתמחר</h3><p>נוסחת מחיר שאפשר לעמוד מאחוריה, חבילות, מקדמה ומדיניות תיקונים. כך תחביב הופך לעסק.</p></div>
     </div>
   </div>
 </section>
 
-<section id="lab">
-  <div class="wrap lab">
-    <div class="reveal">
-      <span class="eyebrow">טעימה מהשיעור 3.1</span>
-      <h2>חוק 60–30–10</h2>
-      <p>מנור עובדת כמעט תמיד עם פלטה של שלושה עד ארבעה צבעים: 60% בסיס רגוע, 30% צבע משני, ו־10% הדגשה אחת. נסי בעצמך: בחרי פלטה, כתבי שם, ותראי איך מדבקה אחת משנה אופי.</p>
-      <p class="legend">בקורס תקבלי את ארבע הפלטות האלה בקודי צבע מדויקים, ואת הדרך לבנות פלטה משלך מהפריט "הגיבור" של כל אירוע.</p>
+
+<section class="lvl" style="padding-top:0">
+  <div class="wrap">
+    <div class="lvl-head">
+      <div><span class="kicker reveal">מה זה עושה לך</span><h2 class="display reveal">את תהיי זאת<br>ש<em>כולן</em> מתקשרות אליה.</h2></div>
+      <p class="reveal">זה לא עוד תחביב יפה. זה מקצוע שמכניס כסף, ויכולת שמשנה את המקום שלך בחבורה: כל אירוע שאת נוגעת בו עולה רמה, וכולם שואלים מי עשתה את זה.</p>
     </div>
-    <div class="lab-board reveal">
-      <div class="swatches" role="group" aria-label="בחירת פלטה"></div>
-      <div class="mock" id="mock">
-        <div class="label" id="lbl"><small id="lblsub">יום הולדת 6</small><strong id="lblname">נועה</strong></div>
-        <div class="bar"><span id="b1" style="flex:6"></span><span id="b2" style="flex:3"></span><span id="b3" style="flex:1"></span></div>
-      </div>
-      <div class="namefield"><input id="nm" maxlength="14" value="נועה" aria-label="שם על המדבקה"></div>
+    <div class="pillars">
+      <div class="pillar reveal"><div class="big">מקצוע.</div><p>שיטה שלומדים, לא כישרון שנולדים איתו. אותן ארבע תנועות בכל פרויקט, מחינה ועד מזווה.</p></div>
+      <div class="pillar reveal"><div class="big">פרנסה.</div><p>פרק שלם על כסף: נוסחת מחיר, חבילות, מקדמות ותבניות הודעה. איך גובים על מה שעד היום עשית בחינם.</p></div>
+      <div class="pillar reveal"><div class="big">שם.</div><p>כל שולחן שעיצבת הוא מודעה. האורחות מצלמות, שואלות, ומבקשות את הטלפון שלך.</p></div>
+    </div>
+    <div class="compare reveal" id="cmp">
+      <div class="side before"><span class="lab2">אירוע רגיל</span><svg viewBox="0 0 880 330"><rect x="60" y="300" width="760" height="8" rx="4" fill="#bbb" opacity=".6"/><g transform="translate(90,120)"><rect x="22" y="0" width="16" height="16" rx="3" fill="#999"/><path d="M20 16h20v14c0 6 14 10 14 24v110c0 6-4 10-10 10H16c-6 0-10-4-10-10V54c0-14 14-18 14-24z" fill="#fff" stroke="#ccc" stroke-width="1.5"/><rect x="6" y="84" width="48" height="50" fill="#fff"/><text x="30" y="114" text-anchor="middle" font-size="9" fill="#aaa" class="tbody">WATER</text></g><g transform="translate(170,120)"><rect x="22" y="0" width="16" height="16" rx="3" fill="#999"/><path d="M20 16h20v14c0 6 14 10 14 24v110c0 6-4 10-10 10H16c-6 0-10-4-10-10V54c0-14 14-18 14-24z" fill="#fff" stroke="#ccc" stroke-width="1.5"/><rect x="6" y="84" width="48" height="50" fill="#fff"/><text x="30" y="114" text-anchor="middle" font-size="9" fill="#aaa" class="tbody">WATER</text></g><g transform="translate(250,120)"><rect x="22" y="0" width="16" height="16" rx="3" fill="#999"/><path d="M20 16h20v14c0 6 14 10 14 24v110c0 6-4 10-10 10H16c-6 0-10-4-10-10V54c0-14 14-18 14-24z" fill="#fff" stroke="#ccc" stroke-width="1.5"/><rect x="6" y="84" width="48" height="50" fill="#fff"/><text x="30" y="114" text-anchor="middle" font-size="9" fill="#aaa" class="tbody">WATER</text></g><g transform="translate(360,90)"><rect width="180" height="210" rx="6" fill="#fff" stroke="#ccc" stroke-width="1.5"/><text x="90" y="110" text-anchor="middle" font-size="18" fill="#999" class="tbody">Happy Birthday</text></g><g transform="translate(600,150)"><path d="M10 30h70l8 120H2z" fill="#fff" stroke="#ccc" stroke-width="1.5"/><path d="M30 30c0-26 30-26 30 0" stroke="#bbb" stroke-width="4" fill="none"/></g><g transform="translate(700,150)"><path d="M10 30h70l8 120H2z" fill="#fff" stroke="#ccc" stroke-width="1.5"/><path d="M30 30c0-26 30-26 30 0" stroke="#bbb" stroke-width="4" fill="none"/></g></svg></div>
+      <div class="side after"><span class="lab2">אירוע עם מיתוג</span><svg viewBox="0 0 880 330"><rect x="60" y="300" width="760" height="8" rx="4" fill="var(--gold)" opacity=".6"/><g transform="translate(90,120)"><rect x="22" y="0" width="16" height="16" rx="3" fill="var(--accent)"/><path d="M20 16h20v14c0 6 14 10 14 24v110c0 6-4 10-10 10H16c-6 0-10-4-10-10V54c0-14 14-18 14-24z" fill="var(--paper)" stroke="#ccc" stroke-width="1.5"/><rect x="6" y="84" width="48" height="50" fill="var(--soft)"/><text data-name x="30" y="116" text-anchor="middle" font-size="15" fill="var(--accent)">נועה</text></g><g transform="translate(170,120)"><rect x="22" y="0" width="16" height="16" rx="3" fill="var(--accent)"/><path d="M20 16h20v14c0 6 14 10 14 24v110c0 6-4 10-10 10H16c-6 0-10-4-10-10V54c0-14 14-18 14-24z" fill="var(--paper)" stroke="#ccc" stroke-width="1.5"/><rect x="6" y="84" width="48" height="50" fill="var(--soft)"/><text data-name x="30" y="116" text-anchor="middle" font-size="15" fill="var(--accent)">נועה</text></g><g transform="translate(250,120)"><rect x="22" y="0" width="16" height="16" rx="3" fill="var(--accent)"/><path d="M20 16h20v14c0 6 14 10 14 24v110c0 6-4 10-10 10H16c-6 0-10-4-10-10V54c0-14 14-18 14-24z" fill="var(--paper)" stroke="#ccc" stroke-width="1.5"/><rect x="6" y="84" width="48" height="50" fill="var(--soft)"/><text data-name x="30" y="116" text-anchor="middle" font-size="15" fill="var(--accent)">נועה</text></g><g transform="translate(360,90)"><rect width="180" height="210" rx="6" fill="var(--paper)" stroke="#ccc" stroke-width="1.5"/><rect x="10" y="10" width="160" height="190" fill="none" stroke="var(--gold)" stroke-width="1.5"/><text class="tbody" x="90" y="52" text-anchor="middle" font-size="10" fill="var(--mute)">יום הולדת</text><text data-name x="90" y="112" text-anchor="middle" font-size="44" fill="var(--accent)">נועה</text><rect x="10" y="130" width="160" height="28" fill="var(--soft)"/><circle cx="90" cy="182" r="11" fill="var(--accent)"/></g><g transform="translate(600,150)"><path d="M10 30h70l8 120H2z" fill="var(--soft)" stroke="#ccc" stroke-width="1.5"/><path d="M30 30c0-26 30-26 30 0" stroke="var(--gold)" stroke-width="4" fill="none"/><circle cx="45" cy="88" r="26" fill="var(--paper)"/><text data-initial x="45" y="98" text-anchor="middle" font-size="26" fill="var(--accent)">נ</text></g><g transform="translate(700,150)"><path d="M10 30h70l8 120H2z" fill="var(--soft)" stroke="#ccc" stroke-width="1.5"/><path d="M30 30c0-26 30-26 30 0" stroke="var(--gold)" stroke-width="4" fill="none"/><circle cx="45" cy="88" r="26" fill="var(--paper)"/><text data-initial x="45" y="98" text-anchor="middle" font-size="26" fill="var(--accent)">נ</text></g></svg></div>
+      <div class="handle"></div>
+      <input type="range" min="0" max="100" value="50" aria-label="השוואה בין אירוע רגיל לאירוע ממותג">
+    </div>
+    <p class="cmp-note">גררי את הידית. אותם פריטים בדיוק, רמה אחרת לגמרי.</p>
+  </div>
+</section>
+
+<section class="lab" id="lab">
+  <div class="wrap lab-grid">
+    <div>
+      <span class="kicker reveal">טעימה מפרק 3</span>
+      <h2 class="display reveal">60 · 30 · 10</h2>
+      <p class="reveal">כמעט כל עבודה שלי נשענת על חוק אחד: שישים אחוז בסיס שקט, שלושים אחוז צבע משני, ועשרה אחוז הדגשה אחת. הוא נשמע פשוט. ההבדל בין הזמנה מבולגנת להזמנה שנראית יקרה נמצא בדיוק בו.</p>
+      <div class="ratio reveal" id="ratio"><div id="r60">60</div><div id="r30">30</div><div id="r10">10</div></div>
+      <div class="verdict" id="verdict">מאוזן. העין יודעת לאן להסתכל.</div>
+      <label class="switch reveal"><input type="checkbox" id="chaos"> לשבור את החוק</label>
+    </div>
+    <div class="reveal">
+      <div class="invite" id="invite"><div class="frame"></div><small>יום הולדת</small><div class="nm" data-name>נועה</div><div>חוגגת שש</div><div class="band"></div><div class="meta">שישי, 10:00 · בגינה של סבתא</div><div class="seal" data-initial>נ</div></div>
     </div>
   </div>
 </section>
+
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true"><figure><img alt=""><p></p></figure></div>
 
 <section id="curriculum" style="padding-top:0">
   <div class="wrap">
-    <span class="eyebrow">הסילבוס המלא</span>
-    <h2>11 מודולים. אירוע אמיתי אחד שמתמתג לאורך כל הדרך.</h2>
-    <p class="lead" style="max-width:60ch">כבר בשיעור הראשון בוחרים "פרויקט ליווי": אירוע אמיתי שמתקרב. כל מודול מיישמים עליו, ובסוף הקורס הוא פרויקט הגמר ותיק העבודות הראשון שלך.</p>
-    <div class="curr" id="curr"></div>
+    <div class="curr-head">
+      <span class="kicker reveal">הסילבוס</span>
+      <h2 class="display reveal">שנים עשר פרקים.<br>אירוע אמיתי אחד.</h2>
+      <p class="reveal">בשיעור הראשון את בוחרת אירוע אמיתי שמתקרב. כל פרק את מיישמת עליו, ובסוף הקורס הוא פרויקט הגמר שלך ותיק העבודות הראשון שלך.</p>
+    </div>
+    <div class="index" id="idx"></div>
+  </div>
+</section>
+<div class="peek" id="peek"><img alt=""></div>
+
+<section style="padding-top:0">
+  <div class="wrap who">
+    <div class="col reveal"><span class="kicker">הקורס בשבילך אם</span><h3 class="display" style="margin-top:16px">את אוהבת פרטים.</h3><ul>
+      <li>את מעצבת לאירועים של המשפחה והחברים ורוצה שזה ייראה מקצועי</li>
+      <li>את כבר עושה את זה מהלב, ורוצה להפוך את זה לעסק קטן ומסודר</li>
+      <li>יש לך עסק קטן ואת רוצה זהות יפה ועקבית, בלי סוכנות</li>
+      <li>את מחפשת שיטה, לא עוד השראה</li></ul></div>
+    <div class="col dark reveal"><span class="kicker" style="color:var(--bg)">מה צריך כדי להתחיל</span><h3 class="display" style="margin-top:16px">פחות ממה שנדמה.</h3><ul>
+      <li>מחשב או טאבלט וחשבון Canva. החינמי מספיק</li>
+      <li>מדפסת ביתית לבדיקות</li>
+      <li>מספריים או סכין חיתוך</li>
+      <li>שעה או שעתיים בשבוע. בלי ניסיון קודם בעיצוב</li></ul></div>
   </div>
 </section>
 
-<section class="studio" aria-labelledby="studio-h">
-  <div class="wrap studio-grid">
-    <div class="reel reveal">
-      <div class="reel-frame">
-        <video src="media/manor-reel.mp4" poster="media/reel-poster.jpg" autoplay muted playsinline preload="metadata" aria-label="סרטון קצר: עבודות של מנור"></video>
-        <button class="reel-toggle" type="button" aria-label="עצירת הסרטון">❚❚</button>
-      </div>
-      <div class="reel-tag">✦ 27 שניות מהסטודיו</div>
-      <div class="reel-dots" role="tablist" aria-label="בחירת סרטון"><button type="button" role="tab" aria-selected="true" data-i="0">מהסטודיו</button><button type="button" role="tab" aria-selected="false" data-i="1">חמישה עולמות</button></div>
+<section class="teacher-s" style="padding-top:0">
+  <div class="wrap teacher">
+    <div class="ph reveal"><img src="../img/248228.jpg" alt="מדבקות לצנצנות תבלינים, עבודה של מנור" loading="lazy">
+      <svg class="stamp" viewBox="0 0 130 130" aria-hidden="true"><circle cx="65" cy="65" r="62" fill="var(--paper)"/><circle cx="65" cy="65" r="54" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="2 4"/><text x="65" y="74" text-anchor="middle" style="font-family:var(--display);font-weight:var(--dw);font-size:44px;fill:var(--accent)">מ</text><text x="65" y="98" text-anchor="middle" style="font-family:var(--body);font-weight:800;font-size:11px;letter-spacing:0;fill:var(--mute)">בעבודת יד</text></svg>
     </div>
-    <div class="studio-copy reveal">
-      <span class="eyebrow">מהשולחן של מנור</span>
-      <h2 id="studio-h">שם אחד יכול להפוך <em>חפץ</em> למתנה.</h2>
-      <p class="lead">נרות, גרביים, סטים לשבת, סלי תבלינים, משלוחי מנות ובקבוקי יין. כל אחד מהם עבר את אותה שיטה שתלמדי בקורס: להקשיב, לבחור פלטה, לכתוב שם בכתב הנכון, ולהגיש יפה.</p>
-      <p class="hint">גללי, רחפי, תראי מקרוב ↓</p>
-    </div>
-  </div>
-  <div class="marquee reveal" aria-label="עבודות של מנור">
-    <div class="track">
-        <figure class="tile"><img src="media/candles_group.jpg" alt="נרות "מזמור לתודה", עבודה של מנור" loading="lazy"><figcaption><small>אירועים</small>נרות "מזמור לתודה"</figcaption></figure>
-        <figure class="tile"><img src="media/socks_miel.jpg" alt="גרביים עם שם, עבודה של מנור" loading="lazy"><figcaption><small>ילדים</small>גרביים עם שם</figcaption></figure>
-        <figure class="tile"><img src="media/heic_2165.jpg" alt="כיסוי דרכון, עבודה של מנור" loading="lazy"><figcaption><small>מתנות</small>כיסוי דרכון</figcaption></figure>
-        <figure class="tile"><img src="media/pesach_crop.jpg" alt="יין והגדה משפחתית, עבודה של מנור" loading="lazy"><figcaption><small>חגים</small>יין והגדה משפחתית</figcaption></figure>
-        <figure class="tile"><img src="media/heic_9507.jpg" alt="מגבת לתינוק, עבודה של מנור" loading="lazy"><figcaption><small>ילדים</small>מגבת לתינוק</figcaption></figure>
-        <figure class="tile"><img src="media/choc_closeup.jpg" alt="שוקולד לכל אורח, עבודה של מנור" loading="lazy"><figcaption><small>ימי הולדת</small>שוקולד לכל אורח</figcaption></figure>
-        <figure class="tile"><img src="media/heic_9439.jpg" alt="כובע לחתן הקטן, עבודה של מנור" loading="lazy"><figcaption><small>אירועים</small>כובע לחתן הקטן</figcaption></figure>
-        <figure class="tile"><img src="media/candle_single.jpg" alt="נר תודה, עבודה של מנור" loading="lazy"><figcaption><small>אירועים</small>נר תודה</figcaption></figure>
-        <figure class="tile"><img src="media/heic_9697.jpg" alt="גרביים בשחור, עבודה של מנור" loading="lazy"><figcaption><small>ילדים</small>גרביים בשחור</figcaption></figure>
-        <figure class="tile"><img src="media/heic_1022.jpg" alt="בגד גוף ליום הולדת, עבודה של מנור" loading="lazy"><figcaption><small>ימי הולדת</small>בגד גוף ליום הולדת</figcaption></figure>
-        <figure class="tile"><img src="media/shabbat_set.jpg" alt="סט שבת לגן שלם, עבודה של מנור" loading="lazy"><figcaption><small>שבת</small>סט שבת לגן שלם</figcaption></figure>
-        <figure class="tile"><img src="media/spices.jpg" alt="סל תבלינים למטבח חדש, עבודה של מנור" loading="lazy"><figcaption><small>לבית</small>סל תבלינים למטבח חדש</figcaption></figure>
-        <figure class="tile"><img src="media/purim.jpg" alt="משלוח מנות עם חיוך, עבודה של מנור" loading="lazy"><figcaption><small>חגים</small>משלוח מנות עם חיוך</figcaption></figure>
-        <figure class="tile"><img src="media/glass.jpg" alt="כוס קידוש חרוטה, עבודה של מנור" loading="lazy"><figcaption><small>שבת</small>כוס קידוש חרוטה</figcaption></figure>
-        <figure class="tile"><img src="media/backpack.jpg" alt="תיק וקופסת אוכל עם שם, עבודה של מנור" loading="lazy"><figcaption><small>ילדים</small>תיק וקופסת אוכל עם שם</figcaption></figure>
-        <figure class="tile"><img src="media/womensday.jpg" alt="יום האישה בעשר דמויות, עבודה של מנור" loading="lazy"><figcaption><small>חגים</small>יום האישה בעשר דמויות</figcaption></figure>
-        <figure class="tile"><img src="media/bottle_gift.jpg" alt="מזכרת לאורחים, עבודה של מנור" loading="lazy"><figcaption><small>אירועים</small>מזכרת לאורחים</figcaption></figure>
-        <figure class="tile"><img src="media/house_rules.jpg" alt="חוקי הבית, עבודה של מנור" loading="lazy"><figcaption><small>לבית</small>חוקי הבית</figcaption></figure>
-        <figure class="tile"><img src="media/kippah.jpg" alt="כיפה לאבא של שבת, עבודה של מנור" loading="lazy"><figcaption><small>שבת</small>כיפה לאבא של שבת</figcaption></figure>
-        <figure class="tile"><img src="media/wine.jpg" alt="יין לחג עם שם המשפחה, עבודה של מנור" loading="lazy"><figcaption><small>חגים</small>יין לחג עם שם המשפחה</figcaption></figure>
-        <figure class="tile"><img src="media/ima_shabbat.jpg" alt="אמא של שבת, עבודה של מנור" loading="lazy"><figcaption><small>שבת</small>אמא של שבת</figcaption></figure>
-        <figure class="tile"><img src="media/challah_card.jpg" alt="כרטיס הפרשת חלה, עבודה של מנור" loading="lazy"><figcaption><small>לבית</small>כרטיס הפרשת חלה</figcaption></figure>
+    <div>
+      <span class="kicker reveal">מי מלמדת</span>
+      <h2 class="display reveal">נעים מאוד,<br>אני מנור מסלם.</h2>
+      <blockquote class="reveal">הטעות הנפוצה ביותר שאני רואה היא לפתוח קנבה לפני שמבינים מה הלקוחה באמת רוצה. כאן אני מלמדת איך אני עובדת בפועל, לא תיאוריה של סטודיו.</blockquote>
+      <p class="reveal">העסק שלי נולד מאהבה לפרטים וגדל מחברה לחברה, מפה לאוזן. אני ממתגת חגים, ימי הולדת, חינות וחתונות, מזווים ועסקים קטנים, הכול בעבודת יד. הקורס הזה הוא השיטה שלי, מסודרת כך שתוכלי לעבוד איתה מחר בבוקר.</p>
     </div>
   </div>
 </section>
 
 <section style="padding-top:0">
   <div class="wrap">
-    <h2 class="reveal">למי הקורס מתאים?</h2>
-    <div class="split">
-      <div class="box yes reveal">
-        <h3>בשבילך אם</h3>
-        <ul>
-          <li>את אוהבת פרטים ורוצה לעצב לאירועים של המשפחה והחברים</li>
-          <li>את כבר עושה את זה "בשביל הכיף" ורוצה להפוך את זה לעסק קטן</li>
-          <li>יש לך עסק קטן ואת רוצה זהות יפה ועקבית בלי סוכנות</li>
-          <li>את רוצה שיטה, לא עוד השראה מפינטרסט</li>
-        </ul>
-      </div>
-      <div class="box reveal">
-        <h3>מה צריך כדי להתחיל</h3>
-        <ul>
-          <li>מחשב או טאבלט וחשבון Canva (החינמי מספיק)</li>
-          <li>מדפסת ביתית לבדיקות</li>
-          <li>מספריים או סכין חיתוך</li>
-          <li>שעה עד שעתיים בשבוע. בלי ניסיון קודם בעיצוב</li>
-        </ul>
-      </div>
+    <span class="kicker reveal">מה בפנים</span>
+    <div class="get">
+      <div class="reveal"><b>38</b><span>שיעורים קצרים וממוקדים</span></div>
+      <div class="reveal"><b>12</b><span>פרקים, ומשימה מעשית בסוף כל אחד</span></div>
+      <div class="reveal"><b>10</b><span>שאלות בריף ללקוחה, מוכנות לשליחה</span></div>
+      <div class="reveal"><b>4</b><span>פלטות מוכנות בקודי צבע מדויקים</span></div>
+      <div class="reveal"><b>5</b><span>זוגות גופנים בעברית שעובדים</span></div>
+      <div class="reveal"><b>1</b><span>פרויקט גמר, מהבריף ועד הצילום</span></div>
     </div>
-  </div>
-</section>
-
-<section class="manor">
-  <div class="wrap grid">
-    <div class="photo reveal"><img src="../img/248228.jpg" alt="עבודה של מנור: מדבקות לצנצנות" loading="lazy"></div>
-    <div class="reveal">
-      <span class="eyebrow">מי מלמדת</span>
-      <h2>נעים מאוד, אני מנור מסלם</h2>
-      <blockquote>הטעות הכי נפוצה שאני רואה: פותחים קנבה לפני שמבינים מה הלקוחה רוצה. בקורס הזה אני מלמדת איך אני באמת עובדת, לא תיאוריה של סטודיו.</blockquote>
-      <p style="color:var(--mute)">העסק של מנור נולד מאהבה לפרטים וגדל מחברה לחברה, מפה לאוזן. היא ממתגת חגים, ימי הולדת, חינות וחתונות, מזווים ועסקים קטנים, הכול בעבודת יד. הקורס הוא השיטה שלה, מסודרת לשיעורים.</p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2 class="reveal">מה מקבלים</h2>
-    <ul class="get">
-      <li class="reveal"><span>🎬</span>34 שיעורים קצרים וממוקדים</li>
-      <li class="reveal"><span>📝</span>11 דפי עבודה להדפסה ולמילוי</li>
-      <li class="reveal"><span>📋</span>שאלון בריף ללקוחה, מוכן לשליחה</li>
-      <li class="reveal"><span>🎨</span>4 פלטות מוכנות ו־5 זוגות פונטים בעברית</li>
-      <li class="reveal"><span>🧮</span>מחשבון תמחור ותבניות הודעה לוואטסאפ</li>
-      <li class="reveal"><span>✅</span>צ'קליסט קובץ להדפסה ומתכנן אירוע</li>
-    </ul>
   </div>
 </section>
 
 <section class="offer" id="offer">
   <div class="wrap">
-    <h2 class="reveal">מצטרפות עכשיו, בשקל</h2>
-    <p class="lead reveal" style="margin-inline:auto">הקורס נפתח עכשיו במחיר השקה סמלי, למי שמקבלת את הקישור.</p>
-    <div class="box reveal">
-      <div class="ribbon">מחיר השקה</div>
-      <div class="big">1 <small>₪</small></div>
+    <span class="kicker reveal">מחיר השקה</span>
+    <h2 class="display reveal">הדלת פתוחה.</h2>
+    <div class="ticket reveal">
+      <div class="for">כרטיס כניסה עבור</div>
+      <div class="who-name" data-name>נועה</div>
+      <div class="price">1<small>₪</small></div>
+      <div class="for">קורס המיתוג של מנור</div>
+      <div class="cut"></div>
       <ul>
-        <li>גישה מלאה ל־11 המודולים ול־34 השיעורים</li>
-        <li>כל דפי העבודה, התבניות והצ'קליסטים</li>
-        <li>פרויקט גמר עם מחוון</li>
-        <li>לומדים בקצב שלך, מכל מכשיר</li>
+        <li>גישה מלאה ל־12 הפרקים ול־38 השיעורים</li>
+        <li>דפי עבודה, תבניות וצ'קליסטים</li>
+        <li>פרויקט גמר עם המחוון שלי</li>
+        <li>בקצב שלך, מכל מכשיר</li>
       </ul>
-      <a class="btn buy" href="#" data-buy>לרכישת הקורס ב־1 ₪</a>
+      <a class="btn btn-solid" href="#" data-buy>לרכישת הקורס</a>
       <p class="fine">תשלום מאובטח בכרטיס אשראי, עם חשבונית. מיד אחרי התשלום עוברים לדף הכניסה לקורס.</p>
     </div>
   </div>
 </section>
 
-<section class="faq" style="padding-top:0">
-  <div class="wrap" style="max-width:780px">
-    <h2>שאלות ותשובות</h2>
-    <details><summary>אין לי שום ניסיון בעיצוב. זה מתאים לי?</summary><p>כן. הקורס מתחיל מהבסיס: מה זה מיתוג, איך בוחרים צבעים ופונטים, ואיך עובדים בקנבה. כל שיעור נגמר במשימה קטנה ומעשית.</p></details>
-    <details><summary>באילו תוכנות משתמשים?</summary><p>בעיקר Canva, והחשבון החינמי מספיק כדי להתחיל. מנור מראה גם מתי שווה לעבור לתוכנה וקטורית או למכונת חיתוך, אבל זה לא חובה.</p></details>
-    <details><summary>כמה זמן יש לי גישה?</summary><p>הגישה לקורס פתוחה ואפשר ללמוד בקצב שלך. ההמלצה של מנור: מודול בשבוע.</p></details>
-    <details><summary>אפשר ללמוד לעשות מזה כסף?</summary><p>מודול שלם מוקדש לעסק: נוסחת תמחור, חבילות, מקדמות, ציר זמנים ותבניות הודעה ללקוחות, וגם איך למצוא לקוחות בלי תקציב פרסום.</p></details>
-    <details><summary>מה עם דמויות מסרטים?</summary><p>מנור מסבירה למה לא מוכרים מוצרים עם דמויות מוגנות בלי רישיון, ואיך בונים במקום זה "עולם" שהילד אוהב, שהוא גם יפה יותר וגם בטוח.</p></details>
-    <details><summary>יש לי שאלה לפני שאני מצטרפת</summary><p>אפשר לכתוב למנור בוואטסאפ: <a href="https://wa.me/972524850808?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%A0%D7%95%D7%A8%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%A7%D7%95%D7%A8%D7%A1%20%D7%94%D7%9E%D7%99%D7%AA%D7%95%D7%92">052-4850808</a>.</p></details>
+<section style="padding-top:0">
+  <div class="wrap faq">
+    <span class="kicker reveal">לפני שמצטרפים</span>
+    <h2 class="display reveal">שאלות.</h2>
+    <details><summary>אין לי ניסיון בעיצוב. זה מתאים לי?</summary><p>כן. הקורס מתחיל מהיסודות: מה זה מיתוג, איך בוחרים צבעים וגופנים, ואיך עובדים בקנבה. כל שיעור מסתיים במשימה קטנה ומעשית.</p></details>
+    <details><summary>באילו תוכנות עובדים?</summary><p>בעיקר Canva, והחשבון החינמי מספיק כדי להתחיל. אני מראה גם מתי כדאי לעבור לתוכנה וקטורית או למכונת חיתוך, אבל זה לא תנאי.</p></details>
+    <details><summary>כמה זמן הגישה פתוחה?</summary><p>לומדים בקצב שלך. ההמלצה שלי: פרק בשבוע, על האירוע האמיתי שבחרת.</p></details>
+    <details><summary>אפשר להפוך את זה לפרנסה?</summary><p>פרק שלם מוקדש לעסק: נוסחת תמחור, חבילות, מקדמות, ציר זמנים, תבניות הודעה ללקוחות, ואיך מוצאים לקוחות בלי תקציב פרסום.</p></details>
+    <details><summary>ומה עם דמויות מסרטים?</summary><p>אני מסבירה למה לא מוכרים מוצרים עם דמויות מוגנות בלי רישיון, ואיך בונים במקומן עולם שהילד אוהב. התוצאה יפה יותר, וגם שקטה יותר מבחינה משפטית.</p></details>
+    <details><summary>יש לי שאלה לפני שאני מצטרפת</summary><p>אפשר לכתוב לי בוואטסאפ: <a href="https://wa.me/972524850808?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%A0%D7%95%D7%A8%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%A7%D7%95%D7%A8%D7%A1%20%D7%94%D7%9E%D7%99%D7%AA%D7%95%D7%92">052-4850808</a>.</p></details>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">קורס המיתוג של מנור · כל פרט מקבל שם<br>הקורס נכתב ומועבר על ידי מנור מסלם</div>
+  <div class="wrap"><div class="big">כל פרט מקבל שם</div><p>קורס המיתוג של מנור · נכתב ומועבר על ידי מנור מסלם</p></div>
 </footer>
 
-<div class="sticky" id="sticky"><span class="t">קורס המיתוג של מנור · מחיר השקה</span><a class="btn buy" href="#offer">להצטרפות · 1 ₪</a></div>
+<div class="dock" id="dock"><span class="t">קורס המיתוג של מנור · מחיר השקה</span><a class="btn" href="#offer">להצטרפות · ₪1</a></div>
 
 <script>
-// קישור הרכישה: מתעדכן כשהקורס עולה בסקולר
-var BUY_URL = "https://secure.cardcom.solutions/EA/EA5/z8bNAIgNk2jP0KuCq0Dg/PaymentSP";
-document.querySelectorAll('[data-buy]').forEach(function(a){
-  if(BUY_URL){a.href=BUY_URL;a.rel="noopener"}
-  else a.addEventListener('click',function(e){e.preventDefault();a.textContent='הרכישה נפתחת ממש בקרוב';});
-});
+(function(){
+var BUY_URL="https://secure.cardcom.solutions/EA/EA5/z8bNAIgNk2jP0KuCq0Dg/PaymentSP";
+document.querySelectorAll('[data-buy]').forEach(function(a){a.href=BUY_URL;a.rel="noopener"});
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var root=document.documentElement;
 
-var MODULES=[
- ["ברוכה הבאה","למה \"כל פרט מקבל שם\"|איך ללמוד את הקורס ולבחור פרויקט ליווי","כתבי מה פרויקט הליווי שלך ומה התאריך שלו"],
- ["מה זה מיתוג באמת","לוגו, זהות ומיתוג: שלושה דברים שונים|שלושת חוקי היסוד: אחד במרכז, פחות אבל בכל מקום, פרט מפתיע אחד|לקרוא מיתוג בעולם","דף עבודה \"עיניים של מעצבת\" על שלושה מוצרים מהמטבח"],
- ["להקשיב לפני שמעצבים","שיחת הבריף ושאלון של 10 שאלות ללקוחה|לוח השראה ככלי החלטה|הקונספט במשפט אחד","בריף, לוח השראה ומשפט קונספט לפרויקט הליווי"],
- ["שפה ויזואלית","צבע: חוק 60–30–10, מסך מול נייר, ואיך מקבלים זהב|טיפוגרפיה בעברית: 5 זוגות פונטים מנצחים|אלמנט החתימה, ולמה לא דמויות מוגנות|כרטיס הזהות של הפרויקט","כרטיס זהות בעמוד אחד בקנבה"],
- ["כלים וחומרים","הסטודיו הדיגיטלי: Canva, וקטור ומכונת חיתוך|נייר, מדבקות וגימור: מה מתאים למה|הדפסה בבית או בדפוס","הדפסת כרטיס הזהות על שני ניירות והשוואה"],
- ["אירועים וחגים","מערכת ולא פריטים: מסע האורח|רשימות לפי אירוע: חינה, שבת חתן, רווקות, בר מצווה, חתונה|חגים לאורך השנה ופרט מפתיע לכל חג|ציר זמנים מ־21 יום לפני","מתכנן אירוע מלא עם ציר זמנים"],
- ["עולם הילדים","יום הולדת בעולם שהילד הכי אוהב|הסט הבסיסי והסט המלא|גן, אבא/אמא של שבת ומדבקות שם","באנר, טופר ומדבקה לשקית בסט אחד"],
- ["לבית ולמטבח","מזווה שנראה כמו מעדנייה|תבלינים, מקרר וארון ילדים|מתנה מבית","מיתוג 5 צנצנות אמיתיות, לפני ואחרי"],
- ["עסקים קטנים","ערכת זהות בסיסית לעסק|לוגו פשוט שעובד בכל גודל|אריזה ופיד אינסטגרם עקבי","ערכה בסיסית לעסק של חברה"],
- ["מהמסך לשולחן","צ'קליסט קובץ להדפסה: בליד, רזולוציה, אזור בטוח|חיתוך והרכבה בפס ייצור|צילום עבודה שמוכרת","הדפסה, חיתוך וצילום של סט קטן"],
- ["להפוך את זה לעסק","נוסחת תמחור בלי להתבייש|חבילות, מקדמות ומדיניות תיקונים|וואטסאפ, הזמנות ושירות|למצוא לקוחות בלי תקציב","תמחור הפרויקט ושלוש חבילות לעולם אחד"],
- ["פרויקט גמר","הצגת הפרויקט מהבריף ועד הצילום|המחוון של מנור|מה עכשיו","פוסט סיכום בקהילה ומשוב"]
+/* name: brands every item on the page */
+var nm=document.getElementById('nm');
+function setName(){var v=(nm.value||'').trim()||'נועה';document.querySelectorAll('[data-name]').forEach(function(e){e.textContent=v});document.querySelectorAll('[data-initial]').forEach(function(e){e.textContent=v.charAt(0)})}
+nm.addEventListener('input',setName);
+
+/* palettes: the whole page re-brands */
+var PALS=[
+ {n:'ורוד עתיק',v:{bg:'#faf7f2',paper:'#fffdf9',soft:'#ecd3d1',ink:'#2e1a1e',mute:'#7a6064',accent:'#8c3346',gold:'#b08a4e'}},
+ {n:'מעדנייה',v:{bg:'#f1ece4',paper:'#faf7f1',soft:'#ddd3c3',ink:'#1b1b1b',mute:'#6b645b',accent:'#1b1b1b',gold:'#a67c52'}},
+ {n:'ים תיכון',v:{bg:'#f3f1ea',paper:'#fbfaf6',soft:'#cfe1e2',ink:'#14313a',mute:'#55707a',accent:'#1f5c6b',gold:'#cf8746'}},
+ {n:'זית ושמש',v:{bg:'#f5f1e4',paper:'#fcfaf2',soft:'#dfe2c6',ink:'#262b1b',mute:'#646a52',accent:'#56682b',gold:'#d49b2f'}},
+ {n:'לילה',v:{bg:'#17121a',paper:'#221a24',soft:'#3a2a35',ink:'#f5ece6',mute:'#b7a6ad',accent:'#e9a9b4',gold:'#d4b26a'}}
 ];
-var curr=document.getElementById('curr');
-MODULES.forEach(function(m,i){
-  var d=document.createElement('details');if(i===3)d.open=true;
-  var ls=m[1].split('|');
-  d.innerHTML='<summary><span class="num">'+i+'</span>'+m[0]+'<span class="meta">'+ls.length+' שיעורים</span></summary><ul>'+ls.map(function(l){return '<li>'+l+'</li>'}).join('')+'</ul><p class="task"><b>משימה:</b> '+m[2]+'</p>';
-  curr.appendChild(d);
-});
+var pals=document.getElementById('pals');
+PALS.forEach(function(p,i){var b=document.createElement('button');b.className='chip';b.type='button';b.setAttribute('aria-pressed',i===0);
+ b.innerHTML='<i><b style="background:'+p.v.bg+'"></b><b style="background:'+p.v.soft+'"></b><b style="background:'+p.v.accent+'"></b></i>'+p.n;
+ b.onclick=function(){pals.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b)});for(var k in p.v)root.style.setProperty('--'+k,p.v[k]);paintLab()};pals.appendChild(b)});
 
-var PAL=[
- {n:"ורוד עתיק וזהב",c:["#FAF7F2","#E8C4C4","#8C3346","#C9A36A"],sub:"יום הולדת 6"},
- {n:"מעדנייה",c:["#F1ECE4","#FFFFFF","#1E1E1E","#A67C52"],sub:"מזווה · קמח"},
- {n:"ים וחול",c:["#F7F3EA","#A9C6CF","#2F5D6E","#D8B98A"],sub:"ברית · ברוך הבא"},
- {n:"גן ירוק",c:["#F8F6EF","#B7C9A8","#4F6B45","#E3B23C"],sub:"ט\"ו בשבט"}
+var FONTS=[{n:'נקי',f:"'Assistant',sans-serif",w:800},{n:'קלאסי',f:"'Frank Ruhl Libre',serif",w:900},{n:'חגיגי',f:"'Suez One',serif",w:400},{n:'אופנתי',f:"'Karantina',sans-serif",w:700},{n:'שובב',f:"'Rubik',sans-serif",w:800}];
+var fonts=document.getElementById('fonts');
+FONTS.forEach(function(p,i){var b=document.createElement('button');b.className='chip';b.type='button';b.setAttribute('aria-pressed',i===0);b.style.fontFamily=p.f;b.textContent=p.n;
+ b.onclick=function(){fonts.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b)});root.style.setProperty('--display',p.f);root.style.setProperty('--dw',p.w)};fonts.appendChild(b)});
+
+/* label gun: click the hero to stamp the name */
+var hero=document.querySelector('.hero'),stamps=[];
+hero.addEventListener('click',function(e){if(e.target.closest('a,button,input,label,.chip'))return;var r=hero.getBoundingClientRect(),st=document.createElement('span');st.className='stamp-n';st.textContent=(nm.value||'נועה').trim()||'נועה';
+ st.style.left=(e.clientX-r.left)+'px';st.style.top=(e.clientY-r.top)+'px';st.style.setProperty('--r',(Math.random()*30-15).toFixed(0)+'deg');hero.appendChild(st);stamps.push(st);if(stamps.length>14){var o=stamps.shift();o.classList.add('out');setTimeout(function(){o.remove()},500)}});
+
+/* living paint layer: brush strokes keep painting the hero, and the visitor can paint too */
+(function(){var cv=document.getElementById('paint');if(!cv)return;var ctx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),W,H,strokes=[],on=true;
+function size(){var r=hero.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}size();addEventListener('resize',size);
+function col(){var c=['accent','soft','gold','soft'];return cv_(c[Math.floor(Math.random()*c.length)])}
+function cv_(n){return getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim()}
+function bez(a,b,c,d,t){var u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d}
+function spawn(){var side=Math.random()<.5,y0=H*(.15+Math.random()*.7),x0=side?-40:W*.25+Math.random()*W*.3,x3=side?W*.35+Math.random()*W*.25:W+40,y3=y0+(Math.random()-.5)*H*.5;
+ strokes.push({p:[x0,y0,x0+(x3-x0)*.33,y0+(Math.random()-.5)*260,x0+(x3-x0)*.66,y3+(Math.random()-.5)*260,x3,y3],w:22+Math.random()*46,c:col(),t:0,life:1,sp:.006+Math.random()*.006,br:[...Array(7)].map(function(){return (Math.random()-.5)})})}
+function drawStroke(s){var n=Math.floor(s.t*90);ctx.globalAlpha=.32*s.life;ctx.strokeStyle=s.c;ctx.lineCap='round';
+ for(var b=0;b<s.br.length;b++){ctx.lineWidth=s.w*(.22+Math.abs(s.br[b])*.4);ctx.beginPath();for(var i=0;i<=n;i++){var t=i/90,taper=Math.sin(Math.PI*Math.min(1,t/Math.max(.01,s.t)))*.9+.1,o=s.br[b]*s.w*.6*taper,
+  x=bez(s.p[0],s.p[2],s.p[4],s.p[6],t),y=bez(s.p[1],s.p[3],s.p[5],s.p[7],t)+o;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}}
+var last=0,next=0;
+function frame(ts){if(!on){requestAnimationFrame(frame);return}ctx.clearRect(0,0,W,H);if(ts>next&&strokes.length<5){spawn();next=ts+1300+Math.random()*1500}
+ strokes.forEach(function(s){if(s.t<1)s.t=Math.min(1,s.t+s.sp);else s.life-=.0035;if(s.trail){s.life-=.008}drawStroke(s)});strokes=strokes.filter(function(s){return s.life>0});requestAnimationFrame(frame)}
+// visitor paints with finger or mouse
+var trail=null;hero.addEventListener('pointermove',function(e){if(e.target.closest('a,button,input,.chip'))return;var r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ if(!trail||trail.done){trail={pts:[],c:cv_('accent'),life:1};}trail.pts.push([x,y]);if(trail.pts.length>40)trail.pts.shift()},{passive:true});
+var _ds=drawStroke;drawStroke=function(s){_ds(s)};
+(function tl(){if(trail&&trail.pts.length>1){ctx.save();ctx.globalAlpha=.5;ctx.strokeStyle=trail.c;ctx.lineCap='round';ctx.lineJoin='round';for(var i=1;i<trail.pts.length;i++){ctx.lineWidth=2+i*.5;ctx.beginPath();ctx.moveTo(trail.pts[i-1][0],trail.pts[i-1][1]);ctx.lineTo(trail.pts[i][0],trail.pts[i][1]);ctx.stroke()}ctx.restore();if(Math.random()<.35)trail.pts.shift()}requestAnimationFrame(tl)})();
+if('IntersectionObserver'in window)new IntersectionObserver(function(e){on=e[0].isIntersecting},{threshold:0}).observe(hero);
+if(!RM)requestAnimationFrame(frame);else cv.remove()})();
+
+/* stage parallax */
+var stage=document.getElementById('stage'),tbl=document.getElementById('tbl'),objs=[].slice.call(stage.querySelectorAll('.obj'));
+if(!RM){stage.parentElement.addEventListener('pointermove',function(e){var r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ tbl.style.transform='rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg)';objs.forEach(function(o){var d=+o.dataset.d;o.style.transform='translate('+(x*d)+'px,'+(y*d)+'px)'})})}
+
+/* ticker */
+var W=['חינה','שבת חתן','בר מצווה','יום הולדת','פסח','ראש השנה','מזווה','עסק קטן','חתונה','אבא של שבת','משלוח מנות','מסיבת רווקות'];
+var run=document.getElementById('run'),h='';for(var r=0;r<2;r++)W.forEach(function(w){h+='<span>'+w+'</span><span class="dot">·</span>'});run.innerHTML=h;
+
+/* manifesto: words light up on scroll */
+var mf=document.getElementById('mf'),HL=['לא','לוגו.','הרגע','מחייכת','בעצמך.'];
+mf.innerHTML=mf.textContent.split(' ').map(function(w){return '<span class="w'+(HL.indexOf(w)>-1?' hl':'')+'">'+w+'</span>'}).join(' ');
+var ws=[].slice.call(mf.querySelectorAll('.w'));
+function lite(){var r=mf.getBoundingClientRect(),p=(innerHeight*.85-r.top)/(r.height+innerHeight*.35);p=Math.max(0,Math.min(1,p));var k=Math.round(p*ws.length);ws.forEach(function(w,i){w.classList.toggle('on',i<k)})}
+if(RM)ws.forEach(function(w){w.classList.add('on')});else{addEventListener('scroll',lite,{passive:true});lite()}
+
+/* lab */
+var inv=document.getElementById('invite'),chaos=document.getElementById('chaos'),vd=document.getElementById('verdict');
+function cv(n){return getComputedStyle(root).getPropertyValue('--'+n).trim()}
+function paintLab(){var c60=cv('bg'),c30=cv('soft'),c10=cv('accent'),bad=chaos.checked;
+ if(bad){c60=c10;c10=cv('gold');}
+ inv.style.setProperty('--c60',c60);inv.style.setProperty('--c30',bad?cv('gold'):c30);inv.style.setProperty('--c10',bad?cv('soft'):c10);
+ var R=bad?[34,33,33]:[60,30,10];document.getElementById('r60').style.cssText='flex:'+R[0]+';background:'+cv('bg')+';color:'+cv('ink');document.getElementById('r30').style.cssText='flex:'+R[1]+';background:'+cv('soft')+';color:'+cv('ink');document.getElementById('r10').style.cssText='flex:'+R[2]+';background:'+cv('accent')+';color:'+cv('bg');
+ document.getElementById('r60').textContent=R[0];document.getElementById('r30').textContent=R[1];document.getElementById('r10').textContent=R[2];
+ inv.classList.toggle('chaos',bad);vd.textContent=bad?'שלושה צבעים צועקים יחד. אף אחד לא מנצח, והעין מתעייפת.':'מאוזן. העין יודעת לאן להסתכל.'}
+chaos.addEventListener('change',paintLab);paintLab();
+
+/* reels */
+var rv=document.getElementById('rv'),rpp=document.getElementById('rpp'),RL=[['media/manor-reel.mp4','media/reel-poster.jpg'],['media/manor-reel-2.mp4','media/reel2-poster.jpg']],cur=0,tabs=[].slice.call(document.querySelectorAll('[data-r]'));
+function go(i){cur=i;rv.src=RL[i][0];rv.poster=RL[i][1];tabs.forEach(function(t,k){t.setAttribute('aria-pressed',k===i)});if(rpp.textContent!=='▶')rv.play().catch(function(){})}
+rv.addEventListener('ended',function(){go((cur+1)%2)});tabs.forEach(function(t,k){t.onclick=function(){rpp.textContent='❚❚';go(k)}});
+if(RM){rv.removeAttribute('autoplay');rv.pause();rpp.textContent='▶'}
+rpp.onclick=function(){if(rv.paused){rv.play();rpp.textContent='❚❚'}else{rv.pause();rpp.textContent='▶'}};
+if('IntersectionObserver'in window)new IntersectionObserver(function(e){e.forEach(function(x){if(!x.isIntersecting)rv.pause();else if(rpp.textContent!=='▶')rv.play().catch(function(){})})},{threshold:.2}).observe(rv);
+
+/* the table: drag the work around */
+var PICS=[['shabbat_set','סט שבת לגן'],['candles_group','מזמור לתודה'],['spices','סל תבלינים'],['socks_miel','גרביים עם שם'],['purim','משלוח מנות'],['heic_2165','כיסוי דרכון'],['glass','כוס קידוש'],['bottle_gift','מזכרת לאורחים'],['heic_9507','מגבת לתינוק'],['womensday','יום האישה'],['house_rules','חוקי הבית'],['pesach_crop','ליל הסדר'],['backpack','תיק עם שם'],['kippah','אבא של שבת']];
+var board=document.getElementById('board'),z=10,lb=document.getElementById('lb');
+PICS.forEach(function(p,i){var d=document.createElement('div');d.className='pic';d.innerHTML='<img src="media/'+p[0]+'.jpg" alt="'+p[1]+', עבודה של מנור" loading="lazy" draggable="false"><span>'+p[1]+'</span>';
+ d.dataset.i=i;
+ var rot=(Math.random()*16-8).toFixed(1);d.style.transform='rotate('+rot+'deg)';d.style.zIndex=i;
+ var sx,sy,ox,oy,moved;
+ d.addEventListener('pointerdown',function(e){d.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=d.offsetLeft;oy=d.offsetTop;moved=false;d.style.zIndex=++z;d.style.transform='rotate(0deg) scale(1.06)'});
+ d.addEventListener('pointermove',function(e){if(!d.hasPointerCapture(e.pointerId))return;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;
+  var bw=board.clientWidth-d.offsetWidth,bh=board.clientHeight-d.offsetHeight;d.style.left=Math.max(0,Math.min(bw,ox+dx))+'px';d.style.top=Math.max(40,Math.min(bh,oy+dy))+'px'});
+ d.addEventListener('pointerup',function(){d.style.transform='rotate('+(Math.random()*10-5).toFixed(1)+'deg)'});
+ d.addEventListener('dblclick',function(){lb.querySelector('img').src='media/'+p[0]+'.jpg';lb.querySelector('p').textContent=p[1];lb.classList.add('on')});
+ board.appendChild(d)});
+function scatter(){var ps=[].slice.call(board.querySelectorAll('.pic')),bw=board.clientWidth,bh=board.clientHeight,pw=ps[0].offsetWidth,ph=ps[0].offsetHeight,cols=Math.max(2,Math.floor(bw/(pw*.78))),rows=Math.ceil(ps.length/cols);
+ ps.forEach(function(d,i){var c=i%cols,r=Math.floor(i/cols),x=c*(bw-pw)/Math.max(1,cols-1)+(Math.random()*24-12),y=60+r*((bh-ph-80)/Math.max(1,rows-1))+(Math.random()*24-12);d.style.left=Math.max(0,Math.min(bw-pw,x))+'px';d.style.top=Math.max(50,Math.min(bh-ph,y))+'px'})}
+scatter();var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(scatter,200)});
+lb.onclick=function(){lb.classList.remove('on')};addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
+
+/* curriculum */
+var M=[
+ ['ברוכה הבאה','למה "כל פרט מקבל שם"|איך ללמוד את הקורס ולבחור פרויקט ליווי','לכתוב מה פרויקט הליווי שלך ומה התאריך שלו','candles_group'],
+ ['מה זה מיתוג באמת','לוגו, זהות ומיתוג: שלושה דברים שונים|שלושת חוקי היסוד: אחד במרכז, פחות אבל בכל מקום, פרט מפתיע אחד|לקרוא מיתוג בעולם','דף עבודה "עיניים של מעצבת" על שלושה מוצרים מהמטבח','candles_three'],
+ ['להקשיב לפני שמעצבים','שיחת הבריף ושאלון של עשר שאלות ללקוחה|לוח השראה ככלי החלטה|הקונספט במשפט אחד','בריף, לוח השראה ומשפט קונספט לפרויקט הליווי','house_rules'],
+ ['שפה ויזואלית','צבע: חוק 60–30–10, מסך מול נייר, ואיך מקבלים זהב|טיפוגרפיה בעברית: חמישה זוגות גופנים מנצחים|אלמנט החתימה, ולמה לא דמויות מוגנות|כרטיס הזהות של הפרויקט','כרטיס זהות בעמוד אחד בקנבה','socks_miel'],
+ ['כלים וחומרים','הסטודיו הדיגיטלי: Canva, וקטור ומכונת חיתוך|נייר, מדבקות וגימור: מה מתאים למה|הדפסה בבית או בדפוס','הדפסת כרטיס הזהות על שני ניירות והשוואה','candle_single'],
+ ['אירועים וחגים','מערכת ולא פריטים: מסע האורח|רשימות לפי אירוע: חינה, שבת חתן, רווקות, בר מצווה, חתונה|חגים לאורך השנה ופרט מפתיע לכל חג|ציר זמנים מעשרים ואחד יום לפני','מתכנן אירוע מלא עם ציר זמנים','purim'],
+ ['עולם הילדים','יום הולדת בעולם שהילד הכי אוהב|הסט הבסיסי והסט המלא|גן, אבא ואמא של שבת ומדבקות שם','באנר, טופר ומדבקה לשקית בסט אחד','shabbat_set'],
+ ['לבית ולמטבח','מזווה שנראה כמו מעדנייה|תבלינים, מקרר וארון ילדים|מתנה מהבית','מיתוג חמש צנצנות אמיתיות, לפני ואחרי','spices'],
+ ['עסקים קטנים','ערכת זהות בסיסית לעסק|לוגו פשוט שעובד בכל גודל|אריזה ופיד אינסטגרם עקבי','ערכה בסיסית לעסק של חברה','womensday'],
+ ['מהמסך לשולחן','צ\'קליסט קובץ להדפסה: בליד, רזולוציה ואזור בטוח|חיתוך והרכבה בפס ייצור|צילום עבודה שמוכרת','הדפסה, חיתוך וצילום של סט קטן','glass'],
+ ['להפוך את זה לעסק','נוסחת תמחור בלי להתנצל|חבילות, מקדמות ומדיניות תיקונים|וואטסאפ, הזמנות ושירות|למצוא לקוחות בלי תקציב','תמחור הפרויקט ושלוש חבילות לעולם אחד','bottle_gift'],
+ ['פרויקט גמר','הצגת הפרויקט מהבריף ועד הצילום|המחוון שלי|מה עכשיו','הצגת הפרויקט ומשוב','pesach_crop']
 ];
-var sw=document.querySelector('.swatches');
-function apply(p){
-  document.getElementById('mock').style.background=p.c[0];
-  var l=document.getElementById('lbl');l.style.background=p.c[1];l.style.color=p.c[2];l.style.boxShadow='inset 0 0 0 3px '+p.c[3];
-  document.getElementById('lblsub').textContent=p.sub;
-  document.getElementById('b1').style.background=p.c[0];document.getElementById('b2').style.background=p.c[1];document.getElementById('b3').style.background=p.c[3];
-  document.getElementById('b1').style.boxShadow='inset 0 0 0 1px #0001';
-}
-PAL.forEach(function(p,i){
-  var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',i===0);
-  b.innerHTML='<i>'+[0,1,3].map(function(k){return '<span style="background:'+p.c[k]+'"></span>'}).join('')+'</i>'+p.n;
-  b.onclick=function(){sw.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',false)});b.setAttribute('aria-pressed',true);apply(p)};
-  sw.appendChild(b);
-});
-apply(PAL[0]);
-document.getElementById('nm').addEventListener('input',function(e){document.getElementById('lblname').textContent=e.target.value||'השם כאן'});
+var idx=document.getElementById('idx'),peek=document.getElementById('peek'),pimg=peek.querySelector('img'),fine=matchMedia('(hover:hover)').matches;
+M.forEach(function(m,i){var ls=m[1].split('|'),el=document.createElement('div');el.className='mod reveal';
+ el.innerHTML='<button type="button" aria-expanded="false"><span class="no">'+(i<10?'0':'')+i+'</span><span class="tt">'+m[0]+'</span><span class="ct">'+ls.length+' שיעורים</span><span class="pl" aria-hidden="true"></span></button><div class="body"><div><ol>'+ls.map(function(l){return '<li>'+l+'</li>'}).join('')+'</ol><p class="task"><b>משימה:</b> '+m[2]+'</p></div></div>';
+ var b=el.querySelector('button');b.onclick=function(){var o=el.classList.toggle('open');b.setAttribute('aria-expanded',o)};
+ if(fine){b.addEventListener('mouseenter',function(){pimg.src='media/'+m[3]+'.jpg';peek.classList.add('on')});b.addEventListener('mouseleave',function(){peek.classList.remove('on')});b.addEventListener('mousemove',function(e){peek.style.left=(e.clientX-160)+'px';peek.style.top=e.clientY+'px'})}
+ idx.appendChild(el)});
 
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
-var st=document.getElementById('sticky'),offer=document.getElementById('offer');
-addEventListener('scroll',function(){var r=offer.getBoundingClientRect();st.classList.toggle('show',scrollY>600&&!(r.top<innerHeight&&r.bottom>0))},{passive:true});
 
-// studio: duplicate tiles for seamless loop, reel pause toggle, pause video off-screen
-(function(){var t=document.querySelector('.marquee .track');if(t){t.innerHTML+=t.innerHTML;[].slice.call(t.children).slice(t.children.length/2).forEach(function(f){f.setAttribute('aria-hidden','true')})}
-var v=document.querySelector('.reel video'),b=document.querySelector('.reel-toggle');if(!v)return;
-if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();b.textContent='▶';b.setAttribute('aria-label','הפעלת הסרטון')}
-var R=[{s:'media/manor-reel.mp4',p:'media/reel-poster.jpg',t:'✦ 27 שניות מהסטודיו'},{s:'media/manor-reel-2.mp4',p:'media/reel2-poster.jpg',t:'✦ חמישה עולמות'}],cur=0,tag=document.querySelector('.reel-tag'),dots=[].slice.call(document.querySelectorAll('.reel-dots button'));
-function go(i){cur=i;v.src=R[i].s;v.poster=R[i].p;tag.textContent=R[i].t;dots.forEach(function(d,k){d.setAttribute('aria-selected',k===i?'true':'false')});if(b.textContent!=='▶')v.play().catch(function(){})}
-v.addEventListener('ended',function(){go((cur+1)%R.length)});dots.forEach(function(d,k){d.addEventListener('click',function(){if(b.textContent==='▶'){b.textContent='❚❚';b.setAttribute('aria-label','עצירת הסרטון')}go(k)})});
-b.addEventListener('click',function(){if(v.paused){v.play();b.textContent='❚❚';b.setAttribute('aria-label','עצירת הסרטון')}else{v.pause();b.textContent='▶';b.setAttribute('aria-label','הפעלת הסרטון')}});
-if('IntersectionObserver'in window){new IntersectionObserver(function(e){e.forEach(function(x){if(!x.isIntersecting)v.pause();else if(b.textContent!=='▶')v.play().catch(function(){})})},{threshold:.2}).observe(v)}})();
+/* compare slider */
+var cmp=document.getElementById('cmp'),cr=cmp.querySelector('input');function cut(){cmp.style.setProperty('--cut',cr.value+'%')}cr.addEventListener('input',cut);cut();
+if(!RM&&'IntersectionObserver'in window){var swept=false;new IntersectionObserver(function(e){if(e[0].isIntersecting&&!swept){swept=true;var t0=performance.now();(function a(t){var k=Math.min(1,(t-t0)/1800),v=50+Math.sin(k*Math.PI*2)*30*(1-k);cr.value=v;cut();if(k<1)requestAnimationFrame(a)})(t0)}},{threshold:.5}).observe(cmp)}
+
+
+/* motion pack */
+// headline split: letters rise in
+document.querySelectorAll('h2.display').forEach(function(h){h.classList.add('split');var i=0;
+ (function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}var ww=document.createElement('span');ww.style.whiteSpace='nowrap';ww.style.display='inline-block';ww.textContent=w;ww.className='ch';ww.style.setProperty('--i',i++);f.appendChild(ww)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})})(h)});
+// pop the mockups when the name changes
+var popT;nm.addEventListener('input',function(){clearTimeout(popT);objs.forEach(function(o,k){o.classList.remove('pop');void o.offsetWidth;setTimeout(function(){o.classList.add('pop')},k*60)})});
+// board pics fly in
+[].slice.call(board.querySelectorAll('.pic')).forEach(function(d,i){d.style.setProperty('--i',i)});
+// magnetic buttons
+if(!RM&&matchMedia('(hover:hover)').matches){document.querySelectorAll('.btn').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.35)+'px)'});b.addEventListener('mouseleave',function(){b.style.transform=''})});
+ var cd=document.getElementById('cdot');addEventListener('mousemove',function(e){cd.style.left=e.clientX+'px';cd.style.top=e.clientY+'px';cd.classList.toggle('big',!!e.target.closest('a,button,.pic,.chip,input,.compare'))})}
+else document.getElementById('cdot').remove();
+// gold thread that sews itself down the page as you scroll
+var th=document.getElementById('thread'),tp=document.getElementById('threadp'),tl=0;
+function buildThread(){var H=document.body.scrollHeight,W=innerWidth;th.setAttribute('viewBox','0 0 '+W+' '+H);th.style.height=H+'px';var d='M'+(W*.92)+' 0',y=0,k=0;while(y<H){var y2=y+520,x1=k%2?W*.06:W*.94,x2=k%2?W*.94:W*.06;d+=' C'+x1+' '+(y+180)+' '+x2+' '+(y+340)+' '+(k%2?W*.9:W*.1)+' '+y2;y=y2;k++}tp.setAttribute('d',d);tl=tp.getTotalLength();tp.style.strokeDasharray=tl;sew()}
+function sew(){var p=(scrollY+innerHeight*.7)/document.body.scrollHeight;tp.style.strokeDashoffset=tl*(1-Math.min(1,p))}
+if(!RM){buildThread();addEventListener('scroll',sew,{passive:true});addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(buildThread,250)});setTimeout(buildThread,1500)}
+
+/* reveal, nav, dock */
+var io='IntersectionObserver'in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15}):null;
+document.querySelectorAll('.reveal,.sign,.split').forEach(function(e){io?io.observe(e):e.classList.add('in')});
+var nav=document.getElementById('nav'),dock=document.getElementById('dock'),offer=document.getElementById('offer');
+addEventListener('scroll',function(){nav.classList.toggle('solid',scrollY>40);var r=offer.getBoundingClientRect();dock.classList.toggle('on',scrollY>innerHeight*.9&&!(r.top<innerHeight&&r.bottom>0))},{passive:true});
+setName();
+})();
 </script>
 </body>
 </html>
