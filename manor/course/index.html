@@ -161,10 +161,13 @@ footer{padding:40px 0 110px;text-align:center;color:var(--mute);font-size:15px}
 .reel-frame video{width:100%;height:100%;object-fit:cover;display:block}
 .reel-toggle{position:absolute;bottom:12px;left:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:var(--wine);font-size:12px;cursor:pointer}
 .reel-tag{position:absolute;top:-14px;right:-10px;background:var(--wine);color:#fff;font-weight:800;padding:8px 16px;border-radius:999px;transform:rotate(4deg);box-shadow:0 10px 22px rgba(140,51,70,.3);font-size:15px}
+.reel-dots{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.reel-dots button{border:1px solid rgba(140,51,70,.25);background:#fff;color:var(--wine);font:inherit;font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;cursor:pointer;transition:.3s}
+.reel-dots button[aria-selected=true]{background:var(--wine);color:#fff;border-color:var(--wine)}
 .studio-copy h2 em{font-style:normal;color:var(--wine);background:linear-gradient(transparent 62%,#f3d9d6 62%)}
 .studio .hint{color:var(--gold);font-weight:700}
 .marquee{margin-top:clamp(28px,4vw,48px);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.marquee .track{display:flex;gap:16px;width:max-content;animation:drift 60s linear infinite}
+.marquee .track{display:flex;gap:16px;width:max-content;animation:drift 140s linear infinite}
 .marquee:hover .track{animation-play-state:paused}
 .tile{margin:0;position:relative;width:clamp(200px,22vw,280px);aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#eee;box-shadow:0 10px 28px rgba(80,30,40,.12)}
 .tile:nth-child(even){margin-top:34px}
@@ -252,15 +255,16 @@ footer{padding:40px 0 110px;text-align:center;color:var(--mute);font-size:15px}
   <div class="wrap studio-grid">
     <div class="reel reveal">
       <div class="reel-frame">
-        <video src="media/manor-reel.mp4" poster="media/reel-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="סרטון קצר: עבודות של מנור"></video>
+        <video src="media/manor-reel.mp4" poster="media/reel-poster.jpg" autoplay muted playsinline preload="metadata" aria-label="סרטון קצר: עבודות של מנור"></video>
         <button class="reel-toggle" type="button" aria-label="עצירת הסרטון">❚❚</button>
       </div>
       <div class="reel-tag">✦ 27 שניות מהסטודיו</div>
+      <div class="reel-dots" role="tablist" aria-label="בחירת סרטון"><button type="button" role="tab" aria-selected="true" data-i="0">מהסטודיו</button><button type="button" role="tab" aria-selected="false" data-i="1">חמישה עולמות</button></div>
     </div>
     <div class="studio-copy reveal">
       <span class="eyebrow">מהשולחן של מנור</span>
       <h2 id="studio-h">שם אחד יכול להפוך <em>חפץ</em> למתנה.</h2>
-      <p class="lead">נרות, גרביים, מגבות, דרכונים ובקבוקים. כל אחד מהם עבר את אותה שיטה שתלמדי בקורס: להקשיב, לבחור פלטה, לכתוב שם בכתב הנכון, ולהגיש יפה.</p>
+      <p class="lead">נרות, גרביים, סטים לשבת, סלי תבלינים, משלוחי מנות ובקבוקי יין. כל אחד מהם עבר את אותה שיטה שתלמדי בקורס: להקשיב, לבחור פלטה, לכתוב שם בכתב הנכון, ולהגיש יפה.</p>
       <p class="hint">גללי, רחפי, תראי מקרוב ↓</p>
     </div>
   </div>
@@ -276,6 +280,18 @@ footer{padding:40px 0 110px;text-align:center;color:var(--mute);font-size:15px}
         <figure class="tile"><img src="media/candle_single.jpg" alt="נר תודה, עבודה של מנור" loading="lazy"><figcaption><small>אירועים</small>נר תודה</figcaption></figure>
         <figure class="tile"><img src="media/heic_9697.jpg" alt="גרביים בשחור, עבודה של מנור" loading="lazy"><figcaption><small>ילדים</small>גרביים בשחור</figcaption></figure>
         <figure class="tile"><img src="media/heic_1022.jpg" alt="בגד גוף ליום הולדת, עבודה של מנור" loading="lazy"><figcaption><small>ימי הולדת</small>בגד גוף ליום הולדת</figcaption></figure>
+        <figure class="tile"><img src="media/shabbat_set.jpg" alt="סט שבת לגן שלם, עבודה של מנור" loading="lazy"><figcaption><small>שבת</small>סט שבת לגן שלם</figcaption></figure>
+        <figure class="tile"><img src="media/spices.jpg" alt="סל תבלינים למטבח חדש, עבודה של מנור" loading="lazy"><figcaption><small>לבית</small>סל תבלינים למטבח חדש</figcaption></figure>
+        <figure class="tile"><img src="media/purim.jpg" alt="משלוח מנות עם חיוך, עבודה של מנור" loading="lazy"><figcaption><small>חגים</small>משלוח מנות עם חיוך</figcaption></figure>
+        <figure class="tile"><img src="media/glass.jpg" alt="כוס קידוש חרוטה, עבודה של מנור" loading="lazy"><figcaption><small>שבת</small>כוס קידוש חרוטה</figcaption></figure>
+        <figure class="tile"><img src="media/backpack.jpg" alt="תיק וקופסת אוכל עם שם, עבודה של מנור" loading="lazy"><figcaption><small>ילדים</small>תיק וקופסת אוכל עם שם</figcaption></figure>
+        <figure class="tile"><img src="media/womensday.jpg" alt="יום האישה בעשר דמויות, עבודה של מנור" loading="lazy"><figcaption><small>חגים</small>יום האישה בעשר דמויות</figcaption></figure>
+        <figure class="tile"><img src="media/bottle_gift.jpg" alt="מזכרת לאורחים, עבודה של מנור" loading="lazy"><figcaption><small>אירועים</small>מזכרת לאורחים</figcaption></figure>
+        <figure class="tile"><img src="media/house_rules.jpg" alt="חוקי הבית, עבודה של מנור" loading="lazy"><figcaption><small>לבית</small>חוקי הבית</figcaption></figure>
+        <figure class="tile"><img src="media/kippah.jpg" alt="כיפה לאבא של שבת, עבודה של מנור" loading="lazy"><figcaption><small>שבת</small>כיפה לאבא של שבת</figcaption></figure>
+        <figure class="tile"><img src="media/wine.jpg" alt="יין לחג עם שם המשפחה, עבודה של מנור" loading="lazy"><figcaption><small>חגים</small>יין לחג עם שם המשפחה</figcaption></figure>
+        <figure class="tile"><img src="media/ima_shabbat.jpg" alt="אמא של שבת, עבודה של מנור" loading="lazy"><figcaption><small>שבת</small>אמא של שבת</figcaption></figure>
+        <figure class="tile"><img src="media/challah_card.jpg" alt="כרטיס הפרשת חלה, עבודה של מנור" loading="lazy"><figcaption><small>לבית</small>כרטיס הפרשת חלה</figcaption></figure>
     </div>
   </div>
 </section>
@@ -431,6 +447,9 @@ addEventListener('scroll',function(){var r=offer.getBoundingClientRect();st.clas
 (function(){var t=document.querySelector('.marquee .track');if(t){t.innerHTML+=t.innerHTML;[].slice.call(t.children).slice(t.children.length/2).forEach(function(f){f.setAttribute('aria-hidden','true')})}
 var v=document.querySelector('.reel video'),b=document.querySelector('.reel-toggle');if(!v)return;
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();b.textContent='▶';b.setAttribute('aria-label','הפעלת הסרטון')}
+var R=[{s:'media/manor-reel.mp4',p:'media/reel-poster.jpg',t:'✦ 27 שניות מהסטודיו'},{s:'media/manor-reel-2.mp4',p:'media/reel2-poster.jpg',t:'✦ חמישה עולמות'}],cur=0,tag=document.querySelector('.reel-tag'),dots=[].slice.call(document.querySelectorAll('.reel-dots button'));
+function go(i){cur=i;v.src=R[i].s;v.poster=R[i].p;tag.textContent=R[i].t;dots.forEach(function(d,k){d.setAttribute('aria-selected',k===i?'true':'false')});if(b.textContent!=='▶')v.play().catch(function(){})}
+v.addEventListener('ended',function(){go((cur+1)%R.length)});dots.forEach(function(d,k){d.addEventListener('click',function(){if(b.textContent==='▶'){b.textContent='❚❚';b.setAttribute('aria-label','עצירת הסרטון')}go(k)})});
 b.addEventListener('click',function(){if(v.paused){v.play();b.textContent='❚❚';b.setAttribute('aria-label','עצירת הסרטון')}else{v.pause();b.textContent='▶';b.setAttribute('aria-label','הפעלת הסרטון')}});
 if('IntersectionObserver'in window){new IntersectionObserver(function(e){e.forEach(function(x){if(!x.isIntersecting)v.pause();else if(b.textContent!=='▶')v.play().catch(function(){})})},{threshold:.2}).observe(v)}})();
 </script>
