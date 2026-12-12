@@ -59,6 +59,21 @@ sitemap: false
 .mc .end h2{color:#fff}
 .mc .end p{max-width:52ch;margin:0 auto 28px;font-size:1.15rem}
 @media(max-width:780px){.mc .hero,.mc .two,.mc .me{grid-template-columns:1fr}.mc .me img{max-width:260px}}
+.mc .wl{display:grid;gap:14px;max-width:640px;margin-top:22px;background:#fff;border-radius:18px;padding:24px;box-shadow:0 6px 24px rgba(46,36,25,.08)}
+.mc .wl label{display:grid;gap:6px;font-weight:600;font-size:17px}
+.mc .wl input[type=text],.mc .wl input[type=email],.mc .wl input[type=tel],.mc .wl textarea,.mc .wl select{width:100%;border:1.5px solid var(--sand2);border-radius:12px;padding:10px 12px;font:inherit;font-weight:400;background:#fff;min-height:48px}
+.mc .wl .wl-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mc .wl fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+.mc .wl legend{font-weight:700;margin-bottom:6px}
+.mc .wl .ch{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.mc .wl .ch input{width:20px;height:20px;accent-color:var(--green);flex:none;margin-top:4px}
+.mc .wl .small{font-size:14px;color:var(--soft)}
+.mc .wl .opt{font-weight:400;color:var(--soft);font-size:16px;margin:0}
+.mc .wl .wl-meet{display:grid;gap:12px;border-inline-start:4px solid var(--sprout);padding-inline-start:14px}
+.mc .wl .wl-meet[hidden]{display:none}
+.mc .wl .wl-price{font-weight:700;color:var(--green);margin:0}
+.mc .wl-thanks{font-size:20px;margin-top:20px}
+@media (max-width:560px){.mc .wl .wl-row{grid-template-columns:1fr}.mc .wl{padding:18px}}
 </style>
 <div class="mc">
 
@@ -154,7 +169,7 @@ sitemap: false
       <h3>הקורס הדיגיטלי</h3>
       {% if c.price and c.price != "" %}<div class="price">{{ c.price }} ₪</div>{% else %}<div class="soon">המחיר יפורסם בקרוב</div>{% endif %}
       <ul><li>12 מודולים, 52 שיעורים</li><li>12 דפי עבודה להורדה</li><li>תסריטים מוכנים לפנייה, לשיחת היכרות ולמעקב</li><li>גישה לתמיד</li></ul>
-      {% if c.buy_link and c.buy_link != "" %}<a class="btn line" href="{{ c.buy_link }}">להצטרפות לקורס</a>{% else %}<a class="btn line" href="https://wa.me/{{ site.data.settings.contact.whatsapp }}?text={{ 'היי מיכל, אשמח לשמוע על הקורס ממשמעות לקליניקה' | url_encode }}">עדכני אותי כשנפתח</a>{% endif %}
+      {% if c.buy_link and c.buy_link != "" %}<a class="btn line" href="{{ c.buy_link }}">להצטרפות לקורס</a>{% else %}<a class="btn line" href="#waitlist">עדכני אותי כשנפתח</a>{% endif %}
     </div>
     <div class="track dk">
       <h3>הקורס + ליווי אישי</h3>
@@ -164,6 +179,71 @@ sitemap: false
     </div>
   </div>
 </div></section>
+
+{% unless c.buy_link and c.buy_link != "" %}
+{%- assign F = site.data.settings.forms -%}{%- assign cf = F.course_fields -%}
+<section class="band mintbg" id="waitlist"><div class="w">
+  <h2>הקורס עוד לא נפתח. בואי נשמור לך מקום</h2>
+  <p>השאירי פרטים ואעדכן אותך ראשונה כשהקורס נפתח. ואם את צריכה עזרה כבר עכשיו, אפשר לקבוע איתי פגישה אישית עוד לפני הקורס.</p>
+  <form class="wl" id="wl-form" action="{{ F.action }}" method="post" accept-charset="utf-8" target="wl-frame">
+    <input type="hidden" name="form_id" value="{{ F.course_waitlist }}">
+    <input type="hidden" name="encoding" value="utf-8">
+    <div class="wl-row">
+      <label>שם<input name="fields[subscribers_name]" type="text" autocomplete="name" required></label>
+      <label>טלפון<input name="fields[subscribers_phone]" type="tel" dir="ltr" autocomplete="tel" required></label>
+    </div>
+    <label>מייל<input name="fields[subscribers_email]" type="email" dir="ltr" autocomplete="email" required></label>
+    <label>מה העסק שלך?<input data-k="business" {% if cf.business != "" %}name="fields[{{ cf.business }}]"{% endif %} type="text" placeholder="למשל: הדרכת הורים, טיפול רגשי, אימון"></label>
+    <label>כמה מילים עלייך <span class="opt">(לא חובה)</span><textarea data-k="note" {% if cf.note != "" %}name="fields[{{ cf.note }}]"{% endif %} rows="2"></textarea></label>
+    <fieldset class="wl-want">
+      <legend>מה הכי מתאים לך עכשיו?</legend>
+      <label class="ch"><input type="radio" name="wl_want" value="עדכון כשהקורס נפתח" checked> לעדכן אותי כשהקורס נפתח</label>
+      <label class="ch"><input type="radio" name="wl_want" value="פגישה אישית לפני הקורס"> אני צריכה עזרה עכשיו, אשמח לפגישה אישית לפני הקורס</label>
+      <input type="hidden" data-k="want" {% if cf.want != "" %}name="fields[{{ cf.want }}]"{% endif %} value="עדכון כשהקורס נפתח">
+    </fieldset>
+    <div class="wl-meet" hidden>
+      <p class="wl-price">{% if c.meeting_price and c.meeting_price != "" %}פגישה אישית, בזום או בקליניקה: {{ c.meeting_price }} ₪{% else %}פגישה אישית, בזום או בקליניקה. את המחיר והמועדים אשלח לך.{% endif %}</p>
+      <p class="opt">שתי שאלות קצרות, כדי שאגיע לפגישה מוכנה:</p>
+      <label>איפה העסק שלך עומד היום?
+        <select data-k="stage" {% if cf.stage != "" %}name="fields[{{ cf.stage }}]"{% endif %}>
+          <option value="">בחרי</option>
+          <option>עוד לא פתחתי</option>
+          <option>פתחתי ונתקעתי</option>
+          <option>יש לי מטופלים, אבל זה עוד לא מפרנס</option>
+          <option>עובדת במסגרת ורוצה לצאת לעצמאות</option>
+        </select></label>
+      <label>מה הכי תוקע אותך עכשיו?<textarea data-k="stuck" {% if cf.stuck != "" %}name="fields[{{ cf.stuck }}]"{% endif %} rows="2" placeholder="מחיר, שיווק, ביטחון, זמן, משהו אחר"></textarea></label>
+    </div>
+    <label class="ch small"><input type="checkbox" required> מאשרת לקבל ממיכל שם טוב עדכונים על הקורס במייל ובטלפון. אפשר להסיר את עצמך בכל רגע. <a href="/privacy/">מדיניות פרטיות</a></label>
+    <button class="btn" type="submit">שמרי לי מקום</button>
+  </form>
+  <p class="wl-thanks" hidden><b>תודה, קיבלתי.</b> <span class="t-wait">אעדכן אותך ראשונה כשהקורס נפתח.</span><span class="t-meet" hidden>אחזור אלייך בקרוב לתאם את הפגישה.</span></p>
+  <iframe name="wl-frame" title="הרשמה" hidden></iframe>
+</div></section>
+<script>
+(function(){
+var f=document.getElementById('wl-form');if(!f)return;
+var listSet={{ F.course_waitlist | default: "" | jsonify }}!=='';
+var wa='https://wa.me/{{ site.data.settings.contact.whatsapp }}?text=';
+var meet=f.querySelector('.wl-meet'),wantH=f.querySelector('[data-k="want"]'),btn=f.querySelector('button');
+function isMeet(){return f.querySelector('[name="wl_want"]:checked').value.indexOf('פגישה')>=0}
+f.addEventListener('change',function(){var m=isMeet();meet.hidden=!m;wantH.value=f.querySelector('[name="wl_want"]:checked').value;btn.textContent=m?'לבקשת פגישה':'שמרי לי מקום'});
+function v(sel){var e=f.querySelector(sel);return e?e.value.trim():''}
+f.addEventListener('submit',function(e){
+  var m=isMeet();
+  var lines=[m?'היי מיכל, אשמח לפגישה אישית לפני הקורס ממשמעות לקליניקה':'היי מיכל, אשמח שתעדכני אותי כשהקורס ממשמעות לקליניקה נפתח',
+    'שם: '+v('[name="fields[subscribers_name]"]'),'טלפון: '+v('[name="fields[subscribers_phone]"]'),'מייל: '+v('[name="fields[subscribers_email]"]'),
+    'העסק: '+v('[data-k="business"]')];
+  if(v('[data-k="note"]'))lines.push('קצת עליי: '+v('[data-k="note"]'));
+  if(m){if(v('[data-k="stage"]'))lines.push('איפה העסק עומד: '+v('[data-k="stage"]'));if(v('[data-k="stuck"]'))lines.push('מה תוקע אותי: '+v('[data-k="stuck"]'))}
+  var url=wa+encodeURIComponent(lines.join('\n'));
+  if(!listSet){e.preventDefault();window.open(url,'_blank')}
+  else if(m){window.open(url,'_blank')}
+  setTimeout(function(){f.hidden=true;var t=document.querySelector('.wl-thanks');t.hidden=false;t.querySelector('.t-wait').hidden=m;t.querySelector('.t-meet').hidden=!m},400);
+});
+})();
+</script>
+{% endunless %}
 
 <section class="band sandbg"><div class="w me">
   <img src="{{ '/assets/img/michal-portrait.jpg' | relative_url }}" alt="מיכל שם טוב" width="300" height="300">
