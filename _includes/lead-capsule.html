@@ -3,7 +3,7 @@
 הקפסולה מוצגת רק לנשים בגילאי 18-50 (לפי SelfGender ו-SelfAge מ-selfcheck.js). אם הגיל לא ידוע, נשאלת שאלת גיל קצרה.
 LeadCapsule.block() מסתיר את ההזמנה (למשל בציון גבוה בשאלון). LeadCapsule.capsule(true/false,'טקסט') כופה מבחוץ. {% endcomment %}
 {% assign cap = site.data.settings.capsule %}
-{% assign lc_form = site.data.settings.forms.freetools | default: site.data.settings.forms.community %}
+{% assign lc_form = include.form | default: site.data.settings.forms.freetools | default: site.data.settings.forms.community %}
 <div class="lc-wrap" id="lc">
   <div class="lc-box">
     <h3 class="lc-h">רוצה לשמוע ממני?</h3>
@@ -72,3 +72,4 @@ window.LeadCapsule={
   capsule:function(show,text){txt=text||'';put(show)}};
 })();
 </script>
+{% include signup-backup.html %}
