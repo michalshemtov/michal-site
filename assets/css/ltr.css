@@ -1,0 +1,17 @@
+/* English (LTR) pages: mirror the few rules in site.css / theme-lp.css that are written for RTL */
+.skip{right:auto;left:-999px}
+.skip:focus{right:auto;left:10px}
+.hero-photo .leaf{left:auto;right:10px}
+.checks li{padding:6px 0 6px 28px}
+.checks li::before{right:auto;left:2px}
+.ido-offer .checks,.rt-hero .checks,.hero-stack .questions{text-align:left}
+.hero-photo.small{float:right;margin:0 0 12px 24px}
+.side-photo{float:right;margin:6px 0 14px 28px}
+.retreat-logo{float:right;margin:0 0 10px 24px}
+.contact-center .stack-form{text-align:left}
+.lp-theme .rt-hero2{text-align:left}
+.lp-theme .header-inner .lang-pill{direction:rtl}
+[dir=ltr] .mast-note{text-align:left!important}
+@media (max-width:820px){.lp-theme .header-inner .main-nav,.lp-theme .header-inner .main-nav.open{-webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent)}}
+.he-tag{font-size:.85em;opacity:.7;font-weight:400}
+.site-footer .title-line{margin:-6px 0 10px;font-weight:600}

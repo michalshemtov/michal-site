@@ -1,0 +1,68 @@
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ '/en/' | relative_url }}"><img src="{{ '/assets/img/logo-icon.png' | relative_url }}" alt="" width="40" height="34">Michal Shem Tov <span>| Emotional &amp; Couples Therapist</span></a>
+      {% assign gift_until = site.data.settings.vision_banner_until | default: "2027-01-01" %}
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel" onclick="var p=document.getElementById('menu-panel');var o=p.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+      {% if alt_label %}<a class="lang-pill" href="{{ alt_url | relative_url }}" lang="{{ alt_lang }}" hreflang="{{ alt_lang }}" dir="rtl"><img src="{{ '/assets/img/kit-butterfly.webp' | relative_url }}" alt="" width="26" height="17">{{ alt_label }}</a>{% endif %}
+      <nav id="nav" class="main-nav" aria-label="Main navigation">
+        <a class="nav-gift" data-until="{{ gift_until }}" href="{{ '/en/vision-2027/' | relative_url }}">Free gift · My 2027</a>
+        <a class="nav-kit" href="{{ '/journey/en/' | relative_url }}">🦋 The card kit · New</a>
+        <a class="nav-book" href="{{ '/en/book/' | relative_url }}">📖 My children's book</a>
+        <a href="{{ '/en/therapy/' | relative_url }}">Emotional therapy</a>
+        <a href="{{ '/en/couples/' | relative_url }}">Couples counseling</a>
+        <a href="{{ '/en/parenting/' | relative_url }}">Parent guidance</a>
+        <a href="{{ '/en/lectures/' | relative_url }}">Talks &amp; workshops</a>
+        <a href="{{ '/en/retreat/' | relative_url }}">The Capsule retreat</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a href="{{ '/en/ido/' | relative_url }}">I DO | The marriage kit</a>
+        <a href="{{ '/en/parents/' | relative_url }}">Being Parents | Family at its best</a>
+        <a href="{{ '/en/toolkit/' | relative_url }}">The toolkit for therapists, clinics &amp; managers</a>
+        <a href="{{ '/en/cards/' | relative_url }}">At the Table · A conversation game for couples</a>
+        <a href="{{ '/en/family/' | relative_url }}">I'm Here Too · For family caregivers</a>
+        <a href="{{ '/en/anxiety/' | relative_url }}">Take a Breath · Coping with anxiety</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a href="{{ '/en/self/' | relative_url }}">Free tools</a>
+        <a href="{{ '/en/about/' | relative_url }}">About</a>
+      </nav>
+      <div id="menu-panel" class="menu-panel">
+        <div class="menu-col">
+          <p class="menu-h">Therapy &amp; sessions</p>
+          <a href="{{ '/en/therapy/' | relative_url }}">Emotional therapy</a>
+          <a href="{{ '/en/couples/' | relative_url }}">Couples counseling</a>
+          <a href="{{ '/en/parenting/' | relative_url }}">Parent guidance</a>
+          <a href="{{ '/en/lectures/' | relative_url }}">Talks &amp; workshops</a>
+          <a href="{{ '/en/retreat/' | relative_url }}">The Capsule retreat</a>
+        </div>
+        <div class="menu-col">
+          <p class="menu-h">Digital products</p>
+          <a href="{{ '/en/ido/' | relative_url }}">I DO | The marriage kit</a>
+          <a href="{{ '/en/parents/' | relative_url }}">Being Parents | Family at its best</a>
+          <a href="{{ '/en/toolkit/' | relative_url }}">The toolkit for therapists, clinics &amp; managers</a>
+          <a class="nav-kit-row" href="{{ '/journey/en/' | relative_url }}">🦋 Awakening · Release · Fulfillment · Cards for personal and clinical work</a>
+          <a href="{{ '/en/cards/' | relative_url }}">At the Table · A conversation game for couples</a>
+          <a href="{{ '/en/family/' | relative_url }}">I'm Here Too · For family caregivers</a>
+          <a href="{{ '/en/anxiety/' | relative_url }}">Take a Breath · Coping with anxiety</a>
+        </div>
+        <div class="menu-col">
+          <p class="menu-h">Free</p>
+          <a class="nav-gift-row" data-until="{{ gift_until }}" href="{{ '/en/vision-2027/' | relative_url }}">My 2027 · A gift for the new year</a>
+          <a class="nav-book-row" href="{{ '/en/book/' | relative_url }}">📖 My children's book</a>
+          <a href="{{ '/en/couples/weather/' | relative_url }}">The couple weather report</a>
+          <a href="{{ '/en/self/' | relative_url }}">Get to know yourself · Questionnaires</a>
+          <a href="{{ '/en/self/feelings-wheel/' | relative_url }}">The feelings wheel</a>
+          <a href="{{ '/en/self/emotions/' | relative_url }}">What am I feeling?</a>
+          <a href="{{ '/en/self/gratitude/' | relative_url }}">The big gratitude bank</a>
+        </div>
+        <div class="menu-col">
+          <p class="menu-h">More</p>
+          <a href="{{ '/en/about/' | relative_url }}">About</a>
+          <a href="{{ '/en/mast/' | relative_url }}">The MAST method</a>
+          <a href="{{ '/en/booking/' | relative_url }}">Book a session</a>
+          <a href="{{ '/en/contact/' | relative_url }}">Contact</a>
+        </div>
+      </div>
+      <script>(function(){document.querySelectorAll('[data-until]').forEach(function(g){try{if(new Date()>=new Date(g.getAttribute('data-until')+'T00:00:00+02:00'))g.remove()}catch(e){}});var n=document.getElementById('nav'),c=n&&n.querySelector('a[href="'+location.pathname+'"]');if(c){c.setAttribute('aria-current','page');if(n.scrollWidth>n.clientWidth)c.scrollIntoView({inline:'center',block:'nearest'})}})();</script>
+    </div>
+  </header>
+

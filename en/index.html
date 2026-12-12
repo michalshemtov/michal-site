@@ -1,0 +1,187 @@
+---
+layout: default
+lang: en
+---
+{% assign s = site.data.settings %}
+
+<section class="hero accent-blue">
+  <div class="wrap hero-grid hero-stack">
+    <div class="hero-text">
+      <p class="eyebrow topics"><a href="{{ '/en/therapy/' | relative_url }}">Emotional therapy</a> | <a href="{{ '/en/couples/' | relative_url }}">Couples counseling</a> | <a href="{{ '/en/parenting/' | relative_url }}">Parent guidance</a> | <a href="{{ '/en/lectures/' | relative_url }}">Talks &amp; workshops</a> | <a href="{{ '/en/retreat/' | relative_url }}">Group facilitation</a> | <a href="{{ '/en/ido/' | relative_url }}">Online courses</a> | <a href="{{ '/en/toolkit/' | relative_url }}">Digital tools</a></p>
+      <h1><span class="scribble-under">Some difficulties</span> are simply skills that haven't developed yet.<br>
+        And skills can be learned.</h1>
+      <p class="name-line"><strong>Michal Shem Tov</strong><br>Founder of the MAST Method · Emotional &amp; Couples Therapist · Parent Guide</p>
+      <p class="creds">20 years of experience in management, business and therapy: in the clinic, in organizations and on stage<br>Couples counseling · CBT &amp; ACT · Addiction treatment · Parent guidance · Mediation</p>
+      <p class="lead">I usually start with three simple questions:</p>
+      <ul class="questions">
+        <li>What do you want to happen?</li>
+        <li>Have you said it out loud?</li>
+        <li>And what is in your hands to change?</li>
+      </ul>
+      <p class="lead">That's where our work together begins.</p>
+      <p class="hero-cta"><a class="btn" href="{{ '/en/booking/' | relative_url }}">Book a session</a></p>
+    </div>
+    <div class="hero-photo" role="img" aria-label="Photo of Michal Shem Tov">
+      <svg class="doodle leaf" viewBox="0 0 120 160" aria-hidden="true"><path d="M60 155 C58 110 62 70 60 10 M60 40 C40 30 25 38 18 55 C35 58 50 52 60 40 M60 70 C80 58 98 64 104 82 C86 86 70 82 60 70 M60 100 C42 92 26 100 22 116 C40 118 52 112 60 100" /></svg>
+      <img src="{{ '/assets/img/michal-hero-retreat.jpg' | relative_url }}" alt="" width="682" height="853" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<style>
+.creds{font-size:.92rem;color:var(--ink-soft);margin:-4px 0 14px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;margin-top:6px}
+@media (max-width:720px){.lp-theme .hero-stack .hero-photo{max-width:230px}}
+</style>
+
+{% include en/kit-promo.html id="home" %}
+
+<section class="ido-feature" aria-labelledby="ido-f-title">
+  <div class="wrap ido-f-grid">
+    <a class="ido-f-pic" href="{{ '/en/ido/' | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/assets/img/ido-cover.jpg' | relative_url }}" alt="" loading="lazy"></a>
+    <div class="ido-f-text">
+      <p class="eyebrow">New · A digital kit for couples</p>
+      <h2 id="ido-f-title">I DO | The marriage kit</h2>
+      <p>Couples spend months preparing for the wedding, and almost no time preparing for the marriage. The kit has video lessons, worksheets and exercises for two, so you can talk at home about money, family, sharing the load and how you fight, before life decides for you.</p>
+      <p class="ido-f-for">For couples before the wedding, at the start of the road, and couples who have been together for years.</p>
+      <p class="ido-f-cta"><a class="btn" href="{{ '/en/ido/' | relative_url }}">Meet the kit</a><span class="ido-f-price">ILS {{ s.products.ido.regular_price }}<span class="ido-launch" data-launch="{{ s.products.ido.launch_date }}"> · launching {{ s.products.ido.launch_date | date: "%B %-d, %Y" }}</span></span></p>
+    </div>
+  </div>
+</section>
+<style>
+.ido-feature{background:#fffaf6;border-top:1.5px solid var(--nude-2);border-bottom:1.5px solid var(--nude-2);padding:40px 0}
+.ido-f-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:32px;align-items:center}
+.ido-f-pic img{width:100%;max-width:420px;height:auto;display:block;margin:0 auto;border-radius:var(--radius);box-shadow:0 14px 36px rgba(90,55,40,.18)}
+.ido-feature h2{margin:0 0 10px;color:var(--acc-head)}
+.ido-f-for{color:var(--ink-soft);font-size:.95rem}
+.ido-f-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.ido-f-price{font-weight:700;color:var(--lp-ink)}
+@media (max-width:720px){.ido-f-grid{grid-template-columns:1fr;gap:18px}.ido-f-pic img{max-width:320px}.ido-f-text{text-align:center}.ido-f-cta{justify-content:center}}
+</style>
+
+<section class="v27" id="v27">
+  <div class="wrap v27-grid">
+    <div class="v27-text">
+      <p class="v27-kicker">A gift for the new year · Free</p>
+      <h2><span class="v27-yr">2027</span> My year, drawn</h2>
+      <p>Ten questions, and your year takes shape: your word for the year, the moments that matter to you, and what you're leaving behind. At the end, a real pause that turns the dream into a plan with goals.</p>
+      <p><a class="btn" href="{{ '/en/vision-2027/' | relative_url }}">Draw my year</a></p>
+      <p class="v27-fine">Five minutes. Save it as your phone wallpaper or share it in your story.</p>
+    </div>
+    <a class="v27-pic" href="{{ '/en/vision-2027/' | relative_url }}" aria-label="Draw my year"><img src="{{ '/assets/img/vision-2027-sample.jpg' | relative_url }}" alt="A sample sketch of the year: 2027, growth, a sea at sunset, birds and a plant pot" width="520" height="766" loading="lazy"></a>
+  </div>
+</section>
+<style>
+.v27{background:linear-gradient(135deg,#fbf3ec,#f3e3d8);border-bottom:1.5px solid #e6d6c9;padding:28px 0}
+.v27-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+.v27-kicker{color:#7a2e3a;font-weight:800;letter-spacing:.02em;margin:0 0 4px}
+.v27 h2{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 10px}
+.v27-yr{display:block;font-size:clamp(64px,13vw,120px);line-height:.9;color:#7a2e3a;font-weight:800}
+.v27-fine{font-size:14px;color:#7b6a61}
+.v27-pic img{width:100%;max-width:300px;height:auto;display:block;margin:0 auto;border-radius:20px;box-shadow:0 16px 40px rgba(90,55,40,.22);transform:rotate(2deg);transition:transform .3s}
+.v27-pic:hover img{transform:rotate(0)}
+@media (max-width:720px){.v27-grid{grid-template-columns:1fr;gap:16px;text-align:center}.v27-pic{order:-1}.v27-pic img{max-width:210px}}
+</style>
+<script>try{if(new Date()>=new Date('{{ s.vision_banner_until | default: "2027-01-01" }}T00:00:00+02:00'))document.getElementById('v27').hidden=true}catch(e){}</script>
+
+<section class="paths accent-green" id="paths">
+  <div class="wrap">
+    <h2>What brought you here?</h2>
+    <div class="path-grid">
+
+      <a class="path" href="{{ '/en/therapy/' | relative_url }}">
+        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 18 C10 12 14 9 20 9 L38 9 C44 9 47 12 47 18 L47 28 C47 34 44 37 38 37 L24 37 L15 44 L17 37 C12 36 10 33 10 28 Z M30 44 C30 47 33 50 38 50 L46 50 L54 56 L52 49 C56 48 57 45 57 42 L57 32 C57 28 55 26 52 25"/></svg>
+        <span class="path-title">One-on-one emotional therapy</span>
+        <span class="path-sub">Individual emotional therapy, in the clinic or on Zoom</span>
+      </a>
+
+      <a class="path" href="{{ '/en/couples/' | relative_url }}">
+        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 22 C22 16 30 16 30 22 C30 28 22 28 22 22 M34 22 C34 16 42 16 42 22 C42 28 34 28 34 22 M12 52 C12 40 17 33 26 33 C29 33 31 34 32 36 C33 34 35 33 38 33 C47 33 52 40 52 52 M32 36 L32 52"/></svg>
+        <span class="path-title">Couples counseling</span>
+        <span class="path-sub">For couples who want out of the loop that keeps repeating (fights, distance, infidelity), in the clinic or on Zoom</span>
+      </a>
+
+      <a class="path" href="{{ '/en/parenting/' | relative_url }}">
+        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 20 C22 14 30 14 30 20 C30 26 22 26 22 20 M40 26 C40 22 46 22 46 26 C46 30 40 30 40 26 M14 52 C14 40 18 32 26 32 C34 32 38 40 38 52 M36 52 C36 44 38 38 43 38 C48 38 50 44 50 52"/></svg>
+        <span class="path-title">Parent guidance</span>
+        <span class="path-sub">An adaptive approach: tools that fit your child, their age and this stage of life</span>
+      </a>
+
+      <a class="path" href="{{ '/en/lectures/' | relative_url }}">
+        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M26 10 C26 6 38 6 38 10 L38 28 C38 33 26 33 26 28 Z M20 26 C20 36 25 40 32 40 C39 40 44 36 44 26 M32 40 L32 52 M24 54 L40 54"/></svg>
+        <span class="path-title">Talks &amp; workshops</span>
+        <span class="path-sub">For municipalities, organizations, schools and conferences, with humor and tools from the clinic</span>
+      </a>
+
+      <a class="path" href="{{ '/en/retreat/' | relative_url }}">
+        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 48 C16 40 24 42 32 46 C40 50 48 46 58 40 M20 40 C20 31 26 25 32 25 C38 25 44 31 44 40 M32 17 L32 12 M18 23 L15 19 M46 23 L49 19 M10 54 L54 54"/></svg>
+        <span class="path-title">A mini-retreat for women</span>
+        <span class="path-sub">The Capsule: one evening of conversation, depth, laughter and a view</span>
+      </a>
+
+      <a class="path" href="{{ '/en/ido/' | relative_url }}">
+        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M33 34 C34 24 27 18 20 18 C12 18 6 25 7 33 C8 41 15 47 23 46 C29 45 33 40 33 34 M31 34 C30 24 37 18 44 18 C52 18 58 25 57 33 C56 41 49 47 41 46 C35 45 31 40 31 34 M18 12 L20 8 L22 12"/></svg>
+        <span class="path-title">I DO</span>
+        <span class="path-sub">The marriage kit, for couples preparing for life after the wedding too</span>
+      </a>
+
+      <a class="path" href="{{ '/en/toolkit/' | relative_url }}">
+        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 24 L32 14 L56 24 L56 50 L32 58 L8 50 Z M8 24 L32 33 L56 24 M32 33 L32 58 M22 10 C24 6 28 6 30 9"/></svg>
+        <span class="path-title">The clinic toolkit</span>
+        <span class="path-sub">150 tools and worksheets for people who work with people</span>
+      </a>
+
+      <div class="path more-path">
+        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58 C32 46 32 38 32 30 M32 34 C24 24 14 24 10 28 C16 36 26 36 32 34 M32 30 C38 18 50 16 56 20 C50 30 40 32 32 30"/></svg>
+        <span class="path-title">More</span>
+        <ul class="more-list">
+          <li><a href="{{ '/journey/en/' | relative_url }}">Awakening · Release · Fulfillment · Cards for personal and clinical work</a></li>
+          <li><a href="{{ '/en/book/' | relative_url }}">📖 My children's book, free to flip through</a></li>
+          <li><a href="{{ '/en/parents/' | relative_url }}">Being Parents · Family at its best (coming soon)</a></li>
+          <li><a href="{{ '/en/cards/' | relative_url }}">At the Table · A conversation game for couples</a></li>
+          <li><a href="{{ '/en/family/' | relative_url }}">I'm Here Too · For family caregivers</a></li>
+          <li><a href="{{ '/en/anxiety/' | relative_url }}">Take a Breath · First aid for anxiety</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="approach accent-blue">
+  <div class="wrap">
+    <h2>How I work</h2>
+    <div class="how-box">
+      <p>I know working with people from the therapy room and from the boardroom. I bring all of these worlds into every session: years of clinical work, leading teams, working with all kinds of people, experience on stage, many years of learning, and a fair amount of life experience.</p>
+      <p>Each world gave me something different. Together they let me connect depth with what you can actually do with it tomorrow morning.</p>
+      <a class="btn" href="{{ '/en/about/' | relative_url }}">More about my approach</a>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter accent-green">
+  <div class="wrap">
+    <h2>A letter from me, every few weeks</h2>
+    <p>One tool, one thought, and what's new with me. No spam, and you can leave anytime.</p>
+    <p class="nl-gift"><b>And a gift right after you sign up:</b> the couple weather report, a short snapshot for two of where you stand right now. Not a test, and no score.</p>
+    <form class="signup" id="nl-form" action="{{ s.forms.action }}" method="post" accept-charset="utf-8" target="nl-frame">
+      <input type="hidden" name="form_id" value="{{ s.forms.community }}">
+      <input type="hidden" name="encoding" value="utf-8">
+      <label for="nl-name">Name</label>
+      <input id="nl-name" name="fields[subscribers_name]" type="text" autocomplete="name" placeholder="Name" required>
+      <label for="nl-email">Email</label>
+      <input id="nl-email" name="fields[subscribers_email]" type="email" autocomplete="email" placeholder="Email" required>
+      <button class="btn" type="submit">Sign up</button>
+      <div class="consent"><input id="nl-consent" type="checkbox" required><label for="nl-consent">I agree to receive content and updates by email from Michal Shem Tov, including new kits and events. You can unsubscribe anytime. <a href="{{ '/en/privacy/' | relative_url }}">Privacy policy</a></label></div>
+    </form>
+    <iframe name="nl-frame" title="Sign up" hidden></iframe>
+    <div class="nl-thanks" id="nl-thanks" hidden>
+      <p><b>Thank you, you're signed up.</b> And here's your gift:</p>
+      <p><a class="btn" href="{{ '/en/couples/weather/' | relative_url }}">To the couple weather report</a></p>
+      <p class="nl-next">And if you're about to marry, just starting out or have been together for years: <a href="{{ '/en/ido/' | relative_url }}">I DO | The marriage kit</a></p>
+    </div>
+    <style>.nl-gift{background:#fffaf5;border:1.5px dashed #c98f98;border-radius:14px;padding:12px 16px;max-width:620px}.nl-thanks{background:#fffaf5;border-radius:16px;padding:16px 20px;margin:18px 0;box-shadow:0 4px 16px rgba(90,55,40,.08)}.nl-next{font-size:.95rem;color:var(--lp-muted)}</style>
+    <script>(function(){var f=document.getElementById('nl-form');if(f)f.addEventListener('submit',function(){setTimeout(function(){f.hidden=true;document.getElementById('nl-thanks').hidden=false},400)})})();</script>
+    {% include en/social.html %}
+  </div>
+</section>
