@@ -1,0 +1,15 @@
+{% comment %} השרבוטים בדף מצטיירים כשהם נכנסים למסך. בלי תנועה למי שביקש פחות תנועה {% endcomment %}
+<style>
+.sd-wait path{stroke-dasharray:1;stroke-dashoffset:1}
+.sd-on path{transition:stroke-dashoffset 1.6s ease-out;stroke-dashoffset:0}
+.sd-on.mm-line path{stroke-dasharray:4 7;transition:none}
+</style>
+<script>
+(function(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var svgs=document.querySelectorAll('.path .icon,.doodle');
+  svgs.forEach(function(s){s.querySelectorAll('path').forEach(function(p){p.setAttribute('pathLength','1')});s.classList.add('sd-wait')});
+  var sdObs=new IntersectionObserver(function(es){es.forEach(function(e,k){if(!e.isIntersecting)return;var s=e.target;setTimeout(function(){s.classList.add('sd-on')},k*180);sdObs.unobserve(s)})},{threshold:.4});
+  svgs.forEach(function(s){sdObs.observe(s)});
+})();
+</script>
