@@ -68,7 +68,7 @@ products:
     launch_print: "420"        # מחיר השקה למודפסת (המהדורה הראשונה). ריק = אין מחיר השקה
     pay_digital: "https://secure.cardcom.solutions/EA/EA5/3T8tR9Vij0i1lLB8Sr1jQg/PaymentSP"            # קישור לדף התשלום בקארדקום לערכה הדיגיטלית. ריק = הזמנה בוואטסאפ בלבד
     pay_print: "https://secure.cardcom.solutions/EA/EA5/tgsOmWkfXE32JHlWtlA/PaymentSP"              # קישור לדף התשלום בקארדקום לערכה המודפסת. ריק = הזמנה בוואטסאפ בלבד
-    pay_digital_en: ""        # דף תשלום נפרד בקארדקום לערכה הדיגיטלית באנגלית (דף ההצלחה שלו = kit_en). ריק = העמוד באנגלית משתמש ב-pay_digital
+    pay_digital_en: "https://secure.cardcom.solutions/EA/EA5/ZIhmPnkQNEqbuPLSRQWI6Q"        # דף תשלום נפרד בקארדקום לערכה הדיגיטלית באנגלית (דף ההצלחה שלו = kit_en). ריק = העמוד באנגלית משתמש ב-pay_digital
     usd_digital: "49"          # מחיר רגיל בדולרים לערכה הדיגיטלית באנגלית. מוצג רק כשיש pay_digital_en
     usd_launch_digital: "39"   # מחיר השקה בדולרים. ריק = רק המחיר הרגיל
     kit_en: "/journey/kit/en/771df8d8f2/"   # הקישור הפרטי לערכה הדיגיטלית באנגלית. זה הקישור שמגדירים בקארדקום כ"דף הצלחה" אחרי תשלום, ושולחים לקונים
