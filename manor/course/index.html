@@ -411,7 +411,7 @@ body.has-livebar .nav{top:var(--lbh,0px)}
 .lv-note{color:var(--mute);font-size:14px;margin:8px 0 0}
 .lv-done{margin-top:18px;font-weight:700}
 @media (max-width:980px){.live-head{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.lv-grid{grid-template-columns:1fr}}
-.live{padding-top:clamp(110px,11vw,150px)}
+
 .launch{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--bg);font-weight:800;font-size:15px;padding:7px 16px 7px 18px;border-radius:999px;transform:rotate(-2deg)}
 .launch i{width:9px;height:9px;border-radius:50%;background:var(--bg);animation:lvpulse 1.6s infinite}
 @keyframes lvpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--bg) 70%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
@@ -430,7 +430,7 @@ body.has-livebar .nav{top:var(--lbh,0px)}
 html,body{overflow-x:clip}
 .lv-stage{margin-top:34px;display:grid;grid-template-columns:1.35fr .9fr;gap:26px;align-items:start}
 .lv-stage[hidden]{display:none}
-.lv-stage.in .lv-ctrl,.lv-stage.in .ticket{animation:lvin .8s var(--ease) both}.lv-stage.in .ticket{animation-delay:.12s}
+.lv-stage.in .lv-ctrl,.lv-stage.in .lv-ticket{animation:lvin .8s var(--ease) both}.lv-stage.in .lv-ticket{animation-delay:.12s}
 @keyframes lvin{from{opacity:0;transform:translateY(40px) rotate(1deg)}to{opacity:1;transform:none}}
 .lv-ctrl{min-width:0;background:var(--bg);border:1.5px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,36px)}
 .lv-ctrl label{display:block;font-weight:800;margin:14px 0 6px}
@@ -479,107 +479,60 @@ html,body{overflow-x:clip}
 .day.flex{width:76px}.day.flex b{font-size:18px}
 .day:hover{transform:translateY(-3px)}
 .day[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}.day[aria-pressed=true] small{color:var(--soft)}
-.ticket{position:sticky;top:calc(var(--lbh,0px) + 90px);background:var(--paper);border-radius:22px;padding:24px 24px 22px;box-shadow:0 30px 60px color-mix(in srgb,var(--ink) 14%,transparent);border:1.5px solid var(--line);overflow:hidden}
-.ticket::before,.ticket::after{content:"";position:absolute;top:66px;width:26px;height:26px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line)}
-.ticket::before{right:-14px}.ticket::after{left:-14px}
+.lv-ticket{position:sticky;top:calc(var(--lbh,0px) + 90px);background:var(--paper);border-radius:22px;padding:24px 24px 22px;box-shadow:0 30px 60px color-mix(in srgb,var(--ink) 14%,transparent);border:1.5px solid var(--line);overflow:hidden}
+.lv-ticket::before,.lv-ticket::after{content:"";position:absolute;top:66px;width:26px;height:26px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line)}
+.lv-ticket::before{right:-14px}.lv-ticket::after{left:-14px}
 .tk-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px dashed var(--line);padding-bottom:16px;margin-bottom:14px;font-weight:800;color:var(--accent)}
 .tk-top b{font-family:var(--display);font-weight:var(--dw);font-size:28px;color:var(--ink)}
-.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:0 0 18px}
-.ticket dt{font-size:13px;font-weight:800;color:var(--gold);padding-top:2px}.ticket dd{margin:0;font-weight:700}
+.lv-ticket dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:0 0 18px}
+.lv-ticket dt{font-size:13px;font-weight:800;color:var(--gold);padding-top:2px}.lv-ticket dd{margin:0;font-weight:700}
 .pop{animation:pop .45s var(--ease)}
 @keyframes pop{0%{transform:scale(.8);opacity:.2}60%{transform:scale(1.06)}100%{transform:none;opacity:1}}
 .tk-go{width:100%;justify-content:center}
-.ticket .lv-note{font-size:13px}
+.lv-ticket .lv-note{font-size:13px}
 .shake{animation:shake .45s}@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 .tk-stamp{position:absolute;left:50%;top:44%;translate:-50% -50%;font-size:40px!important;border:3px solid var(--accent);color:var(--accent);font-family:var(--display);font-weight:var(--dw);padding:2px 14px;border-radius:10px;transform:rotate(-14deg) scale(2.4);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .2s}
-.ticket.sent .tk-stamp{opacity:.9;transform:rotate(-14deg) scale(1)}
-@media (max-width:980px){.lv-stage{grid-template-columns:1fr}.ticket{position:relative;top:0}}
-@media (prefers-reduced-motion:reduce){.car svg,.lv-stage.in .lv-ctrl,.lv-stage.in .ticket,.pop,.shake{animation:none}}
+.lv-ticket.sent .tk-stamp{opacity:.9;transform:rotate(-14deg) scale(1)}
+@media (max-width:980px){.lv-stage{grid-template-columns:1fr}.lv-ticket{position:relative;top:0}}
+@media (prefers-reduced-motion:reduce){.car svg,.lv-stage.in .lv-ctrl,.lv-stage.in .lv-ticket,.pop,.shake{animation:none}}
+
+/* clarity + floating badge */
+:root{--gold-t:#86662f}
+.kicker{font-size:15px;color:var(--gold-t)}
+.hero-k{background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:6px 16px;font-size:16px;color:var(--ink)}.hero-k::before{display:none}
+.hero h1{font-size:clamp(54px,9vw,148px)}
+.hero .lede{color:var(--ink);opacity:.85}
+.fbadge{position:fixed;left:clamp(12px,2.4vw,34px);top:50%;z-index:60;width:118px;height:118px;margin-top:-59px;display:grid;place-items:center;text-decoration:none;color:var(--bg);transition:transform .5s var(--ease),opacity .4s;animation:fbin .9s .8s var(--ease) both}
+@keyframes fbin{from{transform:scale(0) rotate(-90deg);opacity:0}}
+.fbadge.away{opacity:0;transform:scale(.6);pointer-events:none}
+.fbadge:hover{transform:scale(1.08) rotate(-6deg)}
+.fb-ring{position:absolute;inset:0;width:100%;height:100%;animation:fbspin 14s linear infinite}
+.fb-ring span{position:absolute;left:50%;top:50%;width:12px;margin-left:-6px;height:50%;margin-top:-50%;transform-origin:50% 100%;text-align:center;font-size:11px;font-weight:800;color:var(--accent);line-height:1}
+@keyframes fbspin{to{transform:rotate(-360deg)}}
+.fb-core{width:76px;height:76px;border-radius:50%;background:var(--accent);display:grid;place-content:center;text-align:center;font-weight:800;font-size:14px;line-height:1.1;box-shadow:0 14px 30px color-mix(in srgb,var(--accent) 40%,transparent);position:relative}
+.fb-core::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--accent);animation:fbping 2.2s infinite;opacity:0}
+@keyframes fbping{0%{transform:scale(.9);opacity:.6}100%{transform:scale(1.35);opacity:0}}
+.fb-core b{font-size:18px;display:block}.fb-core i{font-style:normal;display:block;animation:fbdown 1.4s infinite ease-in-out}
+@keyframes fbdown{50%{transform:translateY(3px)}}
+@media (max-width:760px){.fbadge{top:auto;bottom:86px;margin-top:0;width:96px;height:96px}.fb-core{width:62px;height:62px;font-size:12px}.fb-core b{font-size:15px}.fb-ring span{font-size:10px}}
+@media (prefers-reduced-motion:reduce){.fb-ring,.fb-core::after,.fb-core i,.fbadge{animation:none}}
 </style>
 </head>
 <body>
 
 <svg class="thread" id="thread" aria-hidden="true"><path id="threadp"/></svg>
 <div class="cursor-dot" id="cdot" aria-hidden="true"></div>
-<div class="livebar" id="livebar"><span class="nw">חדש</span> <span><b>יד ביד עם מנור</b> · שיעורים פרטיים וסדנאות פרונטליות</span>
-  <a class="lp" href="#live" data-pick="manor">אצל מנור <b>550 ₪</b></a>
-  <a class="lp" href="#live" data-pick="home">אצלך בבית <b>700 עד 1,000 ₪</b></a>
-  <a class="lp" href="#live" data-pick="group">סדנה באשכולות <b>250 ₪</b></a>
-</div>
+
+<a class="fbadge" id="fbadge" href="#live" aria-label="חדש: מפגשים פנים מול פנים עם מנור. מעבר לפרטים">
+  <span class="fb-ring" id="fbring" aria-hidden="true" data-t="חדש · מפגשים פנים מול פנים · חדש · מפגשים פנים מול פנים · "></span>
+  <span class="fb-core" aria-hidden="true"><b>חדש</b>מפגשים<i>↓</i></span>
+</a>
 <nav class="nav" id="nav">
   <a class="mark" href="#top"><b>מנור</b><span>קורס המיתוג</span></a>
   <a class="btn btn-solid" href="#offer">להצטרפות</a>
 </nav>
 
-<section class="live" id="live">
-  <div class="wrap">
-    <div class="live-head">
-      <div><span class="launch reveal"><i></i>חדש! השקנו</span>
-      <h2 class="reveal"><em>יד ביד</em> עם מנור</h2>
-      <span class="live-sub reveal">שיעורים פרטיים וסדנאות פרונטליות</span></div>
-      <p class="reveal">לא מתחברת לממשק דיגיטלי? רוצה שמישהי תשב לידך ותראה לך עם הידיים? מנור מגיעה עם הכלים, הנייר והמדבקות, ואת יוצאת עם פרויקט ממותג שעשית בעצמך.</p>
-    </div>
-    <div class="opts" role="group" aria-label="בחירת סוג המפגש">
-      <button type="button" class="opt reveal" data-o="manor" aria-pressed="false"><span class="tag">שיעור פרטי</span><h3>אצל מנור בבית</h3><div class="price">550 ₪</div><p>שיעור אחד על אחד בסטודיו הביתי של מנור, עם כל החומרים.</p></button>
-      <button type="button" class="opt reveal" data-o="home" aria-pressed="false"><span class="tag">שיעור פרטי</span><h3>אצלך בבית</h3><div class="price">700 עד 1,000 ₪ <small class="blk">לפי המרחק</small></div><p>מנור מגיעה אלייך, בכל מקום בארץ. המחיר המדויק נקבע לפי המרחק.</p></button>
-      <button type="button" class="opt reveal" data-o="group" aria-pressed="false"><span class="tag">קבוצה קטנה</span><h3>סדנה באשכולות</h3><div class="price">250 ₪ <small>למשתתפת</small></div><p>8 עד 10 משתתפות, במקום שבו מתקיימים הריטריטים של מיכל שם טוב. <a href="https://waze.com/ul?ll=31.391171,34.904856&navigate=yes">ניווט בוויז</a></p></button>
-    </div>
-    <form class="lv-stage" id="lv" novalidate hidden>
-      <div class="lv-ctrl">
-        <div class="lv-step" data-for="home" hidden>
-          <div class="lv-q"><span>1</span>כמה זמן נסיעה ממנור אלייך?</div>
-          <div class="road" id="road"><div class="road-line"></div><div class="car" id="car" aria-hidden="true"><svg viewBox="0 0 64 34"><path d="M6 24h52v-6l-8-3-8-9H20l-7 9-7 2z" fill="currentColor"/><circle cx="17" cy="26" r="6" fill="#2e1a1e"/><circle cx="47" cy="26" r="6" fill="#2e1a1e"/><path d="M22 9h8v6H16zM33 9h8l5 6H33z" fill="#fffdf9" opacity=".85"/></svg></div>
-            <input type="range" id="lv-km" min="0" max="3" step="1" value="0" aria-label="זמן נסיעה ממנור">
-            <div class="road-ticks"><span>עד חצי שעה</span><span>כשעה</span><span>כשעתיים</span><span>קצה הארץ</span></div></div>
-          <div class="price-live"><b id="lv-hp">700</b> ₪ <small>הערכה. מנור מאשרת את המחיר המדויק</small></div>
-          <label for="lv-city">באיזה יישוב?</label><input id="lv-city" type="text" autocomplete="address-level2">
-        </div>
-        <div class="lv-step" data-for="group" hidden>
-          <div class="lv-q"><span>1</span>כמה אתן? לחצי על הכיסאות</div>
-          <div class="table" id="seats"><div class="table-top"><b id="lv-cnt">1</b><small id="lv-cntl">משתתפת</small></div></div>
-          <div class="seat-bar"><i id="lv-bar"></i><em style="right:80%"></em></div>
-          <p class="seat-msg" id="lv-smsg">עוד 7 חברות והסדנה נפתחת</p>
-          <div class="price-live"><b id="lv-gp">250</b> ₪ <small>סך הכול לקבוצה (250 ₪ למשתתפת)</small></div>
-        </div>
-        <div class="lv-step" data-for="manor" hidden>
-          <div class="lv-q"><span>1</span>הסטודיו של מנור מחכה לך</div>
-          <p class="lv-studio">שולחן עבודה אחד, שתיכן, וכל הנייר, המדבקות והכלים כבר מוכנים. 550 ₪ לשיעור, הכול כלול.</p>
-        </div>
-        <div class="lv-q"><span class="n2">2</span>מה בא לך להכין?</div>
-        <div class="makes" id="makes">
-          <button type="button" data-v="מדבקות שם">מדבקות שם</button><button type="button" data-v="מארז לחג">מארז לחג</button><button type="button" data-v="מיתוג ליום הולדת">מיתוג ליום הולדת</button><button type="button" data-v="צנצנות למטבח">צנצנות למטבח</button><button type="button" data-v="מתנות לעסק">מתנות לעסק</button><button type="button" data-v="עוד לא יודעת, תפתיעי">תפתיעי אותי</button>
-        </div>
-        <div class="lv-q"><span class="n3">3</span>מתי נוח לך? הזיזי את השמש</div>
-        <div class="sky" id="sky" data-t="">
-          <svg viewBox="0 0 300 120" aria-hidden="true"><path d="M20 112 Q150 -20 280 112" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 6"/></svg>
-          <div class="sun" id="sun"></div>
-          <div class="sky-btns"><button type="button" data-v="ערב">ערב</button><button type="button" data-v="צהריים">צהריים</button><button type="button" data-v="בוקר">בוקר</button></div>
-        </div>
-        <div class="days" id="days" aria-label="תאריך מועדף"></div>
-        <div class="lv-grid">
-          <div><label for="lv-name">שם</label><input id="lv-name" type="text" autocomplete="name"></div>
-          <div><label for="lv-phone">טלפון נייד</label><input id="lv-phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"></div>
-        </div>
-      </div>
-      <aside class="ticket" id="ticket" aria-live="polite">
-        <div class="tk-top"><span>יד ביד עם מנור</span><b>כרטיס</b></div>
-        <dl>
-          <dt>מפגש</dt><dd id="tk-o">-</dd>
-          <dt>מחיר</dt><dd id="tk-p">-</dd>
-          <dt>מכינות</dt><dd id="tk-m">-</dd>
-          <dt>מתי</dt><dd id="tk-w">-</dd>
-          <dt>שם</dt><dd id="tk-n">-</dd>
-        </dl>
-        <p class="lv-err" id="lv-err" role="alert" hidden></p>
-        <button class="btn btn-solid tk-go" type="submit">לשלוח את הכרטיס למנור</button>
-        <p class="lv-note">נפתחת הודעת וואטסאפ מוכנה למנור. לוחצים "שלח", ומנור חוזרת אלייך לתיאום.</p>
-        <p class="lv-done" id="lv-done" hidden>הכרטיס מחכה בוואטסאפ. לא נפתח? <a id="lv-again" href="#">ללחוץ כאן</a></p>
-        <div class="tk-stamp" aria-hidden="true">נשלח</div>
-      </aside>
-    </form>
-    <a class="to-course reveal" href="#top">מעדיפה ללמוד לבד, בקצב שלך? לקורס הדיגיטלי ↓</a>
-  </div>
-</section>
+
 <header class="hero" id="top">
   <canvas id="paint" aria-hidden="true"></canvas>
   <div class="tools-float" aria-hidden="true">
@@ -592,20 +545,20 @@ html,body{overflow-x:clip}
   <div class="paint-hint" aria-hidden="true"><i></i>הסטודיו פתוח. העבירי אצבע ותציירי</div>
     <div class="wrap hero-grid">
     <div>
-      <span class="kicker">קורס המיתוג של מנור מסלם</span>
+      <span class="kicker hero-k">קורס המיתוג של מנור מסלם</span>
       <h1 class="display">
         <span class="ln"><span>כל פרט</span></span>
         <span class="ln"><span>מקבל</span></span>
         <span class="ln"><span><em>שם.</em></span></span>
       </h1>
-      <p class="lede">השיטה שלי למיתוג בעבודת יד, מסודרת לשיעורים. <b>אירועים, חגים, ילדים, בית ועסקים קטנים</b>, מהשיחה הראשונה עם הלקוחה ועד השולחן הערוך.</p>
+      <p class="lede"><b>אני מנור מסלם.</b> אני ממתגת אירועים, חגים, ימי הולדת ובתים, הכול בעבודת יד. כאן אני מלמדת אותך לעשות את זה בעצמך, צעד אחר צעד.</p>
       <div class="namer">
         <label for="nm">איזה שם נמתג עכשיו?</label>
         <span class="field"><input id="nm" maxlength="12" value="נועה" autocomplete="off" spellcheck="false"></span>
       </div>
       <div class="ctas">
-        <a class="btn btn-solid" href="#offer">להצטרפות לקורס <small>₪1 בהשקה</small></a>
-        <a class="btn btn-line" href="#curriculum">לסילבוס המלא</a>
+        <a class="btn btn-solid" href="#studio">לראות את העבודות שלי ↓</a>
+        <a class="btn btn-line" href="#meet">מי זאת מנור?</a>
       </div>
       <div class="tools">
         <div class="tool"><h4>פלטה</h4><div class="chips" id="pals"></div></div>
@@ -644,7 +597,7 @@ html,body{overflow-x:clip}
   <div class="wrap">
     <div class="studio-top">
       <div>
-        <span class="kicker reveal">מהשולחן שלי</span>
+        <span class="kicker reveal">העבודות של מנור</span>
         <h2 class="display reveal">שם אחד הופך חפץ למתנה.</h2>
         <p class="reveal">נרות, גרביים, סטים לשבת, סלי תבלינים, משלוחי מנות ובקבוקי יין. כל אחד מהם עבר את אותן ארבע תנועות שתלמדי כאן.</p>
       </div>
@@ -658,31 +611,29 @@ html,body{overflow-x:clip}
   </div>
 </section>
 
+<section class="teacher-s" id="meet" >
+  <div class="wrap teacher">
+    <div class="ph reveal"><img src="../img/248228.jpg" alt="מדבקות לצנצנות תבלינים, עבודה של מנור" loading="lazy">
+      <svg class="stamp" viewBox="0 0 130 130" aria-hidden="true"><circle cx="65" cy="65" r="62" fill="var(--paper)"/><circle cx="65" cy="65" r="54" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="2 4"/><text x="65" y="74" text-anchor="middle" style="font-family:var(--display);font-weight:var(--dw);font-size:44px;fill:var(--accent)">מ</text><text x="65" y="98" text-anchor="middle" style="font-family:var(--body);font-weight:800;font-size:11px;letter-spacing:0;fill:var(--mute)">בעבודת יד</text></svg>
+    </div>
+    <div>
+      <span class="kicker reveal">מי מלמדת</span>
+      <h2 class="display reveal">נעים מאוד,<br>אני מנור מסלם.</h2>
+      <blockquote class="reveal">הטעות הנפוצה ביותר שאני רואה היא לפתוח קנבה לפני שמבינים מה הלקוחה באמת רוצה. כאן אני מלמדת איך אני עובדת בפועל, לא תיאוריה של סטודיו.</blockquote>
+      <p class="reveal">העסק שלי נולד מאהבה לפרטים וגדל מחברה לחברה, מפה לאוזן. אני ממתגת חגים, ימי הולדת, חינות וחתונות, מזווים ועסקים קטנים, הכול בעבודת יד. הקורס הזה הוא השיטה שלי, מסודרת כך שתוכלי לעבוד איתה מחר בבוקר.</p>
+    </div>
+  </div>
+</section>
+
 <section class="manifesto">
   <div class="wrap">
-    <span class="kicker reveal">למה הקורס הזה קיים</span>
+    <span class="kicker reveal">אז מה זה בעצם מיתוג?</span>
     <p id="mf">מיתוג הוא לא לוגו. הוא הרגע שבו אורחת מרימה בקבוק מים, רואה עליו את שם הילד באותו גוון של ההזמנה שקיבלה לפני חודש, ומחייכת בלי לדעת למה. את הרגע הזה אני בונה כל שבוע. בקורס הזה אני מלמדת אותך לבנות אותו בעצמך.</p>
     <div class="sign reveal" id="sign"><svg viewBox="0 0 120 46"><path d="M8 34c10-22 18-24 20-8 2 14 6 12 12-6 4-12 10-12 10 2 0 10 6 10 12 0 5-9 9-9 11 0 2 8 8 9 14 0 4-6 10-8 18-2"/></svg><span>מנור מסלם</span></div>
   </div>
 </section>
 
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="method-head">
-      <div><span class="kicker reveal">השיטה</span><h2 class="display reveal">ארבע תנועות.<br>כל פרויקט.</h2></div>
-      <p class="reveal">לא עוד השראה מפינטרסט. שיטת עבודה אחת, שחוזרת על עצמה בחינה, בפסח, בבר מצווה ובמזווה של לקוחה, ונותנת תוצאה עקבית בכל פעם.</p>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><div class="n">01</div><h3>להקשיב</h3><p>שיחת בריף של עשר שאלות, לוח השראה שמכריע ולא מבלבל, ומשפט קונספט אחד שכל החלטה נמדדת מולו.</p></div>
-      <div class="step reveal"><div class="n">02</div><h3>להחליט</h3><p>פלטה ביחס 60–30–10, זוג גופנים עבריים שעובד, ואלמנט חתימה אחד שמחבר עשרים פריטים לשפה אחת.</p></div>
-      <div class="step reveal"><div class="n">03</div><h3>לייצר</h3><p>קובץ שיוצא נכון מהמדפסת בפעם הראשונה, נייר שמתאים לפריט, חיתוך והרכבה בפס ייצור, וצילום שמוכר.</p></div>
-      <div class="step reveal"><div class="n">04</div><h3>לתמחר</h3><p>נוסחת מחיר שאפשר לעמוד מאחוריה, חבילות, מקדמה ומדיניות תיקונים. כך תחביב הופך לעסק.</p></div>
-    </div>
-  </div>
-</section>
-
-
-<section class="lvl" style="padding-top:0">
+<section class="lvl" >
   <div class="wrap">
     <div class="lvl-head">
       <div><span class="kicker reveal">מה זה עושה לך</span><h2 class="display reveal">את תהיי זאת<br>ש<em>כולן</em> מתקשרות אליה.</h2></div>
@@ -702,6 +653,26 @@ html,body{overflow-x:clip}
     <p class="cmp-note">גררי את הידית. אותם פריטים בדיוק, רמה אחרת לגמרי.</p>
   </div>
 </section>
+
+
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="method-head">
+      <div><span class="kicker reveal">השיטה</span><h2 class="display reveal">ארבע תנועות.<br>כל פרויקט.</h2></div>
+      <p class="reveal">לא עוד השראה מפינטרסט. שיטת עבודה אחת, שחוזרת על עצמה בחינה, בפסח, בבר מצווה ובמזווה של לקוחה, ונותנת תוצאה עקבית בכל פעם.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">01</div><h3>להקשיב</h3><p>שיחת בריף של עשר שאלות, לוח השראה שמכריע ולא מבלבל, ומשפט קונספט אחד שכל החלטה נמדדת מולו.</p></div>
+      <div class="step reveal"><div class="n">02</div><h3>להחליט</h3><p>פלטה ביחס 60–30–10, זוג גופנים עבריים שעובד, ואלמנט חתימה אחד שמחבר עשרים פריטים לשפה אחת.</p></div>
+      <div class="step reveal"><div class="n">03</div><h3>לייצר</h3><p>קובץ שיוצא נכון מהמדפסת בפעם הראשונה, נייר שמתאים לפריט, חיתוך והרכבה בפס ייצור, וצילום שמוכר.</p></div>
+      <div class="step reveal"><div class="n">04</div><h3>לתמחר</h3><p>נוסחת מחיר שאפשר לעמוד מאחוריה, חבילות, מקדמה ומדיניות תיקונים. כך תחביב הופך לעסק.</p></div>
+    </div>
+  </div>
+</section>
+
+
+
 
 <section class="lab" id="lab">
   <div class="wrap lab-grid">
@@ -749,19 +720,7 @@ html,body{overflow-x:clip}
   </div>
 </section>
 
-<section class="teacher-s" style="padding-top:0">
-  <div class="wrap teacher">
-    <div class="ph reveal"><img src="../img/248228.jpg" alt="מדבקות לצנצנות תבלינים, עבודה של מנור" loading="lazy">
-      <svg class="stamp" viewBox="0 0 130 130" aria-hidden="true"><circle cx="65" cy="65" r="62" fill="var(--paper)"/><circle cx="65" cy="65" r="54" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="2 4"/><text x="65" y="74" text-anchor="middle" style="font-family:var(--display);font-weight:var(--dw);font-size:44px;fill:var(--accent)">מ</text><text x="65" y="98" text-anchor="middle" style="font-family:var(--body);font-weight:800;font-size:11px;letter-spacing:0;fill:var(--mute)">בעבודת יד</text></svg>
-    </div>
-    <div>
-      <span class="kicker reveal">מי מלמדת</span>
-      <h2 class="display reveal">נעים מאוד,<br>אני מנור מסלם.</h2>
-      <blockquote class="reveal">הטעות הנפוצה ביותר שאני רואה היא לפתוח קנבה לפני שמבינים מה הלקוחה באמת רוצה. כאן אני מלמדת איך אני עובדת בפועל, לא תיאוריה של סטודיו.</blockquote>
-      <p class="reveal">העסק שלי נולד מאהבה לפרטים וגדל מחברה לחברה, מפה לאוזן. אני ממתגת חגים, ימי הולדת, חינות וחתונות, מזווים ועסקים קטנים, הכול בעבודת יד. הקורס הזה הוא השיטה שלי, מסודרת כך שתוכלי לעבוד איתה מחר בבוקר.</p>
-    </div>
-  </div>
-</section>
+
 
 <section style="padding-top:0">
   <div class="wrap">
@@ -779,8 +738,8 @@ html,body{overflow-x:clip}
 
 <section class="offer" id="offer">
   <div class="wrap">
-    <span class="kicker reveal">מחיר השקה</span>
-    <h2 class="display reveal">הדלת פתוחה.</h2>
+    <span class="kicker reveal">הקורס הדיגיטלי</span>
+    <h2 class="display reveal">ללמוד בקצב שלך,<br>מכל מכשיר.</h2>
     <div class="ticket reveal">
       <div class="for">כרטיס כניסה עבור</div>
       <div class="who-name" data-name>נועה</div>
@@ -796,6 +755,76 @@ html,body{overflow-x:clip}
       <a class="btn btn-solid" href="#" data-buy>לרכישת הקורס</a>
       <p class="fine">תשלום מאובטח בכרטיס אשראי, עם חשבונית. מיד אחרי התשלום עוברים לדף הכניסה לקורס.</p>
     </div>
+  </div>
+</section>
+
+<section class="live" id="live">
+  <div class="wrap">
+    <div class="live-head">
+      <div><span class="launch reveal"><i></i>חדש! מפגשים פנים מול פנים</span>
+      <h2 class="reveal"><em>יד ביד</em> עם מנור</h2>
+      <span class="live-sub reveal">שיעורים פרטיים וסדנאות פרונטליות</span></div>
+      <p class="reveal">לא מתחברת לממשק דיגיטלי? רוצה שמישהי תשב לידך ותראה לך עם הידיים? מנור מגיעה עם הכלים, הנייר והמדבקות, ואת יוצאת עם פרויקט ממותג שעשית בעצמך.</p>
+    </div>
+    <div class="opts" role="group" aria-label="בחירת סוג המפגש">
+      <button type="button" class="opt reveal" data-o="manor" aria-pressed="false"><span class="tag">שיעור פרטי</span><h3>אצל מנור בבית</h3><div class="price">550 ₪</div><p>שיעור אחד על אחד בסטודיו הביתי של מנור, עם כל החומרים.</p></button>
+      <button type="button" class="opt reveal" data-o="home" aria-pressed="false"><span class="tag">שיעור פרטי</span><h3>אצלך בבית</h3><div class="price">700 עד 1,000 ₪ <small class="blk">לפי המרחק</small></div><p>מנור מגיעה אלייך, בכל מקום בארץ. המחיר המדויק נקבע לפי המרחק.</p></button>
+      <button type="button" class="opt reveal" data-o="group" aria-pressed="false"><span class="tag">קבוצה קטנה</span><h3>סדנה באשכולות</h3><div class="price">250 ₪ <small>למשתתפת</small></div><p>8 עד 10 משתתפות, במקום שבו מתקיימים הריטריטים של מיכל שם טוב. <a href="https://waze.com/ul?ll=31.391171,34.904856&navigate=yes">ניווט בוויז</a></p></button>
+    </div>
+    <form class="lv-stage" id="lv" novalidate hidden>
+      <div class="lv-ctrl">
+        <div class="lv-step" data-for="home" hidden>
+          <div class="lv-q"><span>1</span>כמה זמן נסיעה ממנור אלייך?</div>
+          <div class="road" id="road"><div class="road-line"></div><div class="car" id="car" aria-hidden="true"><svg viewBox="0 0 64 34"><path d="M6 24h52v-6l-8-3-8-9H20l-7 9-7 2z" fill="currentColor"/><circle cx="17" cy="26" r="6" fill="#2e1a1e"/><circle cx="47" cy="26" r="6" fill="#2e1a1e"/><path d="M22 9h8v6H16zM33 9h8l5 6H33z" fill="#fffdf9" opacity=".85"/></svg></div>
+            <input type="range" id="lv-km" min="0" max="3" step="1" value="0" aria-label="זמן נסיעה ממנור">
+            <div class="road-ticks"><span>עד חצי שעה</span><span>כשעה</span><span>כשעתיים</span><span>קצה הארץ</span></div></div>
+          <div class="price-live"><b id="lv-hp">700</b> ₪ <small>הערכה. מנור מאשרת את המחיר המדויק</small></div>
+          <label for="lv-city">באיזה יישוב?</label><input id="lv-city" type="text" autocomplete="address-level2">
+        </div>
+        <div class="lv-step" data-for="group" hidden>
+          <div class="lv-q"><span>1</span>כמה אתן? לחצי על הכיסאות</div>
+          <div class="table" id="seats"><div class="table-top"><b id="lv-cnt">1</b><small id="lv-cntl">משתתפת</small></div></div>
+          <div class="seat-bar"><i id="lv-bar"></i><em style="right:80%"></em></div>
+          <p class="seat-msg" id="lv-smsg">עוד 7 חברות והסדנה נפתחת</p>
+          <div class="price-live"><b id="lv-gp">250</b> ₪ <small>סך הכול לקבוצה (250 ₪ למשתתפת)</small></div>
+        </div>
+        <div class="lv-step" data-for="manor" hidden>
+          <div class="lv-q"><span>1</span>הסטודיו של מנור מחכה לך</div>
+          <p class="lv-studio">שולחן עבודה אחד, שתיכן, וכל הנייר, המדבקות והכלים כבר מוכנים. 550 ₪ לשיעור, הכול כלול.</p>
+        </div>
+        <div class="lv-q"><span class="n2">2</span>מה בא לך להכין?</div>
+        <div class="makes" id="makes">
+          <button type="button" data-v="מדבקות שם">מדבקות שם</button><button type="button" data-v="מארז לחג">מארז לחג</button><button type="button" data-v="מיתוג ליום הולדת">מיתוג ליום הולדת</button><button type="button" data-v="צנצנות למטבח">צנצנות למטבח</button><button type="button" data-v="מתנות לעסק">מתנות לעסק</button><button type="button" data-v="עוד לא יודעת, תפתיעי">תפתיעי אותי</button>
+        </div>
+        <div class="lv-q"><span class="n3">3</span>מתי נוח לך? הזיזי את השמש</div>
+        <div class="sky" id="sky" data-t="">
+          <svg viewBox="0 0 300 120" aria-hidden="true"><path d="M20 112 Q150 -20 280 112" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 6"/></svg>
+          <div class="sun" id="sun"></div>
+          <div class="sky-btns"><button type="button" data-v="ערב">ערב</button><button type="button" data-v="צהריים">צהריים</button><button type="button" data-v="בוקר">בוקר</button></div>
+        </div>
+        <div class="days" id="days" aria-label="תאריך מועדף"></div>
+        <div class="lv-grid">
+          <div><label for="lv-name">שם</label><input id="lv-name" type="text" autocomplete="name"></div>
+          <div><label for="lv-phone">טלפון נייד</label><input id="lv-phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"></div>
+        </div>
+      </div>
+      <aside class="lv-ticket" id="ticket" aria-live="polite">
+        <div class="tk-top"><span>יד ביד עם מנור</span><b>כרטיס</b></div>
+        <dl>
+          <dt>מפגש</dt><dd id="tk-o">-</dd>
+          <dt>מחיר</dt><dd id="tk-p">-</dd>
+          <dt>מכינות</dt><dd id="tk-m">-</dd>
+          <dt>מתי</dt><dd id="tk-w">-</dd>
+          <dt>שם</dt><dd id="tk-n">-</dd>
+        </dl>
+        <p class="lv-err" id="lv-err" role="alert" hidden></p>
+        <button class="btn btn-solid tk-go" type="submit">לשלוח את הכרטיס למנור</button>
+        <p class="lv-note">נפתחת הודעת וואטסאפ מוכנה למנור. לוחצים "שלח", ומנור חוזרת אלייך לתיאום.</p>
+        <p class="lv-done" id="lv-done" hidden>הכרטיס מחכה בוואטסאפ. לא נפתח? <a id="lv-again" href="#">ללחוץ כאן</a></p>
+        <div class="tk-stamp" aria-hidden="true">נשלח</div>
+      </aside>
+    </form>
+    <a class="to-course reveal" href="#offer">מעדיפה ללמוד לבד, בקצב שלך? לקורס הדיגיטלי ↑</a>
   </div>
 </section>
 
@@ -816,7 +845,7 @@ html,body{overflow-x:clip}
   <div class="wrap"><div class="big">כל פרט מקבל שם</div><p>קורס המיתוג של מנור · נכתב ומועבר על ידי מנור מסלם</p></div>
 </footer>
 
-<div class="dock" id="dock"><span class="t">קורס המיתוג של מנור · מחיר השקה</span><a class="btn" href="#offer">להצטרפות · ₪1</a></div>
+<div class="dock" id="dock"><span class="t">קורס המיתוג של מנור</span><a class="btn" href="#offer">להצטרפות</a></div>
 
 <script>
 (function(){
@@ -978,7 +1007,7 @@ if(!RM){buildThread();addEventListener('scroll',sew,{passive:true});addEventList
 var io='IntersectionObserver'in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15}):null;
 document.querySelectorAll('.reveal,.sign,.split').forEach(function(e){io?io.observe(e):e.classList.add('in')});
 var nav=document.getElementById('nav'),dock=document.getElementById('dock'),offer=document.getElementById('offer');
-addEventListener('scroll',function(){nav.classList.toggle('solid',scrollY>40);var r=offer.getBoundingClientRect();dock.classList.toggle('on',scrollY>innerHeight*.9&&!(r.top<innerHeight&&r.bottom>0))},{passive:true});
+addEventListener('scroll',function(){nav.classList.toggle('solid',scrollY>40);var r=offer.getBoundingClientRect();dock.classList.toggle('on',document.getElementById('meet').getBoundingClientRect().bottom<0&&!(r.top<innerHeight&&r.bottom>0))},{passive:true});
 setName();
 })();
 
@@ -1019,7 +1048,9 @@ f.addEventListener('submit',function(e){e.preventDefault();var name=$('lv-name')
  var msg='היי מנור, ראיתי את דף הקורס ואשמח להצטרף ל"יד ביד עם מנור":\n'+NAMES[st.o]+'\nמחיר: '+price()+(city?'\nיישוב: '+city:'')+(st.mk.length?'\nבא לי להכין: '+st.mk.join(', '):'')+'\nמתי: '+(st.day||'גמיש')+', '+st.when+'\nשם: '+name+'\nטלפון: '+phone;
  url='https://wa.me/'+PH+'?text='+encodeURIComponent(msg);$('lv-done').hidden=false;$('ticket').classList.add('sent');var w=window.open(url,'_blank');if(!w)location.href=url});
 $('lv-again').addEventListener('click',function(e){e.preventDefault();if(url){var w=window.open(url,'_blank');if(!w)location.href=url}});
-var lb=$('livebar');function lbh(){document.body.style.setProperty('--lbh',Math.max(0,lb.offsetHeight-scrollY)+'px')}document.body.classList.add('has-livebar');lbh();addEventListener('scroll',lbh,{passive:true});addEventListener('resize',lbh);
+(function(){var r=$('fbring'),t=[...r.dataset.t],st=360/t.length;t.forEach(function(ch,k){var e=document.createElement('span');e.textContent=ch;e.style.transform='rotate('+(-k*st)+'deg)';r.appendChild(e)})})();
+var fb=$('fbadge'),lv=$('live');if('IntersectionObserver' in window){new IntersectionObserver(function(en){fb.classList.toggle('away',en[0].isIntersecting)},{threshold:.15}).observe(lv)}
+fb.addEventListener('click',function(e){e.preventDefault();lv.scrollIntoView({behavior:RM?'auto':'smooth'})});
 })();
 </script>
 </body>
