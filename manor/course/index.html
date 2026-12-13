@@ -516,6 +516,42 @@ html,body{overflow-x:clip}
 @keyframes fbdown{50%{transform:translateY(3px)}}
 @media (max-width:760px){.fbadge{top:auto;bottom:86px;margin-top:0;width:96px;height:96px}.fb-core{width:62px;height:62px;font-size:12px}.fb-core b{font-size:15px}.fb-ring span{font-size:10px}}
 @media (prefers-reduced-motion:reduce){.fb-ring,.fb-core::after,.fb-core i,.fbadge{animation:none}}
+
+/* why + for who */
+.why{padding:clamp(70px,9vw,120px) 0;background:var(--ink);color:var(--bg)}
+.why .kicker{color:#d9b97f}
+.why h2{font-size:clamp(36px,5vw,72px);line-height:1.08;margin:14px 0 22px;max-width:16em}
+.why h2 em{font-style:normal;color:#f0b9c0}
+.why-lede{font-size:clamp(18px,1.6vw,21px);max-width:38em;opacity:.9;margin:0 0 30px}
+.why-hint{font-weight:800;font-size:15px;opacity:.8;margin:0 0 14px}
+.flips{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.flip{position:relative;height:210px;border:0;padding:0;background:none;font:inherit;color:inherit;cursor:pointer;perspective:900px;text-align:right}
+.fc{position:absolute;inset:0;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px;backface-visibility:hidden;transition:transform .7s var(--ease)}
+.fc small{font-size:13px;font-weight:800;opacity:.75}
+.fc b{font-family:var(--display);font-weight:var(--dw);font-size:24px;line-height:1.15}
+.fr{background:color-mix(in srgb,var(--bg) 8%,transparent);border:1.5px dashed color-mix(in srgb,var(--bg) 30%,transparent)}
+.fr::after{content:"↻";position:absolute;left:18px;bottom:14px;font-size:22px;opacity:.6}
+.bk{background:var(--accent);transform:rotateY(180deg);font-size:16px;line-height:1.45}
+.bk b{font-size:30px;display:block}
+.flip[aria-pressed=true] .fr{transform:rotateY(-180deg)}.flip[aria-pressed=true] .bk{transform:rotateY(0)}
+@media (hover:hover){.flip:hover .fr{transform:rotateY(-12deg)}.flip[aria-pressed=true]:hover .fr{transform:rotateY(-180deg)}}
+.why-punch{font-size:clamp(20px,2vw,26px);font-weight:700;margin:34px 0 0;max-width:30em}.why-punch em{font-style:normal;color:#f0b9c0}
+.forwho{padding:clamp(60px,8vw,110px) 0 clamp(30px,4vw,50px)}
+.forwho h2{font-size:clamp(36px,5vw,68px);margin:14px 0 18px}
+.forwho .why-hint{color:var(--mute)}
+.fw-pick{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.fw-pick button{font:inherit;font-weight:800;font-size:16px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:12px 20px;cursor:pointer;transition:transform .3s var(--ease),background .3s}
+.fw-pick button:hover{transform:translateY(-3px)}
+.fw-pick button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fw-card{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:stretch}
+.fw-col{background:var(--paper);border:1.5px solid var(--line);border-radius:24px;padding:24px 26px}
+.fw-col small{font-weight:800;color:var(--mute);font-size:14px}.fw-col p{margin:8px 0 0;font-size:19px;line-height:1.5}
+.fw-col.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}.fw-col.on small{color:var(--soft)}
+.fw-arrow{align-self:center;font-size:34px;color:var(--accent);font-weight:800}
+@media (max-width:980px){.flips{grid-template-columns:1fr 1fr}.fw-card{grid-template-columns:1fr}.fw-arrow{transform:rotate(-90deg);justify-self:center}}
+@media (max-width:560px){.flips{grid-template-columns:1fr}.flip{height:170px}}
+@media (prefers-reduced-motion:reduce){.fc{transition:none}}
+.who-one{grid-template-columns:1fr!important}.who-one ul{columns:2;column-gap:40px}@media (max-width:760px){.who-one ul{columns:1}.fbadge{width:84px;height:84px}.fb-core{width:54px;height:54px}}
 </style>
 </head>
 <body>
@@ -557,8 +593,8 @@ html,body{overflow-x:clip}
         <span class="field"><input id="nm" maxlength="12" value="נועה" autocomplete="off" spellcheck="false"></span>
       </div>
       <div class="ctas">
-        <a class="btn btn-solid" href="#studio">לראות את העבודות שלי ↓</a>
-        <a class="btn btn-line" href="#meet">מי זאת מנור?</a>
+        <a class="btn btn-solid" href="#why">למה זה חשוב לך ↓</a>
+        <a class="btn btn-line" href="#forwho">למי זה מתאים?</a>
       </div>
       <div class="tools">
         <div class="tool"><h4>פלטה</h4><div class="chips" id="pals"></div></div>
@@ -590,6 +626,22 @@ html,body{overflow-x:clip}
 </header>
 
 
+
+<section class="why" id="why">
+  <div class="wrap">
+    <span class="kicker reveal">למה מיתוג, דווקא עכשיו</span>
+    <h2 class="display reveal">בעולם שבו AI מייצר הכול,<br><em>קונספט</em> הוא מה שעושה את ההבדל.</h2>
+    <p class="why-lede reveal">AI יודע לייצר תמונה בשנייה. הוא לא יודע להקשיב ללקוחה, לבחור נייר, ולהחזיק קונספט אחד מההזמנה ועד הבקבוק על השולחן. נראות שנוגעים בה, שמצלמים אותה ושזוכרים אותה, עדיין נעשית בידיים ופנים מול פנים.</p>
+    <p class="why-hint reveal">לחצי על כל כרטיס ותראי מה קונספט נכון עושה</p>
+    <div class="flips">
+      <button type="button" class="flip reveal" aria-pressed="false"><span class="fc fr"><small>בלי קונספט</small><b>כל המסיבות נראות אותו דבר.</b></span><span class="fc bk"><small>עם קונספט</small><b>בידול.</b>רעיון אחד שאין לאף אחת אחרת, ושמזהים מרחוק.</span></button>
+      <button type="button" class="flip reveal" aria-pressed="false"><span class="fc fr"><small>בלי קונספט</small><b>יפה, אבל כל פריט מדבר בשפה אחרת.</b></span><span class="fc bk"><small>עם קונספט</small><b>אחדות.</b>צבע, גופן ושם אחד שמחברים עשרים פריטים לסיפור אחד.</span></button>
+      <button type="button" class="flip reveal" aria-pressed="false"><span class="fc fr"><small>בלי קונספט</small><b>מצלמים, ושוכחים מי עשתה את זה.</b></span><span class="fc bk"><small>עם קונספט</small><b>נראות.</b>שולחן שכולם מצלמים, משתפים ושואלים "מי עשתה את זה?"</span></button>
+      <button type="button" class="flip reveal" aria-pressed="false"><span class="fc fr"><small>בלי קונספט</small><b>מתחרות איתך על המחיר.</b></span><span class="fc bk"><small>עם קונספט</small><b>יותר כסף.</b>קונספט נכון מצדיק מחיר גבוה יותר, ומביא את הלקוחה הבאה.</span></button>
+    </div>
+    <p class="why-punch reveal">קונספט נכון הופך מסיבה רגילה <em>למסיבה הכי מדוברת בעיר</em>, ועסק קטן לעסק שזוכרים.</p>
+  </div>
+</section>
 
 <div class="ticker" aria-hidden="true"><div class="run" id="run"></div></div>
 
@@ -705,13 +757,24 @@ html,body{overflow-x:clip}
 </section>
 <div class="peek" id="peek"><img alt=""></div>
 
+<section class="forwho" id="forwho">
+  <div class="wrap">
+    <span class="kicker reveal">למי הקורס מתאים</span>
+    <h2 class="display reveal">מי צריכה את הקורס הזה?</h2>
+    <p class="why-hint reveal">בחרי מה הכי מתאר אותך</p>
+    <div class="fw-pick reveal" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-k="0">אמא שעושה לילדים מסיבות</button>
+      <button type="button" role="tab" aria-selected="false" data-k="1">כבר עושה לחברות, בחינם</button>
+      <button type="button" role="tab" aria-selected="false" data-k="2">בעלת עסק קטן</button>
+      <button type="button" role="tab" aria-selected="false" data-k="3">אוהבת פרטים, מתחילה מאפס</button>
+    </div>
+    <div class="fw-card reveal" id="fwc" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
 <section style="padding-top:0">
-  <div class="wrap who">
-    <div class="col reveal"><span class="kicker">הקורס בשבילך אם</span><h3 class="display" style="margin-top:16px">את אוהבת פרטים.</h3><ul>
-      <li>את מעצבת לאירועים של המשפחה והחברים ורוצה שזה ייראה מקצועי</li>
-      <li>את כבר עושה את זה מהלב, ורוצה להפוך את זה לעסק קטן ומסודר</li>
-      <li>יש לך עסק קטן ואת רוצה זהות יפה ועקבית, בלי סוכנות</li>
-      <li>את מחפשת שיטה, לא עוד השראה</li></ul></div>
+  <div class="wrap who who-one">
+    
     <div class="col dark reveal"><span class="kicker" style="color:var(--bg)">מה צריך כדי להתחיל</span><h3 class="display" style="margin-top:16px">פחות ממה שנדמה.</h3><ul>
       <li>מחשב או טאבלט וחשבון Canva. החינמי מספיק</li>
       <li>מדפסת ביתית לבדיקות</li>
@@ -1052,6 +1115,16 @@ $('lv-again').addEventListener('click',function(e){e.preventDefault();if(url){va
 var fb=$('fbadge'),lv=$('live');if('IntersectionObserver' in window){new IntersectionObserver(function(en){fb.classList.toggle('away',en[0].isIntersecting)},{threshold:.15}).observe(lv)}
 fb.addEventListener('click',function(e){e.preventDefault();lv.scrollIntoView({behavior:RM?'auto':'smooth'})});
 })();
+
+/* why flips + for-who */
+(function(){[].slice.call(document.querySelectorAll('.flip')).forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')})});
+var D=[['היום','את מתכננת כל יום הולדת לבד, מחפשת בפינטרסט עד שתיים בלילה, ובסוף הכול נראה קצת מפוזר.','אחרי הקורס','קונספט אחד מההזמנה ועד שקית ההפתעה. מסיבה שהילדים מדברים עליה, והאמהות שואלות מי עשתה.'],
+['היום','החברות כבר יודעות: לכל אירוע מתקשרים אלייך. את עושה מהלב, ולא לוקחת שקל.','אחרי הקורס','שיטה, חבילות ומחירון. איך גובים על מה שעד היום עשית בחינם, בלי להתבייש.'],
+['היום','יש לך מוצר טוב, אבל המדבקה, השקית והאינסטגרם לא מדברים באותה שפה.','אחרי הקורס','זהות יפה ועקבית שאת יודעת להחזיק לבד, בלי סוכנות, ושמצדיקה מחיר גבוה יותר.'],
+['היום','את רואה שולחנות מעוצבים ומרגישה שזה בשבילך, אבל לא יודעת מאיפה מתחילים.','אחרי הקורס','ארבע תנועות שחוזרות בכל פרויקט. בלי ניסיון קודם, עם Canva החינמי ומדפסת ביתית.']];
+var c=document.getElementById('fwc'),tabs=[].slice.call(document.querySelectorAll('.fw-pick button'));
+function show(k){var d=D[k];c.innerHTML='<div class="fw-col"><small>'+d[0]+'</small><p>'+d[1]+'</p></div><div class="fw-arrow" aria-hidden="true">←</div><div class="fw-col on"><small>'+d[2]+'</small><p>'+d[3]+'</p></div>';c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.k==k)})}
+tabs.forEach(function(t){t.addEventListener('click',function(){show(+t.dataset.k)})});show(0)})();
 </script>
 </body>
 </html>
