@@ -574,7 +574,7 @@ header .wrap .lang{order:-1}
       <h2>Order</h2>
       <span class="tri" aria-hidden="true" style="margin-top:10px"><i></i><i></i><i></i></span>
       <div class="steps" style="--c:var(--green)">
-        <div><i></i><p><b>Fill in your details</b><span>Choose a kit and leave your name and phone, plus an address for the printed kit.</span></p></div>
+        <div><i></i><p><b>Fill in your details</b><span>{% if site.data.settings.products.journey.print_waitlist %}Choose the digital kit, or join the waitlist for the printed kit.{% else %}Choose a kit and leave your name and phone, plus an address for the printed kit.{% endif %}</span></p></div>
         <div><i></i><p><b>Send on WhatsApp</b><span>The message is ready. Just tap and send.</span></p></div>
         <div><i></i><p><b>We get back to you</b><span>To confirm, arrange payment, and ship your kit or send your digital access.</span></p></div>
       </div>
@@ -582,8 +582,8 @@ header .wrap .lang{order:-1}
     <div>
       <form id="form" novalidate>
         <div class="seg" role="radiogroup" aria-label="Kit type">
-          <label><input type="radio" name="kit" value="print" id="k-print" checked> Printed kit</label>
-          <label><input type="radio" name="kit" value="digital" id="k-digital"> Digital kit</label>
+          <label><input type="radio" name="kit" value="digital" id="k-digital" checked> Digital kit</label>
+          <label><input type="radio" name="kit" value="print" id="k-print"> Printed kit{% if site.data.settings.products.journey.print_waitlist %} · waitlist{% endif %}</label>
         </div>
         <p class="note" id="fLead"></p>
         <div class="two">
@@ -680,9 +680,9 @@ header .wrap .lang{order:-1}
       <details><summary>What's the difference between a "MAST draw" and a "Journey"?</summary><p>In a Journey you draw one card from each station: Awakening, Release and Fulfillment, and so travel the whole road. In a MAST draw you stay in one station and draw an Awareness card, a Skills card and a Transformation card, moving through all three MAST layers on the same topic.</p></details>
       <details><summary>What is the MAST method, and where does it come from?</summary><p>MAST (<strong>M</strong>eta-Cognitive <strong>A</strong>wareness · <strong>S</strong>kills · <strong>T</strong>ransformation) is Michal's way of working. First we switch off autopilot and look not only at what we think, but at how we think. Then we practice a skill, in a way that fits the person, until it becomes part of life. MAST grew out of years of clinical practice, added to long years of leading teams and working with all kinds of people. It doesn't replace CBT, ACT or other familiar approaches; it gives them an order. It is a working framework built on well-researched principles.</p></details>
       <details><summary>Do the cards replace therapy?</summary><p>No. The cards invite reflection and practice, and they are not a substitute for professional support. If something feels too heavy, stop, breathe, and come back to it later or with someone you trust. If you are in distress, please reach out to a professional.</p></details>
-      <details><summary>Do you ship outside Israel?</summary><p>The printed kit ships from Israel. Leave your country in the order form and we'll get back to you with shipping options and costs. The digital kit works anywhere.</p></details>
-      <details><summary>What if the printed edition is sold out?</summary><p>Leave your details in the order form and we'll let you know as soon as the next edition arrives. In the meantime, you can start with the digital kit.</p></details>
-      <details><summary>How do I pay?</summary><p>Fill in the order form and continue to a secure payment page. {% if P.pay_digital_en and P.pay_digital_en != "" and P.usd_digital and P.usd_digital != "" %}The digital kit is priced in US dollars, and right after payment you are taken to your kit, with the link also sent to your email. The printed kit is priced in Israeli shekels (ILS); your card company converts them automatically.{% else %}(prices are in Israeli shekels, ILS; your card company converts them automatically). Then send us your order details on WhatsApp with one tap. Digital access is sent after payment.{% endif %} Shipping for the printed kit is arranged with you after you order, and paid separately.</p></details>
+      <details><summary>Do you ship outside Israel?</summary><p>The printed kit will ship from Israel. {% if site.data.settings.products.journey.print_waitlist %}Join the waitlist and leave your country, and we'll let you know about shipping options and costs when it's ready.{% else %}Leave your country in the order form and we'll get back to you with shipping options and costs.{% endif %} The digital kit works anywhere.</p></details>
+      {% if site.data.settings.products.journey.print_waitlist %}<details><summary>When can I get the printed kit?</summary><p>The printed kit is in production. Join the waitlist in the order form and we'll let you know as soon as it's ready. There's no payment until then. In the meantime, you can start right away with the digital kit.</p></details>{% else %}<details><summary>What if the printed edition is sold out?</summary><p>Leave your details in the order form and we'll let you know as soon as the next edition arrives. In the meantime, you can start with the digital kit.</p></details>{% endif %}
+      <details><summary>How do I pay?</summary><p>Fill in the order form and continue to a secure payment page. {% if P.pay_digital_en and P.pay_digital_en != "" and P.usd_digital and P.usd_digital != "" %}The digital kit is priced in US dollars, and right after payment you are taken to your kit, with the link also sent to your email. {% if site.data.settings.products.journey.print_waitlist %}The printed kit is not on sale yet; you can join its waitlist.{% else %}The printed kit is priced in Israeli shekels (ILS); your card company converts them automatically.{% endif %}{% else %}(prices are in Israeli shekels, ILS; your card company converts them automatically). Then send us your order details on WhatsApp with one tap. Digital access is sent after payment.{% endif %}{% if site.data.settings.products.journey.print_waitlist %}{% else %} Shipping for the printed kit is arranged with you after you order, and paid separately.{% endif %}</p></details>
       <details><summary>Can I buy a kit as a gift?</summary><p>Of course. Mention in your message that it's a gift and where to send it, and we'll make sure it's wrapped accordingly.</p></details>
     </div>
   </div>
@@ -780,18 +780,18 @@ $('#save').onclick=()=>{if(!drawn.length)return;const j=store.get(JK,[]);j.unshi
 renderJ();
 
 // kits + order
-const TOTAL={{ P.stock_total | default: 10 }};let stock={{ P.stock | default: 0 }};
+const TOTAL={{ P.stock_total | default: 10 }};let stock={{ P.stock | default: 0 }};const WL={% if site.data.settings.products.journey.print_waitlist %}true{% else %}false{% endif %};
 const kit=()=>document.querySelector('input[name=kit]:checked').value;
-const out=()=>stock<=0&&kit()==='print';
+const out=()=>(stock<=0||WL)&&kit()==='print';
 const renderOrder=()=>{
   const so=stock<=0;
-  $('#stockTxt').textContent=so?'Sold out, a new edition is on its way':`${stock} kits left in the first edition`;
-  $('#stockBar').style.setProperty('--w',(Math.max(stock,0)/TOTAL*100)+'%');
-  $('#tag').textContent=so?'Sold out':'First edition';
-  $('#printBtn').textContent=so?'Let me know when it\'s back':'Order the printed kit';
+  $('#stockTxt').textContent=WL?'In production. Join the waitlist':so?'Sold out, a new edition is on its way':`${stock} kits left in the first edition`;
+  $('#stockBar').parentNode.style.display=WL?'none':'';$('#stockBar').style.setProperty('--w',(Math.max(stock,0)/TOTAL*100)+'%');
+  $('#tag').textContent=WL?'Coming soon':so?'Sold out':'First edition';
+  $('#printBtn').textContent=WL?'Join the waitlist':so?'Let me know when it\'s back':'Order the printed kit';
   const p=kit()==='print';
-  $('#fLead').textContent=out()?'This edition is sold out. Leave your details and we\'ll let you know as soon as the next one arrives.':p?'A printed kit in a box, shipped to your door.':(USDK?'Pay securely and go straight to your kit. The link is also emailed to you.':'Your digital access is sent once the order is confirmed.');
-  $('#fBtn').textContent=out()?'Let me know':'Continue';
+  $('#fLead').textContent=out()&&WL?'The printed kit is in production. Join the waitlist and we\'ll let you know as soon as it\'s ready. No payment now.':out()?'This edition is sold out. Leave your details and we\'ll let you know as soon as the next one arrives.':p?'A printed kit in a box, shipped to your door.':(USDK?'Pay securely and go straight to your kit. The link is also emailed to you.':'Your digital access is sent once the order is confirmed.');
+  $('#fBtn').textContent=out()&&WL?'Join the waitlist':out()?'Let me know':'Continue';
   document.querySelectorAll('.ship').forEach(e=>e.style.display=p&&!out()?'':'none')};
 document.querySelectorAll('input[name=kit]').forEach(r=>r.onchange=renderOrder);
 const PAY={print:{{ P.pay_print | default: "" | jsonify }},digital:{% if P.pay_digital_en and P.pay_digital_en != "" %}{{ P.pay_digital_en | jsonify }}{% else %}{{ P.pay_digital | default: "" | jsonify }}{% endif %}};
@@ -800,14 +800,15 @@ if(USDK){const st=document.querySelectorAll('#order .steps p');if(st[1])st[1].in
 else if(PAY.print||PAY.digital){const st=document.querySelectorAll('#order .steps p');if(st[1])st[1].innerHTML='<b>Pay securely</b><span>On the secure payment page. Then send us your order details on WhatsApp.</span>';if(st[2])st[2].innerHTML='<b>Your kit is on its way</b><span>Digital access is sent to you. For the printed kit, we arrange shipping with you, paid separately.</span>'}
 document.querySelectorAll('[data-kit]').forEach(a=>a.addEventListener('click',()=>{$('#k-'+a.dataset.kit).checked=true;renderOrder()}));
 
+if(WL){const st=document.querySelectorAll('#order .steps p');if(st[1])st[1].innerHTML='<b>Pay securely</b><span>Digital kit: '+(typeof USDK!=='undefined'&&USDK?'pay in US dollars and go straight to your kit.':'pay on the secure payment page.')+' Printed kit: join the waitlist, no payment now.</span>';if(st[2])st[2].innerHTML='<b>Enjoy your kit</b><span>The digital kit link is sent to you'+(typeof USDK!=='undefined'&&USDK?' by email too. Not in your inbox? Check Spam and the Promotions tab.':'.')+' Waitlist members hear from us first when the printed kit is ready.</span>'}
 $('#form').addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#f-'+id).value.trim();const p=kit()==='print',o=out();
   const dq=typeof USDK!=='undefined'&&USDK&&!p&&!o;
   if(!v('name')||(!dq&&!v('phone'))||(p&&!o&&(!v('addr')||!v('city')))){$('#fErr').textContent=p&&!o?'Please fill in your name, phone, address and city':dq?'Please fill in your name':'Please fill in your name and phone';return}
   $('#fErr').textContent='';
   const who=`\nName: ${v('name')}\nPhone: ${v('phone')}${v('email')?'\nEmail: '+v('email'):''}`;
-  const msg=o?`Hi Michal, please let me know when the printed card kit (English) is back in stock.${who}`:p?`Hi Michal, I'd like to order ${v('qty')} printed card kit(s), English edition.${who}\nAddress: ${v('addr')}, ${v('city')}`:`Hi Michal, I'd like to buy the digital card kit, English edition.${who}`;
-  $('#dTitle').textContent=o?'You\'re on the list':'Almost done';
-  $('#dText').textContent=`Thank you, ${v('name')}. Tapping the button sends your details on WhatsApp, and we'll get back to you ${o?'when the next edition arrives':'to confirm and arrange payment'}.`;
+  const msg=o&&WL?`Hi Michal, please add me to the waitlist for the printed card kit (English edition).${who}`:o?`Hi Michal, please let me know when the printed card kit (English) is back in stock.${who}`:p?`Hi Michal, I'd like to order ${v('qty')} printed card kit(s), English edition.${who}\nAddress: ${v('addr')}, ${v('city')}`:`Hi Michal, I'd like to buy the digital card kit, English edition.${who}`;
+  $('#dTitle').textContent=o?(WL?'You\'re on the waitlist':'You\'re on the list'):'Almost done';
+  $('#dText').textContent=`Thank you, ${v('name')}. Tapping the button sends your details on WhatsApp, and we'll get back to you ${o?(WL?'as soon as the printed kit is ready':'when the next edition arrives'):'to confirm and arrange payment'}.`;
   $('#dWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
   const pay=!o&&PAY[kit()];$('#dPay').hidden=!pay;if(pay){$('#dPay').href=pay;$('#dPay').textContent=`Secure payment (${p?'printed kit':'digital kit'})`;$('#dWa').textContent='Send order details on WhatsApp';$('#dWa').className='btn ghost';$('#dText').textContent=`Thank you, ${v('name')}. Two small steps: pay on the secure payment page, then send us your order details on WhatsApp${p?' (with your address)':''}, so we know what to send and where.`;if(dq){$('#dPay').textContent='Secure payment · digital kit';$('#dWa').textContent='Questions? WhatsApp us';$('#dText').textContent=`Thank you, ${v('name')}. One step left: pay on the secure payment page. Right after payment you go straight to your kit, and the link is also emailed to you. Not in your inbox within a few minutes? Check your Spam folder and the Promotions tab, or search your email for "Michal Shem Tov".`}}else{$('#dWa').textContent='Send on WhatsApp';$('#dWa').className='btn wa'}
   $('#form').style.display='none';$('#done').classList.add('on')});
