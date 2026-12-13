@@ -373,17 +373,103 @@ footer p{color:var(--mute);margin:20px 0 0}
   .hero h1 .ln>span{transform:none}
   .hero h1 em::after{transform:none}
 }
+
+/* live / 1-on-1 */
+.livebar{position:relative;z-index:30;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;text-align:center;padding:11px 16px 11px;display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;align-items:center}
+.livebar a{color:var(--bg)}
+.livebar .lp{display:inline-flex;gap:6px;align-items:center;border:1px solid color-mix(in srgb,var(--bg) 30%,transparent);border-radius:999px;padding:3px 12px;font-size:14px;text-decoration:none;transition:.3s var(--ease)}
+.livebar .lp:hover{background:var(--bg);color:var(--ink)}
+.livebar .lp b{color:var(--soft)}.livebar .lp:hover b{color:var(--accent)}
+body.has-livebar .nav{top:var(--lbh,0px)}
+.live{padding:clamp(70px,9vw,120px) 0;background:var(--paper);border-block:1px solid var(--line)}
+.live-head{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end;margin-bottom:44px}
+.live-head h2{font-family:var(--display);font-weight:var(--dw);font-size:clamp(40px,5.4vw,78px);line-height:1.02;margin:14px 0 0}
+.live-head h2 em{font-style:normal;color:var(--accent)}
+.live-head p{color:var(--mute);margin:0;font-size:18px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.opt{position:relative;text-align:right;font:inherit;color:inherit;cursor:pointer;background:var(--bg);border:1.5px solid var(--line);border-radius:28px;padding:30px 26px 28px;transition:transform .5s var(--ease),border-color .3s,box-shadow .5s;overflow:hidden}
+.opt:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 24px 50px color-mix(in srgb,var(--ink) 12%,transparent)}
+.opt[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.opt .tag{font-size:13px;font-weight:800;color:var(--gold)}
+.opt h3{font-family:var(--display);font-weight:var(--dw);font-size:30px;margin:10px 0 6px;line-height:1.1}
+.opt .price{font-family:var(--display);font-weight:var(--dw);font-size:44px;color:var(--accent);line-height:1;margin:14px 0 10px}
+.opt .price small{font-size:17px;color:var(--mute);font-weight:700}
+.opt p{color:var(--mute);margin:0;font-size:16px}
+.opt::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:var(--soft);opacity:.45;left:-60px;bottom:-70px;transition:transform .6s var(--ease)}
+.opt:hover::after{transform:scale(1.3)}
+.lv-form{margin-top:34px;background:var(--bg);border:1.5px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,36px)}
+.lv-form[hidden]{display:none}
+.lv-form fieldset{border:0;padding:0;margin:0 0 18px}
+.lv-form legend{font-weight:800;margin-bottom:8px}
+.lv-form .chips{display:flex;flex-wrap:wrap;gap:8px}
+.lv-form .chip{min-height:42px;padding:0 16px;font-size:15px}
+.lv-form label{display:block;font-weight:800;margin:4px 0 6px}
+.lv-form input{width:100%;max-width:420px;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;background:var(--paper);margin-bottom:12px}
+.lv-form input[dir=ltr]{text-align:right}
+.lv-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.lv-err{color:#a4262c;font-weight:700}
+.lv-note{color:var(--mute);font-size:14px;margin:8px 0 0}
+.lv-done{margin-top:18px;font-weight:700}
+@media (max-width:980px){.live-head{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.lv-grid{grid-template-columns:1fr}}
+.live{padding-top:clamp(110px,11vw,150px)}
+.launch{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--bg);font-weight:800;font-size:15px;padding:7px 16px 7px 18px;border-radius:999px;transform:rotate(-2deg)}
+.launch i{width:9px;height:9px;border-radius:50%;background:var(--bg);animation:lvpulse 1.6s infinite}
+@keyframes lvpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--bg) 70%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+.live-sub{display:block;margin-top:12px;font-size:clamp(19px,1.8vw,24px);font-weight:700;color:var(--ink)}
+.livebar .nw{background:var(--accent);color:var(--bg);border-radius:999px;padding:2px 11px;font-size:13px;font-weight:800}
+.opt .price small.blk{display:block;margin-top:4px}
+.to-course{display:inline-block;margin-top:34px;font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+@media (prefers-reduced-motion:reduce){.launch i{animation:none}}
 </style>
 </head>
 <body>
 
 <svg class="thread" id="thread" aria-hidden="true"><path id="threadp"/></svg>
 <div class="cursor-dot" id="cdot" aria-hidden="true"></div>
+<div class="livebar" id="livebar"><span class="nw">חדש</span> <span><b>יד ביד עם מנור</b> · שיעורים פרטיים וסדנאות פרונטליות</span>
+  <a class="lp" href="#live" data-pick="manor">אצל מנור <b>550 ₪</b></a>
+  <a class="lp" href="#live" data-pick="home">אצלך בבית <b>700 עד 1,000 ₪</b></a>
+  <a class="lp" href="#live" data-pick="group">סדנה באשכולות <b>250 ₪</b></a>
+</div>
 <nav class="nav" id="nav">
   <a class="mark" href="#top"><b>מנור</b><span>קורס המיתוג</span></a>
   <a class="btn btn-solid" href="#offer">להצטרפות</a>
 </nav>
 
+<section class="live" id="live">
+  <div class="wrap">
+    <div class="live-head">
+      <div><span class="launch reveal"><i></i>חדש! השקנו</span>
+      <h2 class="reveal"><em>יד ביד</em> עם מנור</h2>
+      <span class="live-sub reveal">שיעורים פרטיים וסדנאות פרונטליות</span></div>
+      <p class="reveal">לא מתחברת לממשק דיגיטלי? רוצה שמישהי תשב לידך ותראה לך עם הידיים? מנור מגיעה עם הכלים, הנייר והמדבקות, ואת יוצאת עם פרויקט ממותג שעשית בעצמך.</p>
+    </div>
+    <div class="opts" role="group" aria-label="בחירת סוג המפגש">
+      <button type="button" class="opt reveal" data-o="manor" aria-pressed="false"><span class="tag">שיעור פרטי</span><h3>אצל מנור בבית</h3><div class="price">550 ₪</div><p>שיעור אחד על אחד בסטודיו הביתי של מנור, עם כל החומרים.</p></button>
+      <button type="button" class="opt reveal" data-o="home" aria-pressed="false"><span class="tag">שיעור פרטי</span><h3>אצלך בבית</h3><div class="price">700 עד 1,000 ₪ <small class="blk">לפי המרחק</small></div><p>מנור מגיעה אלייך, בכל מקום בארץ. המחיר המדויק נקבע לפי המרחק.</p></button>
+      <button type="button" class="opt reveal" data-o="group" aria-pressed="false"><span class="tag">קבוצה קטנה</span><h3>סדנה באשכולות</h3><div class="price">250 ₪ <small>למשתתפת</small></div><p>8 עד 10 משתתפות, במקום שבו מתקיימים הריטריטים של מיכל שם טוב. <a href="https://waze.com/ul?ll=31.391171,34.904856&navigate=yes">ניווט בוויז</a></p></button>
+    </div>
+    <form class="lv-form" id="lv" novalidate hidden>
+      <fieldset><legend>מתי נוח לך?</legend>
+        <div class="chips" data-grp="when">
+          <button type="button" class="chip" data-v="בוקר">בוקר</button><button type="button" class="chip" data-v="צהריים">צהריים</button><button type="button" class="chip" data-v="ערב">ערב</button>
+        </div>
+      </fieldset>
+      <div class="lv-grid">
+        <div><label for="lv-date">תאריך מועדף</label><input id="lv-date" type="date"></div>
+        <div id="lv-city-w" hidden><label for="lv-city">באיזה יישוב?</label><input id="lv-city" type="text" autocomplete="address-level2"></div>
+        <div id="lv-n-w" hidden><label for="lv-n">כמה משתתפות כבר יש לך? (לא חובה)</label><input id="lv-n" type="number" min="1" max="10" inputmode="numeric"></div>
+        <div><label for="lv-name">שם</label><input id="lv-name" type="text" autocomplete="name"></div>
+        <div><label for="lv-phone">טלפון נייד</label><input id="lv-phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"></div>
+      </div>
+      <p class="lv-err" id="lv-err" role="alert" hidden></p>
+      <button class="btn btn-solid" type="submit">לשליחת הבקשה למנור בוואטסאפ</button>
+      <p class="lv-note">הלחיצה פותחת בוואטסאפ הודעה מוכנה למנור עם כל הפרטים. נשאר רק ללחוץ "שלח". מנור חוזרת אלייך לתיאום המועד.</p>
+      <p class="lv-done" id="lv-done" hidden>הבקשה מוכנה בוואטסאפ. הוואטסאפ לא נפתח? <a id="lv-again" href="#">ללחוץ כאן</a></p>
+    </form>
+    <a class="to-course reveal" href="#top">מעדיפה ללמוד לבד, בקצב שלך? לקורס הדיגיטלי ↓</a>
+  </div>
+</section>
 <header class="hero" id="top">
   <canvas id="paint" aria-hidden="true"></canvas>
   <div class="tools-float" aria-hidden="true">
@@ -439,6 +525,8 @@ footer p{color:var(--mute);margin:20px 0 0}
     </div>
   </div>
 </header>
+
+
 
 <div class="ticker" aria-hidden="true"><div class="run" id="run"></div></div>
 
@@ -782,6 +870,25 @@ document.querySelectorAll('.reveal,.sign,.split').forEach(function(e){io?io.obse
 var nav=document.getElementById('nav'),dock=document.getElementById('dock'),offer=document.getElementById('offer');
 addEventListener('scroll',function(){nav.classList.toggle('solid',scrollY>40);var r=offer.getBoundingClientRect();dock.classList.toggle('on',scrollY>innerHeight*.9&&!(r.top<innerHeight&&r.bottom>0))},{passive:true});
 setName();
+})();
+
+/* live / 1-on-1 booking (WhatsApp to Manor, like michalshemtov.com/booking) */
+(function(){var PH='972524850808',O={manor:'שיעור פרטי אצל מנור בבית (550 ₪)',home:'שיעור פרטי אצלי בבית (700 עד 1,000 ₪ לפי המרחק)',group:'סדנה לקבוצה קטנה באשכולות (250 ₪ למשתתפת, 8–10 משתתפות)'};
+var f=document.getElementById('lv'),opts=[].slice.call(document.querySelectorAll('.opt')),cur=null,when=null,url='';
+var dt=document.getElementById('lv-date'),t=new Date();t.setDate(t.getDate()+2);dt.min=t.toISOString().slice(0,10);
+function pick(o){cur=o;opts.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.o===o)});f.hidden=false;
+ document.getElementById('lv-city-w').hidden=o!=='home';document.getElementById('lv-n-w').hidden=o!=='group'}
+opts.forEach(function(b){b.addEventListener('click',function(e){if(e.target.closest('a'))return;pick(b.dataset.o);f.scrollIntoView({behavior:'smooth',block:'nearest'})})});
+[].slice.call(document.querySelectorAll('[data-pick]')).forEach(function(a){a.addEventListener('click',function(){pick(a.dataset.pick)})});
+f.querySelector('[data-grp=when]').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;when=b.dataset.v;[].slice.call(this.children).forEach(function(x){x.setAttribute('aria-pressed',x===b)})});
+f.addEventListener('submit',function(e){e.preventDefault();var g=function(i){return document.getElementById(i).value.trim()},name=g('lv-name'),phone=g('lv-phone'),city=g('lv-city'),n=g('lv-n'),d=g('lv-date'),err=document.getElementById('lv-err'),miss=[];
+ if(!cur)miss.push('סוג המפגש');if(!when)miss.push('מתי נוח');if(cur==='home'&&!city)miss.push('יישוב');if(!name)miss.push('שם');if(!/^0?5\d[\d\s-]{7,9}$|^\+?972[\d\s-]{8,11}$/.test(phone))miss.push('טלפון נייד');
+ if(miss.length){err.textContent='חסר: '+miss.join(', ')+'.';err.hidden=false;return}err.hidden=true;
+ var ds=d?d.split('-').reverse().join('.'):'גמיש';
+ var msg='היי מנור, ראיתי את דף הקורס ואשמח להצטרף ל"יד ביד עם מנור":\n'+O[cur]+(city?'\nיישוב: '+city:'')+(n?'\nמשתתפות שכבר יש לי: '+n:'')+'\nתאריך מועדף: '+ds+', '+when+'\nשם: '+name+'\nטלפון: '+phone;
+ url='https://wa.me/'+PH+'?text='+encodeURIComponent(msg);document.getElementById('lv-done').hidden=false;var w=window.open(url,'_blank');if(!w)location.href=url});
+document.getElementById('lv-again').addEventListener('click',function(e){e.preventDefault();if(url){var w=window.open(url,'_blank');if(!w)location.href=url}});
+var lb=document.getElementById('livebar');function lbh(){document.body.style.setProperty('--lbh',Math.max(0,lb.offsetHeight-scrollY)+'px')}document.body.classList.add('has-livebar');lbh();addEventListener('scroll',lbh,{passive:true});addEventListener('resize',lbh);
 })();
 </script>
 </body>
