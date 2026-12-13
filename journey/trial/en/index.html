@@ -422,7 +422,7 @@ header::after,footer::before{background:linear-gradient(to right,var(--blue) 0 3
 <body>
 <header>
   <div class="wrap">
-    <a class="brand" href="#top"><span class="bf" role="img" aria-label="Kit mark"></span><span><b>Michal Shem Tov</b><small>The MAST card kit · tester edition</small></span></a>
+    <a class="brand" href="#top"><span class="bf" role="img" aria-label="Kit mark"></span><span><b>Michal Shem Tov</b><small>Self-reflection card kit · tester edition</small></span></a>
     <nav>
       <a href="#start">Start here</a>
       <a href="#try">Draw</a>
@@ -438,7 +438,7 @@ header::after,footer::before{background:linear-gradient(to right,var(--blue) 0 3
     <div>
       <div class="words"><span>Awakening</span><i>·</i><span>Release</span><i>·</i><span>Fulfillment</span></div>
       <h1>Three decks.<b>One journey of change.</b></h1><span class="tri hero-tri" aria-hidden="true"><i></i><i></i><i></i></span>
-      <p class="lead">A card kit for insight and personal change, for people ready to meet their own truth. Tools for deepening the connection with ourselves, letting go of patterns that hold us back, and building a vision for a full, meaningful life. 111 cards in the three layers of the MAST method: Meta-Cognitive Awareness, Skills and Transformation.</p>
+      <p class="lead">A self-reflection card deck for coaching, therapy and personal growth, for people ready to meet their own truth. Tools for deepening the connection with ourselves, letting go of patterns that hold us back, and building a vision for a full, meaningful life. 111 cards in the three layers of the MAST method: Meta-Cognitive Awareness, Skills and Transformation.</p>
       <div class="row">
         <a class="btn" href="#try">Draw a card now</a>
         <a class="btn ghost" href="#kits">Choose your kit</a>
@@ -548,7 +548,7 @@ header::after,footer::before{background:linear-gradient(to right,var(--blue) 0 3
         <p class="price"><b id="pD">Coming soon</b><small>Price to be announced · instant access</small></p>
         <ul>
           <li>All 111 cards from the three decks, on your phone and computer</li>
-          <li>MAST draw of three cards, a single card, or a journey through the stations</li>
+          <li>MAST draw of three cards (Awareness, Skills, Transformation), a single card, or a journey through the stations</li>
           <li>A personal journal for writing and keeping the cards you drew</li>
           <li>Works well on Zoom, with clients and with groups</li>
         </ul>
@@ -692,7 +692,7 @@ header::after,footer::before{background:linear-gradient(to right,var(--blue) 0 3
     <div>
       <h2>About the kit and about Michal</h2>
       <span class="tri" aria-hidden="true" style="margin-top:10px"><i></i><i></i><i></i></span>
-      <p class="lead" style="margin-top:16px">Michal Shem Tov is an emotional therapist and couples counselor, a lecturer and group facilitator, and the developer of the MAST method for emotional therapy. The cards were born from her clinical work: questions and images that helped people see themselves, let go, and set out on their way. The butterfly with two faces stands for meeting ourselves, and for the change that happens when we look inward.</p>
+      <p class="lead" style="margin-top:16px">Michal Shem Tov is the founder of the MAST method (Meta-Cognitive Awareness · Skills · Transformation), an emotional and couples therapist, a parent guide, a lecturer and a group facilitator. The cards were born from her clinical work: questions and images that helped people see themselves, let go, and set out on their way. The butterfly with two faces stands for meeting ourselves, and for the change that happens when we look inward.</p>
       <div class="mast" aria-label="The MAST method">
         <div><b>M</b><span><strong>M</strong>eta-Cognitive</span><small>thinking about our thinking</small></div>
         <div><b>A</b><span><strong>A</strong>wareness</span><small>seeing what is</small></div>
@@ -724,7 +724,7 @@ header::after,footer::before{background:linear-gradient(to right,var(--blue) 0 3
 
 <footer class="band" style="padding-block:28px">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="bf" role="img" aria-label="Kit mark"></span><span><b>Michal Shem Tov</b><small>Developer of the <strong>MAST</strong> method</small></span></a>
+    <a class="brand" href="#top"><span class="bf" role="img" aria-label="Kit mark"></span><span><b>Michal Shem Tov</b><small>Founder of the <strong>MAST</strong> method · Meta-Cognitive Awareness · Skills · Transformation</small></span></a>
     <span>WhatsApp: +972 58-787-7611 · <a href="https://michalshemtov.com">michalshemtov.com</a></span>
   </div>
 </footer>
@@ -746,7 +746,7 @@ const tx=(d,k)=>{const c=d.cards[k];return c?c.en:''};
 const L={A:{name:'Awareness',en:'<b>M</b>eta-Cognitive <b>A</b>wareness'},S:{name:'Skills',en:'<b>S</b>kills'},T:{name:'Transformation',en:'<b>T</b>ransformation'}};
 const TYPES=['A','S','T'];
 const mastLine=t=>TYPES.map(x=>`<span class="${x===t?'on':''}">${L[x].en}</span>`).join('<i>·</i>');
-const ft='<span class="ft">Michal Shem Tov · developer of the <b>MAST</b> method</span>';
+const ft='<span class="ft">Michal Shem Tov · <b>MAST</b>: Meta-Cognitive Awareness · Skills · Transformation</span>';
 const corners='<i class="cor r"></i><i class="cor l"></i>';
 const back=d=>`<div class="card" style="--c:${d.c};--t:${d.t}">${corners}<div class="bk"><span class="bf"></span><span class="nm">${d.name}</span><span class="tp">${d.tp}</span></div><div class="bandc">${ft}</div></div>`;
 const front=(d,k,cls='')=>`<div class="card ${cls}" style="--c:${d.c};--t:${d.t}">${corners}<div class="fr"><span class="nm">${d.name}</span><span class="tp">${L[d.types[k]].name}${d.cards[k]&&d.cards[k].e?`<em class="ef">⏱ ${d.cards[k].e}</em>`:''}</span><span class="rl"></span><q>${lines(tx(d,k))}</q></div><div class="bandc"><span class="bf"></span><span class="mw">MAST</span><span class="en">${mastLine(d.types[k])}</span></div></div>`;
