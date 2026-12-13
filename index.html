@@ -83,8 +83,40 @@ layout: default
     </a>
 
   </div>
+  {% comment %} שורת הקורסים הדיגיטליים: אחד ליד השני, כמו קוביות החזון והקלפים (לבקשת מיכל, 13.12.2026) {% endcomment %}
+  {% assign pc = site.data.settings.products.parents_course %}
+  <div class="wrap hs-courses">
+    <h2 class="hs-courses-title">הקורסים הדיגיטליים שלי</h2>
+    <div class="hs-courses-row">
+      <a class="hs-tile hs-course hs-in" href="{{ '/ido/' | relative_url }}">
+        <span class="hs-tile-pic"><img src="{{ '/assets/img/ido-cover.jpg' | relative_url }}" alt="" width="1600" height="902" loading="lazy"></span>
+        <span class="hs-tile-text">
+          <span class="hs-kicker">קורס דיגיטלי לזוגות</span>
+          <span class="hs-tile-title"><span lang="en" dir="ltr">I DO</span> ערכת הנישואים</span>
+          <span class="hs-tile-sub">לבנות זוגיות חזקה כבר מההתחלה, בקצב שלכם.</span>
+          <span class="hs-go">לקורס</span>
+        </span>
+      </a>
+      <a class="hs-tile hs-course hs-in" href="{{ '/parents/' | relative_url }}">
+        <span class="hs-tile-pic"><img src="{{ '/assets/img/parents-cover.jpg' | relative_url }}" alt="" width="1000" height="563" loading="lazy"></span>
+        <span class="hs-tile-text">
+          <span class="hs-kicker">קורס דיגיטלי להורים</span>
+          <span class="hs-tile-title">להיות הורים</span>
+          <span class="hs-tile-sub">להכיר את הבית שלכם ולמצוא את הדרך שמתאימה לכם. נפתח ב-1.1.2027.</span>
+          <span class="hs-go">לקורס</span>
+        </span>
+      </a>
+    </div>
+  </div>
 </section>
 <style>
+.hs-courses{max-width:1120px;margin-top:26px}
+.hs-courses-title{font-size:clamp(20px,2.2vw,26px);margin:0 0 12px;color:var(--acc-head)}
+.hs-courses-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hs-course{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+.hs-course .hs-tile-pic{aspect-ratio:16/9;min-height:0;background:#f6e9de}
+.hs-course .hs-tile-pic img{object-fit:cover}
+@media (max-width:900px){.hs-courses-row{gap:12px}.hs-course .hs-tile-sub{display:none}}
 .hs{padding:34px 0 40px;border-top:1.5px solid var(--nude-2);background:linear-gradient(180deg,#fbf6f0,#f6ece3)}
 .hs-row{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr;gap:18px;max-width:1120px}
 .hs-gift{grid-row:span 2;display:flex;flex-direction:column;background:#fffdf9;border:1.5px solid #e6d3c6;border-radius:24px;overflow:hidden;position:relative;box-shadow:0 14px 36px rgba(90,55,40,.12)}
