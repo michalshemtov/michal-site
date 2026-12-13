@@ -39,59 +39,124 @@ layout: default
 @media (max-width:720px){.lp-theme a.wa-float,.wa-float{display:flex;color:#fff;position:fixed;bottom:16px;left:16px;z-index:50;align-items:center;gap:6px;background:#7a2e3a;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px;box-shadow:0 8px 22px rgba(90,40,40,.28);transition:opacity .3s,transform .3s}
 .wa-float.off{opacity:0;transform:translateY(12px);pointer-events:none}}
 </style>
-{% comment %} הכפתור הצף בטלפון: מוביל למוצר הדיגיטלי המוביל (כרגע I DO). נעלם כשהקטע של I DO כבר על המסך {% endcomment %}
-<a class="wa-float" id="float-cta" href="{{ '/ido/' | relative_url }}"><span lang="en" dir="ltr">I DO</span> · ערכת הנישואים</a>
-<script>document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('float-cta'),t=document.querySelector('.ido-feature');if(!b||!t||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){b.classList.toggle('off',e[0].isIntersecting)}).observe(t)});</script>
+{% comment %} הכפתור הצף בטלפון: מוביל ל-I DO במתנה (הכיוון שמביא את רוב הקליקים). נעלם כשקוביית המתנה כבר על המסך {% endcomment %}
+<a class="wa-float" id="float-cta" href="{{ '/ido/gift/' | relative_url }}"><span lang="en" dir="ltr">I DO</span> · מתנה לחתונה</a>
+<script>document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('float-cta'),t=document.querySelector('.hs-gift');if(!b||!t||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){b.classList.toggle('off',e[0].isIntersecting)}).observe(t)});</script>
 
-<section class="ido-feature" aria-labelledby="ido-f-title">
-  <div class="wrap ido-f-grid">
-    <a class="ido-f-pic" href="{{ '/ido/' | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/assets/img/ido-cover.jpg' | relative_url }}" alt="" loading="lazy"></a>
-    <div class="ido-f-text">
-      <p class="eyebrow">חדש · ערכה דיגיטלית לזוגות</p>
-      <h2 id="ido-f-title"><span lang="en" dir="ltr">I DO</span> | ערכת הנישואים</h2>
-      <p>מתכוננים לחתונה חודשים, ולנישואים עצמם כמעט לא. בערכה יש שיעורי וידאו, דפי עבודה ותרגילים לשניים, כדי לדבר בבית על כסף, על המשפחה, על חלוקת העומס ועל איך רבים, לפני שהחיים מחליטים בשבילכם.</p>
-      <p class="ido-f-for">לזוגות לפני חתונה, בתחילת הדרך, וגם לזוגות שכבר שנים ביחד.</p>
-      <p class="ido-f-cta"><a class="btn" href="{{ '/ido/' | relative_url }}">להכיר את הערכה</a><span class="ido-f-price">{{ site.data.settings.products.ido.regular_price }} ₪<span class="ido-launch" data-launch="{{ site.data.settings.products.ido.launch_date }}"> · ההשקה ב־{{ site.data.settings.products.ido.launch_label }}</span></span></p>
-    </div>
+{% comment %} שורת "חדש אצלי": I DO במתנה כקובייה המובילה, ולידה לוח החזון וערכת הקלפים כקוביות קטנות {% endcomment %}
+{% assign ido = site.data.settings.products.ido %}
+<section class="hs" aria-label="חדש אצלי">
+  <div class="wrap hs-row">
+
+    <article class="hs-gift hs-in" aria-labelledby="hs-gift-title">
+      <a class="hs-gift-pic" href="{{ '/ido/gift/' | relative_url }}" tabindex="-1" aria-hidden="true">
+        <img src="{{ '/assets/img/ido-gift-box.jpg' | relative_url }}" alt="" width="1000" height="570" loading="eager">
+        <span class="hs-tag">שובר מתנה</span>
+      </a>
+      <div class="hs-gift-text">
+        <p class="hs-kicker">מתנה לחתונה · <span lang="en" dir="ltr">I DO</span> ערכת הנישואים</p>
+        <h2 id="hs-gift-title">במקום עוד סט כלים, מתנה לזוגיות.</h2>
+        <p>שיעורי וידאו ותרגילים לשניים, על כסף, משפחה, ריבים וקרבה. שולחים לזוג שובר מעוצב בוואטסאפ, והערכה מגיעה אליהם במייל.</p>
+        <p class="hs-cta"><a class="btn" href="{{ '/ido/gift/' | relative_url }}">לתת את <span lang="en" dir="ltr">I DO</span> במתנה</a><span class="hs-price">{{ ido.regular_price }} ₪</span></p>
+        <p class="hs-self"><a href="{{ '/ido/' | relative_url }}">מתחתנים בעצמכם? הערכה בשבילכם</a></p>
+      </div>
+    </article>
+
+    <a class="hs-tile hs-v27 hs-in" id="v27" href="{{ '/vision-2027/' | relative_url }}">
+      <span class="hs-tile-pic"><img src="{{ '/assets/img/vision-2027-sample.jpg' | relative_url }}" alt="" width="520" height="766" loading="lazy"></span>
+      <span class="hs-tile-text">
+        <span class="hs-kicker">חינם · לשנה החדשה</span>
+        <span class="hs-tile-title">2027 השנה שלי, מצוירת</span>
+        <span class="hs-tile-sub">עשר שאלות וחמש דקות, והשנה שלך הופכת לתמונה ולתוכנית.</span>
+        <span class="hs-go">לצייר את השנה שלי</span>
+      </span>
+    </a>
+
+    <a class="hs-tile hs-kit hs-in" href="{{ '/journey/' | relative_url }}">
+      <span class="hs-tile-pic"><img src="{{ '/assets/img/kit-gift.webp' | relative_url }}" alt="" width="476" height="280" loading="lazy"></span>
+      <span class="hs-tile-text">
+        <span class="hs-kicker">ערכת הקלפים</span>
+        <span class="hs-tile-title"><span style="color:#1f3a68">התעוררות</span> · <span style="color:#2f6a34">שחרור</span> · <span style="color:#7a2236">הגשמה</span></span>
+        <span class="hs-tile-sub">111 קלפים לפי שלושת השלבים של שיטת <span lang="en" dir="ltr">MAST</span>.</span>
+        <span class="hs-go">לשלוף קלף</span>
+      </span>
+    </a>
+
   </div>
 </section>
 <style>
-.ido-feature{background:#fffaf6;border-top:1.5px solid var(--nude-2);border-bottom:1.5px solid var(--nude-2);padding:40px 0}
-.ido-f-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:32px;align-items:center}
-.ido-f-pic img{width:100%;max-width:420px;height:auto;display:block;margin:0 auto;border-radius:var(--radius);box-shadow:0 14px 36px rgba(90,55,40,.18)}
-.ido-feature h2{margin:0 0 10px;color:var(--acc-head)}
-.ido-f-for{color:var(--ink-soft);font-size:.95rem}
-.ido-f-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
-.ido-f-price{font-weight:700;color:var(--lp-ink)}
-@media (max-width:720px){.ido-f-grid{grid-template-columns:1fr;gap:18px}.ido-f-pic img{max-width:320px}.ido-f-text{text-align:center}.ido-f-cta{justify-content:center}}
+.hs{padding:34px 0 40px;border-top:1.5px solid var(--nude-2);background:linear-gradient(180deg,#fbf6f0,#f6ece3)}
+.hs-row{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr;gap:18px;max-width:1120px}
+.hs-gift{grid-row:span 2;display:flex;flex-direction:column;background:#fffdf9;border:1.5px solid #e6d3c6;border-radius:24px;overflow:hidden;position:relative;box-shadow:0 14px 36px rgba(90,55,40,.12)}
+.hs-gift::before{content:"";position:absolute;inset:8px;border:1px dashed rgba(119,62,47,.28);border-radius:18px;pointer-events:none;z-index:1}
+.hs-gift-pic{position:relative;display:block;aspect-ratio:1000/400;overflow:hidden;background:#f6e9de}
+.hs-gift-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block;transition:transform .8s ease}
+.hs-gift:hover .hs-gift-pic img{transform:scale(1.04)}
+.hs-tag{position:absolute;bottom:16px;right:18px;z-index:2;background:#5c2b20;color:#fff;font-weight:700;font-size:.9rem;padding:5px 14px;border-radius:999px;box-shadow:0 6px 16px rgba(60,25,15,.25)}
+.hs-gift-text{padding:20px 28px 24px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.hs-kicker{display:block;color:#7a2e3a;font-weight:800;font-size:.88rem;letter-spacing:.02em;margin:0 0 6px}
+.hs-gift h2{font-size:clamp(24px,2.6vw,32px);line-height:1.2;margin:0 0 8px;color:var(--acc-head)}
+.hs-gift-text p{margin:0 0 12px}
+.hs-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.hs-price{font-weight:700;color:var(--lp-ink)}
+.hs-self{font-size:.93rem;margin:0!important}
+.hs-self a{color:var(--lp-muted)}
+.hs-tile{display:grid;grid-template-columns:44% 1fr;text-decoration:none;color:inherit;background:#fffdf9;border:1.5px solid #e6d3c6;border-radius:24px;overflow:hidden;box-shadow:0 10px 28px rgba(90,55,40,.08);transition:transform .35s ease,box-shadow .35s ease}
+.hs-tile[hidden]{display:none}
+.hs-tile:hover,.hs-tile:focus-visible{transform:translateY(-5px) rotate(-.5deg);box-shadow:0 18px 40px rgba(90,55,40,.15)}
+.hs-tile-pic{display:block;overflow:hidden;min-height:100%}
+.hs-tile-pic img{width:100%;height:100%;display:block;transition:transform .6s ease}
+.hs-tile:hover .hs-tile-pic img{transform:scale(1.05)}
+.hs-v27 .hs-tile-pic{background:linear-gradient(135deg,#fbf3ec,#f3e3d8)}
+.hs-v27 .hs-tile-pic img{object-fit:cover;object-position:50% 0}
+.hs-kit .hs-tile-pic{background:linear-gradient(135deg,#f8f5ef,#efeae1);border-inline-start:3px solid;border-image:linear-gradient(180deg,#7a2236 0 33.3%,#2f6a34 0 66.6%,#1f3a68 0) 1}
+.hs-kit .hs-tile-pic img{object-fit:contain;padding:10px;box-sizing:border-box}
+.hs-tile-text{display:flex;flex-direction:column;gap:4px;padding:16px 18px;justify-content:center}
+.hs-tile-title{font-size:1.15rem;font-weight:700;line-height:1.25;color:#3a2f2c}
+.hs-tile-sub{font-size:.9rem;color:var(--lp-muted);line-height:1.45}
+.hs-go{padding-top:6px;font-weight:700;color:#773e2f}
+.hs-go::after{content:" ←";display:inline-block;transition:transform .3s}
+.hs-tile:hover .hs-go::after{transform:translateX(-4px)}
+.hs-row.hs-two{grid-template-rows:1fr}.hs-row.hs-two .hs-gift{grid-row:auto}.hs-row.hs-two .hs-tile{grid-template-columns:1fr;grid-template-rows:auto 1fr}.hs-row.hs-two .hs-tile-pic{aspect-ratio:4/3;min-height:0;border:0}
+@media (max-width:900px){
+  .hs{padding:22px 0 28px}
+  .hs-row,.hs-row.hs-two{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:12px}
+  .hs-gift,.hs-row.hs-two .hs-gift{grid-row:auto;grid-column:1/-1;text-align:center}
+  .hs-gift-pic{aspect-ratio:1000/520}
+  .hs-tag{top:14px;bottom:auto;right:auto;left:14px}
+  .hs-gift-text{padding:16px 18px 20px}
+  .hs-cta{justify-content:center}
+  .hs-tile,.hs-row.hs-two .hs-tile{grid-template-columns:1fr;grid-template-rows:auto 1fr;border-radius:18px}
+  .hs-row.hs-two .hs-tile{grid-column:1/-1}
+  .hs-tile-pic{aspect-ratio:1/1;min-height:0}
+  .hs-kit .hs-tile-pic{border-inline-start:0;border-bottom:3px solid;border-image:linear-gradient(90deg,#7a2236 0 33.3%,#2f6a34 0 66.6%,#1f3a68 0) 1}
+  .hs-tile-text{padding:10px 12px 14px;justify-content:flex-start}
+  .hs-tile-title{font-size:1rem}
+  .hs-tile-sub{display:none}
+  .hs-go{font-size:.9rem;margin-top:auto}
+}
+/* תנועה עדינה: הקוביות עולות כשהן נכנסות למסך, והתג של השובר "מנצנץ" פעם אחת */
+@media (prefers-reduced-motion:no-preference){
+  .js-reveal .hs-in,.js-reveal .path{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .js-reveal .hs-in.is-in,.js-reveal .path.is-in{opacity:1;transform:none}
+  .hs-tag{animation:hsTag 2.8s ease-in-out 1.2s 2}
+  @keyframes hsTag{0%,100%{transform:none}10%{transform:rotate(-6deg) scale(1.08)}20%{transform:rotate(4deg)}30%{transform:none}}
+  .hs-gift .btn{background-image:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);background-size:250% 100%;background-position:120% 0;background-repeat:no-repeat;animation:hsShine 4.5s ease-in-out 2s infinite}
+  @keyframes hsShine{0%,60%{background-position:120% 0}100%{background-position:-120% 0}}
+}
 </style>
-
-<section class="v27" id="v27">
-  <div class="wrap v27-grid">
-    <div class="v27-text">
-      <p class="v27-kicker">מתנה לשנה החדשה · חינם</p>
-      <h2><span class="v27-yr">2027</span> השנה שלי, מצוירת</h2>
-      <p>עשר שאלות, והשנה שלך מצטיירת: המילה שלך לשנה, הרגעים שחשובים לך, ומה נשאר מאחור. ובסוף עצירה אמיתית, שהופכת את החלום לתוכנית עם מטרות.</p>
-      <p><a class="btn" href="{{ '/vision-2027/' | relative_url }}">לצייר את השנה שלי</a></p>
-      <p class="v27-fine">חמש דקות. אפשר לשמור כרקע לטלפון או לשתף בסטורי.</p>
-    </div>
-    <a class="v27-pic" href="{{ '/vision-2027/' | relative_url }}" aria-label="לצייר את השנה שלי"><img src="{{ '/assets/img/vision-2027-sample.jpg' | relative_url }}" alt="דוגמה לסקיצה של השנה: 2027, צמיחה, ים בשקיעה, ציפורים ועציץ" width="520" height="766" loading="eager"></a>
-  </div>
-</section>
-<style>
-.v27{background:linear-gradient(135deg,#fbf3ec,#f3e3d8);border-bottom:1.5px solid #e6d6c9;padding:28px 0}
-.v27-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
-.v27-kicker{color:#7a2e3a;font-weight:800;letter-spacing:.02em;margin:0 0 4px}
-.v27 h2{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 10px}
-.v27-yr{display:block;font-size:clamp(64px,13vw,120px);line-height:.9;color:#7a2e3a;font-weight:800}
-.v27-fine{font-size:14px;color:#7b6a61}
-.v27-pic img{width:100%;max-width:300px;height:auto;display:block;margin:0 auto;border-radius:20px;box-shadow:0 16px 40px rgba(90,55,40,.22);transform:rotate(-2deg);transition:transform .3s}
-.v27-pic:hover img{transform:rotate(0)}
-@media (max-width:720px){.v27-grid{grid-template-columns:1fr;gap:16px;text-align:center}.v27-pic{order:-1}.v27-pic img{max-width:210px}}
-</style>
-<script>try{if(new Date()>=new Date('{{ site.data.settings.vision_banner_until | default: "2027-01-01" }}T00:00:00+02:00'))document.getElementById('v27').hidden=true}catch(e){}</script>
-
-{% include kit-promo.html id="home" %}
+<script>
+(function(){
+  try{if(new Date()>=new Date('{{ site.data.settings.vision_banner_until | default: "2027-01-01" }}T00:00:00+02:00')){document.getElementById('v27').hidden=true;document.querySelector('.hs-row').classList.add('hs-two')}}catch(e){}
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.documentElement.classList.add('js-reveal');
+  document.addEventListener('DOMContentLoaded',function(){
+  var els=document.querySelectorAll('.hs-in,.path');
+  var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,i=Array.prototype.indexOf.call(el.parentNode.children,el);el.style.transitionDelay=(i%4)*110+'ms';el.classList.add('is-in');ob.unobserve(el)})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){ob.observe(el)});
+  });
+})();
+</script>
 
 <section class="paths accent-green" id="paths">
   <div class="wrap">
