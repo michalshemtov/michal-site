@@ -7,11 +7,12 @@
   button   אופציונלי. טקסט אחר לכפתור (ברירת המחדל: מה שכתוב בטופס ברב מסר)
   consent  אופציונלי. טקסט אחר לאישור קבלת המיילים
   name_ph / email_ph  אופציונלי. טקסט בתוך השדות (לעמודים באנגלית)
+  theme    אופציונלי. "dark" = על רקע כהה (כפתור בהיר, טקסט בהיר)
   privacy  אופציונלי. כתובת מדיניות הפרטיות (ברירת מחדל /privacy/)
 {% endcomment %}
 {% assign rv_src = site.data.settings.forms.rv[include.key] %}
 {% if rv_src and rv_src != "" %}
-<div class="rv-form" data-target="{{ include.target }}" data-button="{{ include.button | escape }}" data-consent="{{ include.consent | escape }}" data-name-ph="{{ include.name_ph | escape }}" data-email-ph="{{ include.email_ph | escape }}"{% if include.dir %} dir="{{ include.dir }}"{% endif %}>
+<div class="rv-form" data-target="{{ include.target }}" data-button="{{ include.button | escape }}" data-consent="{{ include.consent | escape }}" data-name-ph="{{ include.name_ph | escape }}" data-email-ph="{{ include.email_ph | escape }}" data-theme="{{ include.theme }}"{% if include.dir %} dir="{{ include.dir }}"{% endif %}>
   <script type="text/javascript" src="{{ rv_src }}" charset="UTF-8"></script>
   <p class="rv-privacy"><a href="{{ include.privacy | default: '/privacy/' | relative_url }}">{% if include.dir == "ltr" %}Privacy policy{% else %}מדיניות פרטיות{% endif %}</a></p>
 </div>
@@ -33,9 +34,13 @@ window.rvFormSetup=window.rvFormSetup||function(){
     box.setAttribute('data-ready','1');
     var d=box.dataset;
     if(d.target) f.target=d.target;
-    var acc=getComputedStyle(box).getPropertyValue('--rv-accent').trim()||'#7a2e3a';
+    var ltr=box.getAttribute('dir')==='ltr', rm=box.querySelector('.RMFORM')||f;
+    rm.style.setProperty('direction',ltr?'ltr':'rtl','important'); // רב מסר בונה את הטופס מימין לשמאל; באנגלית הופכים
+    box.querySelectorAll('label, input[type=text]').forEach(function(el){el.dir=ltr?'ltr':'rtl'; el.style.setProperty('text-align',ltr?'left':'right','important');});
+    var dark=d.theme==='dark', acc=dark?'#fffaf5':(getComputedStyle(box).getPropertyValue('--rv-accent').trim()||'#7a2e3a');
+    if(dark) box.querySelectorAll('label, label *, .rv-privacy a').forEach(function(l){l.style.setProperty('color','#fffaf5','important')});
     box.querySelectorAll('a.submitButtonContainer, .submitButton').forEach(function(a){ // רב מסר מגדיר צבע כחול ב-!important; סגנון ישיר גובר עליו
-      a.style.setProperty('background-color',acc,'important'); a.style.setProperty('border-color',acc,'important'); a.style.setProperty('border-radius','999px','important');});
+      a.style.setProperty('background-color',acc,'important'); a.style.setProperty('border-color',acc,'important'); a.style.setProperty('border-radius','999px','important'); if(dark){a.style.setProperty('color','#7a2e3a','important'); a.querySelectorAll('*').forEach(function(c){c.style.setProperty('color','#7a2e3a','important')});}});
     if(d.button) box.querySelectorAll('button.submitButton').forEach(function(b){b.textContent=d.button});
     if(d.consent) box.querySelectorAll('label.confirmation_text').forEach(function(l){l.textContent=d.consent});
     box.querySelectorAll('input[name$="[13_Fixed]"]').forEach(function(i){i.autocomplete='name'; if(d.namePh) i.placeholder=d.namePh});
