@@ -6,17 +6,30 @@ layout: null
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The MAST Card Kit: Awakening, Release, Fulfillment</title>
-<meta name="description" content="A card kit for insight and personal change: 111 cards in three decks, Awakening, Release and Fulfillment, built on the MAST method. Digital kit and limited printed edition.">
+<title>Self-Reflection &amp; Therapy Cards: 111-Card Digital Deck | Michal Shem Tov</title>
+<meta name="description" content="111 self-reflection and therapy cards in 3 decks, for coaches, therapists and personal growth. Built on MAST (Meta-Cognitive Awareness · Skills · Transformation). Draw a free card.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="The MAST Card Kit: Awakening, Release, Fulfillment">
-<meta property="og:description" content="111 cards for insight and personal change, in three decks built on the MAST method.">
+<meta property="og:title" content="Self-Reflection &amp; Therapy Cards: Awakening, Release, Fulfillment">
+<meta property="og:description" content="111 cards in three decks for insight and personal change, built on MAST: Meta-Cognitive Awareness · Skills · Transformation. Draw a free card.">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:image" content="{{ '/assets/img/og-share-v2.jpg' | absolute_url }}">
 <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
 <link rel="alternate" hreflang="en" href="{{ '/journey/en/' | absolute_url }}">
 <link rel="alternate" hreflang="he" href="{{ '/journey/' | absolute_url }}">
+<link rel="canonical" href="{{ '/journey/en/' | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ '/journey/en/' | absolute_url }}">
+{% assign PJ = site.data.settings.products.journey %}{% if PJ.price_digital and PJ.price_digital != "" %}<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product",
+"name":"Awakening · Release · Fulfillment: 111 Self-Reflection Cards (Digital)",
+"description":"111 self-reflection and therapy cards in three decks, built on MAST: Meta-Cognitive Awareness · Skills · Transformation. Digital kit with instant access.",
+"image":"{{ '/assets/img/og-share-v2.jpg' | absolute_url }}",
+"brand":{"@type":"Brand","name":"Michal Shem Tov"},
+"offers":{"@type":"Offer","url":"{{ '/journey/en/' | absolute_url }}","priceCurrency":"ILS","price":"{% if PJ.launch_digital and PJ.launch_digital != "" %}{{ PJ.launch_digital }}{% else %}{{ PJ.price_digital }}{% endif %}","availability":"https://schema.org/InStock"}}
+</script>{% endif %}
+{% if site.data.settings.google_tag and site.data.settings.google_tag != "" %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.data.settings.google_tag }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ site.data.settings.google_tag }}');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="cardcom"]');if(a)gtag('event','begin_checkout',{link_url:a.href});});</script>{% endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200;300;400;600;700&display=swap" rel="stylesheet">
@@ -438,7 +451,7 @@ header .wrap .lang{order:-1}
     <div>
       <div class="words"><span>Awakening</span><i>·</i><span>Release</span><i>·</i><span>Fulfillment</span></div>
       <h1>Three decks.<b>One journey of change.</b></h1><span class="tri hero-tri" aria-hidden="true"><i></i><i></i><i></i></span>
-      <p class="lead">A card kit for insight and personal change, for people ready to meet their own truth. Tools for deepening the connection with ourselves, letting go of patterns that hold us back, and building a vision for a full, meaningful life. 111 cards in the three layers of the MAST method: Meta-Cognitive Awareness, Skills and Transformation.</p>
+      <p class="lead">A self-reflection card deck for coaching, therapy and personal growth, for people ready to meet their own truth. Tools for deepening the connection with ourselves, letting go of patterns that hold us back, and building a vision for a full, meaningful life. 111 cards in the three layers of the MAST method: Meta-Cognitive Awareness, Skills and Transformation.</p>
       <div class="row">
         <a class="btn" href="#try">Draw a card now</a>
         <a class="btn ghost" href="#kits">Choose your kit</a>
