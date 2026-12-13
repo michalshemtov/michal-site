@@ -25,7 +25,7 @@ layout: null
 "description":"111 self-reflection and therapy cards in three decks, built on MAST: Meta-Cognitive Awareness · Skills · Transformation. Digital kit with instant access.",
 "image":"{{ '/assets/img/og-share-v2.jpg' | absolute_url }}",
 "brand":{"@type":"Brand","name":"Michal Shem Tov"},
-"offers":{"@type":"Offer","url":"{{ '/journey/en/' | absolute_url }}","priceCurrency":"ILS","price":"{% if PJ.launch_digital and PJ.launch_digital != "" %}{{ PJ.launch_digital }}{% else %}{{ PJ.price_digital }}{% endif %}","availability":"https://schema.org/InStock"}}
+"offers":{"@type":"Offer","url":"{{ '/journey/en/' | absolute_url }}",{% if PJ.pay_digital_en and PJ.pay_digital_en != "" and PJ.usd_digital and PJ.usd_digital != "" %}"priceCurrency":"USD","price":"{% if PJ.usd_launch_digital and PJ.usd_launch_digital != "" %}{{ PJ.usd_launch_digital }}{% else %}{{ PJ.usd_digital }}{% endif %}"{% else %}"priceCurrency":"ILS","price":"{% if PJ.launch_digital and PJ.launch_digital != "" %}{{ PJ.launch_digital }}{% else %}{{ PJ.price_digital }}{% endif %}"{% endif %},"availability":"https://schema.org/InStock"}}
 </script>{% endif %}
 {% if site.data.settings.google_tag and site.data.settings.google_tag != "" %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.data.settings.google_tag }}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ site.data.settings.google_tag }}');
