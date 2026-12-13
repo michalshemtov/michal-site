@@ -1,0 +1,95 @@
+---
+layout: default
+title: "נרשמת למכתב"
+sitemap: false
+accent: wine
+---
+<meta name="robots" content="noindex">
+<style>
+.yes{--wine:#7a2e3a;--soft:#7b6a61;--paper:#fffaf5;background:#f7efe8;padding:clamp(36px,8vw,90px) 0;min-height:60vh}
+.yes .w{width:min(640px,calc(100% - 36px));margin:auto;text-align:center}
+.yes h1{font-size:clamp(2rem,6vw,3rem);margin:0 0 10px;color:var(--wine)}
+.yes .lead{color:var(--soft);font-size:1.15rem;line-height:1.6}
+.yes .c{background:var(--paper);border-radius:18px;padding:22px;margin:22px 0;box-shadow:0 4px 16px rgba(90,55,40,.08)}
+.yes .btn{display:inline-block;margin:6px;background:var(--wine);color:#fff;font-weight:800;text-decoration:none;padding:12px 22px;border-radius:999px;border:0;font-size:1rem;cursor:pointer}
+.yes .fine{font-size:.92rem;color:var(--soft)}
+.yes input{font:inherit;padding:11px 14px;border-radius:12px;border:1px solid #d9cbbf;width:100%;max-width:320px;margin:5px 0}
+</style>
+<div class="yes"><div class="w">
+  <div id="y-wait"><h1>רגע אחד...</h1><p class="lead">רושמת אותך למכתב.</p></div>
+
+  <div id="y-done" hidden>
+    <h1>נרשמת, איזה כיף 🤗</h1>
+    <p class="lead">המכתב הראשון יגיע אלייך למייל בקרוב. פעם בכמה שבועות, קצר, בלי חפירות. ואם פעם יימאס, יש קישור להסרה בתחתית כל מכתב.</p>
+    <div class="c">
+      <p class="lead" style="margin-top:0">ובינתיים, כמה דברים חינמיים מהאתר:</p>
+      <a class="btn" href="{{ '/couples/weather/' | relative_url }}">שאלון הזוגיות</a>
+      <a class="btn" href="{{ '/vision-2027/' | relative_url }}">לוח חזון דיגיטלי ל-2027</a>
+      <a class="btn" href="{{ '/self/' | relative_url }}">כלים להכיר את עצמי</a>
+    </div>
+    <p class="fine">אם בא לך, אפשר גם לשלוח את האתר למישהו שיכול ליהנות ממנו 🪬</p>
+  </div>
+
+  <div id="y-no" hidden>
+    <h1>הכל טוב, נטפליקס זה גם חשוב 🤪</h1>
+    <p class="lead">רשמתי לפניי. לא אכתוב לך על זה שוב. ואם פעם תתחרט/י, האתר תמיד פה.</p>
+    <a class="btn" href="{{ '/' | relative_url }}">לאתר</a>
+  </div>
+
+  <div id="y-form" hidden>
+    <h1>מכתב ממני, פעם בכמה שבועות</h1>
+    <p class="lead">רוצה לקבל? משאירים שם ומייל, וזהו.</p>
+    <div class="c">
+      <input id="y-name" type="text" placeholder="שם" autocomplete="name">
+      <input id="y-email" type="email" dir="ltr" placeholder="מייל" autocomplete="email"><br>
+      <button class="btn" id="y-go" type="button">כן, אני רוצה לקבל את המכתב</button>
+      <p class="fine">אפשר להסיר את עצמך בכל רגע. <a href="{{ '/privacy/' | relative_url }}">מדיניות פרטיות</a></p>
+    </div>
+  </div>
+
+  <form id="y-post" action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8" target="y-frame" hidden>
+    <input type="hidden" name="form_id" value="{{ site.data.settings.forms.community }}">
+    <input type="hidden" name="fields[subscribers_name]" id="y-pn">
+    <input type="hidden" name="fields[subscribers_email]" id="y-pe">
+  </form>
+  <iframe name="y-frame" title="הרשמה" style="display:none"></iframe>
+</div></div>
+<script>
+(function(){
+  // The invite email links here with ?t=<base64url of {"n":name,"e":email}>.
+  // Clicking "כן, אני רוצה לקבל" in that email is the consent; this page submits it to Rav Messer.
+  var $ = function(id){ return document.getElementById(id); };
+  function decode(t){
+    try{
+      t = t.replace(/-/g,'+').replace(/_/g,'/'); while (t.length % 4) t += '=';
+      var bin = atob(t), bytes = new Uint8Array(bin.length);
+      for (var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+      var o = JSON.parse(new TextDecoder().decode(bytes));
+      return (o && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.e)) ? o : null;
+    }catch(e){ return null; }
+  }
+  function send(name, email){
+    $('y-pn').value = name || ''; $('y-pe').value = email;
+    $('y-post').submit();
+    setTimeout(function(){
+      $('y-wait').hidden = true; $('y-form').hidden = true; $('y-done').hidden = false;
+      if (history.replaceState) history.replaceState(null, '', location.pathname);
+    }, 700);
+  }
+  var q = new URLSearchParams(location.search);
+  if (q.get('no') === '1'){ $('y-wait').hidden = true; $('y-no').hidden = false; if (history.replaceState) history.replaceState(null, '', location.pathname); return; }
+  var t = q.get('t');
+  var who = t ? decode(t) : null;
+  if (!who){ $('y-wait').hidden = true; $('y-form').hidden = false; }
+  else {
+    // Wait until a person is actually looking at the page, so link scanners don't sign anyone up.
+    var go = function(){ if (document.visibilityState === 'visible'){ document.removeEventListener('visibilitychange', go); setTimeout(function(){ send(who.n, who.e); }, 600); } };
+    document.addEventListener('visibilitychange', go); go();
+  }
+  $('y-go').addEventListener('click', function(){
+    var e = $('y-email').value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){ $('y-email').focus(); return; }
+    send($('y-name').value.trim(), e);
+  });
+})();
+</script>
