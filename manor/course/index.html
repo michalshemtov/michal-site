@@ -420,6 +420,81 @@ body.has-livebar .nav{top:var(--lbh,0px)}
 .opt .price small.blk{display:block;margin-top:4px}
 .to-course{display:inline-block;margin-top:34px;font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:5px}
 @media (prefers-reduced-motion:reduce){.launch i{animation:none}}
+.opt{transform-style:preserve-3d;will-change:transform}
+.opt::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--soft) 55%,transparent),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none}
+.opt:hover::before{opacity:1}
+.opts.chosen .opt[aria-pressed=false]{opacity:.55;transform:scale(.96)}
+.opts.chosen .opt[aria-pressed=true]{transform:translateY(-8px) rotate(-1deg)}
+.opt[aria-pressed=true] .tag::after{content:" ✓ נבחר";color:var(--accent)}
+.live{overflow-x:clip}
+html,body{overflow-x:clip}
+.lv-stage{margin-top:34px;display:grid;grid-template-columns:1.35fr .9fr;gap:26px;align-items:start}
+.lv-stage[hidden]{display:none}
+.lv-stage.in .lv-ctrl,.lv-stage.in .ticket{animation:lvin .8s var(--ease) both}.lv-stage.in .ticket{animation-delay:.12s}
+@keyframes lvin{from{opacity:0;transform:translateY(40px) rotate(1deg)}to{opacity:1;transform:none}}
+.lv-ctrl{min-width:0;background:var(--bg);border:1.5px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,36px)}
+.lv-ctrl label{display:block;font-weight:800;margin:14px 0 6px}
+.lv-ctrl input[type=text],.lv-ctrl input[type=tel]{width:100%;max-width:420px;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;background:var(--paper);color:var(--ink)}
+.lv-ctrl input[dir=ltr]{text-align:right}
+.lv-q{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;margin:30px 0 14px}
+.lv-step .lv-q{margin-top:0}
+.lv-q span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:14px;flex:none}
+.road{position:relative;padding:58px 6px 0}
+.road-line{position:absolute;left:6px;right:6px;top:86px;height:10px;border-radius:9px;background:repeating-linear-gradient(90deg,var(--soft) 0 18px,transparent 18px 30px),var(--ink)}
+.car{position:absolute;top:44px;width:64px;color:var(--accent);right:calc(var(--p,0) * (100% - 76px) + 6px);transition:right .6s var(--ease);transform:scaleX(-1)}
+.car svg{display:block;width:64px;animation:bump .5s infinite alternate ease-in-out}
+@keyframes bump{to{transform:translateY(-2px)}}
+.road input[type=range]{position:relative;z-index:2;width:100%;height:60px;margin:-40px 0 0;opacity:0;cursor:grab;direction:rtl}
+.road-ticks{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mute);margin-top:4px}
+.price-live{font-family:var(--display);font-weight:var(--dw);font-size:clamp(40px,5vw,60px);color:var(--accent);line-height:1;margin:22px 0 4px}
+.price-live small{display:block;font-family:var(--body,inherit);font-size:14px;font-weight:700;color:var(--mute);margin-top:8px}
+.table{position:relative;width:min(300px,78vw);aspect-ratio:1;margin:6px auto 0}
+.table-top{position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--soft));box-shadow:inset 0 -8px 20px color-mix(in srgb,var(--accent) 18%,transparent);display:grid;place-content:center;text-align:center}
+.table-top b{font-family:var(--display);font-weight:var(--dw);font-size:54px;line-height:1;color:var(--accent)}
+.table-top small{font-weight:700;color:var(--mute)}
+.seat{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;border:2px dashed var(--line);background:var(--paper);color:var(--mute);font:inherit;font-weight:800;font-size:14px;cursor:pointer;transform:rotate(var(--a)) translate(min(126px,33vw)) rotate(calc(-1 * var(--a)));transition:background .35s,color .35s,border-color .35s,transform .45s var(--ease)}
+.seat:hover{border-color:var(--accent)}
+.seat.on{background:var(--accent);border:2px solid var(--accent);color:var(--bg);transform:rotate(var(--a)) translate(min(126px,33vw)) rotate(calc(-1 * var(--a))) scale(1.08)}
+.seat-bar{position:relative;height:8px;border-radius:9px;background:var(--line);margin:18px 0 8px;overflow:visible}
+.seat-bar i{position:absolute;right:0;top:0;bottom:0;border-radius:9px;background:var(--accent);transition:width .5s var(--ease)}
+.seat-bar em{position:absolute;top:-5px;width:2px;height:18px;background:var(--ink)}
+.seat-msg{font-weight:800;margin:0;color:var(--mute);transition:color .3s}.seat-msg.ok{color:var(--accent)}
+.lv-studio{font-size:18px;color:var(--mute);margin:0}
+.makes{display:flex;flex-wrap:wrap;gap:10px}
+.makes button,.sky-btns button,.day{font:inherit;cursor:pointer;color:var(--ink)}
+.makes button{border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:10px 16px;font-weight:700;transition:transform .3s var(--ease),background .3s}
+.makes button:hover{transform:translateY(-3px) rotate(-2deg)}
+.makes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sky{position:relative;height:150px;border-radius:20px;overflow:hidden;color:var(--mute);background:linear-gradient(#f4ece2,#fffdf9);transition:background .8s;touch-action:none;cursor:pointer}
+.sky[data-t="בוקר"]{background:linear-gradient(#ffe9c7,#fff7ea)}.sky[data-t="צהריים"]{background:linear-gradient(#cfe3f2,#f6fbff)}.sky[data-t="ערב"]{background:linear-gradient(#5a2a3f,#d9847a);color:#fbe6dd}
+.sky svg{position:absolute;inset:14px 0 26px;width:100%;height:calc(100% - 40px)}
+.sun{position:absolute;left:50%;top:60%;width:38px;height:38px;margin:-19px;border-radius:50%;background:radial-gradient(circle,#ffd36b 45%,#f6a541);box-shadow:0 0 0 10px #ffd36b33,0 0 30px #ffb34788;transition:left .8s var(--ease),top .8s var(--ease);cursor:grab;touch-action:none}
+.sky[data-t="ערב"] .sun{background:radial-gradient(circle,#fff6e0 45%,#f0c98a);box-shadow:0 0 0 10px #fff3,0 0 24px #fff6}
+.sky-btns{position:absolute;inset:auto 10px 8px;display:flex;justify-content:space-between}
+.sky-btns button{background:transparent;border:0;font-weight:800;font-size:15px;color:inherit;padding:4px 8px;border-radius:9px}
+.sky-btns button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.days{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 8px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.day{flex:none;scroll-snap-align:start;width:62px;border:1.5px solid var(--line);background:var(--paper);border-radius:16px;padding:8px 0;display:grid;gap:2px;text-align:center;transition:transform .3s var(--ease),background .3s}
+.day b{font-family:var(--display);font-weight:var(--dw);font-size:24px;line-height:1}.day small{font-size:12px;color:var(--mute);font-weight:700}
+.day.flex{width:76px}.day.flex b{font-size:18px}
+.day:hover{transform:translateY(-3px)}
+.day[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}.day[aria-pressed=true] small{color:var(--soft)}
+.ticket{position:sticky;top:calc(var(--lbh,0px) + 90px);background:var(--paper);border-radius:22px;padding:24px 24px 22px;box-shadow:0 30px 60px color-mix(in srgb,var(--ink) 14%,transparent);border:1.5px solid var(--line);overflow:hidden}
+.ticket::before,.ticket::after{content:"";position:absolute;top:66px;width:26px;height:26px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line)}
+.ticket::before{right:-14px}.ticket::after{left:-14px}
+.tk-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px dashed var(--line);padding-bottom:16px;margin-bottom:14px;font-weight:800;color:var(--accent)}
+.tk-top b{font-family:var(--display);font-weight:var(--dw);font-size:28px;color:var(--ink)}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:0 0 18px}
+.ticket dt{font-size:13px;font-weight:800;color:var(--gold);padding-top:2px}.ticket dd{margin:0;font-weight:700}
+.pop{animation:pop .45s var(--ease)}
+@keyframes pop{0%{transform:scale(.8);opacity:.2}60%{transform:scale(1.06)}100%{transform:none;opacity:1}}
+.tk-go{width:100%;justify-content:center}
+.ticket .lv-note{font-size:13px}
+.shake{animation:shake .45s}@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.tk-stamp{position:absolute;left:50%;top:44%;translate:-50% -50%;font-size:40px!important;border:3px solid var(--accent);color:var(--accent);font-family:var(--display);font-weight:var(--dw);padding:2px 14px;border-radius:10px;transform:rotate(-14deg) scale(2.4);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.ticket.sent .tk-stamp{opacity:.9;transform:rotate(-14deg) scale(1)}
+@media (max-width:980px){.lv-stage{grid-template-columns:1fr}.ticket{position:relative;top:0}}
+@media (prefers-reduced-motion:reduce){.car svg,.lv-stage.in .lv-ctrl,.lv-stage.in .ticket,.pop,.shake{animation:none}}
 </style>
 </head>
 <body>
@@ -449,23 +524,58 @@ body.has-livebar .nav{top:var(--lbh,0px)}
       <button type="button" class="opt reveal" data-o="home" aria-pressed="false"><span class="tag">שיעור פרטי</span><h3>אצלך בבית</h3><div class="price">700 עד 1,000 ₪ <small class="blk">לפי המרחק</small></div><p>מנור מגיעה אלייך, בכל מקום בארץ. המחיר המדויק נקבע לפי המרחק.</p></button>
       <button type="button" class="opt reveal" data-o="group" aria-pressed="false"><span class="tag">קבוצה קטנה</span><h3>סדנה באשכולות</h3><div class="price">250 ₪ <small>למשתתפת</small></div><p>8 עד 10 משתתפות, במקום שבו מתקיימים הריטריטים של מיכל שם טוב. <a href="https://waze.com/ul?ll=31.391171,34.904856&navigate=yes">ניווט בוויז</a></p></button>
     </div>
-    <form class="lv-form" id="lv" novalidate hidden>
-      <fieldset><legend>מתי נוח לך?</legend>
-        <div class="chips" data-grp="when">
-          <button type="button" class="chip" data-v="בוקר">בוקר</button><button type="button" class="chip" data-v="צהריים">צהריים</button><button type="button" class="chip" data-v="ערב">ערב</button>
+    <form class="lv-stage" id="lv" novalidate hidden>
+      <div class="lv-ctrl">
+        <div class="lv-step" data-for="home" hidden>
+          <div class="lv-q"><span>1</span>כמה זמן נסיעה ממנור אלייך?</div>
+          <div class="road" id="road"><div class="road-line"></div><div class="car" id="car" aria-hidden="true"><svg viewBox="0 0 64 34"><path d="M6 24h52v-6l-8-3-8-9H20l-7 9-7 2z" fill="currentColor"/><circle cx="17" cy="26" r="6" fill="#2e1a1e"/><circle cx="47" cy="26" r="6" fill="#2e1a1e"/><path d="M22 9h8v6H16zM33 9h8l5 6H33z" fill="#fffdf9" opacity=".85"/></svg></div>
+            <input type="range" id="lv-km" min="0" max="3" step="1" value="0" aria-label="זמן נסיעה ממנור">
+            <div class="road-ticks"><span>עד חצי שעה</span><span>כשעה</span><span>כשעתיים</span><span>קצה הארץ</span></div></div>
+          <div class="price-live"><b id="lv-hp">700</b> ₪ <small>הערכה. מנור מאשרת את המחיר המדויק</small></div>
+          <label for="lv-city">באיזה יישוב?</label><input id="lv-city" type="text" autocomplete="address-level2">
         </div>
-      </fieldset>
-      <div class="lv-grid">
-        <div><label for="lv-date">תאריך מועדף</label><input id="lv-date" type="date"></div>
-        <div id="lv-city-w" hidden><label for="lv-city">באיזה יישוב?</label><input id="lv-city" type="text" autocomplete="address-level2"></div>
-        <div id="lv-n-w" hidden><label for="lv-n">כמה משתתפות כבר יש לך? (לא חובה)</label><input id="lv-n" type="number" min="1" max="10" inputmode="numeric"></div>
-        <div><label for="lv-name">שם</label><input id="lv-name" type="text" autocomplete="name"></div>
-        <div><label for="lv-phone">טלפון נייד</label><input id="lv-phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"></div>
+        <div class="lv-step" data-for="group" hidden>
+          <div class="lv-q"><span>1</span>כמה אתן? לחצי על הכיסאות</div>
+          <div class="table" id="seats"><div class="table-top"><b id="lv-cnt">1</b><small id="lv-cntl">משתתפת</small></div></div>
+          <div class="seat-bar"><i id="lv-bar"></i><em style="right:80%"></em></div>
+          <p class="seat-msg" id="lv-smsg">עוד 7 חברות והסדנה נפתחת</p>
+          <div class="price-live"><b id="lv-gp">250</b> ₪ <small>סך הכול לקבוצה (250 ₪ למשתתפת)</small></div>
+        </div>
+        <div class="lv-step" data-for="manor" hidden>
+          <div class="lv-q"><span>1</span>הסטודיו של מנור מחכה לך</div>
+          <p class="lv-studio">שולחן עבודה אחד, שתיכן, וכל הנייר, המדבקות והכלים כבר מוכנים. 550 ₪ לשיעור, הכול כלול.</p>
+        </div>
+        <div class="lv-q"><span class="n2">2</span>מה בא לך להכין?</div>
+        <div class="makes" id="makes">
+          <button type="button" data-v="מדבקות שם">מדבקות שם</button><button type="button" data-v="מארז לחג">מארז לחג</button><button type="button" data-v="מיתוג ליום הולדת">מיתוג ליום הולדת</button><button type="button" data-v="צנצנות למטבח">צנצנות למטבח</button><button type="button" data-v="מתנות לעסק">מתנות לעסק</button><button type="button" data-v="עוד לא יודעת, תפתיעי">תפתיעי אותי</button>
+        </div>
+        <div class="lv-q"><span class="n3">3</span>מתי נוח לך? הזיזי את השמש</div>
+        <div class="sky" id="sky" data-t="">
+          <svg viewBox="0 0 300 120" aria-hidden="true"><path d="M20 112 Q150 -20 280 112" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 6"/></svg>
+          <div class="sun" id="sun"></div>
+          <div class="sky-btns"><button type="button" data-v="ערב">ערב</button><button type="button" data-v="צהריים">צהריים</button><button type="button" data-v="בוקר">בוקר</button></div>
+        </div>
+        <div class="days" id="days" aria-label="תאריך מועדף"></div>
+        <div class="lv-grid">
+          <div><label for="lv-name">שם</label><input id="lv-name" type="text" autocomplete="name"></div>
+          <div><label for="lv-phone">טלפון נייד</label><input id="lv-phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"></div>
+        </div>
       </div>
-      <p class="lv-err" id="lv-err" role="alert" hidden></p>
-      <button class="btn btn-solid" type="submit">לשליחת הבקשה למנור בוואטסאפ</button>
-      <p class="lv-note">הלחיצה פותחת בוואטסאפ הודעה מוכנה למנור עם כל הפרטים. נשאר רק ללחוץ "שלח". מנור חוזרת אלייך לתיאום המועד.</p>
-      <p class="lv-done" id="lv-done" hidden>הבקשה מוכנה בוואטסאפ. הוואטסאפ לא נפתח? <a id="lv-again" href="#">ללחוץ כאן</a></p>
+      <aside class="ticket" id="ticket" aria-live="polite">
+        <div class="tk-top"><span>יד ביד עם מנור</span><b>כרטיס</b></div>
+        <dl>
+          <dt>מפגש</dt><dd id="tk-o">-</dd>
+          <dt>מחיר</dt><dd id="tk-p">-</dd>
+          <dt>מכינות</dt><dd id="tk-m">-</dd>
+          <dt>מתי</dt><dd id="tk-w">-</dd>
+          <dt>שם</dt><dd id="tk-n">-</dd>
+        </dl>
+        <p class="lv-err" id="lv-err" role="alert" hidden></p>
+        <button class="btn btn-solid tk-go" type="submit">לשלוח את הכרטיס למנור</button>
+        <p class="lv-note">נפתחת הודעת וואטסאפ מוכנה למנור. לוחצים "שלח", ומנור חוזרת אלייך לתיאום.</p>
+        <p class="lv-done" id="lv-done" hidden>הכרטיס מחכה בוואטסאפ. לא נפתח? <a id="lv-again" href="#">ללחוץ כאן</a></p>
+        <div class="tk-stamp" aria-hidden="true">נשלח</div>
+      </aside>
     </form>
     <a class="to-course reveal" href="#top">מעדיפה ללמוד לבד, בקצב שלך? לקורס הדיגיטלי ↓</a>
   </div>
@@ -873,22 +983,43 @@ setName();
 })();
 
 /* live / 1-on-1 booking (WhatsApp to Manor, like michalshemtov.com/booking) */
-(function(){var PH='972524850808',O={manor:'שיעור פרטי אצל מנור בבית (550 ₪)',home:'שיעור פרטי אצלי בבית (700 עד 1,000 ₪ לפי המרחק)',group:'סדנה לקבוצה קטנה באשכולות (250 ₪ למשתתפת, 8–10 משתתפות)'};
-var f=document.getElementById('lv'),opts=[].slice.call(document.querySelectorAll('.opt')),cur=null,when=null,url='';
-var dt=document.getElementById('lv-date'),t=new Date();t.setDate(t.getDate()+2);dt.min=t.toISOString().slice(0,10);
-function pick(o){cur=o;opts.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.o===o)});f.hidden=false;
- document.getElementById('lv-city-w').hidden=o!=='home';document.getElementById('lv-n-w').hidden=o!=='group'}
-opts.forEach(function(b){b.addEventListener('click',function(e){if(e.target.closest('a'))return;pick(b.dataset.o);f.scrollIntoView({behavior:'smooth',block:'nearest'})})});
+(function(){var PH='972524850808',$=function(i){return document.getElementById(i)},RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var NAMES={manor:'שיעור פרטי אצל מנור בבית',home:'שיעור פרטי אצלי בבית',group:'סדנה לקבוצה קטנה באשכולות'};
+var f=$('lv'),opts=[].slice.call(document.querySelectorAll('.opt')),st={o:null,km:0,n:1,mk:[],when:null,day:null},url='';
+var KM=['עד חצי שעה','כשעה','כשעתיים','קצה הארץ'],HP=[700,800,900,1000];
+function count(el,to){if(RM){el.textContent=to.toLocaleString('en');return}var from=+el.textContent.replace(/,/g,'')||0,t0=performance.now();(function k(t){var q=Math.min(1,(t-t0)/500),e=1-Math.pow(1-q,3);el.textContent=Math.round(from+(to-from)*e).toLocaleString('en');if(q<1)requestAnimationFrame(k)})(t0)}
+function pop(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+function price(){return st.o==='manor'?'550 ₪':st.o==='home'?'כ־'+HP[st.km].toLocaleString('en')+' ₪ ('+KM[st.km]+')':st.o==='group'?'250 ₪ למשתתפת · '+st.n+' משתתפות':'-'}
+function tk(){var set=function(i,v){var e=$(i);if(e.textContent!==v){e.textContent=v;pop(e)}};
+ set('tk-o',st.o?NAMES[st.o]:'-');set('tk-p',price());set('tk-m',st.mk.length?st.mk.join(', '):'-');
+ set('tk-w',(st.day||'')+(st.day&&st.when?', ':'')+(st.when||'')||'-');set('tk-n',$('lv-name').value.trim()||'-')}
+function pick(o){st.o=o;opts.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.o===o)});var was=f.hidden;f.hidden=false;
+ [].slice.call(f.querySelectorAll('.lv-step')).forEach(function(x){x.hidden=x.dataset.for!==o});document.querySelector('.opts').classList.add('chosen');tk();if(was)f.classList.add('in')}
+opts.forEach(function(b){b.addEventListener('click',function(e){if(e.target.closest('a'))return;pick(b.dataset.o);setTimeout(function(){f.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})},120)});
+ if(!RM&&matchMedia('(hover:hover)').matches){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.transform='perspective(800px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-6px)';b.style.setProperty('--mx',(x+.5)*100+'%');b.style.setProperty('--my',(y+.5)*100+'%')});b.addEventListener('pointerleave',function(){b.style.transform=''})}});
 [].slice.call(document.querySelectorAll('[data-pick]')).forEach(function(a){a.addEventListener('click',function(){pick(a.dataset.pick)})});
-f.querySelector('[data-grp=when]').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;when=b.dataset.v;[].slice.call(this.children).forEach(function(x){x.setAttribute('aria-pressed',x===b)})});
-f.addEventListener('submit',function(e){e.preventDefault();var g=function(i){return document.getElementById(i).value.trim()},name=g('lv-name'),phone=g('lv-phone'),city=g('lv-city'),n=g('lv-n'),d=g('lv-date'),err=document.getElementById('lv-err'),miss=[];
- if(!cur)miss.push('סוג המפגש');if(!when)miss.push('מתי נוח');if(cur==='home'&&!city)miss.push('יישוב');if(!name)miss.push('שם');if(!/^0?5\d[\d\s-]{7,9}$|^\+?972[\d\s-]{8,11}$/.test(phone))miss.push('טלפון נייד');
- if(miss.length){err.textContent='חסר: '+miss.join(', ')+'.';err.hidden=false;return}err.hidden=true;
- var ds=d?d.split('-').reverse().join('.'):'גמיש';
- var msg='היי מנור, ראיתי את דף הקורס ואשמח להצטרף ל"יד ביד עם מנור":\n'+O[cur]+(city?'\nיישוב: '+city:'')+(n?'\nמשתתפות שכבר יש לי: '+n:'')+'\nתאריך מועדף: '+ds+', '+when+'\nשם: '+name+'\nטלפון: '+phone;
- url='https://wa.me/'+PH+'?text='+encodeURIComponent(msg);document.getElementById('lv-done').hidden=false;var w=window.open(url,'_blank');if(!w)location.href=url});
-document.getElementById('lv-again').addEventListener('click',function(e){e.preventDefault();if(url){var w=window.open(url,'_blank');if(!w)location.href=url}});
-var lb=document.getElementById('livebar');function lbh(){document.body.style.setProperty('--lbh',Math.max(0,lb.offsetHeight-scrollY)+'px')}document.body.classList.add('has-livebar');lbh();addEventListener('scroll',lbh,{passive:true});addEventListener('resize',lbh);
+/* road */var km=$('lv-km');function road(){st.km=+km.value;$('car').style.setProperty('--p',st.km/3);count($('lv-hp'),HP[st.km]);tk()}km.addEventListener('input',road);road();
+/* seats */var seats=$('seats');for(var i=0;i<10;i++){var sb=document.createElement('button');sb.type='button';sb.className='seat';sb.style.setProperty('--a',(i*36-90)+'deg');sb.dataset.i=i+1;sb.setAttribute('aria-label',(i+1)+' משתתפות');sb.textContent=i===0?'את':i+1;seats.appendChild(sb)}
+function setN(n){st.n=n;[].slice.call(seats.querySelectorAll('.seat')).forEach(function(x){var on=+x.dataset.i<=n;if(on&&!x.classList.contains('on')&&!RM){x.style.transitionDelay=((+x.dataset.i)*30)+'ms'}else x.style.transitionDelay='0ms';x.classList.toggle('on',on)});
+ count($('lv-cnt'),n);$('lv-cntl').textContent=n===1?'משתתפת':'משתתפות';$('lv-bar').style.width=n*10+'%';count($('lv-gp'),n*250);
+ var m=$('lv-smsg');m.textContent=n<8?'עוד '+(8-n)+(8-n===1?' חברה':' חברות')+' והסדנה נפתחת':n<10?'הסדנה נפתחת! יש מקום לעוד '+(10-n):'קבוצה מלאה, בדיוק 10';m.classList.toggle('ok',n>=8);tk()}
+seats.addEventListener('click',function(e){var b=e.target.closest('.seat');if(!b)return;var i=+b.dataset.i;setN(i===st.n&&i>1?i-1:i)});setN(1);
+/* makes */$('makes').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.v,k=st.mk.indexOf(v);if(k<0){st.mk.push(v);b.setAttribute('aria-pressed','true');pop(b)}else{st.mk.splice(k,1);b.setAttribute('aria-pressed','false')}tk()});
+/* sun */var sky=$('sky'),POS={'בוקר':[.08,.92],'צהריים':[.5,.06],'ערב':[.92,.92]};function sun(v){st.when=v;sky.dataset.t=v;var q=POS[v];$('sun').style.left=(q[0]*100)+'%';$('sun').style.top=(q[1]*100)+'%';[].slice.call(sky.querySelectorAll('.sky-btns button')).forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===v)});tk()}
+sky.addEventListener('click',function(e){var b=e.target.closest('button');if(b){sun(b.dataset.v);return}var r=sky.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;sun(x>.66?'ערב':x>.33?'צהריים':'בוקר')});
+var drag=false;$('sun').addEventListener('pointerdown',function(e){drag=true;this.setPointerCapture(e.pointerId)});$('sun').addEventListener('pointermove',function(e){if(!drag)return;var r=sky.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));this.style.transition='none';this.style.left=x*100+'%';this.style.top=(Math.pow((x-.5)*2,2)*86+6)+'%'});
+$('sun').addEventListener('pointerup',function(e){drag=false;this.style.transition='';var r=sky.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;sun(x<.33?'בוקר':x<.66?'צהריים':'ערב')});
+/* days */var dz=$('days'),DN=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'],d0=new Date();var fx=document.createElement('button');fx.type='button';fx.className='day flex';fx.dataset.v='גמיש';fx.innerHTML='<b>גמיש</b><small>כל יום</small>';dz.appendChild(fx);
+for(var j=2;j<30;j++){var d=new Date(d0);d.setDate(d0.getDate()+j);var db=document.createElement('button');db.type='button';db.className='day';db.dataset.v='יום '+DN[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1);db.innerHTML='<small>'+DN[d.getDay()]+'</small><b>'+d.getDate()+'</b><small>'+(d.getMonth()+1)+'/'+String(d.getFullYear()).slice(2)+'</small>';dz.appendChild(db)}
+dz.addEventListener('click',function(e){var b=e.target.closest('.day');if(!b)return;st.day=b.dataset.v;[].slice.call(dz.children).forEach(function(x){x.setAttribute('aria-pressed',x===b)});pop(b);tk()});
+$('lv-name').addEventListener('input',tk);
+f.addEventListener('submit',function(e){e.preventDefault();var name=$('lv-name').value.trim(),phone=$('lv-phone').value.trim(),city=$('lv-city').value.trim(),err=$('lv-err'),miss=[];
+ if(!st.o)miss.push('סוג המפגש');if(st.o==='home'&&!city)miss.push('יישוב');if(!st.when)miss.push('בוקר, צהריים או ערב');if(!name)miss.push('שם');if(!/^0?5\d[\d\s-]{7,9}$|^\+?972[\d\s-]{8,11}$/.test(phone))miss.push('טלפון נייד');
+ if(miss.length){err.textContent='חסר: '+miss.join(', ')+'.';err.hidden=false;$('ticket').classList.remove('shake');void $('ticket').offsetWidth;$('ticket').classList.add('shake');return}err.hidden=true;
+ var msg='היי מנור, ראיתי את דף הקורס ואשמח להצטרף ל"יד ביד עם מנור":\n'+NAMES[st.o]+'\nמחיר: '+price()+(city?'\nיישוב: '+city:'')+(st.mk.length?'\nבא לי להכין: '+st.mk.join(', '):'')+'\nמתי: '+(st.day||'גמיש')+', '+st.when+'\nשם: '+name+'\nטלפון: '+phone;
+ url='https://wa.me/'+PH+'?text='+encodeURIComponent(msg);$('lv-done').hidden=false;$('ticket').classList.add('sent');var w=window.open(url,'_blank');if(!w)location.href=url});
+$('lv-again').addEventListener('click',function(e){e.preventDefault();if(url){var w=window.open(url,'_blank');if(!w)location.href=url}});
+var lb=$('livebar');function lbh(){document.body.style.setProperty('--lbh',Math.max(0,lb.offsetHeight-scrollY)+'px')}document.body.classList.add('has-livebar');lbh();addEventListener('scroll',lbh,{passive:true});addEventListener('resize',lbh);
 })();
 </script>
 </body>
