@@ -1,0 +1,505 @@
+---
+layout: null
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מיכל שם טוב רדיו · פרסום בגלי ישראל</title>
+<meta name="claude:search" content="דף הצעת חבילות פרסום ברדיו לשליחה ללקוחות. בראש הדף חבילות לדוגמה לפי נושא (תשדירים, חסויות, תוכן בשידור, דיגיטל) עם מחיר וכפתור בחירה בוואטסאפ, בחירת מוצרים לפי תוכנית, חבילה ודוגמת תשדיר לפי תחום עסקי, מחשבון בנק תשדירים, נתוני האזנה ולוח שידורים. עיצוב בהיר בכחול רויאל ולבן.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE sales offer sent to a lead: friendly, clear, numbers first
+   IDEA a radio rate card turned into a menu of ready packages, one shelf per topic
+   PICTURE the package cards themselves, then a live "seconds bank" calculator
+   COLOUR light: white and pale sky #f5f9ff, deep royal blue #0f3f9e, ink #0d1b33
+   TYPE Rubik 800 display + Heebo text
+   LAYOUT title strip, topic tabs + packages straight away, calculator, why the station, schedule, contact */
+:root{color-scheme:light;--bg:#fff;--ink:#0d1b33;--soft:#56647a;--blue:#0f3f9e;--blue2:#0a2f78;--sky:#e7f0ff;--pale:#f5f9ff;--line:#d6e2f5;--or:#f7931e;--or2:#c96a00}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Heebo,Arial,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,48px);color:var(--blue2)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px;color:var(--blue2)}
+h3{font-size:21px}
+p{margin:0 0 12px;max-width:64ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--pale)}
+.note{font-size:14px;color:var(--soft)}
+.draft{background:#fff6d8;color:#4a3a00;font-size:14px;text-align:center;padding:6px 16px}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--line);padding:12px max(5vw,16px);position:sticky;top:0;z-index:5}
+.brand{font:700 15px Rubik,sans-serif;color:var(--blue2);display:flex;gap:10px;align-items:center}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px #ffe6c7}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-size:16px;font-weight:500}
+nav a{display:inline-flex;min-height:40px;align-items:center}
+nav a{text-decoration:none;color:var(--soft)}nav a:hover{color:var(--blue)}
+.hero{background:linear-gradient(#f5f9ff,#fff 70%)}
+.hi{display:flex;gap:16px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px 20px;margin-bottom:26px;max-width:860px}
+.hi .av{flex:none;width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 22px Rubik,sans-serif;box-shadow:0 0 0 4px #ffe6c7}
+.hi p{margin:0;color:var(--ink)}
+.hi b{font-family:Rubik,sans-serif;color:var(--blue2)}
+.brand small{font:500 13px Heebo,sans-serif;color:var(--soft)}
+.fab{position:fixed;bottom:18px;inset-inline-start:18px;z-index:20;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:12px 22px;border-radius:999px;background:var(--or);color:#1f1300;font:700 17px Heebo,sans-serif;text-decoration:none;box-shadow:0 8px 24px #0d1b3340,0 0 0 4px #ffe6c7;animation:fabPulse 2.6s ease-in-out infinite}
+.fab:hover{background:#ffa53d}
+@keyframes fabPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.fab{animation:none}}
+footer{padding-bottom:90px!important}
+#qf{border:0;border-radius:20px;padding:0;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 20px 60px #0d1b3355;color:var(--ink)}
+#qf::backdrop{background:#0d1b3366}
+#qform{display:grid;gap:12px;padding:22px}
+#qform h3{color:var(--blue2);font-size:22px}
+#qform label{display:grid;gap:4px;margin:0;font-size:15px}
+#qform label span{color:var(--soft);font-weight:400;font-size:13px}
+#qform input,#qform textarea{font:16px Heebo,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;width:100%;color:var(--ink);background:#fff}
+#qform input:focus,#qform textarea:focus{outline:3px solid #8fc2ff;border-color:var(--blue)}
+#qform textarea{min-height:70px;resize:vertical}
+.qctx{background:var(--pale);border-radius:12px;padding:10px 12px;font-size:14px;margin:0}
+.qbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.qbtns .btn{flex:1}
+.req{color:var(--or2)}
+.card,.cs,.fc,.m{transition:transform .2s ease,box-shadow .2s ease}
+.card:hover,.cs:hover,.fc:hover,.m:hover{transform:translateY(-4px);box-shadow:0 12px 28px #0f3f9e1f}
+.tabs button,.chipsP button,.seg button{transition:background .2s,color .2s,border-color .2s,transform .15s}
+.tabs button:active,.chipsP button:active,.seg button:active{transform:scale(.96)}
+@keyframes popIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.pk>*,.fBox>*,.showBox>*{animation:popIn .4s ease both}
+.pk>*:nth-child(2),.fBox>*:nth-child(2),.showBox>*:nth-child(2){animation-delay:.07s}
+.pk>*:nth-child(3),.fBox>*:nth-child(3){animation-delay:.14s}
+.pk>*:nth-child(4){animation-delay:.21s}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.fill{transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.pk>*,.fBox>*,.showBox>*{animation:none}.rv{opacity:1;transform:none}.card:hover,.cs:hover,.fc:hover,.m:hover{transform:none}}
+.head{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.head p{color:var(--soft);margin:8px 0 0}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:var(--sky);color:var(--blue2);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:500;white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.tabs button{min-height:46px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:700 16px Heebo,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.lead{color:var(--soft);margin:6px 0 22px}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.pk.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pk.n2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:840px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;position:relative}
+.card.hot{border:2.5px solid var(--blue);box-shadow:0 10px 30px #0f3f9e26}
+.tag{position:absolute;top:-13px;inset-inline-start:20px;background:var(--or);color:#1f1300;font-size:13px;font-weight:700;border-radius:999px;padding:3px 12px}
+.card .sub{color:var(--soft);font-size:15px;margin:0}
+.price{font:800 clamp(28px,3vw,36px) Rubik,sans-serif;color:var(--blue2);white-space:nowrap}
+.price small{font:500 14px Heebo,sans-serif;color:var(--soft)}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px;margin:4px 0;padding:12px 0;border-block:1px solid var(--line)}
+.spec dt{color:var(--soft)}.spec dd{margin:0;font-weight:700}
+.card ul{margin:0;padding-inline-start:18px;font-size:15px}
+.card .btn{margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid var(--blue);font:700 16px Heebo,sans-serif;text-decoration:none;cursor:pointer;background:#fff;color:var(--blue)}
+.btn.main{background:var(--blue);color:#fff}
+.btn:focus-visible,input:focus-visible,.tabs button:focus-visible,.seg button:focus-visible{outline:3px solid #8fc2ff;outline-offset:2px}
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 40px;align-items:start}
+.ctl{display:grid;gap:18px}
+label,.lbl{font-weight:700;font-size:15px;display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
+label output{color:var(--or2);font-size:18px;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--or);height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;min-width:56px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:500 15px Heebo,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1f1300}
+.res{background:var(--blue);color:#fff;border-radius:20px;padding:24px;display:grid;gap:12px;position:sticky;top:80px}
+.res .big{font:800 clamp(38px,5vw,56px) Rubik,sans-serif;line-height:1;white-space:nowrap}
+.res dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+.res dt{font-size:13px;opacity:.85}.res dd{margin:0;font:700 20px Rubik,sans-serif;white-space:nowrap;color:#ffc06b}
+.res .btn{background:#fff;color:var(--blue2);border-color:#fff}
+.res .sum{font-size:14px;opacity:.9;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.st{border-top:3px solid var(--or);padding-top:10px}
+.st b{display:block;font:800 clamp(28px,3.2vw,36px) Rubik,sans-serif;color:var(--blue2);white-space:nowrap}
+.st span{font-size:15px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}
+.bars{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:15px}
+.track{height:24px;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.fill{height:100%;background:#b9cdee}
+.row.us .fill{background:var(--blue)}.row.us{font-weight:700}
+.row .v{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sched{display:grid;font-size:15px}
+.sl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:9px 12px;border-bottom:1px solid var(--line);border-inline-start:3px solid transparent}
+.sl.hot{border-inline-start-color:var(--or);background:#fff8ef}
+.sl time{font-weight:700;color:var(--or2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.chipsP{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}
+.chipsP button{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:500 15px Heebo,sans-serif;cursor:pointer;text-align:start;line-height:1.25}
+.chipsP button small{display:block;color:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}
+.chipsP button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chipsP button[aria-selected=true] small{color:#dbe8ff}
+.chipsP button:focus-visible{outline:3px solid #8fc2ff;outline-offset:2px}
+.showBox{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:20px 36px}
+.showBox .when{font:700 15px Heebo,sans-serif;color:var(--blue2)}
+.showBox .warn{background:#fff6d8;color:#4a3a00;border-radius:10px;padding:8px 12px;font-size:14px;margin-top:10px}
+.prods{display:grid;gap:10px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.pr b{display:block}.pr span{font-size:14px;color:var(--soft)}
+.pr .p{font:700 18px Rubik,sans-serif;color:var(--blue2);white-space:nowrap}
+.pr a{font-size:14px;font-weight:700;color:var(--blue);white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:640px){.showBox{grid-template-columns:minmax(0,1fr)}.pr{grid-template-columns:minmax(0,1fr) auto}.pr a{grid-column:1/-1}}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.m{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.m b{display:block;font:700 19px Rubik,sans-serif;color:var(--blue2);margin-bottom:4px}
+.m span{font-size:15px;color:var(--soft)}
+@media(max-width:900px){.more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.more{grid-template-columns:minmax(0,1fr)}}
+.fBox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:18px}
+.fc{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.fc h3{font-size:18px;color:var(--blue2)}
+.fc.mix{border:2.5px solid var(--blue)}
+.ln{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:6px 0;border-bottom:1px solid var(--line)}
+.ln b{white-space:nowrap;color:var(--blue2)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:800 26px Rubik,sans-serif;color:var(--blue2);margin-top:4px}
+.tot small{font:500 14px Heebo,sans-serif;color:var(--soft)}
+.script{background:var(--pale);border-radius:12px;padding:14px;font-size:16px;line-height:1.7;white-space:pre-line}
+.fc ul{margin:0;padding-inline-start:18px;font-size:15px}
+.fc .btn{margin-top:auto}
+@media(max-width:900px){.fBox{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:640px){.fBox{grid-template-columns:minmax(0,1fr)}}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cs{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.cs .k{align-self:start;background:#fff1df;color:#8a4a00;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+.cs h3{font-size:19px}
+.cs ul{margin:4px 0 0;padding-inline-start:18px;font-size:15px;color:var(--soft)}
+@media(max-width:900px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.cases{grid-template-columns:minmax(0,1fr)}}
+nav a.navcta{background:var(--or);color:#1f1300;border-radius:999px;padding:0 16px;font-weight:700}
+.cta{background:var(--sky)}
+.cta .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer{padding:18px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+@media(max-width:1000px){.pk.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.pk,.pk.n4,.pk.n2,.calc,.two{grid-template-columns:minmax(0,1fr)}.res{position:static}.row{grid-template-columns:6.5em minmax(0,1fr) 4.8em}nav{gap:4px}nav ul{flex-wrap:nowrap;overflow-x:auto;width:100%}nav li{flex:none}.brand{display:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="ניווט">
+  <ul>
+    <li><a href="#packages">חבילות נמכרות</a></li>
+    <li><a href="#shows">קמפיינים לפי תוכניות</a></li>
+    <li><a class="navcta" href="#fields">קמפיינים לפי תחום</a></li>
+    <li><a href="#cases">דוגמאות לקמפיינים</a></li>
+    <li><a href="#bank">בנו בנק תשדירים</a></li>
+    <li><a href="#data">נתונים</a></li>
+    <li><a href="#schedule">לוח שידורים</a></li>
+  </ul>
+  <div class="brand"><span class="dot" aria-hidden="true"></span>מיכל שם טוב · פרסום ברדיו <small>גלי ישראל 94FM</small></div>
+</nav>
+
+<section class="band hero" id="packages">
+  <div class="wrap">
+    <div class="hi"><p><b>היי, כאן מיכל שם טוב</b><br>בניתי עבורכם ממשק נוח שבו תוכלו להכיר את לוח השידורים, לבחור חבילה או תוכנית, לראות דוגמאות מקמפיינים שעשינו ולחשב לבד בנק תשדירים. מצאתם משהו שמתאים? שלחו לי בוואטסאפ ונבנה יחד הצעה.</p></div>
+    <div class="head">
+      <div>
+        <h1>החבילות הנמכרות ביותר</h1>
+        <p>מחיר ברור, מה כלול, ולחיצה אחת לבקשת הצעה.</p>
+      </div>
+      <div class="pills"><span class="pill" style="background:var(--or);color:#1f1300;font-weight:700">כ־350,000 מאזינים ביום</span><span class="pill">מס׳ 1 ב־10:00 בבוקר</span><span class="pill">83% מאזינים נאמנים</span></div>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <p class="lead" id="lead"></p>
+    <div class="pk" id="pk" role="tabpanel"></div>
+    <p class="note" style="margin-top:14px">מחירי מחירון לפני הנחות. תשדירים נפרשים בין 06:00 ל־22:59. נתוני חשיפה: סקר TGI, יולי–דצמבר 2025.</p>
+  </div>
+</section>
+
+<section class="band alt" id="shows">
+  <div class="wrap">
+    <h2>קמפיינים לפי תוכניות</h2>
+    <p>אוהבים תוכנית מסוימת, או שהקהל שלכם מקשיב לה? בחרו אותה וראו מה אפשר לעשות בה.</p>
+    <div class="chipsP" id="showList" role="tablist"></div>
+    <div class="showBox" id="showBox" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="band" id="fields">
+  <div class="wrap">
+    <h2>קמפיינים לפי תחום</h2>
+    <p>בחרו תחום, וקבלו חבילה מומלצת, שעות ותוכניות שמתאימות, ודוגמה לתשדיר.</p>
+    <div class="chipsP" id="fieldList" role="tablist"></div>
+    <div class="fBox" id="fBox" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="band alt" id="cases">
+  <div class="wrap">
+    <h2>דוגמאות לקמפיינים</h2>
+    <p>כמה פעילויות אמיתיות שהפקנו ללקוחות, כדי שתראו מה אפשר לעשות מעבר לתשדיר.</p>
+    <div class="cases" id="cases-list"></div>
+    <p class="note" style="margin-top:14px">עוד לקוחות שעבדו איתנו: עיריית ירושלים, מועצה אזורית בנימין, רהיטי שמרת הזורע, איגוד האתלטיקה.</p>
+  </div>
+</section>
+
+<section class="band" id="bank">
+  <div class="wrap">
+    <h2>בנו בנק תשדירים משלכם</h2>
+    <p>משחקים עם האורך, הכמות והימים, ורואים מיד כמה זה עולה.</p>
+    <div class="calc">
+      <div class="ctl">
+        <div><span class="lbl">אורך התשדיר</span><div class="seg" id="len"></div></div>
+        <div><label for="perDay">תשדירים ביום <output id="perDayO"></output></label><input type="range" id="perDay" min="2" max="24" value="10"></div>
+        <div><label for="days">ימי קמפיין <output id="daysO"></output></label><input type="range" id="days" min="3" max="60" value="10"></div>
+        <div><span class="lbl">מיקום במקבץ</span><div class="seg" id="pos"></div></div>
+      </div>
+      <div class="res" aria-live="polite">
+        <span>עלות משוערת לפי מחירון</span>
+        <div class="big" id="cost"></div>
+        <dl><div><dt>תשדירים</dt><dd id="nSpots"></dd></div><div><dt>שניות בבנק</dt><dd id="nSecs"></dd></div><div><dt>לשנייה</dt><dd id="rate"></dd></div></dl>
+        <p class="sum" id="sum"></p>
+        <a class="btn" id="calcWa" href="#" target="_blank" rel="noopener">שלחו לנו את הבנק הזה בוואטסאפ</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="data">
+  <div class="wrap">
+    <h2>למה גלי ישראל</h2>
+    <p>תחנה לאומית־ציונית שמשלבת אקטואליה, פרשנות, הומור ותוכניות מגוונות בהגשת עיתונאים, אנשי תקשורת וסטנדאפיסטים מובילים. קהל נאמן ומעורב, בפרופיל סוציו־אקונומי בינוני־גבוה עד גבוה, ונוכחות ברדיו, בדיגיטל וברשתות החברתיות.</p>
+    <div class="stats">
+      <div class="st"><b>מקום 3</b><span>בגודלה מבין התחנות האזוריות בישראל</span></div>
+      <div class="st"><b>350,000</b><span>מאזינים ביום, ועד כ־200,000 לתוכנית דגל</span></div>
+      <div class="st"><b>558,000</b><span>נחשפים בקמפיין של 10 ימים עם 14 תשדירים ביום</span></div>
+      <div class="st"><b>137,000</b><span>עוקבים בפייסבוק, כל השידורים בלייב כולל הפרסומות</span></div>
+    </div>
+    <div class="two">
+      <div>
+        <h3>בעשר בבוקר אנחנו הכי מואזנים</h3>
+        <p class="note">מאזינים בשעה 10:00, לפי סקר TGI</p>
+        <div class="bars" id="bars"></div>
+      </div>
+      <div>
+        <h3>מי מקשיב</h3>
+        <p class="note">מתוך מאזיני גלי ישראל, לפי סקר TGI</p>
+        <div class="bars" id="aud"></div>
+        <p class="note" style="margin-top:10px">גלי ישראל מובילה גם בין התחנות המגזריות (7% מול 4.7% לבאה אחריה).</p>
+      </div>
+    </div>
+    <div class="more">
+      <div class="m"><b>+183,000 מאזינים חדשים</b><span>כשמוסיפים את גלי ישראל לקמפיין ב־103FM, 99FM ו־100FM. החפיפה עם תחנות אחרות נמוכה, כך שזה קהל שלא תפגשו שם.</span></div>
+      <div class="m"><b>+195,000 מאזינים חדשים</b><span>כשמוסיפים את גלי ישראל לקמפיין בתחנות המגזריות (קול חי, קול ברמה, קול חי מיוזיק).</span></div>
+      <div class="m"><b>גם בפייסבוק לייב</b><span>כל שידורי התחנה משודרים בלייב בפייסבוק, כולל מקבצי הפרסומות. אפשר להאזין גם באפליקציה ובאתר.</span></div>
+      <div class="m"><b>כיסוי רחב</b><span>3 אנטנות במיקומים גבוהים, ושידורים משותפים עם תחנות הקבוצה בשעות נבחרות.</span></div>
+      <div class="m"><b>תמיד באירוע</b><span>חדשות מדי שעה, שידורים חיים ומשדרים מהכנסת, ממגרשי הספורט וממוקדי ההתרחשות.</span></div>
+      <div class="m"><b>מעבר לתשדיר</b><span>שידור חוץ מהשטח, פינה קבועה בתוכנית, חסות על תוכנית או על החדשות, ראיון בשידור ופעילות עם המאזינים.</span></div>
+    </div>
+    <p class="note" style="margin-top:14px">הנתונים לפי סקר TGI ונתוני התחנה.</p>
+  </div>
+</section>
+
+<section class="band" id="schedule">
+  <div class="wrap two">
+    <div>
+      <h2>איפה כדאי להיות באוויר</h2>
+      <p>לוח השידורים בימים א׳–ד׳. נשמח להמליץ על השעות הנכונות לקהל שלכם.</p>
+      <p class="note">בחמישי ובשישי הלוח משתנה מעט. בשישי השידורים עד 13:00.</p>
+    </div>
+    <div class="sched" id="sched"></div>
+  </div>
+</section>
+
+<section class="band cta">
+  <div class="wrap">
+    <div><h2 style="margin:0">רוצים לדבר על זה?</h2><p class="note" style="margin:6px 0 0">כתבו לנו בוואטסאפ, ונחזור עם הצעה ושיבוץ.</p></div>
+    <a class="btn main" id="waBottom" href="#" target="_blank" rel="noopener">כתבו לנו בוואטסאפ</a>
+  </div>
+</section>
+<footer>ממשק אישי שפיתחה מיכל שם טוב ללקוחות הפרסום שלה ברדיו גלי ישראל 94FM. זה לא האתר הרשמי של התחנה. מחירים ונתונים לפי מחירון ומחקרי התחנה. וואטסאפ: <span id="waTxt"></span></footer>
+
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener">✉️ שלחו בקשה להצעה</a>
+<dialog id="qf" aria-labelledby="qfT"><form id="qform" novalidate>
+  <h3 id="qfT">בקשה להצעה</h3>
+  <p class="note" style="margin:0">רק שם העסק חובה. אחרי השליחה תיפתח הודעת וואטסאפ מוכנה אלינו.</p>
+  <p class="qctx" id="qctx"></p>
+  <label>שם העסק <b class="req">*</b><input id="qBiz" required autocomplete="organization"></label>
+  <label>ח.פ. / ע.מ. <span>לא חובה</span><input id="qId" inputmode="numeric"></label>
+  <label>מייל <span>לא חובה</span><input id="qMail" type="email" autocomplete="email"></label>
+  <label>תאריכים לקמפיין <span>לא חובה</span><input id="qDates" placeholder="למשל: חצי ראשון של ינואר"></label>
+  <label>פרטים נוספים <span>לא חובה</span><textarea id="qMore"></textarea></label>
+  <div class="qbtns"><button type="submit" class="btn main">שליחה בוואטסאפ</button><button type="button" class="btn" id="qCancel">ביטול</button></div>
+</form></dialog>
+<script>
+{
+const WA='972507877687', WA_SHOW='050-7877687';
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const nf=n=>n.toLocaleString('he-IL');
+const $=id=>document.getElementById(id);
+const RATE=11, RATE_TOP=13;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tween=(el,from,to,ms,fmt)=>{if(RM){el.textContent=fmt(to);return}const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+let costNow=0;
+const spots=(days,per,len)=>({spec:[['ימים',days],['תשדירים ביום',per],['אורך',len+' שניות'],['סה״כ',nf(days*per)+' תשדירים · '+nf(days*per*len)+' שניות']],price:days*per*len*RATE});
+
+const topics=[
+ {id:'spots',n:'בנק תשדירים',lead:'הבסיס של כל קמפיין: תשדירים שנפרשים לאורך היום, 11 ₪ לשנייה.',items:[
+  {n:'היכרות',sub:'להתנסות ראשונה ברדיו',...spots(7,8,20),inc:['מתאים למבצע קצר או לפתיחה']},
+  {n:'הקמפיין המומלץ',sub:'החשיפה הרחבה ביותר בזמן קצר',...spots(10,14,30),hot:true,inc:['כ־558,000 נחשפים','כ־96% ממאזיני התחנה, כ־14 חשיפות לאדם']},
+  {n:'בנק שנתי',sub:'נוכחות קבועה לאורך כל השנה',...spots(48,10,20),inc:['4 ימים בחודש, 12 חודשים','גמישות לבחור את השבועות']}]},
+ {id:'spons',n:'חסויות',lead:'משפט קצר עם השם שלכם, צמוד לתוכן שהמאזינים מחכים לו.',items:[
+  {n:'חסות על מזג האוויר',sub:'שבוע של נוכחות בכל שעה עגולה',spec:[['ימים','5 ימי חול'],['שעות','07:00–18:59, בסוף החדשות'],['הודעות','24 ביום']],price:5*3000,hot:true,inc:['הודעה לפני ואחרי התחזית']},
+  {n:'חסות 10 שניות',sub:'20 חסויות בתוכניות לבחירה',spec:[['כמות','20 חסויות'],['אורך','10 שניות']],price:20*250,inc:['מתאים לחיזוק קמפיין תשדירים']},
+  {n:'ברייק זהב',sub:'ברייק של דקה רק שלכם',spec:[['כמות','4 ברייקים'],['אורך','60 שניות'],['תוכנית','שאינה בסינדיקציה']],price:4*1200,inc:['בולטות מלאה, בלי פרסומות אחרות לידכם']}]},
+ {id:'content',n:'תוכן בשידור',lead:'המגישים מדברים עליכם: ראיון, הודעה בלייב או פעילות עם המאזינים.',items:[
+  {n:'אייטם בבוקר',sub:'ראיון שיווקי ברצועת הבוקר',spec:[['אורך','עד 4 דקות'],['רצועה','בוקר']],price:5000,inc:['בצהריים ואילך: 3,500 ₪, עד 5 דקות']},
+  {n:'הודעות שדרן',sub:'המגיש ממליץ עליכם בלייב',spec:[['כמות','3 הודעות'],['אורך','עד 60 שניות'],['תוכנית','שאינה בסינדיקציה']],price:3*2000,hot:true,inc:['אפשר גם ליינר מוקלט או פריצת שידור']},
+  {n:'שבוע קד״מ',sub:'פעילות עם מאזינים, 5 ימים',spec:[['תוכנית','המאזינים / דיבורים כמו חול / אלעד עמדי'],['ימים','5']],price:25000,inc:['בתוכנית פתחי וזמרי: 40,000 ₪']}]},
+ {id:'digital',n:'דיגיטל',lead:'האתר, האפליקציה והפייסבוק של גלי ישראל: קרוב לחצי מיליון חשיפות ביום באתר ובאפליקציה, ומיליוני חשיפות ברשתות.',items:[
+  {n:'פוסט בפייסבוק',sub:'בדף של גלי ישראל',spec:[['קהל','137,000 עוקבים']],price:5000,inc:['כחצי מיליון משתמשים בחודש בדף']},
+  {n:'באנר או פופ־אפ',sub:'באתר או באפליקציה',spec:[['משך','5 ימים'],['חשיפות','קרוב לחצי מיליון ביום']],price:5000,inc:['לבחירה: באנר באתר, באנר פנימי או פופ־אפ']},
+  {n:'חבילת דיגיטל',sub:'פוסט, באנר ופופ־אפ יחד',spec:[['משך','5 ימים'],['כולל','3 ערוצים']],price:15000,hot:true,inc:['נוכחות מלאה בכל הדיגיטל של התחנה']},
+  {n:'פודקאסט',sub:'פרק שכולו עליכם, באתר התחנה',spec:[['אורך','עד כחצי שעה']],price:5000,inc:['כולל הפקה, טכנאות, צילום ועריכה']}]}
+];
+
+let cur=0;
+$('tabs').innerHTML=topics.map((t,i)=>'<button type="button" role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'">'+t.n+'</button>').join('');
+const render=()=>{const t=topics[cur];$('lead').textContent=t.lead;const el=$('pk');el.className='pk n'+t.items.length;
+ el.innerHTML=t.items.map(p=>'<article class="card'+(p.hot?' hot':'')+'">'+(p.hot?'<span class="tag">הכי מבוקשת</span>':'')+
+  '<h3>'+p.n+'</h3><p class="sub">'+p.sub+'</p><div class="price">'+nf(p.price)+' ₪ <small>לפי מחירון</small></div>'+
+  '<dl class="spec">'+p.spec.map(s=>'<dt>'+s[0]+'</dt><dd>'+s[1]+'</dd>').join('')+'</dl>'+
+  '<ul>'+p.inc.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
+  '<a class="btn'+(p.hot?' main':'')+'" target="_blank" rel="noopener" href="'+wa('היי, מעניינת אותי חבילת "'+p.n+'" ('+t.n+', '+nf(p.price)+' ₪ לפי מחירון). אשמח להצעה.')+'">אני רוצה את זה</a></article>').join('')};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));render()});
+render();
+
+/* by show */
+const P={
+ spons:['חסות 10 שניות','הודעת חסות קצרה עם השם שלכם','250 ₪'],
+ gold:['ברייק זהב 60 שניות','ברייק של דקה, רק שלכם','1,200 ₪'],
+ itemAm:['אייטם שיווקי','ראיון בשידור, עד 4 דקות','5,000 ₪'],
+ itemPm:['אייטם שיווקי','ראיון בשידור, עד 5 דקות','3,500 ₪'],
+ host:['הודעת שדרן בלייב','המגיש ממליץ עליכם, עד 60 שניות','2,000 ₪'],
+ goldS:['ברייק זהב 60 שניות','ברייק של דקה, רק שלכם (סינדיקציה)','2,100 ₪'],
+ itemS:['אייטם שיווקי','ראיון בשידור, עד 4 דקות (סינדיקציה)','6,500 ₪'],
+ hostS:['הודעת שדרן בלייב','המגיש ממליץ עליכם, עד 60 שניות (סינדיקציה)','3,000 ₪'],
+ kdm:['שבוע קד״מ','5 ימי פעילות עם המאזינים','25,000 ₪'],
+ kdmPZ:['שבוע קד״מ','5 ימי פעילות עם המאזינים','40,000 ₪'],
+ spots:['בנק תשדירים','תשדירים לאורך היום, לשנייה','11 ₪'],
+ weather:['חסות על מזג האוויר','24 הודעות ביום, ליום','3,000 ₪'],
+ pod:['פודקאסט','עד חצי שעה, כולל הפקה','5,000 ₪'],
+ dig:['באנר, פופ־אפ או פוסט','באתר, באפליקציה או בפייסבוק','5,000 ₪']};
+const NEWS='תוכנית חדשות: אפשר חסות בלבד.';
+const shows=[
+ {n:'כללי בגלי ישראל',t:'כל שעות היום',d:'קמפיין שפרוש על כל התחנה, בלי להתחייב לתוכנית מסוימת.',p:['spots','weather','pod','dig']},
+ {n:'פתחי וזמרי בע״מ',t:'א׳–ה׳ 10:00–12:00',d:'אקטואליה מזוויות מפתיעות ומשעשעות, ראיונות בלי קווים אדומים. בשעה הזו גלי ישראל היא התחנה הכי מואזנת.',p:['spons','goldS','itemS','hostS','kdmPZ'],syn:1},
+ {n:'דיבורים כמו חול',t:'א׳–ה׳ 14:00–16:00',d:'שי גולדשטיין ואיתן אורקבי קורעים מצחוק על הפוליטיקה והאקטואליה.',p:['spons','gold','itemPm','host','kdm']},
+ {n:'התוכנית של המדינה',t:'א׳–ה׳ 18:00–20:00',d:'אלעד עמדי במשדר ערב אקטואלי עם פרשנות, שיחות ותגובות.',p:['spons','gold','itemPm','host','kdm']},
+ {n:'תוכנית המאזינים',t:'א׳–ד׳ 12:00–13:00',d:'במה לקולות המאזינים, לשאלות ולדיון פתוח.',p:['spons','gold','itemPm','host','kdm']},
+ {n:'אבי רצון בבוקר',t:'א׳–ה׳ 07:00–08:00',d:'שיחת בוקר ישירה ודעתנית על חדשות היום, ספורט וסוגיות ציבוריות.',p:['spons','gold','itemAm','host']},
+ {n:'שרון גל',t:'א׳–ד׳ 08:00–09:00',d:'אקטואליה וראיונות בקצב הבוקר, עם שאלות נוקבות.',p:['spons','goldS','itemS','hostS'],syn:1},
+ {n:'אורי מלמד ושי גולדשטיין',t:'א׳–ד׳ 09:00–10:00',d:'שיחה אקטואלית עם פרשנות, הומור וזוויות שונות.',p:['spons','gold','itemAm','host']},
+ {n:'מאזינים עם שפטל',t:'ה׳ 16:00–18:00',d:'שיחה ישירה עם מאזינים ודיון בנושאים משפטיים וציבוריים.',p:['spons','gold','itemPm','host']},
+ {n:'בלי חשבון, אלי ציפורי',t:'ו׳ 07:00–09:00',d:'אקטואליה וכלכלה ביקורתית, ניתוח נתונים ופרשנות.',p:['spons','gold','itemAm','host']},
+ {n:'יומני החדשות',t:'בוקר, צהריים, ערב ולילה',d:'יומן הבוקר, יומן הצהריים עם מתי טוכפלד, יומן הערב ויומן הלילה עם זיו מאור.',p:['spons'],warn:NEWS},
+ {n:'חדשות 14',t:'א׳–ה׳ 20:00–21:00',d:'משדר חדשות מבית חדשות 14.',p:['spons'],warn:NEWS}];
+let sh=0;
+$('showList').innerHTML=shows.map((s,i)=>'<button type="button" role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'">'+s.n+'<small>'+s.t+'</small></button>').join('');
+const renderShow=()=>{const s=shows[sh];
+ $('showBox').innerHTML='<div><h3>'+s.n+'</h3><div class="when">'+s.t+(s.syn?' · בסינדיקציה, בכל תחנות הקבוצה':'')+'</div><p style="margin-top:8px">'+s.d+'</p>'+(s.warn?'<div class="warn">'+s.warn+'</div>':'')+'</div>'+
+ '<div class="prods">'+s.p.map(k=>{const x=P[k];return '<div class="pr"><div><b>'+x[0]+'</b><span>'+x[1]+'</span></div><span class="p">'+x[2]+'</span><a target="_blank" rel="noopener" href="'+wa('היי, מעניין אותי '+x[0]+' ב'+(sh===0?'גלי ישראל':'תוכנית "'+s.n+'"')+'. אשמח להצעה.')+'">אני רוצה ←</a></div>'}).join('')+'</div>'};
+$('showList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sh=+b.dataset.i;$('showList').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));renderShow()});
+renderShow();
+
+/* by field */
+const L=(n,price)=>[n,price];
+const sp=(d,per,len)=>L(d+' ימים · '+per+' תשדירים ביום · '+len+' שנ׳',d*per*len*RATE);
+const fields=[
+ {n:'מסעדות ואוכל',why:'ההחלטה איפה לאכול נעשית בדרך, באוטו. רדיו תופס את הרגע הזה בדיוק.',when:['11:00–13:00, לפני הצהריים','16:30–20:00, בדרך הביתה','חמישי, לקראת סוף השבוע'],shows:'תוכנית המאזינים, יומן הערב, התוכנית של המדינה',mix:[sp(10,10,20),L('10 חסויות של 10 שנ׳ בערב',10*250)],
+  script:'קריין: מה אוכלים הערב?\nבמסעדת הגפן ביפו 40, ירושלים, כל מנה עיקרית מגיעה עם קינוח עלינו, עד סוף החודש.\nמסעדת הגפן. בואו רעבים.'},
+ {n:'נדל״ן ויזמים',why:'עסקה גדולה דורשת אמון. קמפיין ארוך יותר עם ראיון בשידור בונה היכרות עם הפרויקט.',when:['07:00–10:00, שעות הבוקר','שישי בבוקר, תוכנית הכלכלה'],shows:'אבי רצון בבוקר, אורי מלמד ושי גולדשטיין, בלי חשבון עם אלי ציפורי',mix:[sp(14,10,30),L('אייטם שיווקי בבוקר, עד 4 דק׳',5000)],
+  script:'קריין: 120 משפחות כבר בחרו לגור בשכונת הגבעה בבית שמש.\nדירות 4 ו־5 חדרים, נוף פתוח, ובית כנסת וגן ילדים בשכונה.\nנשארו דירות אחרונות בשלב א׳. כנסו לאתר ותאמו סיור.'},
+ {n:'קליניקות ובריאות',why:'נוכחות קבועה ושקטה עדיפה על צעקה. חסות על מזג האוויר מזכירה את השם שלכם כל יום, בכל שעה.',when:['כל שעה עגולה, 07:00–18:59','בוקר וצהריים'],shows:'חסות על מזג האוויר, יומן הצהריים',mix:[L('חסות על מזג האוויר, שבוע (5 ימים)',5*3000),sp(10,8,20)],
+  script:'קריין: את מזג האוויר מגישה לכם מרפאת שיניים "חיוך", מודיעין.\nבדיקה ושיננית באותו ביקור, גם בשעות הערב.\nמרפאת "חיוך". קובעים תור בוואטסאפ.'},
+ {n:'רכב ומוסכים',why:'המאזינים נמצאים ברכב. אין רגע טוב יותר לדבר איתם על הרכב.',when:['06:00–09:00, הדרך לעבודה','16:30–18:00, הדרך הביתה'],shows:'אבי רצון בבוקר (כולל ספורט), יומן הערב',mix:[sp(10,12,20),L('2 ברייקים זהב של דקה',2*1200)],
+  script:'קריין: נורה דלקה לכם בלוח השעונים?\nבמוסך האחים לוי בראשון לציון: אבחון ממוחשב חינם, והרכב חוזר אליכם באותו יום.\nמוסך האחים לוי. מתקנים, לא מסבכים.'},
+ {n:'חנויות ומבצעים',why:'מבצע צריך הרבה חשיפה בזמן קצר. קמפיין צפוף של שבוע, ופוסט בפייסבוק שמחזק את המבצע.',when:['כל היום, לפני חג או סוף עונה','חמישי ושישי'],shows:'פריסה על כל התחנה',mix:[sp(7,14,20),L('פוסט בדף הפייסבוק של התחנה',5000)],
+  script:'קריין: סוף עונה בהום סטייל!\nכל המצעים והמגבות ב־50% הנחה, רק עד יום שישי.\nהום סטייל, קניון מלחה ירושלים.'},
+ {n:'שירותים מקצועיים',why:'עורכי דין, רואי חשבון וסוכני ביטוח מוכרים אמון. המלצה של מגיש בשידור שווה יותר מכל תשדיר.',when:['09:00–12:00','שישי בבוקר, תוכנית הכלכלה'],shows:'פתחי וזמרי, בלי חשבון, מאזינים עם שפטל',mix:[L('3 הודעות שדרן בלייב',3*2000),L('20 חסויות של 10 שנ׳',20*250),sp(10,6,20)],
+  script:'קריין: קיבלתם מכתב ממס הכנסה ולא מבינים מה רוצים מכם?\nמשרד רו״ח כהן ושות׳, פתח תקווה: שיחת ייעוץ ראשונה עלינו.\nכהן ושות׳. שקט נפשי, בכל שנת מס.'},
+ {n:'ריהוט ובית',why:'מטבח, ספה או דלת קונים פעם בכמה שנים. מגיש שממליץ עליכם בשידור בונה אמון שתשדיר לבד לא בונה.',when:['09:00–12:00','שישי בבוקר, לפני הביקור בחנות'],shows:'פתחי וזמרי, תוכנית המאזינים, דיבורים כמו חול',mix:[sp(10,10,20),L('3 הודעות שדרן בלייב',3*2000)],
+  script:'קריין: הסלון שלכם מבקש שינוי?\nבגלריית "בית ונוף" בתלפיות: מערכות ישיבה בייצור כחול לבן, ואחריות ל־10 שנים.\nבית ונוף. רהיטים לכל החיים.'},
+ {n:'פיננסים וביטוח',why:'משכנתא, הלוואה או ביטוח הם נושא שמאזיני אקטואליה וכלכלה מקשיבים לו בריכוז.',when:['07:00–09:00','שישי, תוכנית הכלכלה','16:30–18:00'],shows:'בלי חשבון עם אלי ציפורי, יומן הערב, אבי רצון בבוקר',mix:[sp(14,8,20),L('אייטם שיווקי, צהריים ואילך',3500)],
+  script:'קריין: הריבית עלתה, וההחזר החודשי איתה?\nב"משכנתא ברורה" בודקים לכם את המשכנתא בחינם, ומראים בדיוק כמה אפשר לחסוך.\nמשכנתא ברורה. מספרים, בלי אותיות קטנות.'},
+ {n:'תיירות, תרבות ואירועים',why:'למכור כרטיסים צריך דחיפות. קמפיין קצר, חסויות סביב התוכניות ופוסט בפייסבוק של התחנה.',when:['שבועיים לפני האירוע','חמישי ושישי'],shows:'דיבורים כמו חול, התוכנית של המדינה, פריסה על כל התחנה',mix:[sp(7,12,20),L('20 חסויות של 10 שנ׳',20*250),L('פוסט בדף הפייסבוק של התחנה',5000)],
+  script:'קריין: ערב אחד, שלושה זמרים, נוף של ירושלים.\nפסטיבל "קולות ההר", חמישי הקרוב בגן הפעמון.\nכרטיסים אחרונים באתר הפסטיבל.'},
+ {n:'רשויות ומועצות',why:'עירייה או מועצה צריכה להגיע לכל התושבים, ולאורך זמן. שילוב של נוכחות קבועה ותוכן בשידור.',when:['כל שעה עגולה','לפני אירועים וחגים'],shows:'חסות מזג האוויר, פתחי וזמרי, יומן הבוקר',mix:[L('חסות על מזג האוויר, שבוע (5 ימים)',5*3000),sp(10,10,30),L('אייטם שיווקי בבוקר',5000)],
+  script:'קריין: מועצה אזורית גבעות מזמינה אתכם לחג האסיף.\nשוק איכרים, הופעות ופעילות לילדים, בשבת בערב בכיכר המועצה.\nהכניסה חופשית. מחכים לכם.'},
+ {n:'מכללות וגיוס עובדים',why:'מי שמחפש לימודים או עבודה מקשיב בדרך. רדיו מביא אותו ליום הפתוח או לראיון.',when:['07:00–09:00, בדרך לעבודה','16:30–20:00'],shows:'אבי רצון בבוקר, יומן הערב, התוכנית של המדינה',mix:[sp(10,10,20),L('פוסט בדף הפייסבוק של התחנה',5000)],
+  script:'קריין: רוצים מקצוע עם עתיד?\nיום פתוח במכללת "אופק" ביום שלישי בשש בערב: הנדסה, חינוך ומנהל עסקים.\nמכללת אופק. העתיד שלכם מתחיל פה.'}
+];
+let fi=0;
+$('fieldList').innerHTML=fields.map((f,i)=>'<button type="button" role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'">'+f.n+'</button>').join('');
+const renderField=()=>{const f=fields[fi],tot=f.mix.reduce((a,m)=>a+m[1],0);
+ $('fBox').innerHTML='<div class="fc"><h3>למה רדיו עובד לכם</h3><p style="margin:0">'+f.why+'</p><h3 style="margin-top:8px">מתי להיות באוויר</h3><ul>'+f.when.map(w=>'<li>'+w+'</li>').join('')+'</ul><p class="note" style="margin:0">תוכניות מומלצות: '+f.shows+'</p></div>'+
+ '<div class="fc mix"><h3>החבילה שאנחנו ממליצים</h3>'+f.mix.map(m=>'<div class="ln"><span>'+m[0]+'</span><b>'+nf(m[1])+' ₪</b></div>').join('')+'<div class="tot"><small>סה״כ לפי מחירון</small>'+nf(tot)+' ₪</div><a class="btn main" target="_blank" rel="noopener" href="'+wa('היי, אני מתחום '+f.n+' ומעניינת אותי החבילה המומלצת ('+nf(tot)+' ₪ לפי מחירון). אשמח להצעה.')+'">אני רוצה את החבילה הזו</a></div>'+
+ '<div class="fc"><h3>דוגמה לתשדיר של 20 שניות</h3><div class="script">'+f.script+'</div><p class="note" style="margin:0">דוגמה בלבד. את התשדיר שלכם נכתוב ונקליט יחד.</p></div>'};
+$('fieldList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fi=+b.dataset.i;$('fieldList').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));renderField()});
+renderField();
+
+/* cases */
+const cases=[
+ ['נדל״ן · טופ עלי, מועצה אזורית בנימין','שבוע בתוכנית פתחי וזמרי בעם',['תוכן בתוכנית, בתיאום עם המגישים','פרומו של 30 שניות שמזמין להאזין לתוכנית','חסויות של 10 שניות בכניסה וביציאה מהפרסומות','ההקלטות בלי עלות נוספת']],
+ ['ריהוט · רהיטי שמרת הזורע','פעילות מאזינים בתוכנית',['פעילות עם המאזינים בתוך התוכנית','אזכורים קבועים בשעה הראשונה','המגיש מדבר על הלקוח בשפה שלו']],
+ ['אירוע קהילתי · היישוב אדם','שידור חוץ של ערב שלם',['4 שעות שידור חי מהשטח','3 אמנים מובילים על הבמה','עמדת לד ממותגת ואות פתיחה מיוחד','פרסים למאזינים']],
+ ['אירועי תרבות · ספרא','קמפיין למכירת כרטיסים',['2 גרסאות חסות ופרומו','6 מרואיינים בשידור לאורך הקמפיין','באנר באתר התחנה','הקטעים נגזרו ונשלחו ללקוח']],
+ ['עירייה · עיריית ירושלים','קמפיינים לאירועי העיר לאורך השנה',['מירוץ לילה, מכביה, פסטיבל אגדה, יום העצמאות, עדלאידע וצעדת ירושלים','4 גרסאות חסות ומעטפת לכל קמפיין','תיאום מלא מול משרד הפרסום']],
+ ['שידורי חוץ','התחנה מגיעה אליכם',['שידור מיום ירושלים בשער יפו','שידור מבנייני האומה','שידור מפתיחת סניף חדש','נופש עם מאזינים באילת']]
+];
+$('cases-list').innerHTML=cases.map(c=>'<article class="cs"><span class="k">'+c[0]+'</span><h3>'+c[1]+'</h3><ul>'+c[2].map(x=>'<li>'+x+'</li>').join('')+'</ul></article>').join('');
+
+/* calculator */
+let len=30,top=false;
+const seg=(id,items,c,set)=>{const el=$(id);el.innerHTML=items.map(it=>'<button type="button" aria-pressed="'+(it[0]===c)+'" data-v="'+it[0]+'">'+it[1]+'</button>').join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));set(b.dataset.v);calc()})};
+const per=$('perDay'),days=$('days');
+const calc=()=>{const n=+per.value*+days.value,s=n*len,r=top?RATE_TOP:RATE,c=s*r;
+ $('perDayO').textContent=per.value;$('daysO').textContent=days.value;
+ tween($('cost'),costNow,c,350,v=>nf(v)+' ₪');costNow=c;$('nSpots').textContent=nf(n);$('nSecs').textContent=nf(s);$('rate').textContent=r+' ₪';
+ $('sum').textContent=per.value+' תשדירים ביום של '+len+' שניות, במשך '+days.value+' ימים.';
+ $('calcWa').href=wa('היי, בניתי בנק תשדירים: '+per.value+' תשדירים ביום, '+len+' שניות, '+days.value+' ימים'+(top?', ראשון/אחרון במקבץ':'')+'. סה״כ '+nf(s)+' שניות, כ־'+nf(c)+' ₪ לפי מחירון. אשמח להצעה.')};
+seg('len',[['15','15 שנ׳'],['20','20 שנ׳'],['30','30 שנ׳'],['45','45 שנ׳']],'30',v=>len=+v);
+seg('pos',[['0','רגיל · 11 ₪'],['1','ראשון / אחרון · 13 ₪']],'0',v=>top=v==='1');
+per.addEventListener('input',calc);days.addEventListener('input',calc);calc();
+
+const st=[['גלי ישראל 94FM',192950,1],['103FM',153316],['רדיוס 100FM',75524],['99FM',46676],['לב המדינה 91FM',22059]];
+$('bars').innerHTML=st.map(s=>'<div class="row'+(s[2]?' us':'')+'"><span>'+s[0]+'</span><div class="track"><div class="fill" style="width:'+(s[1]/st[0][1]*100)+'%"></div></div><span class="v">'+nf(s[1])+'</span></div>').join('');
+const au=[['הכנסה ממוצעת ומעלה',81],['נשואים',77],['השכלה על־תיכונית',60],['גילאי 25–54',58]];
+$('aud').innerHTML=au.map(a=>'<div class="row us"><span>'+a[0]+'</span><div class="track"><div class="fill" style="width:'+a[1]+'%"></div></div><span class="v">'+a[1]+'%</span></div>').join('');
+
+const sc=[['06:00–07:00','יומן הבוקר'],['07:00–08:00','אבי רצון בבוקר'],['08:00–09:00','שרון גל'],['09:00–10:00','אורי מלמד ושי גולדשטיין'],['10:00–12:00','פתחי וזמרי בע״מ'],['12:00–13:00','תוכנית המאזינים'],['13:00–14:00','יומן הצהריים, מתי טוכפלד'],['14:00–16:00','דיבורים כמו חול'],['16:30–18:00','יומן הערב'],['18:00–20:00','התוכנית של המדינה, אלעד עמדי'],['20:00–21:00','חדשות 14'],['22:00–23:00','יומן לילה עם זיו מאור']];
+$('sched').innerHTML=sc.map((s,i)=>'<div class="sl'+(i===4?' hot':'')+'"><time>'+s[0]+'</time><span>'+s[1]+(i===4?' · <b style="color:var(--or2)">השעה הכי מואזנת</b>':'')+'</span></div>').join('');
+
+$('fab').href=wa('היי מיכל, אשמח לקבל הצעה לפרסום ברדיו גלי ישראל.');
+/* every WhatsApp button opens the short form first */
+const qf=$('qf');let pending='';
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://wa.me/"]');if(!a||!qf.showModal)return;e.preventDefault();
+ pending=new URL(a.href).searchParams.get('text')||'';$('qctx').textContent='הבקשה שלכם: '+pending;qf.showModal();$('qBiz').focus()});
+$('qCancel').addEventListener('click',()=>qf.close());
+$('qform').addEventListener('submit',e=>{e.preventDefault();const biz=$('qBiz');
+ if(!biz.value.trim()){biz.setCustomValidity('נא למלא את שם העסק');biz.reportValidity();biz.setCustomValidity('');return}
+ const f=[['שם העסק',biz],['ח.פ.',$('qId')],['מייל',$('qMail')],['תאריכים לקמפיין',$('qDates')],['פרטים נוספים',$('qMore')]].filter(x=>x[1].value.trim()).map(x=>x[0]+': '+x[1].value.trim());
+ window.open(wa(pending+'\n\n'+f.join('\n')),'_blank','noopener');qf.close()});
+$('waBottom').href=wa('היי, אשמח לשמוע על פרסום ברדיו גלי ישראל');
+$('waTxt').textContent=WA_SHOW;
+/* gentle reveal on scroll, growing bars, counting numbers */
+if(!RM&&'IntersectionObserver' in window){
+ document.querySelectorAll('.band .wrap>h2,.stats,.two,.more,.cases,.calc').forEach(el=>el.classList.add('rv'));
+ document.querySelectorAll('.fill').forEach(f=>{f.dataset.w=f.style.width;f.style.width='0'});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');
+  t.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w);
+  t.querySelectorAll('.st b').forEach(b=>{const m=b.textContent.match(/^[\d,]+$/);if(m)tween(b,0,+b.textContent.replace(/,/g,''),1200,nf)});
+  io.unobserve(t)}),{threshold:.15});
+ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+}
+</script>
+</body>
+</html>
