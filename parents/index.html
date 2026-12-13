@@ -4,10 +4,7 @@ title: "להיות הורים | משפחה במקסימום"
 description: "קורס דיגיטלי להורים לילדים מגיל הגן ועד גיל ההתבגרות, בשיטת MAST ובגישה האדפטיבית: 8 פרקים, 29 שיעורים קצרים, מפת הבית שלנו ומצגת להעמקה לכל שיעור. נפתח ב־1 בינואר 2027, נרשמים לרשימת ההמתנה."
 accent: green
 ---
-{% assign wl = site.data.settings.parents_waitlist %}
 {% assign pc = site.data.settings.products.parents_course %}
-{% assign wl_form = site.data.settings.forms.community %}
-{% assign org_form = site.data.settings.forms.community %}
 <style>
 .px{--ink:#3a2d29;--soft:#7b6a61;--bg:#f7efe8;--paper:#fffaf5;--wine:#7a2e3a;--nude:#e8d5c6;--line:#e6d6c9;--tint:#f3e6dc;background:var(--bg);color:var(--ink)}
 .px *{box-sizing:border-box}
@@ -225,15 +222,7 @@ accent: green
 <p class="fine">בלי ספאם, ואפשר לצאת בכל רגע.</p>
 </div>
 <div>
-<form class="form" data-f data-type="הורה" action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8" target="px-frame">
-<input type="hidden" name="form_id" value="{{ wl_form }}">
-<input type="hidden" name="encoding" value="utf-8">
-<input name="fields[subscribers_name]" type="text" autocomplete="name" placeholder="שם" required aria-label="שם">
-<input name="fields[subscribers_email]" type="email" dir="ltr" autocomplete="email" placeholder="מייל" required aria-label="מייל">
-<label class="c"><input type="checkbox" required> <span>מאשר/ת לקבל ממיכל שם טוב עדכון על פתיחת הקורס ותוכן להורים במייל. <a href="{{ '/privacy/' | relative_url }}">מדיניות פרטיות</a></span></label>
-<button class="btn" type="submit">להצטרף לרשימה</button>
-</form>
-<p class="thanks" hidden>נרשמת. ביום הפתיחה המייל אצלך.</p>
+{% include rv-form.html key="parents_waitlist" button="להצטרף לרשימה" consent="מאשר/ת לקבל ממיכל שם טוב עדכון על פתיחת הקורס ותוכן להורים במייל. אפשר להסיר את עצמך בכל רגע." %}
 </div>
 </div>
 </section>
@@ -246,19 +235,10 @@ accent: green
 <p class="fine">משאירים פרטים, ומקבלים במייל את ההצעה המסודרת לרכישה מרוכזת כשהקורס נפתח.</p>
 </div>
 <div>
-<form class="form" data-f data-type="רשות או ארגון" action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8" target="px-frame">
-<input type="hidden" name="form_id" value="{{ org_form }}">
-<input type="hidden" name="encoding" value="utf-8">
-<input name="fields[subscribers_name]" type="text" autocomplete="name" placeholder="שם ותפקיד" required aria-label="שם ותפקיד">
-<input name="fields[subscribers_email]" type="email" dir="ltr" autocomplete="email" placeholder="מייל של הארגון" required aria-label="מייל של הארגון">
-<label class="c"><input type="checkbox" required> <span>מאשר/ת לקבל ממיכל שם טוב את ההצעה לארגונים ועדכונים במייל. <a href="{{ '/privacy/' | relative_url }}">מדיניות פרטיות</a></span></label>
-<button class="btn" type="submit">לקבל את ההצעה</button>
-</form>
-<p class="thanks" hidden>תודה. ההצעה תגיע למייל כשהקורס ייפתח.</p>
+{% include rv-form.html key="parents_orgs" button="לקבל את ההצעה" name_ph="שם ותפקיד" email_ph="מייל של הארגון" consent="מאשר/ת לקבל ממיכל שם טוב את ההצעה לארגונים ועדכונים במייל." %}
 </div>
 </div>
 </section>
-<iframe name="px-frame" title="הרשמה" hidden></iframe>
 
 <section class="b">
 <h2>שאלות</h2>
@@ -283,14 +263,5 @@ function show(i){var x=S[i];box.querySelectorAll('[data-k]').forEach(function(e)
   document.querySelectorAll('.sos-btns button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')==String(i))})}
 document.querySelectorAll('.sos-btns button').forEach(function(b){b.onclick=function(){show(+b.getAttribute('data-s'))}});
 show(0);
-var GF={id:'{{ wl.form_id }}',n:'{{ wl.entry_name }}',e:'{{ wl.entry_email }}',t:'{{ wl.entry_type }}'};
-document.querySelectorAll('.px form[data-f]').forEach(function(f){f.addEventListener('submit',function(ev){
-  var done=function(){f.hidden=true;f.nextElementSibling.hidden=false};
-  if(GF.id&&GF.n&&GF.e){ev.preventDefault();var fd=new FormData();
-    fd.append(GF.n,f.querySelector('[name="fields[subscribers_name]"]').value);
-    fd.append(GF.e,f.querySelector('[name="fields[subscribers_email]"]').value);
-    if(GF.t)fd.append(GF.t,f.getAttribute('data-type'));
-    fetch('https://docs.google.com/forms/d/e/'+GF.id+'/formResponse',{method:'POST',mode:'no-cors',body:fd}).then(done,done);return}
-  setTimeout(done,400)})});
 })();
 </script>

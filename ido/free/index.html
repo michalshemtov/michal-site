@@ -17,13 +17,6 @@ description: "שיעור מלא מתוך I DO, ערכת הנישואים, במת
 .fl-form input[type=text],.fl-form input[type=email]{font:inherit;padding:12px 14px;border:1.5px solid #e3d3c3;border-radius:12px;background:#fff;min-height:50px}
 .fl-consent{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:#7b6a61}
 .fl-consent input{width:20px;height:20px;accent-color:var(--bordeaux);flex:none;margin-top:2px}
-.fl-rv{max-width:460px;margin:14px 0 6px}
-.fl-rv .RMFORM{background:transparent!important;width:auto!important;max-width:460px!important;margin:0!important;padding:0!important;box-shadow:none!important;border:0!important}
-.fl-rv .RMFORM > *{padding-left:0!important;padding-right:0!important}
-.fl-rv input[type=text],.fl-rv input[type=email]{font-family:inherit!important;border:1.5px solid #e3d3c3!important;border-radius:12px!important;background:#fff!important;min-height:50px}
-.fl-rv label,.fl-rv .field,.fl-rv span{font-family:inherit!important;color:#7b6a61}
-.fl-rv .submitButtonContainer,.fl-rv .submitButton,.fl-rv button.submitButton{background:var(--bordeaux)!important;border-color:var(--bordeaux)!important;border-radius:999px!important;font-family:inherit!important;color:#fff!important}
-.fl-privacy{font-size:13px;margin:0;color:#7b6a61}
 .fl-box{background:#fffaf5;border:1.5px dashed var(--bordeaux);border-radius:20px;padding:20px 22px}
 </style>
 <div class="ido-page">
@@ -60,10 +53,7 @@ description: "שיעור מלא מתוך I DO, ערכת הנישואים, במת
     <div class="fl-box">
       <h2>לאן לשלוח את השיעור?</h2>
       <p>השיעור נפתח כאן מיד, והקישור נשלח גם למייל, כדי שתוכלו לחזור אליו.</p>
-      <div class="fl-rv">
-        <script type="text/javascript" src="{{ site.data.settings.forms.ido_free_embed }}" charset="UTF-8"></script>
-      </div>
-      <p class="fl-privacy"><a href="/privacy/">מדיניות פרטיות</a></p>
+      {% include rv-form.html key="ido_free" %}
     </div>
   </div>
 </section>

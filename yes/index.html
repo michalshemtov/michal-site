@@ -16,48 +16,26 @@ accent: wine
 .yes input{font:inherit;padding:11px 14px;border-radius:12px;border:1px solid #d9cbbf;width:100%;max-width:320px;margin:5px 0}
 </style>
 <div class="yes"><div class="w">
-  <div id="y-wait"><h1>רגע אחד...</h1><p class="lead">רושמת אותך למכתב.</p></div>
-
-  <div id="y-done" hidden>
-    <h1>נרשמת, איזה כיף 🤗</h1>
-    <p class="lead">המתנה הראשונה תגיע אלייך למייל בקרוב 🎁 פעם בכמה שבועות יגיע ממני מכתב קצר עם מתנה בפנים. ואם פעם תרצי להפסיק, יש קישור להסרה בתחתית כל מכתב.</p>
-    <div class="c">
-      <p class="lead" style="margin-top:0">ובינתיים, כמה דברים חינמיים מהאתר:</p>
-      <a class="btn" href="{{ '/couples/weather/' | relative_url }}">שאלון הזוגיות</a>
-      <a class="btn" href="{{ '/vision-2027/' | relative_url }}">לוח חזון דיגיטלי ל-2027</a>
-      <a class="btn" href="{{ '/self/' | relative_url }}">כלים להכיר את עצמי</a>
-    </div>
-    <p class="fine">אם בא לך, אפשר גם לשלוח את האתר למישהו שיכול ליהנות ממנו 🪬</p>
-  </div>
-
   <div id="y-no" hidden>
     <h1>הכל טוב, נטפליקס זה גם חשוב 🤪</h1>
     <p class="lead">רשמתי לפניי. לא אכתוב לך על זה שוב. ואם פעם תתחרט/י, האתר תמיד פה.</p>
     <a class="btn" href="{{ '/' | relative_url }}">לאתר</a>
   </div>
 
-  <div id="y-form" hidden>
-    <h1>מתנות קטנות ממני 🎁</h1>
-    <p class="lead">פעם בכמה שבועות, מכתב קצר עם מתנה בפנים. רוצה? משאירים שם ומייל, וזהו.</p>
-    <div class="c">
-      <input id="y-name" type="text" placeholder="שם" autocomplete="name">
-      <input id="y-email" type="email" dir="ltr" placeholder="מייל" autocomplete="email"><br>
-      <button class="btn" id="y-go" type="button">כן! אני רוצה את המתנות</button>
-      <p class="fine">אפשר להסיר את עצמך בכל רגע. <a href="{{ '/privacy/' | relative_url }}">מדיניות פרטיות</a></p>
+  <div id="y-form">
+    <h1 id="y-h">מתנות קטנות ממני 🎁</h1>
+    <p class="lead" id="y-lead">פעם בכמה שבועות, מכתב קצר עם מתנה בפנים. רוצה? משאירים שם ומייל, וזהו.</p>
+    <div class="c y-rv">
+      {% include rv-form.html key="community" button="כן! אני רוצה את המתנות" consent="מאשר/ת לקבל ממיכל שם טוב מכתב ומתנות במייל. אפשר להסיר את עצמך בכל רגע." %}
     </div>
   </div>
-
-  <form id="y-post" action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8" target="y-frame" hidden>
-    <input type="hidden" name="form_id" value="{{ site.data.settings.forms.community }}">
-    <input type="hidden" name="fields[subscribers_name]" id="y-pn">
-    <input type="hidden" name="fields[subscribers_email]" id="y-pe">
-  </form>
-  <iframe name="y-frame" title="הרשמה" style="display:none"></iframe>
 </div></div>
+<style>.yes .y-rv .rv-form{margin:0 auto;text-align:right}</style>
 <script>
 (function(){
-  // The invite email links here with ?t=<base64url of {"n":name,"e":email}>.
-  // Clicking "כן, אני רוצה לקבל" in that email is the consent; this page submits it to Rav Messer.
+  // The invite email links here with ?t=<base64url of {"n":name,"e":email}>, or ?no=1.
+  // With t, the Rav Messer form below is filled in for them; they tick the box and press the button themselves,
+  // and Rav Messer then sends them to the gift page (/couples/weather/).
   var $ = function(id){ return document.getElementById(id); };
   function decode(t){
     try{
@@ -68,28 +46,20 @@ accent: wine
       return (o && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.e)) ? o : null;
     }catch(e){ return null; }
   }
-  function send(name, email){
-    $('y-pn').value = name || ''; $('y-pe').value = email;
-    $('y-post').submit();
-    setTimeout(function(){
-      $('y-wait').hidden = true; $('y-form').hidden = true; $('y-done').hidden = false;
-      if (history.replaceState) history.replaceState(null, '', location.pathname);
-    }, 700);
-  }
   var q = new URLSearchParams(location.search);
-  if (q.get('no') === '1'){ $('y-wait').hidden = true; $('y-no').hidden = false; if (history.replaceState) history.replaceState(null, '', location.pathname); return; }
-  var t = q.get('t');
-  var who = t ? decode(t) : null;
-  if (!who){ $('y-wait').hidden = true; $('y-form').hidden = false; }
-  else {
-    // Wait until a person is actually looking at the page, so link scanners don't sign anyone up.
-    var go = function(){ if (document.visibilityState === 'visible'){ document.removeEventListener('visibilitychange', go); setTimeout(function(){ send(who.n, who.e); }, 600); } };
-    document.addEventListener('visibilitychange', go); go();
-  }
-  $('y-go').addEventListener('click', function(){
-    var e = $('y-email').value.trim();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){ $('y-email').focus(); return; }
-    send($('y-name').value.trim(), e);
-  });
+  if (q.get('no') === '1'){ $('y-form').hidden = true; $('y-no').hidden = false; if (history.replaceState) history.replaceState(null, '', location.pathname); return; }
+  var t = q.get('t'), who = t ? decode(t) : null;
+  if (history.replaceState && t) history.replaceState(null, '', location.pathname);
+  if (!who) return;
+  $('y-h').textContent = 'עוד לחיצה אחת';
+  $('y-lead').textContent = 'הפרטים שלך כבר כאן. מסמנים את האישור, לוחצים על הכפתור, והמתנה הראשונה מחכה בעמוד הבא.';
+  var n = 0, iv = setInterval(function(){
+    var box = document.querySelector('.y-rv .rv-form'), done = false;
+    if (box){
+      box.querySelectorAll('input[name$="[13_Fixed]"]').forEach(function(i){ if (!i.value) i.value = who.n || ''; done = true; });
+      box.querySelectorAll('input[name$="[1_Fixed]"]').forEach(function(i){ if (!i.value) i.value = who.e; });
+    }
+    if (done || ++n > 75) clearInterval(iv);
+  }, 200);
 })();
 </script>
