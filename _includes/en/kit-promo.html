@@ -6,7 +6,7 @@
       <p class="kitp-kicker">{{ include.kicker | default: "New · Michal's card kit" }}</p>
       <h2 id="kitp-{{ include.id | default: 'x' }}"><span style="color:#1f3a68">Awakening</span> · <span style="color:#2f6a34">Release</span> · <span style="color:#7a2236">Fulfillment</span></h2>
       <p>{{ include.text | default: "111 cards in three decks, following the three stages of the MAST method: Meta-Cognitive Awareness, Skills and Transformation. For working alone, as a couple, in a group or in the therapy room." }}</p>
-      <p class="kitp-cta"><a class="btn" href="{{ '/journey/en/' | relative_url }}">Draw a card and meet the kit</a>{% if P.launch_digital and P.launch_digital != "" %}<span class="kitp-price">Launch price: digital {% if P.pay_digital_en and P.pay_digital_en != "" and P.usd_launch_digital and P.usd_launch_digital != "" %}${{ P.usd_launch_digital }}{% else %}ILS {{ P.launch_digital }}{% endif %} · printed ILS {{ P.launch_print }}</span>{% endif %}</p>
+      <p class="kitp-cta"><a class="btn" href="{{ '/journey/en/' | relative_url }}">Draw a card and meet the kit</a>{% if P.launch_digital and P.launch_digital != "" %}<span class="kitp-price">Launch price: digital {% if P.pay_digital_en and P.pay_digital_en != "" and P.usd_launch_digital and P.usd_launch_digital != "" %}${{ P.usd_launch_digital }}{% else %}ILS {{ P.launch_digital }}{% endif %} · printed {% if P.print_waitlist %}coming soon (waitlist){% else %}ILS {{ P.launch_print }}{% endif %}</span>{% endif %}</p>
     </div>
   </div>
 </section>

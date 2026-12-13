@@ -6,7 +6,7 @@
       <p class="kitp-kicker">{{ include.kicker | default: "חדש · ערכת הקלפים של מיכל" }}</p>
       <h2 id="kitp-{{ include.id | default: 'x' }}"><span style="color:#1f3a68">התעוררות</span> · <span style="color:#2f6a34">שחרור</span> · <span style="color:#7a2236">הגשמה</span></h2>
       <p>{{ include.text | default: "111 קלפים בשלוש חפיסות, לפי שלושת השלבים של שיטת MAST: מודעות, מיומנות ושינוי. לעבודה לבד, בזוג, בקבוצה ובחדר הטיפול." }}</p>
-      <p class="kitp-cta"><a class="btn" href="{{ '/journey/' | relative_url }}">לשלוף קלף ולהכיר את הערכה</a>{% if P.launch_digital and P.launch_digital != "" %}<span class="kitp-price">מחיר השקה: דיגיטלית {{ P.launch_digital }} ₪ · מודפסת {{ P.launch_print }} ₪</span>{% endif %}</p>
+      <p class="kitp-cta"><a class="btn" href="{{ '/journey/' | relative_url }}">לשלוף קלף ולהכיר את הערכה</a>{% if P.launch_digital and P.launch_digital != "" %}<span class="kitp-price">מחיר השקה: דיגיטלית {{ P.launch_digital }} ₪ · מודפסת {% if P.print_waitlist %}בקרוב (רשימת המתנה){% else %}{{ P.launch_print }} ₪{% endif %}</span>{% endif %}</p>
     </div>
   </div>
 </section>

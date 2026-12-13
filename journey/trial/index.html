@@ -551,7 +551,7 @@ footer{position:relative}footer::before{top:0}
       <h2>הזמנה</h2>
       <span class="tri" aria-hidden="true" style="margin-top:10px"><i></i><i></i><i></i></span>
       <div class="steps" style="--c:var(--green)">
-        <div><i></i><p><b>ממלאים פרטים</b><span>בוחרים ערכה ומשאירים שם וטלפון, ולמודפסת גם כתובת.</span></p></div>
+        <div><i></i><p><b>ממלאים פרטים</b><span>{% if site.data.settings.products.journey.print_waitlist %}בוחרים בערכה הדיגיטלית, או נרשמים לרשימת ההמתנה של המודפסת.{% else %}בוחרים ערכה ומשאירים שם וטלפון, ולמודפסת גם כתובת.{% endif %}</span></p></div>
         <div><i></i><p><b>שולחים בוואטסאפ</b><span>ההודעה מוכנה, רק לוחצים ושולחים.</span></p></div>
         <div><i></i><p><b>חוזרים אליכם</b><span>לאישור, תשלום ותיאום משלוח או שליחת הגישה הדיגיטלית.</span></p></div>
       </div>
@@ -559,8 +559,8 @@ footer{position:relative}footer::before{top:0}
     <div>
       <form id="form" novalidate>
         <div class="seg" role="radiogroup" aria-label="סוג ערכה">
-          <label><input type="radio" name="kit" value="print" id="k-print" checked> ערכה מודפסת</label>
-          <label><input type="radio" name="kit" value="digital" id="k-digital"> ערכה דיגיטלית</label>
+          <label><input type="radio" name="kit" value="digital" id="k-digital" checked> ערכה דיגיטלית</label>
+          <label><input type="radio" name="kit" value="print" id="k-print"> ערכה מודפסת{% if site.data.settings.products.journey.print_waitlist %} · רשימת המתנה{% endif %}</label>
         </div>
         <p class="note" id="fLead"></p>
         <div class="two">
@@ -684,9 +684,9 @@ footer{position:relative}footer::before{top:0}
       <details><summary>צריך ניסיון טיפולי כדי להשתמש בקלפים?</summary><p>לא. הקלפים מתאימים לכל מי שרוצה לעצור ולהקשיב לעצמו. אנשי טיפול ומנחות קבוצות ימצאו בהם גם כלי עבודה עם מטופלים.</p></details>
       <details><summary>מה זה "נושא"?</summary><p>בכל חפיסה 12 נושאים, כמו גבולות, מסכות או חלומות, וסך הכול 36. כל נושא הוא שלישייה של קלפים: קלף מודעות, קלף מיומנות וקלף שינוי. אפשר לבחור נושא מראש, או לשלוף ולתת לנושא לבחור בכם. בכל חפיסה יש גם קלף פתיחה אחד, שטוב להתחיל איתו.</p></details>
       <details><summary>מה ההבדל בין "שליפת MAST" ל"מסע"?</summary><p>במסע שולפים קלף אחד מכל שלב: התעוררות, שחרור והגשמה, וכך עוברים את כל הדרך. בשליפת MAST נשארים בשלב אחד ושולפים ממנו קלף מודעות, קלף מיומנות וקלף שינוי, וכך עוברים את כל שלוש השכבות של MAST באותו נושא.</p></details>
-      <details><summary>מה קורה אם המהדורה המודפסת אזלה?</summary><p>משאירים פרטים בטופס ההזמנה, ונשלח הודעה ברגע שהמהדורה הבאה מגיעה. בינתיים אפשר להתחיל עם הערכה הדיגיטלית.</p></details>
+      {% if site.data.settings.products.journey.print_waitlist %}<details><summary>מתי אפשר לקבל את הערכה המודפסת?</summary><p>הערכה המודפסת בהפקה. נרשמים לרשימת ההמתנה בטופס ההזמנה, ונעדכן ברגע שהיא מוכנה. עד אז אין תשלום. בינתיים אפשר להתחיל מיד עם הערכה הדיגיטלית.</p></details>{% else %}<details><summary>מה קורה אם המהדורה המודפסת אזלה?</summary><p>משאירים פרטים בטופס ההזמנה, ונשלח הודעה ברגע שהמהדורה הבאה מגיעה. בינתיים אפשר להתחיל עם הערכה הדיגיטלית.</p></details>{% endif %}
       <details><summary>הקלפים מחליפים טיפול?</summary><p>לא. הקלפים מזמינים התבוננות ותרגול, והם לא תחליף לליווי מקצועי. אם עולה משהו כבד מדי, עוצרים, נושמים, וחוזרים לזה מאוחר יותר או עם מישהו שאפשר לסמוך עליו. במצב של מצוקה, פונים לגורם מקצועי.</p></details>
-      <details><summary>איך משלמים?</summary><p>ממלאים את טופס ההזמנה ועוברים לדף תשלום מאובטח. את פרטי ההזמנה, כמו גרסת הקלפים והכתובת, שולחים לנו בוואטסאפ בלחיצה. הגישה הדיגיטלית נשלחת אחרי התשלום. את המשלוח של הערכה המודפסת מתאמים איתכם אחרי ההזמנה, והוא בתשלום נפרד לפי חברת המשלוחים.</p></details>
+      <details><summary>איך משלמים?</summary><p>ממלאים את טופס ההזמנה ועוברים לדף תשלום מאובטח. {% if site.data.settings.products.journey.print_waitlist %}את פרטי ההזמנה שולחים לנו בוואטסאפ בלחיצה, והגישה הדיגיטלית נשלחת אחרי התשלום. הערכה המודפסת עוד לא במכירה, ואפשר להירשם לרשימת ההמתנה שלה.{% else %}את פרטי ההזמנה, כמו גרסת הקלפים והכתובת, שולחים לנו בוואטסאפ בלחיצה. הגישה הדיגיטלית נשלחת אחרי התשלום. את המשלוח של הערכה המודפסת מתאמים איתכם אחרי ההזמנה, והוא בתשלום נפרד לפי חברת המשלוחים.{% endif %}</p></details>
       <details><summary>אפשר לקנות ערכה במתנה?</summary><p>בהחלט. כתבו בהודעה שזו מתנה ולאיזו כתובת לשלוח, ונדאג לאריזה מתאימה.</p></details>
     </div>
   </div>
@@ -784,18 +784,18 @@ $('#save').onclick=()=>{if(!drawn.length)return;const j=store.get(JK,[]);j.unshi
 renderJ();
 
 // kits + order
-const TOTAL=10;let stock=10;
+const TOTAL=10;let stock=10;const WL={% if site.data.settings.products.journey.print_waitlist %}true{% else %}false{% endif %};
 const kit=()=>document.querySelector('input[name=kit]:checked').value;
-const out=()=>stock<=0&&kit()==='print';
+const out=()=>(stock<=0||WL)&&kit()==='print';
 const renderOrder=()=>{
   const so=stock<=0;
-  $('#stockTxt').textContent=so?'אזל מהמלאי, מהדורה חדשה בדרך':`נותרו ${stock} ערכות במהדורה הראשונה`;
-  $('#stockBar').style.setProperty('--w',(Math.max(stock,0)/TOTAL*100)+'%');
-  $('#tag').textContent=so?'אזל מהמלאי':'מהדורה ראשונה';
-  $('#printBtn').textContent=so?'עדכנו אותי כשחוזר':'להזמנת הערכה המודפסת';
+  $('#stockTxt').textContent=WL?'בהפקה. נרשמים לרשימת ההמתנה':so?'אזל מהמלאי, מהדורה חדשה בדרך':`נותרו ${stock} ערכות במהדורה הראשונה`;
+  $('#stockBar').parentNode.style.display=WL?'none':'';$('#stockBar').style.setProperty('--w',(Math.max(stock,0)/TOTAL*100)+'%');
+  $('#tag').textContent=WL?'בקרוב':so?'אזל מהמלאי':'מהדורה ראשונה';
+  $('#printBtn').textContent=WL?'להרשמה לרשימת ההמתנה':so?'עדכנו אותי כשחוזר':'להזמנת הערכה המודפסת';
   const p=kit()==='print';
-  $('#fLead').textContent=out()?'המהדורה הנוכחית אזלה. משאירים פרטים, ונעדכן ברגע שהבאה מגיעה.':p?'ערכה מודפסת בקופסה, נשלחת עד הבית.':'הגישה לערכה הדיגיטלית נשלחת אחרי אישור ההזמנה.';
-  $('#fBtn').textContent=out()?'עדכנו אותי':'המשך לשליחה';
+  $('#fLead').textContent=out()&&WL?'הערכה המודפסת בהפקה. נרשמים לרשימת ההמתנה, ונעדכן ברגע שהיא מוכנה. בלי תשלום עכשיו.':out()?'המהדורה הנוכחית אזלה. משאירים פרטים, ונעדכן ברגע שהבאה מגיעה.':p?'ערכה מודפסת בקופסה, נשלחת עד הבית.':'הגישה לערכה הדיגיטלית נשלחת אחרי אישור ההזמנה.';
+  $('#fBtn').textContent=out()&&WL?'הרשמה לרשימת ההמתנה':out()?'עדכנו אותי':'המשך לשליחה';
   document.querySelectorAll('.ship').forEach(e=>e.style.display=p&&!out()?'':'none')};
 document.querySelectorAll('input[name=kit]').forEach(r=>r.onchange=renderOrder);
 document.querySelectorAll('[data-kit]').forEach(a=>a.addEventListener('click',()=>{$('#k-'+a.dataset.kit).checked=true;renderOrder()}));
@@ -803,13 +803,14 @@ $('#toggleStock').onclick=()=>{stock=stock>0?0:10;renderOrder()};
 const PAY={print:'',digital:''};
 if(PAY.print||PAY.digital){const st=document.querySelectorAll('#order .steps p');if(st[1])st[1].innerHTML='<b>משלמים בצורה מאובטחת</b><span>דף התשלום של קארדקום. בסיום שולחים לנו את פרטי ההזמנה בוואטסאפ.</span>';if(st[2])st[2].innerHTML='<b>הערכה בדרך</b><span>הגישה הדיגיטלית נשלחת אליכם. למודפסת מתאמים איתכם את המשלוח, שבתשלום נפרד.</span>'}
 const ver=()=>{const r=document.querySelector('input[name=ver]:checked');const x=r?r.value:'אישה';return x==='משולב'?'משולב (כמה לאישה וכמה לגבר: ___)':'בפנייה ל'+x};
+if(WL){const st=document.querySelectorAll('#order .steps p');if(st[1])st[1].innerHTML='<b>משלמים בצורה מאובטחת</b><span>הערכה הדיגיטלית: משלמים בדף התשלום המאובטח ושולחים לנו את הפרטים בוואטסאפ. הערכה המודפסת: נרשמים לרשימת ההמתנה, בלי תשלום עכשיו.</span>';if(st[2])st[2].innerHTML='<b>הערכה אצלכם</b><span>הגישה לערכה הדיגיטלית נשלחת אליכם. מי שברשימת ההמתנה שומע מאיתנו ראשון כשהמודפסת מוכנה.</span>'}
 $('#form').addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#f-'+id).value.trim();const p=kit()==='print',o=out();
   if(!v('name')||!v('phone')||(p&&!o&&(!v('addr')||!v('city')))){$('#fErr').textContent=p&&!o?'נא למלא שם, טלפון, כתובת ועיר':'נא למלא שם וטלפון';return}
   $('#fErr').textContent='';
   const who=`\nשם: ${v('name')}\nטלפון: ${v('phone')}${v('email')?'\nאימייל: '+v('email'):''}`;
-  const msg=o?`היי מיכל, אשמח לקבל הודעה כשהערכה המודפסת חוזרת למלאי.${who}`:p?`היי מיכל, אני רוצה להזמין ${v('qty')} ערכות קלפים מודפסות.\nגרסה: ${ver()}${who}\nכתובת: ${v('addr')}, ${v('city')}`:`היי מיכל, אני רוצה לרכוש את ערכת הקלפים הדיגיטלית.${who}`;
-  $('#dTitle').textContent=o?'רשמנו אותך':'כמעט סיימנו';
-  $('#dText').textContent=`תודה ${v('name')}. לחיצה על הכפתור תשלח את הפרטים בוואטסאפ, ונחזור אליך ${o?'כשהמהדורה הבאה מגיעה':'לאישור ותשלום'}.`;
+  const msg=o&&WL?`היי מיכל, אשמח להירשם לרשימת ההמתנה לערכה המודפסת.${who}`:o?`היי מיכל, אשמח לקבל הודעה כשהערכה המודפסת חוזרת למלאי.${who}`:p?`היי מיכל, אני רוצה להזמין ${v('qty')} ערכות קלפים מודפסות.\nגרסה: ${ver()}${who}\nכתובת: ${v('addr')}, ${v('city')}`:`היי מיכל, אני רוצה לרכוש את ערכת הקלפים הדיגיטלית.${who}`;
+  $('#dTitle').textContent=o?(WL?'נרשמת לרשימת ההמתנה':'רשמנו אותך'):'כמעט סיימנו';
+  $('#dText').textContent=`תודה ${v('name')}. לחיצה על הכפתור תשלח את הפרטים בוואטסאפ, ונחזור אליך ${o?(WL?'ברגע שהערכה המודפסת מוכנה':'כשהמהדורה הבאה מגיעה'):'לאישור ותשלום'}.`;
   $('#dWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
   const pay=!o&&PAY[kit()];$('#dPay').hidden=!pay;if(pay){$('#dPay').href=pay;$('#dPay').textContent=`לתשלום מאובטח (${p?'ערכה מודפסת':'ערכה דיגיטלית'})`;$('#dWa').textContent='שליחת פרטי ההזמנה בוואטסאפ';$('#dWa').className='btn ghost';$('#dText').textContent=`תודה ${v('name')}. שני צעדים קטנים: משלמים בדף התשלום המאובטח, ואחר כך שולחים לנו את פרטי ההזמנה בוואטסאפ${p?' (גרסת הקלפים והכתובת)':''}, כדי שנדע לאן ומה לשלוח.`}else{$('#dWa').textContent='שליחה בוואטסאפ';$('#dWa').className='btn wa'}
   $('#form').style.display='none';$('#done').classList.add('on')});
