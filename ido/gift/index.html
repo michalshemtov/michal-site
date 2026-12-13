@@ -14,13 +14,8 @@ description: "מתנה לזוג שמתחתן, שנשארת גם אחרי החת�
 .gift-form{display:grid;gap:10px;margin:16px 0}
 .gift-form label{font-weight:700;display:grid;gap:4px}
 .gift-form input,.gift-form textarea{font:inherit;padding:10px 12px;border:1.5px solid #e3d3c3;border-radius:12px;background:#fffdf9}
-.gift-card{position:relative;margin:18px auto;max-width:520px;aspect-ratio:4/5;background:#fffaf3;border:1.5px solid #e6d6c9;border-radius:22px;box-shadow:0 14px 34px rgba(90,55,40,.14);padding:34px 30px;display:flex;flex-direction:column;justify-content:center;text-align:center}
-.gift-card .gc-mark{font-weight:800;letter-spacing:.06em;color:var(--bordeaux);font-size:1.6rem;margin:0}
-.gift-card .gc-sub{color:var(--lp-muted);margin:0 0 18px}
-.gift-card .gc-to{font-size:1.35rem;font-weight:800;margin:0 0 10px}
-.gift-card .gc-msg{white-space:pre-line;margin:0 0 16px;line-height:1.6}
-.gift-card .gc-from{font-weight:700;margin:0}
-.gift-card .gc-foot{position:absolute;bottom:14px;left:14px;right:14px;font-size:.75rem;line-height:1.4;color:var(--lp-muted)}
+.gift-voucher{display:block;margin:18px auto;width:100%;max-width:440px;height:auto;border-radius:18px;box-shadow:0 14px 34px rgba(90,55,40,.16)}
+.gift-hook{font-weight:700;color:var(--bordeaux);margin:0 0 8px}
 .gift-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .btn.ghost{background:transparent;color:var(--bordeaux);border:1.5px solid var(--bordeaux)}
 </style>
@@ -29,6 +24,7 @@ description: "מתנה לזוג שמתחתן, שנשארת גם אחרי החת�
   <div class="wrap narrow">
     <p class="ido-mark"><span lang="en" dir="ltr">I DO</span> במתנה</p>
     <h1>מתנה לזוג שמתחתן, שנשארת גם אחרי החתונה.</h1>
+    <p class="gift-hook">במקום עוד סט כלים, מתנה לזוגיות.</p>
     <p class="lead">ערכה שעוזרת לזוג לדבר על מה שחשוב באמת: כסף, המשפחה המורחבת, ריבים וקרבה. ולבנות יחד את החיים שמתחילים אחרי שהאורחים חוזרים הביתה.</p>
     <a class="btn" href="{{ p.buy_link }}">לקנות את <span lang="en" dir="ltr">I DO</span> במתנה · {{ p.regular_price }} ₪</a>
     <p><a href="{{ '/ido/' | relative_url }}">מה יש בערכה?</a></p>
@@ -41,7 +37,7 @@ description: "מתנה לזוג שמתחתן, שנשארת גם אחרי החת�
     <ol class="gift-steps">
       <li>בדף התשלום, בשדה ״דואר אלקטרוני״, כותבים את המייל של הזוג. לשם יישלח הקישור לערכה.</li>
       <li>בשדה ״שם לחשבונית״ כותבים את השם שלכם, והחשבונית תצא על שמכם.</li>
-      <li>מכינים כאן למטה כרטיס ברכה, ושולחים אותו לזוג בוואטסאפ או מדפיסים ומצרפים למעטפה.</li>
+      <li>מכינים כאן למטה שובר מתנה מעוצב, ושולחים אותו לזוג בוואטסאפ או מדפיסים ומצרפים למעטפה.</li>
     </ol>
     <p class="gift-note">הקישור לערכה נשלח לזוג מיד אחרי התשלום. רוצים שזו תהיה הפתעה ביום החתונה? כדאי לקנות קרוב למועד.</p>
   </div>
@@ -49,24 +45,19 @@ description: "מתנה לזוג שמתחתן, שנשארת גם אחרי החת�
 
 <section class="ido-soft" id="card">
   <div class="wrap narrow">
-    <h2>כרטיס הברכה</h2>
+    <h2>שובר המתנה</h2>
+    <p>כותבים למי ומה לאחל, והשובר מתעדכן כאן. אפשר לשלוח אותו לזוג כתמונה בוואטסאפ או להדפיס.</p>
     <form class="gift-form" onsubmit="return false">
       <label>למי? <input id="gc-to" maxlength="40" placeholder="למשל: נועה ואיתי"></label>
-      <label>ברכה <textarea id="gc-msg" rows="4" maxlength="260">מאחלים לכם חיים משותפים מלאים באהבה, בסקרנות ובשיחות טובות. הנה משהו קטן לדרך.</textarea></label>
+      <label>ברכה <textarea id="gc-msg" rows="4" maxlength="220">מאחלים לכם חיים משותפים מלאים באהבה, בסקרנות ובשיחות טובות. הנה משהו קטן לדרך.</textarea></label>
       <label>ממי? <input id="gc-from" maxlength="40" placeholder="למשל: דנה ורועי"></label>
     </form>
-    <div class="gift-card" id="gc-card" aria-live="polite">
-      <p class="gc-mark" lang="en" dir="ltr">I DO</p>
-      <p class="gc-sub">ערכת הנישואים · במתנה</p>
-      <p class="gc-to" id="gc-to-v">לזוג המאושר</p>
-      <p class="gc-msg" id="gc-msg-v"></p>
-      <p class="gc-from" id="gc-from-v"></p>
-      <p class="gc-foot">הקישור לערכה מחכה לכם במייל · michalshemtov.com/ido</p>
-    </div>
+    <canvas class="gift-voucher" id="gc-canvas" width="1080" height="1350" role="img" aria-label="תצוגה מקדימה של שובר המתנה"></canvas>
     <div class="gift-acts">
-      <button class="btn" type="button" id="gc-dl">הורדת הכרטיס כתמונה</button>
-      <a class="btn ghost" id="gc-wa" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+      <button class="btn" type="button" id="gc-share">שליחת השובר בוואטסאפ</button>
+      <button class="btn ghost" type="button" id="gc-dl">הורדה כתמונה</button>
     </div>
+    <p class="gift-note" id="gc-hint" hidden>בטלפון השובר נשלח כתמונה. במחשב הוא יורד כתמונה, ונפתח וואטסאפ עם ההודעה כדי שתצרפו אותו.</p>
   </div>
 </section>
 
@@ -87,26 +78,55 @@ description: "מתנה לזוג שמתחתן, שנשארת גם אחרי החת�
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  function upd(){
-    $('gc-to-v').textContent=$('gc-to').value.trim()?'ל'+$('gc-to').value.trim().replace(/^ל/,''):'לזוג המאושר';
-    $('gc-msg-v').textContent=$('gc-msg').value.trim();
-    $('gc-from-v').textContent=$('gc-from').value.trim()?'באהבה, '+$('gc-from').value.trim():'';
-    var t=$('gc-to-v').textContent+'\n\n'+$('gc-msg-v').textContent+($('gc-from-v').textContent?'\n\n'+$('gc-from-v').textContent:'')+'\n\nקיבלתם במתנה את I DO, ערכת הנישואים. הקישור לערכה מחכה לכם במייל.\nhttps://michalshemtov.com/ido/';
-    $('gc-wa').href='https://wa.me/?text='+encodeURIComponent(t);
+  var W=1080,H=1350,cv=$('gc-canvas'),x=cv.getContext('2d');
+  var box=new Image(),logo=new Image(),ready=0;
+  box.src='{{ "/assets/img/ido-gift-box.jpg" | relative_url }}';logo.src='{{ "/assets/img/logo-icon.png" | relative_url }}';
+  function vals(){
+    var to=$('gc-to').value.trim(),fr=$('gc-from').value.trim();
+    return {to:to?'ל'+to.replace(/^ל/,''):'לזוג המאושר',msg:$('gc-msg').value.trim(),from:fr?'באהבה, '+fr:''};
   }
-  ['gc-to','gc-msg','gc-from'].forEach(function(i){$(i).addEventListener('input',upd)});upd();
-  function wrap(ctx,text,max){var out=[];text.split('\n').forEach(function(par){var w=par.split(' '),l='';w.forEach(function(x){var t=l?l+' '+x:x;if(ctx.measureText(t).width>max&&l){out.push(l);l=x}else l=t});out.push(l)});return out}
-  $('gc-dl').addEventListener('click',function(){
-    var W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
-    x.fillStyle='#fffaf3';x.fillRect(0,0,W,H);x.strokeStyle='#e6d6c9';x.lineWidth=6;x.strokeRect(40,40,W-80,H-80);
-    x.textAlign='center';x.direction='rtl';var cx=W/2,y=300;
-    x.fillStyle='#7a2638';x.font='800 92px Assistant, sans-serif';x.direction='ltr';x.fillText('I DO',cx,y);x.direction='rtl';
-    y+=70;x.fillStyle='#62534a';x.font='400 40px Assistant, sans-serif';x.fillText('ערכת הנישואים · במתנה',cx,y);
-    y+=130;x.fillStyle='#302823';x.font='800 60px Assistant, sans-serif';x.fillText($('gc-to-v').textContent,cx,y);
-    y+=90;x.font='400 44px Assistant, sans-serif';wrap(x,$('gc-msg-v').textContent,W-240).forEach(function(l){x.fillText(l,cx,y);y+=66});
-    if($('gc-from-v').textContent){y+=40;x.font='700 46px Assistant, sans-serif';x.fillText($('gc-from-v').textContent,cx,y)}
-    x.fillStyle='#62534a';x.font='400 32px Assistant, sans-serif';x.fillText('הקישור לערכה מחכה לכם במייל · michalshemtov.com/ido',cx,H-110);
-    var a=document.createElement('a');a.download='I-DO-gift.png';a.href=c.toDataURL('image/png');a.click();
+  function rr(px,py,w,h,r){x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath()}
+  function heart(cx,cy,s){x.beginPath();x.moveTo(cx,cy+s*.35);x.bezierCurveTo(cx-s*1.1,cy-s*.35,cx-s*.45,cy-s*1.05,cx,cy-s*.45);x.bezierCurveTo(cx+s*.45,cy-s*1.05,cx+s*1.1,cy-s*.35,cx,cy+s*.35);x.stroke()}
+  function wrap(text,max){var out=[];text.split('\n').forEach(function(par){var w=par.split(' '),l='';w.forEach(function(t){var n=l?l+' '+t:t;if(x.measureText(n).width>max&&l){out.push(l);l=t}else l=n});out.push(l)});return out}
+  function draw(){
+    var v=vals(),cx=W/2;
+    x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);
+    x.fillStyle='#fffaf3';x.fillRect(0,0,W,H);
+    x.strokeStyle='#7a2a3c';x.lineWidth=3;rr(34,34,W-68,H-68,30);x.stroke();
+    x.strokeStyle='#e6d6c9';x.lineWidth=2;rr(50,50,W-100,H-100,22);x.stroke();
+    var ix=90,iy=90,iw=900,ih=470;
+    x.save();rr(ix,iy,iw,ih,22);x.clip();
+    if(box.complete&&box.naturalWidth){var r=Math.max(iw/box.naturalWidth,ih/box.naturalHeight),dw=box.naturalWidth*r,dh=box.naturalHeight*r;x.drawImage(box,ix+(iw-dw)/2,iy+(ih-dh)/2,dw,dh)}else{x.fillStyle='#f3e6da';x.fillRect(ix,iy,iw,ih)}
+    x.restore();
+    x.textAlign='center';x.direction='rtl';x.textBaseline='alphabetic';
+    x.font='700 34px Assistant, sans-serif';var pt='שובר מתנה',pw=x.measureText(pt).width+64;
+    x.fillStyle='#5a1a2a';rr(cx-pw/2,582,pw,58,29);x.fill();x.fillStyle='#f7f1e8';x.fillText(pt,cx,623);
+    var fs=42,lines;do{x.font='400 '+fs+'px Assistant, sans-serif';lines=wrap(v.msg,820);fs-=3}while(lines.length>4&&fs>28);
+    fs+=3;lines=lines.slice(0,5);var lh=fs*1.5+4,bh=60+30+lines.length*lh+(v.from?70:0),y=670+Math.max(0,(440-bh)/2)+52;
+    x.fillStyle='#302823';x.font='800 64px Assistant, sans-serif';x.fillText(v.to,cx,y);y+=30+lh;
+    x.font='400 '+fs+'px Assistant, sans-serif';lines.forEach(function(l){x.fillText(l,cx,y);y+=lh});
+    if(v.from){x.font='700 44px Assistant, sans-serif';x.fillText(v.from,cx,y+26)}
+    var dy=H-205;x.strokeStyle='#7a2a3c';x.lineWidth=3;x.beginPath();x.moveTo(cx-230,dy);x.lineTo(cx-40,dy);x.moveTo(cx+40,dy);x.lineTo(cx+230,dy);x.stroke();heart(cx,dy+4,22);
+    x.fillStyle='#62534a';x.font='400 29px Assistant, sans-serif';x.fillText('בפנים: שיעורי וידאו · מצגות העמקה · דפי עבודה · משחק קלפים זוגי',cx,H-148);
+    x.fillStyle='#5a1a2a';x.font='700 34px Assistant, sans-serif';x.fillText('הקישור לערכה מחכה לכם במייל',cx,H-102);
+    x.fillStyle='#62534a';x.font='400 26px Assistant, sans-serif';x.direction='ltr';var u='michalshemtov.com/ido',uw=x.measureText(u).width;x.fillText(u,cx+24,H-62);x.direction='rtl';
+    if(logo.complete&&logo.naturalWidth){var lh2=38,lw=logo.naturalWidth*lh2/logo.naturalHeight;x.drawImage(logo,cx-uw/2-lw-6+24,H-62-30,lw,lh2)}
+  }
+  function waText(){var v=vals();return v.to+'\n\n'+v.msg+(v.from?'\n\n'+v.from:'')+'\n\nקיבלתם במתנה את I DO, ערכת הנישואים. הקישור לערכה מחכה לכם במייל.\nhttps://michalshemtov.com/ido/'}
+  function blob(cb){cv.toBlob(cb,'image/png')}
+  function download(){var a=document.createElement('a');a.download='I-DO-שובר-מתנה.png';a.href=cv.toDataURL('image/png');a.click()}
+  ['gc-to','gc-msg','gc-from'].forEach(function(i){$(i).addEventListener('input',draw)});
+  box.onload=logo.onload=draw;
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){document.fonts&&document.fonts.load('800 64px Assistant');draw();setTimeout(draw,600)});
+  draw();
+  $('gc-dl').addEventListener('click',function(){draw();download()});
+  $('gc-share').addEventListener('click',function(){
+    draw();
+    blob(function(b){
+      var f=b&&window.File?new File([b],'I-DO-gift.png',{type:'image/png'}):null;
+      if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:waText()}).catch(function(){});return}
+      download();$('gc-hint').hidden=false;window.open('https://wa.me/?text='+encodeURIComponent(waText()),'_blank','noopener');
+    });
   });
 })();
 </script>
