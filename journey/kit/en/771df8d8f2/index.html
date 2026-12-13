@@ -414,7 +414,7 @@ header::after,footer::before{background:linear-gradient(to right,var(--blue) 0 3
 <body>
 <header>
   <div class="wrap">
-    <a class="brand" href="#top"><span class="bf" role="img" aria-label="Kit mark"></span><span><b>Michal Shem Tov</b><small>The MAST card kit · your kit</small></span></a>
+    <a class="brand" href="#top"><span class="bf" role="img" aria-label="Kit mark"></span><span><b>Michal Shem Tov</b><small>Self-reflection card kit · your kit</small></span></a>
     <nav>
       <a href="#try">Draw</a>
       <a href="#guide-full">How to use</a>
@@ -469,6 +469,7 @@ header::after,footer::before{background:linear-gradient(to right,var(--blue) 0 3
       <h1 class="th">Welcome. These cards are yours now.</h1>
       <span class="tri" aria-hidden="true"><i></i><i></i><i></i></span>
       <p class="lead"><b>Save this page.</b> It is your personal link to the kit. Bookmark it, or add it to your phone's home screen, and come back whenever you need a quiet moment with yourself.</p>
+      <p class="note" style="margin-top:10px">We have also emailed you this link. Not in your inbox? Check your Spam folder and the Promotions tab, or search your email for “Michal Shem Tov”. Still missing? Write to <a class="mailto2" href="mailto:{{ site.data.settings.contact.email }}">{{ site.data.settings.contact.email }}</a> and we'll send it again.</p>
     </div>
     <div class="wgrid">
       <div class="wbox" style="--c:var(--blue)"><h3>What's in the kit</h3>
@@ -478,7 +479,7 @@ header::after,footer::before{background:linear-gradient(to right,var(--blue) 0 3
         <ol>
           <li><b>Pause.</b> Find a quiet moment, take a breath, and think of what you are bringing with you today.</li>
           <li><b>Begin with the opening card.</b> <button class="lnk" id="openCard">Draw it now</button></li>
-          <li><b>Choose a way to draw.</b> A <b>MAST draw</b> gives you three cards on one topic. <b>One card</b> is for a quick daily check-in. A <b>Journey</b> takes one card from each deck. You can also pick a topic from the list.</li>
+          <li><b>Choose a way to draw.</b> A <b>MAST draw</b> gives you three cards on one topic: Awareness, Skills and Transformation. <b>One card</b> is for a quick daily check-in. A <b>Journey</b> takes one card from each deck. You can also pick a topic from the list.</li>
           <li><b>Write.</b> Note what came up in your journal. It stays only on your device.</li>
         </ol>
         <p>Working with clients or groups? See <a href="#guide-full">How to use the cards</a> below, with guidelines for each setting.</p></div>
@@ -550,7 +551,7 @@ header::after,footer::before{background:linear-gradient(to right,var(--blue) 0 3
         <p class="price"><b id="pD">Coming soon</b><small>Price to be announced · instant access</small></p>
         <ul>
           <li>All 111 cards from the three decks, on your phone and computer</li>
-          <li>MAST draw of three cards, a single card, or a journey through the stations</li>
+          <li>MAST draw of three cards (Awareness, Skills, Transformation), a single card, or a journey through the stations</li>
           <li>A personal journal for writing and keeping the cards you drew</li>
           <li>Works well on Zoom, with clients and with groups</li>
         </ul>
@@ -664,7 +665,7 @@ header::after,footer::before{background:linear-gradient(to right,var(--blue) 0 3
     <div>
       <h2>About the kit and about Michal</h2>
       <span class="tri" aria-hidden="true" style="margin-top:10px"><i></i><i></i><i></i></span>
-      <p class="lead" style="margin-top:16px">Michal Shem Tov is an emotional therapist and couples counselor, a lecturer and group facilitator, and the developer of the MAST method for emotional therapy. The cards were born from her clinical work: questions and images that helped people see themselves, let go, and set out on their way. The butterfly with two faces stands for meeting ourselves, and for the change that happens when we look inward.</p>
+      <p class="lead" style="margin-top:16px">Michal Shem Tov is the founder of the MAST method (Meta-Cognitive Awareness · Skills · Transformation), an emotional and couples therapist, a parent guide, a lecturer and a group facilitator. The cards were born from her clinical work: questions and images that helped people see themselves, let go, and set out on their way. The butterfly with two faces stands for meeting ourselves, and for the change that happens when we look inward.</p>
       <div class="mast" aria-label="The MAST method">
         <div><b>M</b><span><strong>M</strong>eta-Cognitive</span><small>thinking about our thinking</small></div>
         <div><b>A</b><span><strong>A</strong>wareness</span><small>seeing what is</small></div>
@@ -696,7 +697,7 @@ header::after,footer::before{background:linear-gradient(to right,var(--blue) 0 3
 
 <footer class="band" style="padding-block:28px">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="bf" role="img" aria-label="Kit mark"></span><span><b>Michal Shem Tov</b><small>Developer of the <strong>MAST</strong> method</small></span></a>
+    <a class="brand" href="#top"><span class="bf" role="img" aria-label="Kit mark"></span><span><b>Michal Shem Tov</b><small>Founder of the <strong>MAST</strong> method · Meta-Cognitive Awareness · Skills · Transformation</small></span></a>
     <span>WhatsApp: +972 58-787-7611 · <a href="https://michalshemtov.com">michalshemtov.com</a></span>
   </div>
 </footer>
@@ -718,7 +719,7 @@ const tx=(d,k)=>{const c=d.cards[k];return c?c.en:''};
 const L={A:{name:'Awareness',en:'<b>M</b>eta-Cognitive <b>A</b>wareness'},S:{name:'Skills',en:'<b>S</b>kills'},T:{name:'Transformation',en:'<b>T</b>ransformation'}};
 const TYPES=['A','S','T'];
 const mastLine=t=>TYPES.map(x=>`<span class="${x===t?'on':''}">${L[x].en}</span>`).join('<i>·</i>');
-const ft='<span class="ft">Michal Shem Tov · developer of the <b>MAST</b> method</span>';
+const ft='<span class="ft">Michal Shem Tov · <b>MAST</b>: Meta-Cognitive Awareness · Skills · Transformation</span>';
 const corners='<i class="cor r"></i><i class="cor l"></i>';
 const back=d=>`<div class="card" style="--c:${d.c};--t:${d.t}">${corners}<div class="bk"><span class="bf"></span><span class="nm">${d.name}</span><span class="tp">${d.tp}</span></div><div class="bandc">${ft}</div></div>`;
 const front=(d,k,cls='')=>`<div class="card ${cls}" style="--c:${d.c};--t:${d.t}">${corners}<div class="fr"><span class="nm">${d.name}</span><span class="tp">${L[d.types[k]].name}${d.cards[k]&&d.cards[k].e?`<em class="ef">⏱ ${d.cards[k].e}</em>`:''}</span><span class="rl"></span><q>${lines(tx(d,k))}</q></div><div class="bandc"><span class="bf"></span><span class="mw">MAST</span><span class="en">${mastLine(d.types[k])}</span></div></div>`;
