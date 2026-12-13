@@ -15,11 +15,12 @@ layout: default
       <p class="name-line"><strong>מיכל שם טוב</strong><br>מטפלת רגשית, יועצת זוגית, מדריכת הורים ומרצה</p>
       <p class="creds">20 שנה של ניסיון ניהולי, עסקי וטיפולי: בקליניקה, בארגונים ועל הבמה<br>ייעוץ זוגי · CBT ו-ACT · טיפול בהתמכרויות · הדרכת הורים · גישור</p>
       <p class="lead">בדרך כלל אני מתחילה משלוש שאלות פשוטות:</p>
-      <ul class="questions">
-        <li>מה אתם רוצים שיקרה?</li>
-        <li>האם אמרתם את זה בקול?</li>
-        <li>ומה בידיים שלכם לשנות?</li>
+      <ul class="questions hq">
+        <li><button type="button" class="hq-q" aria-expanded="false">מה אתם רוצים שיקרה?</button><input class="hq-a" type="text" hidden aria-label="תשובה לעצמי: מה אתם רוצים שיקרה?" placeholder="לכתוב לעצמי..."></li>
+        <li><button type="button" class="hq-q" aria-expanded="false">האם אמרתם את זה בקול?</button><input class="hq-a" type="text" hidden aria-label="תשובה לעצמי: האם אמרתם את זה בקול?" placeholder="לכתוב לעצמי..."></li>
+        <li><button type="button" class="hq-q" aria-expanded="false">ומה בידיים שלכם לשנות?</button><input class="hq-a" type="text" hidden aria-label="תשובה לעצמי: ומה בידיים שלכם לשנות?" placeholder="לכתוב לעצמי..."></li>
       </ul>
+      <p class="hq-hint">אפשר ללחוץ על שאלה ולענות לעצמכם. שום דבר לא נשמר ולא נשלח.</p>
       <p class="lead">משם אנחנו מתחילים את העבודה המשותפת.</p>
       <p class="hero-cta"><a class="btn" href="{{ '/booking/' | relative_url }}">לקביעת פגישה</a></p>
     </div>
@@ -32,6 +33,17 @@ layout: default
 
 <style>
 .creds{font-size:.92rem;color:var(--ink-soft);margin:-4px 0 14px}
+.hq li{padding:2px 0}
+.hq-q{font:inherit;font-size:1.15rem;color:#4a3d39;background:none;border:0;padding:4px 0;cursor:pointer;text-align:inherit;position:relative}
+.hq-q::before{content:"";display:inline-block;width:14px;height:14px;border:1.6px solid #b9737f;border-radius:50% 45% 55% 48%;margin-inline-end:10px;vertical-align:-1px;transition:background .3s}
+.hq-q:hover{color:#7a2236}
+.hq li.done .hq-q::before{background:#e8eedb;border-color:#4f6e32;box-shadow:inset 0 0 0 3px #fff}
+.hq-a{display:block;width:100%;max-width:340px;font:inherit;font-size:16px;background:transparent;border:0;border-bottom:1.6px dashed #cdbfb2;padding:4px 2px 6px;margin:0 24px 8px 0;color:#3f5a28;outline:none}
+.hq-a:focus{border-bottom-color:#4f6e32}
+.hq-hint{font-size:.85rem;color:var(--ink-soft);margin:-4px 0 10px}
+h1 .scribble-under{background-size:0 12px;animation:hqDraw 1.3s .5s ease-out forwards}
+@keyframes hqDraw{to{background-size:100% 12px}}
+@media (prefers-reduced-motion:reduce){h1 .scribble-under{animation:none;background-size:100% 12px}}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;margin-top:6px}
 .hero-cta-alt{color:var(--ink-soft);font-size:.95rem}
 @media (max-width:720px){.lp-theme .hero-stack .hero-photo{max-width:230px}}
@@ -39,6 +51,7 @@ layout: default
 @media (max-width:720px){.lp-theme a.wa-float,.wa-float{display:flex;color:#fff;position:fixed;bottom:16px;left:16px;z-index:50;align-items:center;gap:6px;background:#7a2e3a;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px;box-shadow:0 8px 22px rgba(90,40,40,.28);transition:opacity .3s,transform .3s}
 .wa-float.off{opacity:0;transform:translateY(12px);pointer-events:none}}
 </style>
+<script>document.querySelectorAll('.hq li').forEach(function(li){var b=li.querySelector('.hq-q'),a=li.querySelector('.hq-a');b.addEventListener('click',function(){var o=a.hidden;a.hidden=!o;b.setAttribute('aria-expanded',o);if(o)a.focus()});a.addEventListener('input',function(){li.classList.toggle('done',a.value.trim()!=='')})});</script>
 {% comment %} הכפתור הצף בטלפון: מוביל למוצר הדיגיטלי המוביל (כרגע I DO). נעלם כשהקטע של I DO כבר על המסך {% endcomment %}
 <a class="wa-float" id="float-cta" href="{{ '/ido/' | relative_url }}"><span lang="en" dir="ltr">I DO</span> · ערכת הנישואים</a>
 <script>document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('float-cta'),t=document.querySelector('.ido-feature');if(!b||!t||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){b.classList.toggle('off',e[0].isIntersecting)}).observe(t)});</script>
