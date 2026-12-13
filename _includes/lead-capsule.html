@@ -3,21 +3,11 @@
 הקפסולה מוצגת רק לנשים בגילאי 18-50 (לפי SelfGender ו-SelfAge מ-selfcheck.js). אם הגיל לא ידוע, נשאלת שאלת גיל קצרה.
 LeadCapsule.block() מסתיר את ההזמנה (למשל בציון גבוה בשאלון). LeadCapsule.capsule(true/false,'טקסט') כופה מבחוץ. {% endcomment %}
 {% assign cap = site.data.settings.capsule %}
-{% assign lc_form = site.data.settings.forms.freetools | default: site.data.settings.forms.community %}
 <div class="lc-wrap" id="lc">
   <div class="lc-box">
     <h3 class="lc-h">רוצה לשמוע ממני?</h3>
     <p class="lc-p" data-g="פעם בכמה זמן אני שולחת כלים, תרגילים ומתנות כמו זו, ישר למייל. בלי ספאם, ואפשר לצאת בכל רגע.|פעם בכמה זמן אני שולחת כלים, תרגילים ומתנות כמו זו, ישר למייל. בלי ספאם, ואפשר לצאת בכל רגע.">פעם בכמה זמן אני שולחת כלים, תרגילים ומתנות כמו זו, ישר למייל. בלי ספאם, ואפשר לצאת בכל רגע.</p>
-    <form class="lc-form" action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8" target="lc-frame">
-      <input type="hidden" name="form_id" value="{{ lc_form }}">
-      <input type="hidden" name="encoding" value="utf-8">
-      <input name="fields[subscribers_name]" type="text" autocomplete="name" placeholder="שם" required aria-label="שם">
-      <input name="fields[subscribers_email]" type="email" dir="ltr" autocomplete="email" placeholder="מייל" required aria-label="מייל">
-      <label class="lc-consent"><input type="checkbox" required> <span>מאשר/ת לקבל ממיכל שם טוב תוכן ועדכונים במייל. אפשר להסיר את עצמך בכל רגע. <a href="/privacy/">מדיניות פרטיות</a></span></label>
-      <button class="btn" type="submit">כן, אשמח</button>
-    </form>
-    <p class="lc-thanks" hidden><b>תודה, נרשמת.</b> המייל הראשון ממני כבר בדרך.</p>
-    <iframe name="lc-frame" title="הרשמה" hidden></iframe>
+    {% include rv-form.html key="freetools" target="_blank" button="כן, אשמח" consent="מאשר/ת לקבל ממיכל שם טוב תוכן ועדכונים במייל. אפשר להסיר את עצמך בכל רגע." %}
   </div>
   {% if cap.join_link and cap.join_link != "" %}
   <div class="lc-box lc-age" id="lc-age" hidden>
@@ -54,8 +44,6 @@ LeadCapsule.block() מסתיר את ההזמנה (למשל בציון גבוה �
 </style>
 <script>
 (function(){
-var f=document.querySelector('#lc .lc-form');
-if(f)f.addEventListener('submit',function(){setTimeout(function(){f.hidden=true;document.querySelector('#lc .lc-thanks').hidden=false},400)});
 var offered=false,blocked=false,txt='';
 function el(id){return document.getElementById(id)}
 function put(show){var c=el('lc-cap');if(!c)return;c.hidden=!show;var p=el('lc-personal');if(p)p.textContent=txt}

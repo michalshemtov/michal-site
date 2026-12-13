@@ -5,7 +5,6 @@ title: "שיעור חינם מתוך I DO | לבקש במקום לבקר"
 og_image: /assets/img/ido-og.jpg
 description: "שיעור מלא מתוך I DO, ערכת הנישואים, במתנה: איך הופכים ביקורת לבקשה שהשני יכול לענות עליה. עם מצגת העמקה ותרגיל לשניכם."
 ---
-{% assign fid = site.data.settings.forms.ido_free | default: site.data.settings.forms.freetools %}
 <style>
 .fl-trio{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:18px 0}
 .fl-trio div{background:#fffaf5;border-radius:16px;padding:16px 18px;box-shadow:0 4px 16px rgba(90,55,40,.08)}
@@ -54,15 +53,7 @@ description: "שיעור מלא מתוך I DO, ערכת הנישואים, במת
     <div class="fl-box">
       <h2>לאן לשלוח את השיעור?</h2>
       <p>השיעור נפתח כאן מיד, והקישור נשלח גם למייל, כדי שתוכלו לחזור אליו.</p>
-      <form class="fl-form" id="fl-form" action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8" target="fl-frame">
-        <input type="hidden" name="form_id" value="{{ fid }}">
-        <input type="hidden" name="encoding" value="utf-8">
-        <input name="fields[subscribers_name]" type="text" autocomplete="name" placeholder="שם" required aria-label="שם">
-        <input name="fields[subscribers_email]" type="email" dir="ltr" autocomplete="email" placeholder="מייל" required aria-label="מייל">
-        <label class="fl-consent"><input type="checkbox" required> <span>מאשר/ת לקבל ממיכל שם טוב את השיעור, כמה מיילים על <span lang="en" dir="ltr">I DO</span> ותכנים נוספים. אפשר להסיר את עצמך בכל רגע. <a href="/privacy/">מדיניות פרטיות</a></span></label>
-        <button class="btn" type="submit">שלחו לי את השיעור</button>
-      </form>
-      <iframe name="fl-frame" title="הרשמה" hidden></iframe>
+      {% include rv-form.html key="ido_free" %}
     </div>
   </div>
 </section>
@@ -74,13 +65,3 @@ description: "שיעור מלא מתוך I DO, ערכת הנישואים, במת
   </div>
 </section>
 </div>
-<script>
-(function(){
-  var f=document.getElementById('fl-form');
-  f.addEventListener('submit',function(){
-    try{sessionStorage.setItem('ido_free','1')}catch(e){}
-    if(window.gtag){gtag('event','generate_lead',{event_category:'ido_free_lesson'})}
-    setTimeout(function(){location.href='{{ "/ido/free/lesson/" | relative_url }}'},900);
-  });
-})();
-</script>

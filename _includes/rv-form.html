@@ -1,0 +1,48 @@
+{% comment %}
+טופס הרשמה של רב מסר (המערכת החדשה, cp.responder.live), גלוי ומעוצב כמו האתר.
+הטופס עצמו נטען מרב מסר, ושולח את האדם לעמוד התודה שהוגדר בטופס ברב מסר (כך גם אם רב מסר מבקש "אני לא רובוט", האדם רואה את זה).
+שימוש: {% include rv-form.html key="community" %}
+  key      מפתח מתוך settings.forms.rv (community, freetools, parents_waitlist, parents_orgs, ido_free)
+  target   אופציונלי. "_blank" = עמוד התודה נפתח בכרטיסייה חדשה (למשל אחרי תוצאה של שאלון, כדי שהתוצאה לא תיעלם)
+  button   אופציונלי. טקסט אחר לכפתור (ברירת המחדל: מה שכתוב בטופס ברב מסר)
+  consent  אופציונלי. טקסט אחר לאישור קבלת המיילים
+  name_ph / email_ph  אופציונלי. טקסט בתוך השדות (לעמודים באנגלית)
+  privacy  אופציונלי. כתובת מדיניות הפרטיות (ברירת מחדל /privacy/)
+{% endcomment %}
+{% assign rv_src = site.data.settings.forms.rv[include.key] %}
+{% if rv_src and rv_src != "" %}
+<div class="rv-form" data-target="{{ include.target }}" data-button="{{ include.button | escape }}" data-consent="{{ include.consent | escape }}" data-name-ph="{{ include.name_ph | escape }}" data-email-ph="{{ include.email_ph | escape }}"{% if include.dir %} dir="{{ include.dir }}"{% endif %}>
+  <script type="text/javascript" src="{{ rv_src }}" charset="UTF-8"></script>
+  <p class="rv-privacy"><a href="{{ include.privacy | default: '/privacy/' | relative_url }}">{% if include.dir == "ltr" %}Privacy policy{% else %}מדיניות פרטיות{% endif %}</a></p>
+</div>
+{% unless rv_form_css_done %}{% assign rv_form_css_done = true %}
+<style>
+.rv-form{max-width:460px;margin:12px 0 4px;--rv-accent:var(--bordeaux,#7a2e3a)}
+.rv-form .RMFORM{background:transparent!important;width:auto!important;max-width:460px!important;margin:0!important;padding:0!important;box-shadow:none!important;border:0!important;min-height:0!important}
+.rv-form .RMFORM > *{padding-left:0!important;padding-right:0!important}
+.rv-form input[type=text],.rv-form input[type=email]{font-family:inherit!important;font-size:16px!important;border:1.5px solid #e3d3c3!important;border-radius:12px!important;background:#fff!important;min-height:48px}
+.rv-form label,.rv-form .field,.rv-form span{font-family:inherit!important;color:#7b6a61}
+.rv-form input[type=checkbox]{accent-color:var(--rv-accent)}
+.rv-form .submitButtonContainer,.rv-form .submitButton,.rv-form button.submitButton{background:var(--rv-accent)!important;border-color:var(--rv-accent)!important;border-radius:999px!important;font-family:inherit!important;color:#fff!important;font-weight:800!important}
+.rv-privacy{font-size:13px;margin:4px 0 0;color:#7b6a61}
+</style>
+<script>
+window.rvFormSetup=window.rvFormSetup||function(){
+  document.querySelectorAll('.rv-form:not([data-ready])').forEach(function(box){
+    var f=box.querySelector('form'); if(!f) return;
+    box.setAttribute('data-ready','1');
+    var d=box.dataset;
+    if(d.target) f.target=d.target;
+    var acc=getComputedStyle(box).getPropertyValue('--rv-accent').trim()||'#7a2e3a';
+    box.querySelectorAll('a.submitButtonContainer, .submitButton').forEach(function(a){ // רב מסר מגדיר צבע כחול ב-!important; סגנון ישיר גובר עליו
+      a.style.setProperty('background-color',acc,'important'); a.style.setProperty('border-color',acc,'important'); a.style.setProperty('border-radius','999px','important');});
+    if(d.button) box.querySelectorAll('button.submitButton').forEach(function(b){b.textContent=d.button});
+    if(d.consent) box.querySelectorAll('label.confirmation_text').forEach(function(l){l.textContent=d.consent});
+    box.querySelectorAll('input[name$="[13_Fixed]"]').forEach(function(i){i.autocomplete='name'; if(d.namePh) i.placeholder=d.namePh});
+    box.querySelectorAll('input[name$="[1_Fixed]"]').forEach(function(i){i.autocomplete='email'; i.inputMode='email'; i.dir='ltr'; if(d.emailPh) i.placeholder=d.emailPh});
+  });
+};
+(function(){var n=0,t=setInterval(function(){rvFormSetup();if(++n>75||(document.readyState==='complete'&&!document.querySelector('.rv-form:not([data-ready])')))clearInterval(t)},200)})();
+</script>
+{% endunless %}
+{% endif %}

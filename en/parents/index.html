@@ -5,9 +5,6 @@ title: "Being Parents | Family at its best"
 description: "A digital kit for parents of children of all ages: first recognize what kind of moment it is, then choose a tool. The situation map, encouragement instead of praise, repair after a blowup, anxiety, family meetings and SOS buttons. Coming soon: join the waitlist."
 accent: green
 ---
-{% assign wl = site.data.settings.parents_waitlist %}
-{% assign wl_form = site.data.settings.forms.community %}
-{% assign org_form = site.data.settings.forms.community %}
 <style>
 .px{--ink:#3a2d29;--soft:#7b6a61;--bg:#f7efe8;--paper:#fffaf5;--wine:#7a2e3a;--nude:#e8d5c6;--line:#e6d6c9;--tint:#f3e6dc;background:var(--bg);color:var(--ink)}
 .px *{box-sizing:border-box}
@@ -190,15 +187,7 @@ accent: green
 <p class="fine">No spam, and you can leave anytime. The kit and the emails are in Hebrew.</p>
 </div>
 <div>
-<form class="form" data-f data-type="Parent" action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8" target="px-frame">
-<input type="hidden" name="form_id" value="{{ wl_form }}">
-<input type="hidden" name="encoding" value="utf-8">
-<input name="fields[subscribers_name]" type="text" autocomplete="name" placeholder="Name" required aria-label="Name">
-<input name="fields[subscribers_email]" type="email" dir="ltr" autocomplete="email" placeholder="Email" required aria-label="Email">
-<label class="c"><input type="checkbox" required> <span>I agree to receive emails from Michal Shem Tov about the kit's opening and content for parents. <a href="{{ '/en/privacy/' | relative_url }}">Privacy policy</a></span></label>
-<button class="btn" type="submit">Join the list</button>
-</form>
-<p class="thanks" hidden>You're on the list. On opening day, the email will be in your inbox.</p>
+{% include rv-form.html key="parents_waitlist" dir="ltr" privacy="/en/privacy/" button="Join the list" name_ph="Name" email_ph="Email" consent="I agree to receive emails from Michal Shem Tov about the kit's opening and content for parents." %}
 </div>
 </div>
 </section>
@@ -211,19 +200,10 @@ accent: green
 <p class="fine">Leave your details, and when the kit opens you'll get a full proposal for bulk purchase by email.</p>
 </div>
 <div>
-<form class="form" data-f data-type="Organization" action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8" target="px-frame">
-<input type="hidden" name="form_id" value="{{ org_form }}">
-<input type="hidden" name="encoding" value="utf-8">
-<input name="fields[subscribers_name]" type="text" autocomplete="name" placeholder="Name and role" required aria-label="Name and role">
-<input name="fields[subscribers_email]" type="email" dir="ltr" autocomplete="email" placeholder="Organization email" required aria-label="Organization email">
-<label class="c"><input type="checkbox" required> <span>I agree to receive the organizations proposal and updates from Michal Shem Tov by email. <a href="{{ '/en/privacy/' | relative_url }}">Privacy policy</a></span></label>
-<button class="btn" type="submit">Get the proposal</button>
-</form>
-<p class="thanks" hidden>Thank you. The proposal will reach your inbox when the kit opens.</p>
+{% include rv-form.html key="parents_orgs" dir="ltr" privacy="/en/privacy/" button="Get the proposal" name_ph="Name and role" email_ph="Organization email" consent="I agree to receive the organizations proposal and updates from Michal Shem Tov by email." %}
 </div>
 </div>
 </section>
-<iframe name="px-frame" title="Sign-up" hidden></iframe>
 
 <section class="b">
 <h2>Questions</h2>
@@ -248,14 +228,5 @@ function show(i){var x=S[i];box.querySelectorAll('[data-k]').forEach(function(e)
   document.querySelectorAll('.sos-btns button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')==String(i))})}
 document.querySelectorAll('.sos-btns button').forEach(function(b){b.onclick=function(){show(+b.getAttribute('data-s'))}});
 show(0);
-var GF={id:'{{ wl.form_id }}',n:'{{ wl.entry_name }}',e:'{{ wl.entry_email }}',t:'{{ wl.entry_type }}'};
-document.querySelectorAll('.px form[data-f]').forEach(function(f){f.addEventListener('submit',function(ev){
-  var done=function(){f.hidden=true;f.nextElementSibling.hidden=false};
-  if(GF.id&&GF.n&&GF.e){ev.preventDefault();var fd=new FormData();
-    fd.append(GF.n,f.querySelector('[name="fields[subscribers_name]"]').value);
-    fd.append(GF.e,f.querySelector('[name="fields[subscribers_email]"]').value);
-    if(GF.t)fd.append(GF.t,f.getAttribute('data-type'));
-    fetch('https://docs.google.com/forms/d/e/'+GF.id+'/formResponse',{method:'POST',mode:'no-cors',body:fd}).then(done,done);return}
-  setTimeout(done,400)})});
 })();
 </script>
