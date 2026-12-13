@@ -29,6 +29,8 @@ products:
     launch_price_until: ""     # תאריך סיום מחיר ההשקה. ריק = לא מציגים תאריך. כשיהיה: "2027-01-31"
     buy_link: "https://secure.cardcom.solutions/EA/EA5/iMNMxySW1Uu40GCTlHh3g/PaymentSP"   # לאן מובילים כפתורי הרכישה: ישר לדף התשלום בקארדקום (לפני כן: https://mic.ravpage.co.il/ido)
     cardcom_link: "https://secure.cardcom.solutions/EA/EA5/iMNMxySW1Uu40GCTlHh3g/PaymentSP"   # דף התשלום. שמור לעתיד, לא בשימוש כרגע
+    free_lesson_video: ""      # השיעור החינמי (3.2ב לבקש במקום לבקר): מזהה סרטון ביוטיוב (לא רשום). ריק = בדף השיעור מופיעה הודעה שהסרטון יגיע במייל
+    free_lesson_deck: "https://drive.google.com/file/d/1BY414tvoceTDh5_rQaxT0C9V8XsYaAIM/view"   # מצגת ההעמקה של השיעור החינמי
   toolkit:
     name: "ארגז הכלים לקליניקה"
     price: 350
@@ -198,6 +200,7 @@ forms:
     want: ""            # עדכון / פגישה לפני הקורס
     stage: ""           # איפה העסק עומד
     stuck: ""           # מה הכי תוקע
+  ido_free: ""           # רשימה: I DO - שיעור חינם (נכנסים אליה מדף /ido/free/, ומשם יוצאת סדרת המיילים). ריק = נכנס לרשימת "כלים חינמיים"
   freetools: "2899833"   # רשימה: אתר - כלים חינמיים (גלגל הרגשות, שאלונים, השנה שלי). ריק = נכנס לרשימה הראשית
 
 # ---------- קביעת פגישה (דף /booking/) ----------
