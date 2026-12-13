@@ -432,7 +432,7 @@ header .wrap .lang{order:-1}
 <header>
   <div class="wrap">
     <a class="lang" href="{{ '/journey/' | relative_url }}" lang="he" hreflang="he"><span class="bf" aria-hidden="true"></span>עברית</a>
-    <a class="brand" href="#top"><span class="bf" role="img" aria-label="Kit mark"></span><span><b>Michal Shem Tov</b><small>The MAST card kit</small></span></a>
+    <a class="brand" href="#top"><span class="bf" role="img" aria-label="Kit mark"></span><span><b>Michal Shem Tov</b><small>Self-reflection card kit</small></span></a>
     <nav>
       <a href="#decks">The decks</a>
       <a href="#try">Draw a card</a>
@@ -543,7 +543,7 @@ header .wrap .lang{order:-1}
         <p class="price">{% if P.pay_digital_en and P.pay_digital_en != "" and P.usd_digital and P.usd_digital != "" %}{% if P.usd_launch_digital and P.usd_launch_digital != "" %}<b id="pD">${{ P.usd_launch_digital }}</b> <s class="was">${{ P.usd_digital }}</s><small>Launch price · US dollars · one-time payment · instant access</small>{% else %}<b id="pD">${{ P.usd_digital }}</b><small>US dollars · one-time payment · instant access</small>{% endif %}{% else %}{% if P.price_digital and P.price_digital != "" %}{% if P.launch_digital and P.launch_digital != "" %}<b id="pD">ILS {{ P.launch_digital }}</b> <s class="was">ILS {{ P.price_digital }}</s><small>Launch price · Israeli shekels (ILS) · one-time payment · instant access</small>{% else %}<b id="pD">ILS {{ P.price_digital }}</b><small>Israeli shekels (ILS) · one-time payment · instant access</small>{% endif %}{% else %}<b id="pD">Coming soon</b><small>Price to be announced at launch</small>{% endif %}{% endif %}</p>
         <ul>
           <li>All 111 cards from the three decks, on your phone and computer</li>
-          <li>MAST draw of three cards, a single card, or a journey through the stations</li>
+          <li>MAST draw of three cards (Awareness, Skills, Transformation), a single card, or a journey through the stations</li>
           <li>A personal journal for writing and keeping the cards you drew</li>
           <li>Works well on Zoom, with clients and with groups</li>
         </ul>
@@ -658,7 +658,7 @@ header .wrap .lang{order:-1}
     <div>
       <h2>About the kit and about Michal</h2>
       <span class="tri" aria-hidden="true" style="margin-top:10px"><i></i><i></i><i></i></span>
-      <p class="lead" style="margin-top:16px">Michal Shem Tov is an emotional therapist and couples counselor, a lecturer and group facilitator, and the developer of the MAST method for emotional therapy. The cards were born from her clinical work: questions and images that helped people see themselves, let go, and set out on their way. The butterfly with two faces stands for meeting ourselves, and for the change that happens when we look inward.</p>
+      <p class="lead" style="margin-top:16px">Michal Shem Tov is the founder of the MAST method (Meta-Cognitive Awareness · Skills · Transformation), an emotional and couples therapist, a parent guide, a lecturer and a group facilitator. The cards were born from her clinical work: questions and images that helped people see themselves, let go, and set out on their way. The butterfly with two faces stands for meeting ourselves, and for the change that happens when we look inward.</p>
       <div class="mast" aria-label="The MAST method">
         <div><b>M</b><span><strong>M</strong>eta-Cognitive</span><small>thinking about our thinking</small></div>
         <div><b>A</b><span><strong>A</strong>wareness</span><small>seeing what is</small></div>
@@ -691,7 +691,7 @@ header .wrap .lang{order:-1}
 
 <footer class="band" style="padding-block:28px">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="bf" role="img" aria-label="Kit mark"></span><span><b>Michal Shem Tov</b><small>Developer of the <strong>MAST</strong> method</small></span></a>
+    <a class="brand" href="#top"><span class="bf" role="img" aria-label="Kit mark"></span><span><b>Michal Shem Tov</b><small>Founder of the <strong>MAST</strong> method · Meta-Cognitive Awareness · Skills · Transformation</small></span></a>
     <span>WhatsApp: +972 {{ site.data.settings.contact.phone | remove_first: '0' }} · <a href="https://michalshemtov.com">michalshemtov.com</a></span>
   </div>
 </footer>
@@ -713,7 +713,7 @@ const tx=(d,k)=>{const c=d.cards[k];return c?c.en:''};
 const L={A:{name:'Awareness',en:'<b>M</b>eta-Cognitive <b>A</b>wareness'},S:{name:'Skills',en:'<b>S</b>kills'},T:{name:'Transformation',en:'<b>T</b>ransformation'}};
 const TYPES=['A','S','T'];
 const mastLine=t=>TYPES.map(x=>`<span class="${x===t?'on':''}">${L[x].en}</span>`).join('<i>·</i>');
-const ft='<span class="ft">Michal Shem Tov · developer of the <b>MAST</b> method</span>';
+const ft='<span class="ft">Michal Shem Tov · <b>MAST</b>: Meta-Cognitive Awareness · Skills · Transformation</span>';
 const corners='<i class="cor r"></i><i class="cor l"></i>';
 const back=d=>`<div class="card" style="--c:${d.c};--t:${d.t}">${corners}<div class="bk"><span class="bf"></span><span class="nm">${d.name}</span><span class="tp">${d.tp}</span></div><div class="bandc">${ft}</div></div>`;
 const front=(d,k,cls='')=>`<div class="card ${cls}" style="--c:${d.c};--t:${d.t}">${corners}<div class="fr"><span class="nm">${d.name}</span><span class="tp">${L[d.types[k]].name}${d.cards[k]&&d.cards[k].e?`<em class="ef">⏱ ${d.cards[k].e}</em>`:''}</span><span class="rl"></span><q>${lines(tx(d,k))}</q></div><div class="bandc"><span class="bf"></span><span class="mw">MAST</span><span class="en">${mastLine(d.types[k])}</span></div></div>`;
@@ -790,23 +790,26 @@ const renderOrder=()=>{
   $('#tag').textContent=so?'Sold out':'First edition';
   $('#printBtn').textContent=so?'Let me know when it\'s back':'Order the printed kit';
   const p=kit()==='print';
-  $('#fLead').textContent=out()?'This edition is sold out. Leave your details and we\'ll let you know as soon as the next one arrives.':p?'A printed kit in a box, shipped to your door.':'Your digital access is sent once the order is confirmed.';
+  $('#fLead').textContent=out()?'This edition is sold out. Leave your details and we\'ll let you know as soon as the next one arrives.':p?'A printed kit in a box, shipped to your door.':(USDK?'Pay securely and go straight to your kit. The link is also emailed to you.':'Your digital access is sent once the order is confirmed.');
   $('#fBtn').textContent=out()?'Let me know':'Continue';
   document.querySelectorAll('.ship').forEach(e=>e.style.display=p&&!out()?'':'none')};
 document.querySelectorAll('input[name=kit]').forEach(r=>r.onchange=renderOrder);
 const PAY={print:{{ P.pay_print | default: "" | jsonify }},digital:{% if P.pay_digital_en and P.pay_digital_en != "" %}{{ P.pay_digital_en | jsonify }}{% else %}{{ P.pay_digital | default: "" | jsonify }}{% endif %}};
-if(PAY.print||PAY.digital){const st=document.querySelectorAll('#order .steps p');if(st[1])st[1].innerHTML='<b>Pay securely</b><span>On the secure payment page. Then send us your order details on WhatsApp.</span>';if(st[2])st[2].innerHTML='<b>Your kit is on its way</b><span>Digital access is sent to you. For the printed kit, we arrange shipping with you, paid separately.</span>'}
+const USDK={% if P.pay_digital_en and P.pay_digital_en != "" %}true{% else %}false{% endif %};
+if(USDK){const st=document.querySelectorAll('#order .steps p');if(st[1])st[1].innerHTML='<b>Pay securely</b><span>Digital kit: pay in US dollars and go straight to your kit. Printed kit: pay, then send us your address on WhatsApp.</span>';if(st[2])st[2].innerHTML='<b>Enjoy your kit</b><span>The digital kit link is also emailed to you. Not in your inbox? Check Spam and the Promotions tab. Printed kits ship once we confirm your address.</span>'}
+else if(PAY.print||PAY.digital){const st=document.querySelectorAll('#order .steps p');if(st[1])st[1].innerHTML='<b>Pay securely</b><span>On the secure payment page. Then send us your order details on WhatsApp.</span>';if(st[2])st[2].innerHTML='<b>Your kit is on its way</b><span>Digital access is sent to you. For the printed kit, we arrange shipping with you, paid separately.</span>'}
 document.querySelectorAll('[data-kit]').forEach(a=>a.addEventListener('click',()=>{$('#k-'+a.dataset.kit).checked=true;renderOrder()}));
 
 $('#form').addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#f-'+id).value.trim();const p=kit()==='print',o=out();
-  if(!v('name')||!v('phone')||(p&&!o&&(!v('addr')||!v('city')))){$('#fErr').textContent=p&&!o?'Please fill in your name, phone, address and city':'Please fill in your name and phone';return}
+  const dq=typeof USDK!=='undefined'&&USDK&&!p&&!o;
+  if(!v('name')||(!dq&&!v('phone'))||(p&&!o&&(!v('addr')||!v('city')))){$('#fErr').textContent=p&&!o?'Please fill in your name, phone, address and city':dq?'Please fill in your name':'Please fill in your name and phone';return}
   $('#fErr').textContent='';
   const who=`\nName: ${v('name')}\nPhone: ${v('phone')}${v('email')?'\nEmail: '+v('email'):''}`;
   const msg=o?`Hi Michal, please let me know when the printed card kit (English) is back in stock.${who}`:p?`Hi Michal, I'd like to order ${v('qty')} printed card kit(s), English edition.${who}\nAddress: ${v('addr')}, ${v('city')}`:`Hi Michal, I'd like to buy the digital card kit, English edition.${who}`;
   $('#dTitle').textContent=o?'You\'re on the list':'Almost done';
   $('#dText').textContent=`Thank you, ${v('name')}. Tapping the button sends your details on WhatsApp, and we'll get back to you ${o?'when the next edition arrives':'to confirm and arrange payment'}.`;
   $('#dWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
-  const pay=!o&&PAY[kit()];$('#dPay').hidden=!pay;if(pay){$('#dPay').href=pay;$('#dPay').textContent=`Secure payment (${p?'printed kit':'digital kit'})`;$('#dWa').textContent='Send order details on WhatsApp';$('#dWa').className='btn ghost';$('#dText').textContent=`Thank you, ${v('name')}. Two small steps: pay on the secure payment page, then send us your order details on WhatsApp${p?' (with your address)':''}, so we know what to send and where.`}else{$('#dWa').textContent='Send on WhatsApp';$('#dWa').className='btn wa'}
+  const pay=!o&&PAY[kit()];$('#dPay').hidden=!pay;if(pay){$('#dPay').href=pay;$('#dPay').textContent=`Secure payment (${p?'printed kit':'digital kit'})`;$('#dWa').textContent='Send order details on WhatsApp';$('#dWa').className='btn ghost';$('#dText').textContent=`Thank you, ${v('name')}. Two small steps: pay on the secure payment page, then send us your order details on WhatsApp${p?' (with your address)':''}, so we know what to send and where.`;if(dq){$('#dPay').textContent='Secure payment · digital kit';$('#dWa').textContent='Questions? WhatsApp us';$('#dText').textContent=`Thank you, ${v('name')}. One step left: pay on the secure payment page. Right after payment you go straight to your kit, and the link is also emailed to you. Not in your inbox within a few minutes? Check your Spam folder and the Promotions tab, or search your email for "Michal Shem Tov".`}}else{$('#dWa').textContent='Send on WhatsApp';$('#dWa').className='btn wa'}
   $('#form').style.display='none';$('#done').classList.add('on')});
 $('#back').onclick=()=>{$('#done').classList.remove('on');$('#form').style.display=''};
 renderOrder();setMode('depth');
