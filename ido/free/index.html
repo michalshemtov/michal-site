@@ -1,0 +1,86 @@
+---
+layout: default
+accent: wine
+title: "שיעור חינם מתוך I DO | לבקש במקום לבקר"
+og_image: /assets/img/ido-og.jpg
+description: "שיעור מלא מתוך I DO, ערכת הנישואים, במתנה: איך הופכים ביקורת לבקשה שהשני יכול לענות עליה. עם מצגת העמקה ותרגיל לשניכם."
+---
+{% assign fid = site.data.settings.forms.ido_free | default: site.data.settings.forms.freetools %}
+<style>
+.fl-trio{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:18px 0}
+.fl-trio div{background:#fffaf5;border-radius:16px;padding:16px 18px;box-shadow:0 4px 16px rgba(90,55,40,.08)}
+.fl-trio b{display:block;color:var(--bordeaux);margin-bottom:4px}
+.fl-steps{display:grid;gap:10px;margin:16px 0}
+.fl-steps p{margin:0;padding:12px 16px;border-radius:14px;background:#fffdf9;border:1.5px solid #ead9cc}
+.fl-steps small{display:block;color:var(--lp-muted);font-weight:700;margin-bottom:2px}
+.fl-steps .ok{border-color:var(--bordeaux)}
+.fl-form{display:grid;gap:10px;margin:14px 0;max-width:460px}
+.fl-form input[type=text],.fl-form input[type=email]{font:inherit;padding:12px 14px;border:1.5px solid #e3d3c3;border-radius:12px;background:#fff;min-height:50px}
+.fl-consent{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:#7b6a61}
+.fl-consent input{width:20px;height:20px;accent-color:var(--bordeaux);flex:none;margin-top:2px}
+.fl-box{background:#fffaf5;border:1.5px dashed var(--bordeaux);border-radius:20px;padding:20px 22px}
+</style>
+<div class="ido-page">
+<section class="ido-hero">
+  <div class="wrap narrow">
+    <p class="ido-mark"><span lang="en" dir="ltr">I DO</span> · שיעור במתנה</p>
+    <h1>"אתה אף פעם לא עוזר" או "אני צריכה עזרה"?</h1>
+    <p class="lead">שיעור מלא מתוך <span lang="en" dir="ltr">I DO</span>, ערכת הנישואים: איך הופכים ביקורת לבקשה שהשני יכול לענות עליה, ואיך שמים לב לפניות הקטנות של היום-יום.</p>
+    <a class="btn" href="#get">לקבל את השיעור</a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>מה מקבלים</h2>
+    <div class="fl-trio">
+      <div><b>שיעור וידאו מלא</b>"לבקש במקום לבקר", עם מיכל שם טוב. כעשר דקות, לצפות יחד.</div>
+      <div><b>מצגת העמקה</b>דוגמאות מספרי זוגיות, דיאלוגים מהחיים ומעט מחקר. להורדה ולשמירה.</div>
+      <div><b>תרגיל לשניכם</b>מתלונה לבקשה: כותבים כל אחד לבד, ואז מדברים.</div>
+    </div>
+    <h2>טעימה מהשיעור</h2>
+    <p>הכלים בכיור. אותו מצב, שלושה משפטים:</p>
+    <div class="fl-steps">
+      <p><small>ביקורת · על האדם</small>"אתה כל כך עצלן. אתה אף פעם לא עוזר בבית."</p>
+      <p><small>תלונה · על המצב</small>"הכלים נשארו בכיור כל הערב, וזה מתסכל אותי."</p>
+      <p class="ok"><small>בקשה · על מה שאפשר לעשות</small>"אני גמורה הערב. תוכל לשטוף את הכלים לפני שאתה הולך לישון?"</p>
+    </div>
+    <p>רק המשפט השלישי נותן לשני משהו לעשות. בשיעור אנחנו מתרגלים איך מגיעים אליו, גם כשאנחנו עייפים וכועסים.</p>
+  </div>
+</section>
+
+<section class="ido-soft" id="get">
+  <div class="wrap narrow">
+    <div class="fl-box">
+      <h2>לאן לשלוח את השיעור?</h2>
+      <p>השיעור נפתח כאן מיד, והקישור נשלח גם למייל, כדי שתוכלו לחזור אליו.</p>
+      <form class="fl-form" id="fl-form" action="{{ site.data.settings.forms.action }}" method="post" accept-charset="utf-8" target="fl-frame">
+        <input type="hidden" name="form_id" value="{{ fid }}">
+        <input type="hidden" name="encoding" value="utf-8">
+        <input name="fields[subscribers_name]" type="text" autocomplete="name" placeholder="שם" required aria-label="שם">
+        <input name="fields[subscribers_email]" type="email" dir="ltr" autocomplete="email" placeholder="מייל" required aria-label="מייל">
+        <label class="fl-consent"><input type="checkbox" required> <span>מאשר/ת לקבל ממיכל שם טוב את השיעור, כמה מיילים על <span lang="en" dir="ltr">I DO</span> ותכנים נוספים. אפשר להסיר את עצמך בכל רגע. <a href="/privacy/">מדיניות פרטיות</a></span></label>
+        <button class="btn" type="submit">שלחו לי את השיעור</button>
+      </form>
+      <iframe name="fl-frame" title="הרשמה" hidden></iframe>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <p><b>מיכל שם טוב, מטפלת רגשית ויועצת זוגית.</b> בקליניקה פגשתי זוגות עם הרבה אהבה ורצון טוב, שמדברים לראשונה על מה שכואב רק כשהשיחה כבר טעונה. <span lang="en" dir="ltr">I DO</span> נוצרה כדי לתרגל את השיחות האלה בבית, לפני שהן נעשות קשות.</p>
+    <p class="gift-note">השיעור הוא חלק מערכה ללמידה זוגית, ולא תחליף לייעוץ או לטיפול.</p>
+  </div>
+</section>
+</div>
+<script>
+(function(){
+  var f=document.getElementById('fl-form');
+  f.addEventListener('submit',function(){
+    try{sessionStorage.setItem('ido_free','1')}catch(e){}
+    if(window.gtag){gtag('event','generate_lead',{event_category:'ido_free_lesson'})}
+    setTimeout(function(){location.href='{{ "/ido/free/lesson/" | relative_url }}'},900);
+  });
+})();
+</script>
