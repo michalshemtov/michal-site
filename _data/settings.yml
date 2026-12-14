@@ -237,3 +237,9 @@ parents_waitlist:
   entry_name: ""     # מספר השדה "שם", למשל entry.123456789
   entry_email: ""    # מספר השדה "מייל"
   entry_type: ""     # מספר השדה "סוג" (הורה / רשות או ארגון)
+
+# ---------- שאלון אבחון זוגי (דף /couples/questionnaire/, מוסתר מגוגל) ----------
+# הדוח למטפלת נשלח במייל רק למיכל דרך סקריפט בגוגל (הקוד: _apps-script/couples-questionnaire.gs). לא נשמר כלום.
+# ריק = גרסת בדיקה: שום דבר לא נשלח, והדוח מוצג על המסך.
+couples_questionnaire:
+  send_url: ""
