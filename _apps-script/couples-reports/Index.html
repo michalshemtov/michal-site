@@ -32,7 +32,7 @@ input.fldx{font:inherit;padding:10px 12px;border:1px solid var(--line);border-ra
 <script src="<?= assets ?>app.js"></script>
 <script>
 var PRM = JSON.parse(<?= params ?>);
-var SITE = <?= JSON.stringify(site) ?>;
+var SITE = <?= site ?>;
 var ui = document.getElementById('ui');
 function h(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function day(t){ return new Date(t).toLocaleDateString('he-IL'); }
