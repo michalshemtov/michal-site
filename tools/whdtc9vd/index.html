@@ -377,8 +377,8 @@ function render(r,model,code,verified,off){
   const s=sev[r.severity]||null;
   $('out').innerHTML=`
    <h2>${esc(r.title||'פענוח הקוד')}</h2>
-   <div>${s?`<span class="tag ${s[1]}">${esc(s[0])}</span>`:''}${r.userFixable?'<span class="tag">אפשר לטפל לבד</span>':'<span class="tag hi">דורש טכנאי</span>'}<span class="tag" dir="ltr">${esc(model)} · ${esc(code)}</span>${verified?'<span class="tag ok">✓ מאומת על ידיכם</span>':''}</div>
-   <h3>מה זה אומר</h3><p style="margin:0">${esc(r.meaning)}</p>
+   <div>${r.officialOnly?'':s?`<span class="tag ${s[1]}">${esc(s[0])}</span>`:''}${r.officialOnly?'':r.userFixable?'<span class="tag">אפשר לטפל לבד</span>':'<span class="tag hi">דורש טכנאי</span>'}<span class="tag" dir="ltr">${esc(model)} · ${esc(code)}</span>${verified?'<span class="tag ok">✓ מאומת על ידיכם</span>':''}</div>
+   ${r.meaning?`<h3>מה זה אומר</h3><p style="margin:0">${esc(r.meaning)}</p>`:''}
    ${off?off.map(e=>`<div class="src off" dir="ltr" lang="en"><small>מקור רשמי · ${esc(e.src)}${e.m?` · ${esc(e.m.join(', '))}`:''}</small><b>${esc(e.c.length>3?code:e.c.join(', '))}: ${esc(e.t)}</b>${e.d?`<br>${esc(e.d)}`:''}${e.b==='Canon'?(e.s?`<details><summary>פירוט לטכנאי מהמדריך</summary>${esc(e.s)}</details>`:''):(e.s?`<br>${esc(e.s)}`:'')}${/^https:\/\//.test(e.url)?`<br><a href="${esc(e.url)}" target="_blank" rel="noopener">לעמוד המקור</a>`:''}</div>`).join('')+(off.more?`<p class="small">ועוד ${off.more} תתי-קודים. הקלידו את הקוד המלא (למשל E000-0001) כדי לצמצם.</p>`:'')+(off[0].b==='Canon'&&!off[0].same?'<p class="small">הטקסט נלקח ממדריך השירות של סדרת DX 8700. בדגם שלך המשמעות הכללית של הקוד בדרך כלל זהה, אבל תתי-הקודים והחלקים יכולים להיות שונים.</p>':''):''}
    ${!off&&(r.english||r.englishDetail)?`<div class="src" dir="ltr" lang="en"><b>${esc(r.english||'')}</b>${r.englishDetail?`<br>${esc(r.englishDetail)}`:''}</div>`:''}
    ${list(r.causes)?`<h3>סיבות אפשריות</h3><ul>${list(r.causes)}</ul>`:''}
@@ -388,7 +388,7 @@ function render(r,model,code,verified,off){
    ${r.caution?`<div class="note">${esc(r.caution)}</div>`:''}
    ${list(r.alternatives)?`<h3>משמעויות אפשריות אחרות</h3><ul class="alt">${list(r.alternatives)}</ul>`:''}
    <div class="acts">${db&&canW?`<button class="ghost" type="button" id="fix">${verified?'עריכת ההסבר':'תיקון ושמירה כמאומת'}</button>`:''}${verified&&sample?'<button class="ghost" type="button" id="askc">שאל גם את Claude</button>':''}</div>
-   ${verified?`<p class="small">הסבר שנשמר במאגר של הדף${r.by?` · ${esc(r.by)}`:''}.</p>`:`<p class="small">ודאות: ${esc(({high:'גבוהה',medium:'בינונית',low:'נמוכה'})[r.confidence]||'לא ידועה')}. ${off?'הקוד והתיאור באנגלית נלקחו מהמקור של היצרן; ההסבר בעברית נכתב על ידי Claude לפי המקור.':'הקוד לא נמצא בטבלה הרשמית, ולכן ההסבר נוצר על ידי Claude מהזיכרון ועלול לטעות;'} לפני פתיחת המכונה או החלפת חלקים בדקו מול מדריך השירות של היצרן.</p>`}`;
+   ${r.officialOnly?'<p class="small">מתוך המקור הרשמי של היצרן. לפני פתיחת המכונה או החלפת חלקים, בדקו מול מדריך השירות.</p>':verified?`<p class="small">הסבר שנשמר במאגר של הדף${r.by?` · ${esc(r.by)}`:''}.</p>`:`<p class="small">ודאות: ${esc(({high:'גבוהה',medium:'בינונית',low:'נמוכה'})[r.confidence]||'לא ידועה')}. ${off?'הקוד והתיאור באנגלית נלקחו מהמקור של היצרן; ההסבר בעברית נכתב על ידי Claude לפי המקור.':'הקוד לא נמצא בטבלה הרשמית, ולכן ההסבר נוצר על ידי Claude מהזיכרון ועלול לטעות;'} לפני פתיחת המכונה או החלפת חלקים בדקו מול מדריך השירות של היצרן.</p>`}`;
   $('outWrap').hidden=false;$('outWrap').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
@@ -418,7 +418,7 @@ $('f').addEventListener('submit',async e=>{
 });
 async function ask(b,mo,model,code,extra){
   if(!sample){cur_model=model;const off=official(brandOf(model),code);
-    if(off){render({title:'תיאור רשמי של הקוד',meaning:'ההסבר המלא בעברית עוד לא מחובר. בינתיים מוצג התיאור הרשמי של היצרן, באנגלית.'},model,code,false,off);return;}
+    if(off){render({title:'התיאור הרשמי של הקוד',officialOnly:true},model,code,false,off);return;}
     $('out').innerHTML='<p class="err">הקוד לא נמצא בטבלאות של היצרן. בדקו שהקוד הוקלד נכון, או צרפו תמונה של הצג.</p>';$('outWrap').hidden=false;return;}
   busy?.abort();busy=new AbortController();
   $('go').disabled=true;$('go').textContent='מפענח…';
