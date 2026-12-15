@@ -242,4 +242,4 @@ parents_waitlist:
 # הדוח למטפלת נשלח במייל רק למיכל דרך סקריפט בגוגל (הקוד: _apps-script/couples-questionnaire.gs). לא נשמר כלום.
 # ריק = גרסת בדיקה: שום דבר לא נשלח, והדוח מוצג על המסך.
 couples_questionnaire:
-  send_url: ""
+  send_url: "https://script.google.com/macros/s/AKfycbyWaSaZGV1iJjs6ZcwzLfL9mHVlS26lHf3W0Wd9FCoo7kKkkNVHTGkXrwQCsoZJSLB5Hw/exec"
