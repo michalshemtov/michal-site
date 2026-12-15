@@ -1,47 +1,112 @@
-// שאלון אבחון זוגי → מייל למיכל
+// שאלון אבחון זוגי · קליטה (פרויקט Apps Script ציבורי)
 // דף באתר: /couples/questionnaire/  ·  כתובת ה-Web app נכנסת ל-_data/settings.yml תחת couples_questionnaire.send_url
-// לא שומר שום דבר: מקבל את הדוח, שולח מייל אחד ומסיים.
-// פריסה: Deploy > New deployment > Web app · Execute as: Me · Who has access: Anyone
+// פריסה: Web app · Execute as: Me · Who has access: Anyone
+//
+// מה הוא עושה: מקבל את התשובות של בן או בת זוג אחד, שומר אותן כקובץ JSON בתיקייה הפרטית בדרייב של מיכל,
+// מחבר לבן או בת הזוג (לפי קוד הזוג מהקישור, ובלי קוד לפי השמות), וכשהשני מסיים שולח למיכל מייל אחד עם שלושה קישורים.
+// אין כאן שום פעולת קריאה: הדוחות נפתחים רק בפרויקט הנפרד "שאלון אבחון זוגי · דוחות", שרק מיכל יכולה לפתוח.
 
-var TO = 'mic.shem.tov@gmail.com';
+var OWNER = 'mic.shem.tov@gmail.com';
+var FOLDER_ID = '1DNVQEQlFwFTNh5xi7pQxPN-E64AMaKlo';
+var VIEWER_URL = ''; // כתובת ה-Web app של "שאלון אבחון זוגי · דוחות"
 var MAX_PER_HOUR = 40;
 
-var CSS = 'body{font-family:Arial,sans-serif;color:#3a2d29;line-height:1.5}' +
-  '.report{font-size:15px}.part{color:#7a2e3a;font-weight:bold;margin:0 0 4px}.muted{color:#7b6a61}' +
-  'h2{color:#7a2e3a;margin:6px 0}h3{margin:18px 0 6px}h4{margin:12px 0 4px}' +
-  'table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}' +
-  'th,td{text-align:right;padding:6px;border-bottom:1px solid #e6d6c9;vertical-align:top}th{color:#7b6a61}' +
-  '.sent-l{list-style:none;padding:0}.sent-l li{padding:5px 0;border-bottom:1px solid #e6d6c9}.sent-l span{color:#7b6a61}' +
-  '.flag{background:#f3e6dc;border:2px solid #3a2d29;border-radius:10px;padding:12px 14px;margin:12px 0}' +
-  '.note{background:#f3e6dc;border-radius:10px;padding:10px 12px;margin:12px 0}';
-
 function doPost(e) {
+  var lock = LockService.getScriptLock();
   try {
+    lock.waitLock(20000);
     var d = JSON.parse(e.postData.contents);
-    var name = clean(d.name), partner = clean(d.partner);
-    var html = String(d.html || '');
-    if (!html || html.length > 400000) return out(false);
+    var a = d.answers;
+    if (!a || typeof a !== 'object' || !isArr(a.q2, 68) || !isArr(a.ll, 30) || !isArr(a.q3, 10) || !isArr(a.q1, 57)) return out(false);
+    if (a.g !== 'f' && a.g !== 'm') return out(false);
     var cache = CacheService.getScriptCache();
     var n = Number(cache.get('n') || 0);
     if (n >= MAX_PER_HOUR) return out(false);
     cache.put('n', String(n + 1), 3600);
-    var subject = 'שאלון אבחון זוגי · ' + (name || 'ללא שם') + (partner ? ' ו' + partner : '');
-    MailApp.sendEmail({
-      to: TO,
-      subject: subject,
-      name: 'שאלון אבחון זוגי',
-      htmlBody: '<html><head><style>' + CSS + '</style></head><body dir="rtl">' + html + '</body></html>'
-    });
+
+    var rec = {
+      id: rid(10),
+      time: Date.now(),
+      code: String(d.couple || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 20),
+      name: clean(d.name || a.me),
+      partner: clean(d.partner || a.pa),
+      g: a.g,
+      pair: '',
+      answers: a
+    };
+    var body = JSON.stringify(rec);
+    if (body.length > 300000) return out(false);
+
+    var folder = DriveApp.getFolderById(FOLDER_ID);
+    var all = readAll(folder);
+    var mate = findMate(rec, all);
+    if (mate) {
+      rec.pair = rid(10);
+      mate.rec.pair = rec.pair;
+      mate.file.setContent(JSON.stringify(mate.rec));
+    }
+    folder.createFile(rec.id + '.json', JSON.stringify(rec), 'application/json');
+    if (mate) notify(mate.rec, rec);
     return out(true);
   } catch (err) {
+    console.error(err);
     return out(false);
+  } finally {
+    try { lock.releaseLock(); } catch (x) {}
   }
 }
 
 function doGet() { return out(true); }
 
-function clean(s) { return String(s || '').replace(/[\r\n<>]/g, ' ').trim().slice(0, 60); }
+function findMate(rec, all) {
+  var open = all.filter(function (x) { return !x.rec.pair && x.rec.g; });
+  open.sort(function (x, y) { return y.rec.time - x.rec.time; });
+  if (rec.code) {
+    for (var i = 0; i < open.length; i++) if (open[i].rec.code === rec.code) return open[i];
+  }
+  if (rec.partner) {
+    for (var j = 0; j < open.length; j++) {
+      var o = open[j].rec;
+      if (o.code && rec.code && o.code !== rec.code) continue;
+      if (norm(o.name) === norm(rec.partner) && norm(o.partner) === norm(rec.name)) return open[j];
+    }
+  }
+  return null;
+}
 
+function notify(a, b) {
+  var names = (a.name || 'ללא שם') + ' ו' + (b.name || 'ללא שם');
+  var link = function (t) { return VIEWER_URL + '?p=' + a.pair + '&t=' + t; };
+  var html = '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:15px;line-height:1.7">' +
+    '<p>' + esc(names) + ' סיימו את שאלון האבחון הזוגי.</p>' +
+    '<p><a href="' + link('c') + '">הסיכום הזוגי</a><br>' +
+    '<a href="' + link('a') + '">הדוח של ' + esc(a.name || 'בן או בת הזוג הראשון') + '</a><br>' +
+    '<a href="' + link('b') + '">הדוח של ' + esc(b.name || 'בן או בת הזוג השני') + '</a></p>' +
+    '<p style="color:#7b6a61;font-size:13px">הקישורים נפתחים רק כשאת מחוברת לחשבון הגוגל שלך.</p></div>';
+  MailApp.sendEmail({ to: OWNER, subject: 'שאלון אבחון זוגי · ' + names, name: 'שאלון אבחון זוגי', htmlBody: html,
+    body: names + ' סיימו את השאלון. הסיכום הזוגי: ' + link('c') });
+}
+
+function readAll(folder) {
+  var it = folder.getFiles(), list = [];
+  while (it.hasNext()) {
+    var f = it.next();
+    if (f.isTrashed()) continue;
+    try { list.push({ file: f, rec: JSON.parse(f.getBlob().getDataAsString()) }); } catch (e) {}
+  }
+  return list;
+}
+
+function isArr(v, n) { return Array.isArray(v) && v.length === n; }
+function clean(s) { return String(s || '').replace(/[\r\n<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40); }
+function norm(s) { return String(s || '').replace(/[^֐-׿A-Za-z0-9]/g, '').toLowerCase(); }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function rid(n) {
+  var abc = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '';
+  var bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid() + Math.random());
+  for (var i = 0; i < n; i++) s += abc[(bytes[i] + 256) % abc.length];
+  return s;
+}
 function out(ok) {
-  return ContentService.createTextOutput(JSON.stringify({ok: ok})).setMimeType(ContentService.MimeType.JSON);
+  return ContentService.createTextOutput(JSON.stringify({ ok: ok })).setMimeType(ContentService.MimeType.JSON);
 }
