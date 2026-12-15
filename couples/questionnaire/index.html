@@ -1,0 +1,31 @@
+---
+layout: null
+sitemap: false
+noindex: true
+---
+{% raw %}<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שאלון אבחון זוגי | מיכל שם טוב</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/couples/questionnaire/app.css">
+</head>
+<body>
+<header class="brand" id="brand" hidden><img src="/couples/questionnaire/icon.png" alt=""><span>מיכל שם טוב</span></header>
+<div id="top" hidden><div class="toprow"><span id="where"></span><button id="pause" class="pill">הפסקה</button></div><div class="segs"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div></div>
+<main id="app"><section class="card hero"><h1>שאלון אבחון זוגי</h1><p>טוען...</p></section></main>
+<div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheett"><div class="sheetbox"><p class="part">הרחבה, רק אם בא לך. זה יגיע רק למיכל</p><p id="sheetq"></p>
+<textarea id="sheett" rows="4" placeholder="אפשר לכתוב כאן, או ללחוץ על המיקרופון במקלדת ולדבר"></textarea>
+<div class="row"><button class="primary" id="sheetok">שמירה</button><button class="ghost" id="sheetx">ביטול</button></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<footer class="foot">מיכל שם טוב | מטפלת רגשית ויועצת זוגית<br>מפתחת שיטת MAST:<br><span dir="ltr" class="en">Metacognitive Awareness · Skills · Transformation</span><br>מודעות · מיומנות · שינוי</footer>
+{% endraw %}<script src="/couples/questionnaire/app.js?v=2" data-send="{{ site.data.settings.couples_questionnaire.send_url }}"></script>{% raw %}
+</body>
+</html>
+{% endraw %}

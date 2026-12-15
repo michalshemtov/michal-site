@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="<?= assets ?>app.css">
+<style>
+body{padding:16px max(4vw,12px) 40px}
+.wrapx{max-width:860px;margin:0 auto}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}.tabs button{background:var(--sand);font-weight:600}.tabs button[aria-pressed=true]{background:var(--bor);color:var(--onbor)}
+details.card summary{cursor:pointer;font-weight:600}
+.list{list-style:none;padding:0;margin:0}.list li{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.list .who{font-weight:600}.list .acts{display:flex;flex-wrap:wrap;gap:6px}
+.sm{padding:8px 12px!important;font-size:15px!important;min-height:0!important;width:auto!important}
+.danger{color:#9b2c2c!important}
+.linkbox{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.linkbox input{flex:1;min-width:220px;direction:ltr}
+input.fldx{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:100%}
+#app,#top,#brand,#sheet,#toast,.foot{display:none!important}
+.msg{color:var(--mut);font-size:15px}
+</style>
+</head>
+<body>
+<header class="brand" id="brand" hidden></header>
+<div id="top" hidden><div class="toprow"><span id="where"></span><button id="pause"></button></div><div class="segs"></div></div>
+<main id="app"></main>
+<div id="sheet" hidden><div class="sheetbox"><p id="sheetq"></p><textarea id="sheett"></textarea><button id="sheetok"></button><button id="sheetx"></button></div></div>
+<div id="toast"></div>
+
+<div class="wrapx" id="ui"><section class="card"><p>טוען...</p></section></div>
+
+<script src="<?= assets ?>app.js"></script>
+<script>
+var PRM = JSON.parse(<?= params ?>);
+var SITE = <?= site ?>;
+var ui = document.getElementById('ui');
+function h(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function day(t){ return new Date(t).toLocaleDateString('he-IL'); }
+function run(fn){ var args = [].slice.call(arguments, 1); return new Promise(function(ok, no){ google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn].apply(null, args); }); }
+function fail(e){ ui.innerHTML = '<section class="card"><p>משהו לא עבד: ' + h(e && e.message || e) + '</p><button class="ghost sm" onclick="home()">חזרה</button></section>'; }
+
+// ---------- dashboard ----------
+var DATA = null;
+function home(){
+  history.replaceState(null, '', '#');
+  run('listAll').then(function(d){ DATA = d; drawHome(); }).catch(fail);
+}
+function drawHome(){
+  var ppl = DATA.people.slice().sort(function(a, b){ return b.time - a.time; });
+  var pairs = {}, singles = [];
+  ppl.forEach(function(p){ if (p.pair) (pairs[p.pair] = pairs[p.pair] || []).push(p); else singles.push(p); });
+  var pairRows = Object.keys(pairs).map(function(k){
+    var xs = pairs[k].sort(function(a, b){ return a.time - b.time; });
+    var last = Math.max.apply(null, xs.map(function(x){ return x.time; }));
+    return {k: k, xs: xs, last: last};
+  }).sort(function(a, b){ return b.last - a.last; });
+  var used = {}; ppl.forEach(function(p){ if (p.code) used[p.code] = (used[p.code] || 0) + 1; });
+  var waiting = Object.keys(DATA.codes).filter(function(c){ return !used[c]; }).map(function(c){ return {c: c, l: DATA.codes[c].label, t: DATA.codes[c].time}; }).sort(function(a, b){ return b.t - a.t; });
+  var label = function(code){ return code && DATA.codes[code] && DATA.codes[code].label ? ' · ' + h(DATA.codes[code].label) : ''; };
+
+  ui.innerHTML =
+  '<section class="card"><p class="part">שאלון אבחון זוגי</p><h2>זוג חדש</h2>' +
+  '<p class="msg">כותבים לעצמך שם לזיהוי (לא נשלח לזוג), ומקבלים קישור אחד לשניהם. כל אחד ממלא מהטלפון שלו, והדוחות מתחברים לבד.</p>' +
+  '<input class="fldx" id="lbl" maxlength="60" placeholder="למשל: דנה ויואב">' +
+  '<div class="row" style="margin-top:10px"><button class="primary sm" id="mk">יצירת קישור לזוג</button></div><div id="newlink"></div></section>' +
+
+  '<section class="card"><h2>זוגות שסיימו</h2>' + (pairRows.length ? '<ul class="list">' + pairRows.map(function(r){
+    var a = r.xs[0], b = r.xs[1] || {};
+    return '<li><span><span class="who">' + h(a.name || 'ללא שם') + ' ו' + h(b.name || 'ללא שם') + '</span><span class="msg"> · ' + day(r.last) + label(a.code) + '</span></span>' +
+      '<span class="acts"><button class="primary sm" data-open="' + r.k + '" data-t="c">סיכום זוגי</button>' +
+      '<button class="ghost sm" data-open="' + r.k + '" data-t="a">' + h(a.name || 'א') + '</button>' +
+      '<button class="ghost sm" data-open="' + r.k + '" data-t="b">' + h(b.name || 'ב') + '</button>' +
+      '<button class="link sm" data-unlink="' + r.k + '">ניתוק</button>' +
+      '<button class="link sm danger" data-delpair="' + r.k + '">מחיקת הזוג</button></span></li>';
+  }).join('') + '</ul>' : '<p class="msg">עוד אין.</p>') + '</section>' +
+
+  '<section class="card"><h2>מילאו, מחכים לבן או בת הזוג</h2>' + (singles.length ? '<ul class="list">' + singles.map(function(p){
+    var others = singles.filter(function(o){ return o.id !== p.id; });
+    return '<li><span><span class="who">' + h(p.name || 'ללא שם') + '</span><span class="msg">' + (p.partner ? ' (בזוג עם ' + h(p.partner) + ')' : '') + ' · ' + day(p.time) + label(p.code) + '</span></span>' +
+      '<span class="acts"><button class="ghost sm" data-one="' + p.id + '">הדוח</button>' +
+      (others.length ? '<select class="sm" data-pickfor="' + p.id + '"><option value="">חיבור ידני ל...</option>' + others.map(function(o){ return '<option value="' + o.id + '">' + h(o.name || 'ללא שם') + ' · ' + day(o.time) + '</option>'; }).join('') + '</select>' : '') +
+      '<button class="link sm danger" data-delone="' + p.id + '">מחיקה</button></span></li>';
+  }).join('') + '</ul>' : '<p class="msg">אין.</p>') + '</section>' +
+
+  (waiting.length ? '<section class="card"><h2>קישורים שנשלחו ועוד לא מולאו</h2><ul class="list">' + waiting.map(function(w){
+    return '<li><span><span class="who">' + h(w.l || 'ללא שם') + '</span><span class="msg"> · ' + day(w.t) + '</span></span><span class="acts">' +
+      '<button class="ghost sm" data-copy="' + h(SITE + '?c=' + w.c) + '">העתקת הקישור</button><button class="link sm danger" data-dropcode="' + w.c + '">ביטול</button></span></li>';
+  }).join('') + '</ul></section>' : '') +
+
+  '<p class="msg">' + (DATA.retain ? 'תשובות נמחקות אוטומטית ' + DATA.retain + ' יום אחרי המילוי.' : 'תשובות נשמרות עד שמוחקים אותן כאן.') + ' מחיקה כאן היא סופית.</p>';
+}
+
+function copy(t, btn){
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ if (btn) btn.textContent = 'הועתק'; })
+    .catch(function(){ window.prompt('להעתקה:', t); });
+}
+
+document.addEventListener('click', function(e){
+  var b = e.target.closest('button, a.ref, a.up');
+  if (!b) return;
+  var d = b.dataset;
+  if (b.id === 'mk') {
+    b.disabled = true;
+    run('newCode', document.getElementById('lbl').value).then(function(r){
+      var wa = 'https://wa.me/?text=' + encodeURIComponent(r.link);
+      document.getElementById('newlink').innerHTML = '<div class="linkbox"><input readonly value="' + h(r.link) + '" onclick="this.select()">' +
+        '<button class="primary sm" data-copy="' + h(r.link) + '">העתקה</button><a class="ghost sm btn" href="' + wa + '" target="_blank" rel="noopener">וואטסאפ</a></div>' +
+        '<p class="msg">אותו קישור לשניהם. אפשר ליצור קישור חדש לכל זוג.</p>';
+      b.disabled = false;
+      run('listAll').then(function(dd){ DATA = dd; });
+    }).catch(fail);
+    return;
+  }
+  if (d.copy) return copy(d.copy, b);
+  if (d.open) return openPair(d.open, d.t);
+  if (d.one) return openOne(d.one);
+  if (d.delpair) { if (confirm('למחוק סופית את התשובות של שני בני הזוג? אי אפשר לשחזר.')) run('deletePair', d.delpair).then(home).catch(fail); return; }
+  if (d.delone) { if (confirm('למחוק סופית את התשובות האלה? אי אפשר לשחזר.')) run('deleteOne', d.delone).then(home).catch(fail); return; }
+  if (d.unlink) { if (confirm('לנתק את שני המילויים? הם יחזרו לרשימת הממתינים.')) run('unlink', d.unlink).then(home).catch(fail); return; }
+  if (d.dropcode) { run('dropCode', d.dropcode).then(home).catch(fail); return; }
+  if (d.home !== undefined) return home();
+  if (d.tab) return show(d.tab);
+  if (b.matches('a.ref, a.up')) {
+    var id = b.getAttribute('href').slice(1), el = document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    if ('ab'.indexOf(id[0]) >= 0 && id[1] === '-') show(id[0], true);
+    el.scrollIntoView({behavior: 'smooth', block: 'start'});
+    el.classList.add('hit'); setTimeout(function(){ el.classList.remove('hit'); }, 1600);
+  }
+});
+document.addEventListener('change', function(e){
+  var s = e.target.closest('select[data-pickfor]');
+  if (!s || !s.value) return;
+  if (confirm('לחבר את שני המילויים האלה לזוג אחד?')) run('linkTwo', s.dataset.pickfor, s.value).then(home).catch(fail);
+  else s.value = '';
+});
+
+// ---------- reports (built in the browser from the saved answers, with the same code as the questionnaire) ----------
+function prefix(html, p){ return html.replace(/(id="|href="#)(d-|report\b|fb\b)/g, '$1' + p + '-$2'); }
+function one(st, p){
+  var r = withS(st, function(){ var sc = score(); return {rep: report(sc, st.me || ''), fb: feedback(sc)}; });
+  var who = st.g === 'f' ? 'ראתה' : 'ראה', on = st.g === 'f' ? 'שלה' : 'שלו';
+  return prefix(r.rep, p) + '<details class="card"><summary>מה ' + h(st.me || 'בן או בת הזוג') + ' ' + who + ' בסוף על המסך ' + on + '</summary>' + prefix(r.fb, p) + '</details>';
+}
+function asS(rec){ var a = rec.answers; a.me = rec.name || a.me; a.pa = rec.partner || a.pa; a.g = rec.g || a.g; return a; }
+function show(t, keep){
+  document.querySelectorAll('.tabs button').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.tab === t); });
+  ['a', 'b', 'c'].forEach(function(k){ var el = document.getElementById(k); if (el) el.hidden = k !== t; });
+  if (!keep) window.scrollTo(0, 0);
+}
+function openPair(p, t){
+  ui.innerHTML = '<section class="card"><p>פותח...</p></section>';
+  run('getPair', p).then(function(rows){
+    if (rows.length < 2) return fail('הזוג לא נמצא. אולי נמחק.');
+    var A = asS(rows[0]), B = asS(rows[1]);
+    ui.innerHTML = '<div class="row noprint" style="margin-bottom:10px"><button class="ghost sm" data-home>כל הזוגות</button><button class="ghost sm" onclick="window.print()">הדפסה</button></div>' +
+      '<div class="tabs noprint"><button data-tab="c">סיכום זוגי</button><button data-tab="a">הדוח של ' + h(A.me || 'א') + '</button><button data-tab="b">הדוח של ' + h(B.me || 'ב') + '</button></div>' +
+      '<div id="c">' + coupleReport(A, B, '#a-', '#b-') + '</div><div id="a" hidden>' + one(A, 'a') + '</div><div id="b" hidden>' + one(B, 'b') + '</div>';
+    stackLabels();
+    show(t === 'a' || t === 'b' ? t : 'c');
+  }).catch(fail);
+}
+function openOne(id){
+  run('getOne', id).then(function(rows){
+    if (!rows.length) return fail('לא נמצא.');
+    ui.innerHTML = '<div class="row noprint" style="margin-bottom:10px"><button class="ghost sm" data-home>כל הזוגות</button><button class="ghost sm" onclick="window.print()">הדפסה</button></div><div id="a">' + one(asS(rows[0]), 'a') + '</div>';
+    stackLabels();
+  }).catch(fail);
+}
+function stackLabels(){
+  document.querySelectorAll('.stack td:not([data-l])').forEach(function(c){ var i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan; var hd = c.closest('table').rows[0].cells[i]; c.dataset.l = hd ? hd.textContent : ''; });
+}
+
+if (PRM.p) openPair(PRM.p, PRM.t); else if (PRM.id) openOne(PRM.id); else home();
+</script>
+</body>
+</html>
