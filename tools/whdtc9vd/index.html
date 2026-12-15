@@ -1,0 +1,497 @@
+---
+layout: null
+sitemap: false
+render_with_liquid: false
+---
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מפענח קודי תקלה</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm technician's helper, clear Hebrew, practical.
+   IDEA: the copier's own control panel — a backlit LCD that "prints" the answer.
+   PICTURE: the panel itself: LCD readout with the code, keypad-like inputs, a big start key.
+   COLOUR and TYPE: warm machine grey plastic, backlit ice-blue LCD, orange start key; Rubik + Share Tech Mono for codes.
+   LAYOUT: one column; panel at top, answer as a printed sheet sliding out below, history under it. */
+:root{color-scheme:light dark;
+--bg:light-dark(#dcdad5,#1c1d1f);--panel:light-dark(#efeee9,#2a2b2e);--edge:light-dark(#c4c1ba,#3a3b3f);
+--ink:light-dark(#1d1e20,#ecebe7);--mute:light-dark(#5d5f63,#a6a7ab);
+--lcd:light-dark(#bfe0ec,#173843);--lcdink:light-dark(#0e3340,#a9e6f7);
+--key:#ff5a1f;--keyd:#c9420f;--paper:light-dark(#ffffff,#24262a);--warn:light-dark(#a3290f,#ff9c7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,14px) 60px}
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:6px}.top h1{margin:0}.tools{display:flex;gap:8px;--claude-font-family:Rubik,sans-serif;--claude-radius:999px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:700;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 22px}
+.panel{background:var(--panel);border:1px solid var(--edge);border-radius:22px;padding:clamp(16px,3vw,28px);
+box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 18px 40px -22px rgba(0,0,0,.45)}
+.lcd{background:var(--lcd);color:var(--lcdink);border-radius:12px;padding:16px 18px;min-height:96px;
+box-shadow:inset 0 3px 10px rgba(0,0,0,.22);font-family:"Share Tech Mono",monospace;display:flex;flex-direction:column;justify-content:center;gap:2px;margin-bottom:20px}
+.lcd .m{font-size:15px;opacity:.8;direction:ltr;text-align:right;overflow-wrap:anywhere}
+.lcd .c{font-size:clamp(30px,7vw,46px);line-height:1.1;direction:ltr;text-align:right;letter-spacing:.04em;overflow-wrap:anywhere}
+.lcd .s{font-family:Rubik,sans-serif;font-size:14px}
+.blink{animation:b 1s steps(2) infinite}@keyframes b{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.blink{animation:none}.sheet{animation:none!important}}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,.9fr);gap:14px}
+select{width:100%;font:16px Rubik,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--edge);border-radius:10px;padding:11px 12px;min-height:46px}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:5px}
+input,textarea{width:100%;font:16px Rubik,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--edge);border-radius:10px;padding:11px 12px;min-height:46px}
+input.code{font-family:"Share Tech Mono",monospace;font-size:18px;direction:ltr;text-align:right}
+input#model{direction:ltr;text-align:right;margin-top:8px}
+textarea{min-height:70px;resize:vertical}
+:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+.full{grid-column:1/-1}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.go{background:var(--key);color:#fff;border:0;border-radius:999px;font:700 18px Rubik,sans-serif;padding:0 30px;min-height:54px;cursor:pointer;
+box-shadow:0 4px 0 var(--keyd);transition:transform .08s}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--keyd)}
+.go[disabled]{opacity:.55;cursor:wait}
+.ghost{background:transparent;border:1px solid var(--edge);color:var(--ink);border-radius:999px;min-height:44px;padding:0 16px;font:500 15px Rubik,sans-serif;cursor:pointer}
+.file{font-size:14px;color:var(--mute)}
+.file input{display:none}
+.file span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px dashed var(--edge);border-radius:999px;cursor:pointer}
+.slot{height:12px;margin:0 30px;background:var(--edge);border-radius:0 0 10px 10px;opacity:.8}
+.sheet{background:var(--paper);margin:0 18px;padding:24px clamp(16px,3vw,30px) 28px;border-radius:0 0 14px 14px;box-shadow:0 14px 30px -18px rgba(0,0,0,.5);animation:out .6s ease-out}
+@keyframes out{from{transform:translateY(-24px);opacity:0}}
+.sheet h2{font-size:24px;line-height:1.2;margin:0 0 4px}
+.tag{display:inline-block;font-size:13px;border-radius:999px;padding:2px 10px;margin:0 0 0 6px;border:1px solid var(--edge);color:var(--mute)}
+.tag.hi{border-color:var(--warn);color:var(--warn)}
+.sheet h3{font-size:17px;margin:20px 0 6px}
+.sheet ol,.sheet ul{margin:0;padding-inline-start:22px}.sheet li{margin:4px 0}
+.note{background:light-dark(#fff3ec,#3a2720);border-radius:10px;padding:10px 14px;margin-top:16px;font-size:15px}
+.err{color:var(--warn)}
+.tag.ok{border-color:#1f7a4d;color:light-dark(#1f7a4d,#7fd8a8)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.ed label{margin-top:12px}.ed select{max-width:340px}
+.alt{font-size:15px}
+.drum{margin:16px 0 0;background:var(--paper);border:1px solid var(--edge);border-radius:16px;padding:18px clamp(14px,3vw,24px)}
+.drum h2{font-size:19px;margin:0 0 10px}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.part{border-radius:12px;padding:12px 14px;background:var(--lcd);color:var(--lcdink)}
+.part small{display:block;font-size:13px;opacity:.85}
+.part b{display:block;font:22px/1.25 "Share Tech Mono",monospace;direction:ltr;text-align:right;overflow-wrap:anywhere}
+.drum .small a{color:inherit}
+.drum form label{margin-top:10px}
+.src.off small{display:block;direction:rtl;text-align:right;font-family:Rubik,sans-serif;margin-bottom:4px;opacity:.85}.src a{color:inherit}
+.src{margin-top:16px;padding:10px 14px;border-inline-start:4px solid var(--lcdink);background:var(--lcd);color:var(--lcdink);border-radius:8px;text-align:left;font-size:15px;overflow-wrap:anywhere}
+.small{font-size:13px;color:var(--mute);margin-top:18px}
+.hist{margin-top:34px}
+.hist h2{font-size:18px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer;font:14px Rubik,sans-serif;color:var(--ink);text-align:right}
+.chip b{font-family:"Share Tech Mono",monospace;direction:ltr;unicode-bidi:isolate}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid>div:nth-child(2){grid-column:2}.grid>div:nth-child(3){grid-column:1/-1}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.grid>div:nth-child(2){grid-column:auto}.go{flex:1}.sheet{margin:0 6px}.slot{margin:0 14px}}
+
+/* friendlier layout (v2) */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top{justify-content:flex-start;gap:14px;margin-bottom:18px;flex-wrap:nowrap}
+.top .sub{margin:2px 0 0}
+.logo{flex:none;width:52px;height:52px;border-radius:14px;background:var(--panel);border:1px solid var(--edge);display:grid;place-items:center;box-shadow:0 8px 18px -12px rgba(0,0,0,.5)}
+.logo span{width:30px;height:18px;border-radius:5px;background:var(--lcd);box-shadow:inset 0 0 0 2px var(--lcdink);position:relative}
+.logo span::after{content:"";position:absolute;inset-inline-start:5px;top:5px;width:12px;height:3px;border-radius:2px;background:var(--lcdink);box-shadow:0 5px 0 var(--lcdink)}
+.step{margin-top:16px}
+.lbl{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;margin-bottom:8px}
+.lbl i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--key);color:#fff;font-size:14px}
+.brands{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.bb{min-height:56px;border-radius:14px;border:2px solid var(--edge);background:var(--paper);color:var(--ink);font:700 17px Rubik,sans-serif;cursor:pointer;padding:6px 10px}
+.bb:hover{border-color:var(--mute)}
+.bb[aria-pressed=true]{border-color:var(--key);background:light-dark(#fff1ea,#3a2a22);box-shadow:0 0 0 3px light-dark(#ffd9c7,#5a3220)}
+select,input,textarea{min-height:52px;border-radius:12px;font-size:17px}
+input.code{font-size:24px;letter-spacing:.06em;min-height:60px}
+.more{margin-top:16px;border:1px dashed var(--edge);border-radius:14px;padding:4px 14px}
+.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
+.more summary span{color:var(--mute);font-weight:400;margin-inline-start:6px}
+.more[open]{padding-bottom:14px}.more .file{display:block;margin-top:12px}
+.more .file span{width:100%;justify-content:center;min-height:50px;border-radius:12px}
+.row{margin-top:20px}.go{flex:1;min-height:60px;font-size:20px;border-radius:16px}
+.ghost{border-radius:12px}
+.lcd{min-height:84px;padding:12px 16px;margin-bottom:4px}
+.loading{display:flex;gap:16px;align-items:center;font-size:16px;color:var(--mute)}.loading b{color:var(--ink);font-size:18px}
+.spin{flex:none;width:34px;height:34px;border-radius:50%;border:4px solid var(--edge);border-top-color:var(--key);animation:sp 0.9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.sheet h3{display:flex;align-items:center;gap:8px;font-size:18px;margin:24px 0 10px}
+.sheet h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--key);flex:none}
+.sheet ol{list-style:none;padding:0;counter-reset:n}
+.sheet ol li{counter-increment:n;position:relative;padding:10px 14px;padding-inline-start:48px;margin:8px 0;background:var(--panel);border-radius:12px}
+.sheet ol li::before{content:counter(n);position:absolute;inset-inline-start:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:14px;font-weight:700}
+.sheet .tag{margin:4px 0 0 6px;padding:4px 12px;font-size:14px}
+.src details summary{cursor:pointer;margin-top:8px;font-family:Rubik,sans-serif;direction:rtl;text-align:right}
+@media(max-width:600px){.wrap{padding-top:16px}.lcd{min-height:70px}.lcd .c{font-size:30px}.sheet{padding-inline:14px}.top h1{font-size:28px}}
+</style>
+
+<style>
+.gate{min-height:100vh;display:grid;place-items:center;padding:20px}
+.gate form{background:var(--panel);border:1px solid var(--edge);border-radius:22px;padding:28px;width:min(380px,100%);box-shadow:0 18px 40px -22px rgba(0,0,0,.45)}
+.gate h1{font-size:28px;margin:14px 0 6px}.gate form{text-align:center}.gate .logo{margin:0 auto;width:64px;height:64px}
+.pw{position:relative;margin-bottom:12px}.pw input{margin:0;padding-inline-end:70px;text-align:left;min-height:56px}
+.pw button{position:absolute;inset-inline-end:6px;top:6px;bottom:6px;width:auto;min-height:0;padding:0 12px;background:transparent;color:var(--mute);border:1px solid var(--edge);border-radius:8px;font:500 14px Rubik,sans-serif}
+.ghint{color:var(--mute);font-size:14px;margin:6px 0 0!important}.gate p{color:var(--mute);margin:0 0 18px}
+.gate input{width:100%;font:18px 'Share Tech Mono',monospace;padding:12px 14px;border-radius:10px;border:1px solid var(--edge);background:var(--paper);color:var(--ink);margin-bottom:12px}
+.gate button{width:100%;min-height:50px;border:0;border-radius:12px;background:var(--key);color:#fff;font:700 18px Rubik,sans-serif;cursor:pointer}
+.gate button:disabled{opacity:.6}.gate .gerr{color:var(--warn);min-height:1.4em;margin:10px 0 0;font-size:15px}
+body.locked>.wrap{display:none}body:not(.locked)>.gate{display:none}
+</style>
+<meta name="app-api" content="">
+<script>
+/* Standalone adapter: replaces the claude.ai runtime with calls to this site's own server (see HANDOFF.md, "API contract"). */
+(()=>{
+const API=(document.querySelector('meta[name=app-api]')?.content||'').replace(/\/$/,'');
+if(!API){window.claude={use:async()=>null};return;}
+const req=async(url,opt={})=>{const r=await fetch(url,Object.assign({credentials:'include'},opt));
+  if(r.status===401){location.reload();throw {code:'not_granted'};}
+  if(r.status===429)throw {code:'rate_limited'};
+  return r;};
+/* shrink phone photos before upload (max 1600px, JPEG) */
+const toB64=blob=>new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(blob);
+  img.onload=()=>{const k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');
+    c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(u);ok({media_type:'image/jpeg',data:c.toDataURL('image/jpeg',0.85).split(',')[1]});};
+  img.onerror=()=>{URL.revokeObjectURL(u);no(new Error('image'));};img.src=u;});
+const sample=async()=>{throw {code:'unsupported'};};
+sample.limits=async()=>({images:true});
+sample.json=async(prompt,o={})=>{
+  const body={prompt};if(o.images&&o.images[0])body.image=await toB64(o.images[0]);
+  const r=await req(API+'/decode',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:o.signal});
+  if(!r.ok)throw {code:'error'};return r.json();};
+const doc=(c,k)=>{const url=`${API}/store/${encodeURIComponent(c)}/${encodeURIComponent(k)}`;return {
+  get:async()=>{const r=await req(url);if(r.status===404)return {exists:false,data:()=>undefined};if(!r.ok)throw new Error('store');const d=await r.json();return {exists:true,data:()=>d};},
+  set:async v=>{const r=await req(url,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)});if(!r.ok)throw new Error('store');}};};
+const db={collection:c=>({doc:k=>doc(c,k)})};
+window.claude={use:async n=>n==='sample'?sample:n==='db'?db:null};
+})();
+
+</script>
+</head>
+<body>
+<div class="gate" id="gate">
+<form id="gf" autocomplete="on">
+<div class="logo" aria-hidden="true"><span></span></div>
+<h1>מפענח קודי תקלה</h1>
+<p>כניסה לטכנאים. הקלידו את הסיסמה שקיבלתם.</p>
+<label for="gpw" class="vh">סיסמה</label>
+<div class="pw"><input id="gpw" type="password" autocomplete="current-password" dir="ltr" required placeholder="סיסמה" autocapitalize="none" spellcheck="false" enterkeyhint="go"><button type="button" id="gshow" aria-pressed="false">הצג</button></div>
+<button id="gb" type="submit">כניסה</button>
+<p class="gerr" id="gerr" aria-live="polite"></p>
+<p class="ghint">צריך להקליד אותה רק פעם אחת. המכשיר יזכור אתכם 90 יום.</p>
+</form>
+</div>
+<script>
+/* Password gate: the code tables ship only encrypted (AES-GCM, key from the password via PBKDF2).
+   Without the password the data cannot be read. The derived key is remembered on this device for 90 days. */
+window.__data=new Promise(done=>{
+const KK='copier-gate-k',DAY=864e5,b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+document.body.classList.add('locked');
+const pack=fetch('data.json').then(r=>r.json());
+async function open(raw){const p=await pack;
+  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(p.iv)},key,b64(p.ct));
+  const txt=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  document.body.classList.remove('locked');done(JSON.parse(txt));}
+async function derive(pw){const p=await pack;
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64(p.salt),iterations:p.it},base,256));}
+(async()=>{try{const s=JSON.parse(localStorage.getItem(KK)||'null');
+  if(s&&s.exp>Date.now()){await open(b64(s.k));return;}}catch(_){try{localStorage.removeItem(KK)}catch(e){}}
+  document.getElementById('gpw').focus();})();
+document.getElementById('gshow').addEventListener('click',e=>{const i=document.getElementById('gpw'),on=i.type==='password';i.type=on?'text':'password';e.currentTarget.textContent=on?'הסתר':'הצג';e.currentTarget.setAttribute('aria-pressed',String(on));i.focus();});
+document.getElementById('gf').addEventListener('submit',async e=>{e.preventDefault();
+  const pw=document.getElementById('gpw').value.trim(),btn=document.getElementById('gb'),er=document.getElementById('gerr');
+  if(!pw)return;btn.disabled=true;btn.textContent='בודק…';er.textContent='';
+  try{const raw=await derive(pw);await open(raw);
+    try{localStorage.setItem(KK,JSON.stringify({k:btoa(String.fromCharCode(...raw)),exp:Date.now()+90*DAY}))}catch(_){}}
+  catch(_){er.textContent='הסיסמה לא נכונה. נסו שוב.';btn.disabled=false;btn.textContent='כניסה';}});
+});
+</script>
+<div class="wrap">
+<header class="top"><div class="logo" aria-hidden="true"><span></span></div><div><h1>מה הקוד אומר?</h1>
+<p class="sub">שלושה צעדים: יצרן, דגם וקוד מהצג.</p></div></header>
+
+<form class="panel" id="f" autocomplete="off">
+  <div class="lcd" aria-live="polite">
+    <div class="m" id="lm">MODEL ---</div>
+    <div class="c" id="lc">CODE<span class="blink">_</span></div>
+  </div>
+  <div class="step">
+    <div class="lbl"><i>1</i>יצרן</div>
+    <div class="brands" id="brands" role="group" aria-label="יצרן"></div>
+    <select id="brand" class="vh" tabindex="-1" aria-hidden="true"><option value="">בחרו יצרן</option></select>
+  </div>
+  <div class="step">
+    <label class="lbl" for="msel"><i>2</i>דגם</label>
+    <select id="msel" required disabled><option value="">בחרו קודם יצרן</option></select>
+    <input id="model" hidden placeholder="הקלידו את שם הדגם" dir="ltr">
+  </div>
+  <div class="step">
+    <label class="lbl" for="code"><i>3</i>קוד התקלה מהצג</label>
+    <input id="code" class="code" placeholder="E000-0001" required inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="search">
+  </div>
+  <details class="more" id="more">
+    <summary>הוספת פרטים או תמונה של הצג <span>(לא חובה)</span></summary>
+    <label for="extra">מה עוד רואים או שומעים?</label>
+    <textarea id="extra" placeholder="למשל: הנייר נתקע ביציאה, יש רעש מהיחידה האחורית, הקוד מופיע אחרי הדלקה"></textarea>
+    <label class="file" id="fileWrap" hidden><input type="file" id="img" accept="image/*"><span id="fileTxt">📷 צרפו תמונה של הצג</span></label>
+  </details>
+  <div class="row">
+    <button class="go" id="go" type="submit">פענח קוד</button>
+    <button class="ghost" type="button" id="clr">ניקוי</button>
+  </div>
+</form>
+
+<section class="drum" id="drum" hidden aria-live="polite"></section>
+
+<div id="outWrap" hidden><div class="slot"></div><div class="sheet" id="out" aria-live="polite"></div></div>
+
+<section class="hist" id="hist" hidden>
+  <h2>חיפושים אחרונים</h2>
+  <div class="chips" id="chips"></div>
+</section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const W=s=>s.split('|');
+const norm=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9]+/g,'');
+const MODELS={
+ 'Canon':W('imageRUNNER 1133|imageRUNNER 1435|imageRUNNER 1643i|imageRUNNER 2002|imageRUNNER 2004|imageRUNNER 2202|imageRUNNER 2204|imageRUNNER 2206|imageRUNNER 2206iF|imageRUNNER 2224|imageRUNNER 2318|imageRUNNER 2420|imageRUNNER 2422|imageRUNNER 2520|imageRUNNER 2525|imageRUNNER 2530|imageRUNNER 2425|imageRUNNER 2625i|imageRUNNER 2630i|imageRUNNER 2645i|imageRUNNER ADVANCE 4025|imageRUNNER ADVANCE 4035|imageRUNNER ADVANCE 4045|imageRUNNER ADVANCE 4051|imageRUNNER ADVANCE 4225|imageRUNNER ADVANCE 4235|imageRUNNER ADVANCE 4245|imageRUNNER ADVANCE 4251|imageRUNNER ADVANCE 4525i|imageRUNNER ADVANCE 4535i|imageRUNNER ADVANCE 4545i|imageRUNNER ADVANCE 4551i|imageRUNNER ADVANCE 6055|imageRUNNER ADVANCE 6065|imageRUNNER ADVANCE 6075|imageRUNNER ADVANCE 6255|imageRUNNER ADVANCE 6265|imageRUNNER ADVANCE 6275|imageRUNNER ADVANCE 6555i|imageRUNNER ADVANCE 6565i|imageRUNNER ADVANCE 6575i|imageRUNNER ADVANCE C2020|imageRUNNER ADVANCE C2025|imageRUNNER ADVANCE C2030|imageRUNNER ADVANCE C2220|imageRUNNER ADVANCE C2225|imageRUNNER ADVANCE C2230|imageRUNNER ADVANCE C3320|imageRUNNER ADVANCE C3325|imageRUNNER ADVANCE C3330|imageRUNNER ADVANCE C3520i|imageRUNNER ADVANCE C3525i|imageRUNNER ADVANCE C3530i|imageRUNNER ADVANCE C5030|imageRUNNER ADVANCE C5035|imageRUNNER ADVANCE C5235|imageRUNNER ADVANCE C5240|imageRUNNER ADVANCE C5535i|imageRUNNER ADVANCE C5540i|imageRUNNER ADVANCE C5550i|imageRUNNER ADVANCE C5560i|imageRUNNER ADVANCE C7055|imageRUNNER ADVANCE C7065|imageRUNNER ADVANCE C7270|imageRUNNER ADVANCE C7280|imageRUNNER ADVANCE DX 4725i|imageRUNNER ADVANCE DX 4735i|imageRUNNER ADVANCE DX 4745i|imageRUNNER ADVANCE DX 4751i|imageRUNNER ADVANCE DX 6855i|imageRUNNER ADVANCE DX 6860i|imageRUNNER ADVANCE DX 6870i|imageRUNNER ADVANCE DX C3720i|imageRUNNER ADVANCE DX C3725i|imageRUNNER ADVANCE DX C3730i|imageRUNNER ADVANCE DX C3826i|imageRUNNER ADVANCE DX C3830i|imageRUNNER ADVANCE DX C3835i|imageRUNNER ADVANCE DX C5840i|imageRUNNER ADVANCE DX C5850i|imageRUNNER ADVANCE DX C5860i|imageRUNNER ADVANCE DX C5870i|imageRUNNER ADVANCE DX 8786|imageRUNNER ADVANCE DX 8795|imageRUNNER ADVANCE DX 8705|i-SENSYS MF443dw|i-SENSYS MF445dw|i-SENSYS MF453dw|i-SENSYS MF455dw|i-SENSYS MF465dw|i-SENSYS MF542x|i-SENSYS MF552dw|i-SENSYS MF641Cw|i-SENSYS MF643Cdw|i-SENSYS MF645Cx|i-SENSYS MF655Cdw|i-SENSYS MF657Cdw|i-SENSYS MF742Cdw|i-SENSYS MF746Cx|i-SENSYS MF754Cdw'),
+ 'Konica Minolta':W('bizhub 163|bizhub 211|bizhub 215|bizhub 223|bizhub 283|bizhub 363|bizhub 423|bizhub 224e|bizhub 284e|bizhub 364e|bizhub 454e|bizhub 554e|bizhub 225i|bizhub 227|bizhub 287|bizhub 367|bizhub 300i|bizhub 308|bizhub 360i|bizhub 368|bizhub 458|bizhub 558|bizhub 450i|bizhub 550i|bizhub 650i|bizhub 750i|bizhub 301i|bizhub 361i|bizhub 451i|bizhub 551i|bizhub 651i|bizhub 751i|bizhub 4000i|bizhub 4020i|bizhub 4050i|bizhub 4052|bizhub 4422|bizhub 4750i|bizhub 658e|bizhub 758|bizhub 808|bizhub 958|bizhub C220|bizhub C280|bizhub C360|bizhub C224|bizhub C284|bizhub C364|bizhub C454|bizhub C554|bizhub C224e|bizhub C284e|bizhub C364e|bizhub C454e|bizhub C554e|bizhub C227|bizhub C287|bizhub C258|bizhub C308|bizhub C368|bizhub C458|bizhub C558|bizhub C658|bizhub C659|bizhub C759|bizhub C250i|bizhub C300i|bizhub C360i|bizhub C450i|bizhub C550i|bizhub C650i|bizhub C750i|bizhub C251i|bizhub C301i|bizhub C361i|bizhub C451i|bizhub C551i|bizhub C651i|bizhub C751i|bizhub C3100i|bizhub C3300i|bizhub C3320i|bizhub C3350i|bizhub C4000i|bizhub C4050i'),
+ 'Lexmark':W('MB2236adw|MB2338adw|MB2442adwe|MB2546ade|MB2650adwe|MB3442adw|MX310dn|MX317dn|MX410de|MX417de|MX421ade|MX431adn|MX331adn|MX432adwe|XM3142|MX510de|MX511de|MX517de|MX521ade|MX522adhe|MX532adwe|MX610de|MX611de|MX617de|MX622ade|MX632adwe|MX711de|MX722ade|MX811de|MX812dfe|MX822ade|MX826ade|MX910de|MX911dte|MX912dxe|MX931dse|MC3224dwe|MC3326adwe|MC3426adw|CX310dn|CX317dn|CX331adwe|CX410de|CX417de|CX421adn|CX431adw|CX510de|CX517de|CX522ade|CX532adwe|CX622ade|CX625ade|CX635adwe|CX725de|CX730de|CX735adse|CX820de|CX825de|CX860de|CX920de|CX921de|CX922de|CX923dte|CX924dte|XC2235|XC4240|XM1242|XM3250|XM7355'),
+};
+for(const k in MODELS)MODELS[k]=[...new Set(MODELS[k])];
+$('brand').insertAdjacentHTML('beforeend',Object.keys(MODELS).map(b=>`<option>${esc(b)}</option>`).join(''));
+$('brands').innerHTML=Object.keys(MODELS).map(b=>`<button type="button" class="bb" data-b="${esc(b)}" aria-pressed="false" dir="ltr">${esc(b)}</button>`).join('');
+function syncB(b){for(const x of document.querySelectorAll('.bb'))x.setAttribute('aria-pressed',String(x.dataset.b===b));}
+$('brands').addEventListener('click',e=>{const x=e.target.closest('.bb');if(!x)return;$('brand').value=x.dataset.b;$('brand').dispatchEvent(new Event('change'));if(!$('msel').disabled)$('msel').focus();});
+/* model picker: the phone's own list, grouped by series, plus manual entry */
+const OTHER='__other';
+const series=m=>{const t=m.split(' ');if(t[0]==='i-SENSYS')return 'i-SENSYS';if(t.length<2)return (m.match(/^[A-Z]+/i)||[m])[0].toUpperCase();return t.slice(0,-1).join(' ')+(/^C\d/.test(t[t.length-1])?' — צבע':' — שחור-לבן');};
+const setBrand=b=>{$('brand').value=b;syncB(b);const ms=MODELS[b]||[],sel=$('msel');
+  if(!ms.length){sel.innerHTML='<option value="">בחרו קודם יצרן</option>';sel.disabled=true;$('model').hidden=true;$('model').value='';return;}
+  const g={};ms.forEach(m=>(g[series(m)]=g[series(m)]||[]).push(m));
+  sel.innerHTML=`<option value="">בחרו דגם (${ms.length})</option>`+Object.entries(g).map(([k,v])=>`<optgroup label="${esc(k)}">${v.map(m=>`<option>${esc(m)}</option>`).join('')}</optgroup>`).join('')+`<option value="${OTHER}">הדגם שלי לא ברשימה — הקלדה ידנית</option>`;
+  sel.disabled=false;sel.value='';$('model').hidden=true;$('model').value='';};
+const setModel=m=>{const ms=MODELS[$('brand').value]||[];
+  if(!m){$('msel').value='';$('model').hidden=true;$('model').value='';}
+  else if(ms.includes(m)){$('msel').value=m;$('model').hidden=true;$('model').value=m;}
+  else{$('msel').value=OTHER;$('model').hidden=false;$('model').value=m;}};
+const fullModel=()=>{const b=$('brand').value,m=$('model').value.trim();
+  return !b||b==='other'||m.toLowerCase().startsWith(b.toLowerCase())?m:`${b} ${m}`.trim();};
+$('brand').addEventListener('change',()=>{setBrand($('brand').value);lcd();showDrum?.();});
+$('msel').addEventListener('change',()=>{const v=$('msel').value;
+  if(v===OTHER){$('model').hidden=false;$('model').value='';$('model').focus();}
+  else{$('model').hidden=true;$('model').value=v;}lcd();showDrum();});
+$('model').addEventListener('change',()=>showDrum());
+const KEY='copier-codes-hist';
+let hist=[];try{hist=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+let sample=null,imgBlob=null,busy=null,CODES=null;
+let CANON=null;
+/* official manufacturer text: exact code, or a Lexmark pattern with x/y/z placeholders */
+const pat=c=>new RegExp('^'+c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/[xyz]$/,'[A-Z0-9]?').replace(/[xyz]/g,'[A-Z0-9]')+'$','i');
+function official(brand,code){
+  let q=code.toUpperCase().replace(/\s+/g,'');
+  if(brand==='Canon'){ if(!CANON)return null;
+    let cq=q.replace(/-/g,'');if(/^E000\d{3}$/.test(cq))cq='E'+cq.slice(4);
+    if(!/^E\d{3}/.test(cq))return null;
+    const same=/DX\s*87\d\d/i.test(cur_model);
+    const hit=CANON.filter(e=>e.c[0].replace(/-/g,'').startsWith(cq)).map(e=>Object.assign({},e,{same}));
+    if(!hit.length)return null;
+    const r=hit.slice(0,10);r.more=hit.length-r.length;return r;}
+  if(!CODES)return null;
+  if(brand==='Konica Minolta'&&/^\d{4}$/.test(q))q='C'+q;
+  const hit=CODES.filter(e=>e.b===brand&&e.c.some(c=>c.toUpperCase()===q||pat(c).test(q)));
+  if(!hit.length)return null;
+  const fam=e=>(e.m||[]).some(f=>f.split('/').some(x=>new RegExp('^'+x.replace(/x/g,'\\d')+'','i').test(norm(cur_model.replace(/^lexmark\s*/i,'')))));
+  const mine=hit.filter(fam);
+  return mine.length?mine:hit.slice(0,2);}
+let cur_model='';
+/* drum lookup for Konica Minolta */
+let DRUMS=null;
+window.__data.then(d=>{CODES=Array.isArray(d.codes)?d.codes:null;CANON=Array.isArray(d.canon)?d.canon:null;DRUMS=Array.isArray(d.drums)?d.drums:null;showDrum();}).catch(()=>{});
+const drumKey=m=>norm(String(m).replace(/^konica\s*minolta\s*/i,''));
+async function showDrum(){
+  const box=$('drum');
+  if($('brand').value!=='Konica Minolta'||!$('model').value.trim()){box.hidden=true;return;}
+  const m=$('model').value.trim(),k=drumKey(m);
+  let saved=null;
+  if(db){try{const sn=await db.collection('drums').doc(k).get();if(sn.exists)saved=sn.data();}catch(_){}}
+  if(drumKey($('model').value.trim())!==k)return;
+  const hit=(DRUMS||[]).find(d=>d.models.some(x=>drumKey(x)===k));
+  const part=(t,v)=>v?`<div class="part"><small>${esc(t)}</small><b>${esc(v)}</b></div>`:'';
+  let h=`<h2>איזה תוף מתאים ל-<span dir="ltr">${esc(m)}</span>?</h2>`;
+  if(saved){
+    h+=`<div class="parts">${part('שחור (K)',saved.k)}${part('צבע (C/M/Y)',saved.cmy)}</div><p class="small">נשמר על ידיכם${saved.note?` · ${esc(saved.note)}`:''}.</p>`;
+  }else if(hit){
+    h+=`${hit.unit?`<p class="small" style="margin-top:0">${esc(hit.unit)}</p>`:''}<div class="parts">${part('שחור (K)',hit.k)}${part('צבע (C/M/Y)',hit.cmy)}</div>
+    <p class="small">${hit.sure?'מתאים לכל הדגמים בסדרה':'<b>לא מאומת במלואו:</b> '+esc(hit.note||'')} · אותו תוף ל: <span dir="ltr">${esc(hit.models.join(', '))}</span><br>
+    מקור: ${hit.src.map(([n,u])=>/^https:\/\//.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)).join(' · ')}<br>
+    לפני הזמנה כדאי להשוות למספר החלק שעל התוף הישן.</p>`;
+  }else{
+    h+=`<p style="margin:0">עדיין אין במאגר נתון על התוף לדגם הזה. מספר החלק כתוב בדרך כלל על מדבקה על התוף עצמו.</p>`;
+  }
+  if(db&&canW)h+=`<div class="acts"><button class="ghost" type="button" id="dfix">${saved||hit?'תיקון התוף לדגם הזה':'הוספת התוף לדגם הזה'}</button></div>`;
+  box.innerHTML=h;box.hidden=false;
+}
+$('drum').addEventListener('click',e=>{
+  if(e.target.id!=='dfix')return;e.target.hidden=true;
+  $('drum').insertAdjacentHTML('beforeend',`<form id="dform"><label for="dk">תוף שחור (K)</label><input id="dk" dir="ltr" placeholder="DR-316K">
+   <label for="dc">תוף צבע (C/M/Y) — אם יש</label><input id="dc" dir="ltr" placeholder="DR-316 C/M/Y">
+   <label for="dn">הערה (לא חובה)</label><input id="dn">
+   <div class="acts"><button class="go" type="submit">שמירה</button></div><p class="small" id="dm">יוצג לכל מי שמשתמש בדף, לפני הנתון הכללי.</p></form>`);
+  $('dk').focus();});
+$('drum').addEventListener('submit',async e=>{e.preventDefault();
+  const v={k:$('dk').value.trim(),cmy:$('dc').value.trim(),note:$('dn').value.trim(),model:$('model').value.trim(),updated:Date.now()};
+  if(!v.k&&!v.cmy){$('dm').textContent='צריך למלא לפחות תוף אחד.';return;}
+  try{await db.collection('drums').doc(drumKey(v.model)).set(v);showDrum();}catch(_){$('dm').textContent='השמירה נכשלה. ייתכן שאין לך הרשאת עריכה בדף.';}});
+
+const lcd=()=>{const m=fullModel(),c=$('code').value.trim();
+  $('lm').textContent=m?m.toUpperCase():'MODEL ---';
+  $('lc').innerHTML=c?esc(c.toUpperCase()):'CODE<span class="blink">_</span>';};
+$('model').addEventListener('input',lcd);$('code').addEventListener('input',lcd);
+const restore=(b,m)=>{if(MODELS[b]){setBrand(b);setModel(m||'');}else{setBrand('');}};
+try{const d=JSON.parse(localStorage.getItem(KEY+'-last')||'null');if(d)restore(d.b,d.mo??d.m);else setBrand('');}catch(e){setBrand('')}
+lcd();
+
+const showHist=()=>{ $('hist').hidden=!hist.length;
+  $('chips').innerHTML=hist.map((h,i)=>`<button class="chip" type="button" data-i="${i}">${esc(h.model)} · <b>${esc(h.code)}</b><br><span style="color:var(--mute)">${esc(h.r.title||'')}</span></button>`).join('');};
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const h=hist[+b.dataset.i];
+  h.b!==undefined?restore(h.b,h.mo):restore('other',h.model);$('code').value=h.code;lcd();showDrum();render(h.r,h.model,h.code);});
+showHist();
+
+const list=a=>Array.isArray(a)&&a.length?a.map(x=>`<li>${esc(x)}</li>`).join(''):'';
+const sev={low:['קל — אפשר להמשיך לעבוד',''],medium:['בינוני',''],high:['חמור — כדאי טכנאי','hi']};
+let cur=null;
+function render(r,model,code,verified,off){
+  off=off||r.off||null;cur={r,model,code,verified};
+  const s=sev[r.severity]||null;
+  $('out').innerHTML=`
+   <h2>${esc(r.title||'פענוח הקוד')}</h2>
+   <div>${s?`<span class="tag ${s[1]}">${esc(s[0])}</span>`:''}${r.userFixable?'<span class="tag">אפשר לטפל לבד</span>':'<span class="tag hi">דורש טכנאי</span>'}<span class="tag" dir="ltr">${esc(model)} · ${esc(code)}</span>${verified?'<span class="tag ok">✓ מאומת על ידיכם</span>':''}</div>
+   <h3>מה זה אומר</h3><p style="margin:0">${esc(r.meaning)}</p>
+   ${off?off.map(e=>`<div class="src off" dir="ltr" lang="en"><small>מקור רשמי · ${esc(e.src)}${e.m?` · ${esc(e.m.join(', '))}`:''}</small><b>${esc(e.c.length>3?code:e.c.join(', '))}: ${esc(e.t)}</b>${e.d?`<br>${esc(e.d)}`:''}${e.b==='Canon'?(e.s?`<details><summary>פירוט לטכנאי מהמדריך</summary>${esc(e.s)}</details>`:''):(e.s?`<br>${esc(e.s)}`:'')}${/^https:\/\//.test(e.url)?`<br><a href="${esc(e.url)}" target="_blank" rel="noopener">לעמוד המקור</a>`:''}</div>`).join('')+(off.more?`<p class="small">ועוד ${off.more} תתי-קודים. הקלידו את הקוד המלא (למשל E000-0001) כדי לצמצם.</p>`:'')+(off[0].b==='Canon'&&!off[0].same?'<p class="small">הטקסט נלקח ממדריך השירות של סדרת DX 8700. בדגם שלך המשמעות הכללית של הקוד בדרך כלל זהה, אבל תתי-הקודים והחלקים יכולים להיות שונים.</p>':''):''}
+   ${!off&&(r.english||r.englishDetail)?`<div class="src" dir="ltr" lang="en"><b>${esc(r.english||'')}</b>${r.englishDetail?`<br>${esc(r.englishDetail)}`:''}</div>`:''}
+   ${list(r.causes)?`<h3>סיבות אפשריות</h3><ul>${list(r.causes)}</ul>`:''}
+   ${list(r.techSteps)?`<h3>מה לבדוק (לטכנאי)</h3><ol>${list(r.techSteps)}</ol>`:''}
+   ${list(r.steps)?`<h3>צעדים פשוטים שגם הלקוח יכול לנסות</h3><ol>${list(r.steps)}</ol>`:''}
+   ${r.whenTech?`<h3>מתי להזמין טכנאי</h3><p style="margin:0">${esc(r.whenTech)}</p>`:''}
+   ${r.caution?`<div class="note">${esc(r.caution)}</div>`:''}
+   ${list(r.alternatives)?`<h3>משמעויות אפשריות אחרות</h3><ul class="alt">${list(r.alternatives)}</ul>`:''}
+   <div class="acts">${db&&canW?`<button class="ghost" type="button" id="fix">${verified?'עריכת ההסבר':'תיקון ושמירה כמאומת'}</button>`:''}${verified&&sample?'<button class="ghost" type="button" id="askc">שאל גם את Claude</button>':''}</div>
+   ${verified?`<p class="small">הסבר שנשמר במאגר של הדף${r.by?` · ${esc(r.by)}`:''}.</p>`:`<p class="small">ודאות: ${esc(({high:'גבוהה',medium:'בינונית',low:'נמוכה'})[r.confidence]||'לא ידועה')}. ${off?'הקוד והתיאור באנגלית נלקחו מהמקור של היצרן; ההסבר בעברית נכתב על ידי Claude לפי המקור.':'הקוד לא נמצא בטבלה הרשמית, ולכן ההסבר נוצר על ידי Claude מהזיכרון ועלול לטעות;'} לפני פתיחת המכונה או החלפת חלקים בדקו מול מדריך השירות של היצרן.</p>`}`;
+  $('outWrap').hidden=false;$('outWrap').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+const prompt=(model,code,extra,hasImg,off)=>`You are a senior field service technician for office copiers/MFPs with access to the manufacturers' service manuals in your memory. A technician in Israel asks about an error code.
+Brand and model: ${JSON.stringify(model)}
+Code shown on the display: ${JSON.stringify(code)}
+Extra details: ${JSON.stringify(extra||'none')}
+${hasImg?'A photo of the display is attached: read the exact code and message from it, it overrides the typed code if they differ.':''}
+${off?`OFFICIAL MANUFACTURER TEXT for this code (authoritative — base your whole answer on it, never contradict it, do not add other meanings):
+${off.map(e=>`- ${e.c.join(', ')}: ${e.t}${e.d?` | Detection: ${e.d}`:''}${e.s?` | ${e.b==='Canon'?'Remedy':'Solution'}: ${e.s.slice(0,900)}`:''} (${e.src}${e.m?', models '+e.m.join(', '):''})`).join('\n')}
+${off[0].b==='Canon'&&!off[0].same?'NOTE: this text is from the service manual of the imageRUNNER ADVANCE DX 8700 series, and the user\'s model is a different series. The main meaning of the E### group is usually the same across imageRUNNER ADVANCE models, but detail codes, thresholds, connector and part names can differ: explain the general meaning, mention this in "caution", set confidence "medium".':'Set confidence "high".'}
+${off.length>1?'Several detail codes match: summarise what they share, then list each detail code briefly in "alternatives" as "CODE: meaning".':'Alternatives empty.'}
+Set "english" to the official title text exactly. Use the Remedy for "techSteps" (translated, concise).
+`:''}Work carefully:
+1. Identify the code system of this brand and series (e.g. Ricoh SC### where the first digit is the unit group: 1xx scanning, 2xx laser, 3xx charge/development, 4xx transfer/drum, 5xx fusing/drive/paper feed, 6xx communication/controller, 7xx peripherals, 8xx controller/HDD, 9xx firmware; Canon E### with a detail code E###-####; Konica Minolta C#### trouble codes and J-codes for jams; Kyocera C#### service calls and J#### jams; Sharp letter+digits like H3-00, L4-01, E7-xx, U2-xx, F2-xx; Xerox chain-link ###-###; Toshiba C###/F### and E### jams; HP 49/50/59/79 and Enterprise ##.##.##; Brother/Epson/Lexmark/OKI their own). Note if the code is a jam code, a service call (SC), or a supply/user message.
+2. Give the meaning documented for THIS series. Codes with the same number can mean different things in different series and generations — if the meaning changed between generations, say which applies.
+3. Be honest: if you do not actually know this specific code for this brand, say so plainly in "meaning", set confidence to "low", and do NOT invent a specific part. List what the code group generally indicates and other possible meanings in "alternatives".
+Answer ONLY with JSON. All text in clear, simple Hebrew; keep part names and code terms in English in parentheses (e.g. "יחידת הקיבוע (Fusing unit)"):
+{"title":"short Hebrew title","english":"the code's official English name/description exactly as written in the manufacturer's service manual or on the display (e.g. \"SC542: Fusing thermopile: Fusing temperature warm-up error\"); if unsure write your best English wording","englishDetail":"1-3 sentences in English: the manual's detection condition / definition","codeType":"service call|jam|supply|user message|unknown","meaning":"2-4 sentences: exactly what the machine detected","causes":["most likely first"],"steps":["safe steps an office user can try, in order"],"techSteps":["what a technician checks/replaces, in order"],"whenTech":"when to call a technician","severity":"low|medium|high","userFixable":true,"confidence":"high|medium|low","alternatives":["other possible meanings if unsure, else empty"],"caution":"safety warnings (hot fuser, high voltage, SC that must be reset by a technician) or uncertainty note, or empty string"}`;
+
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const b=$('brand').value,mo=$('model').value.trim(),model=fullModel(),code=$('code').value.trim().toUpperCase(),extra=$('extra').value.trim();
+  if(!model||!code)return;
+  if(db){try{const v=await findVerified(b,model,code);if(v){render(v,model,code,true);remember(b,mo,model,code,v);return;}}catch(_){}}
+  ask(b,mo,model,code,extra);
+});
+async function ask(b,mo,model,code,extra){
+  if(!sample){cur_model=model;const off=official(brandOf(model),code);
+    if(off){render({title:'תיאור רשמי של הקוד',meaning:'ההסבר המלא בעברית עוד לא מחובר. בינתיים מוצג התיאור הרשמי של היצרן, באנגלית.'},model,code,false,off);return;}
+    $('out').innerHTML='<p class="err">הקוד לא נמצא בטבלאות של היצרן. בדקו שהקוד הוקלד נכון, או צרפו תמונה של הצג.</p>';$('outWrap').hidden=false;return;}
+  busy?.abort();busy=new AbortController();
+  $('go').disabled=true;$('go').textContent='מפענח…';
+  $('lc').innerHTML=esc(code)+' <span class="blink">▮</span>';
+  $('out').innerHTML='<div class="loading" role="status"><span class="spin" aria-hidden="true"></span><div><b>מפענח את הקוד…</b><br>זה לוקח בדרך כלל 10 עד 30 שניות.</div></div>';$('outWrap').hidden=false;$('outWrap').scrollIntoView({behavior:'smooth',block:'start'});
+  try{
+    const opts={signal:busy.signal,modelTier:'complex'};
+    if(imgBlob)opts.images=[imgBlob];
+    cur_model=model;const off=official(brandOf(model),code);
+    const r=await sample.json(prompt(model,code,extra,!!imgBlob,off),opts);
+    if(r&&off)r.off=off;
+    if(!r||!r.meaning)throw {message:'empty'};
+    render(r,model,code,false);
+    remember(b,mo,model,code,r);
+  }catch(err){
+    if(err?.name==='AbortError')return;
+    const msg=err?.code==='rate_limited'?'יותר מדי בקשות ברצף. חכו דקה ונסו שוב.':err?.code==='not_granted'?'לא ניתן אישור לשאול את Claude מהדף הזה.':'משהו השתבש בפענוח. נסו שוב.';
+    $('out').innerHTML=`<p class="err">${esc(msg)}</p>`;$('outWrap').hidden=false;
+  }finally{$('go').disabled=false;$('go').textContent='פענח קוד';lcd();}
+}
+function remember(b,mo,model,code,r){
+  hist=[{model,b,mo,code,r},...hist.filter(h=>!(h.model===model&&h.code===code))].slice(0,8);
+  try{localStorage.setItem(KEY,JSON.stringify(hist));localStorage.setItem(KEY+'-last',JSON.stringify({b,mo}))}catch(_){}
+  showHist();
+}
+
+/* verified codes kept in the page's shared db */
+let db=null,canW=true;
+const keyOf=(brand,model,code)=>`${norm(brand)||'X'}_${norm(code)}_${model?norm(model):'ALL'}`;
+const brandOf=model=>{const b=$('brand').value;return b&&b!=='other'?b:String(model).split(' ')[0];};
+async function findVerified(b,model,code){
+  const br=b&&b!=='other'?b:brandOf(model);
+  for(const k of [keyOf(br,model,code),keyOf(br,'',code)]){
+    const snap=await Promise.race([db.collection('codes').doc(k).get(),new Promise((_,x)=>setTimeout(()=>x('t'),8000))]);
+    if(snap.exists)return snap.data();
+  }
+  return null;
+}
+const lines=t=>t.split('\n').map(x=>x.trim()).filter(Boolean);
+$('out').addEventListener('click',e=>{
+  if(e.target.id==='askc'&&cur){ask($('brand').value,$('model').value.trim(),cur.model,cur.code,$('extra').value.trim());return;}
+  if(e.target.id==='fix'&&cur){const r=cur.r,j=a=>esc((a||[]).join('\n'));
+    $('out').insertAdjacentHTML('beforeend',`<form class="ed" id="ed"><h3>שמירת ההסבר הנכון</h3>
+      <label for="e1">כותרת</label><input id="e1" value="${esc(r.title||'')}">
+      <label for="e7">המקור באנגלית (כמו במדריך השירות)</label><input id="e7" dir="ltr" value="${esc(r.english||'')}">
+      <label for="e8">הגדרה באנגלית</label><textarea id="e8" dir="ltr">${esc(r.englishDetail||'')}</textarea>
+      <label for="e2">מה זה אומר</label><textarea id="e2">${esc(r.meaning||'')}</textarea>
+      <label for="e3">סיבות (שורה לכל סיבה)</label><textarea id="e3">${j(r.causes)}</textarea>
+      <label for="e4">מה לעשות (שורה לכל צעד)</label><textarea id="e4">${j(r.steps)}</textarea>
+      <label for="e5">לטכנאי (שורה לכל צעד)</label><textarea id="e5">${j(r.techSteps)}</textarea>
+      <label for="e6">ההסבר נכון עבור</label><select id="e6"><option value="m">הדגם הזה בלבד (${esc(cur.model)})</option><option value="b">כל הדגמים של היצרן</option></select>
+      <div class="acts"><button class="go" type="submit">שמירה במאגר</button><button class="ghost" type="button" id="edx">ביטול</button></div>
+      <p class="small" id="edm">ההסבר יישמר בדף וכל מי שמשתמש בו יראה אותו בפעם הבאה שיחפש את הקוד הזה.</p></form>`);
+    e.target.hidden=true;$('e2').focus();}
+  if(e.target.id==='edx'){$('ed').remove();const f=$('fix');if(f)f.hidden=false;}
+});
+$('out').addEventListener('submit',async e=>{
+  if(e.target.id!=='ed')return;e.preventDefault();
+  const br=brandOf(cur.model),all=$('e6').value==='b';
+  const v={title:$('e1').value.trim(),english:$('e7').value.trim(),englishDetail:$('e8').value.trim(),meaning:$('e2').value.trim(),causes:lines($('e3').value),steps:lines($('e4').value),techSteps:lines($('e5').value),
+    severity:cur.r.severity||'',userFixable:!!cur.r.userFixable,brand:br,model:all?'':cur.model,code:cur.code,updated:Date.now()};
+  if(!v.meaning){$('edm').textContent='צריך למלא לפחות "מה זה אומר".';return;}
+  try{await db.collection('codes').doc(keyOf(br,all?'':cur.model,cur.code)).set(v);render(v,cur.model,cur.code,true);}
+  catch(err){$('edm').textContent='השמירה נכשלה. ייתכן שאין לך הרשאת עריכה בדף הזה.';}
+});
+
+$('clr').addEventListener('click',()=>{$('code').value='';$('extra').value='';imgBlob=null;$('img').value='';$('fileTxt').textContent='📷 צרפו תמונה של הצג';$('outWrap').hidden=true;lcd();$('code').focus();});
+$('img').addEventListener('change',e=>{imgBlob=e.target.files[0]||null;$('fileTxt').textContent=imgBlob?'✓ תמונה צורפה':'📷 צרפו תמונה של הצג';});
+
+(async()=>{try{db=await window.claude?.use?.('db');try{const u=await window.claude?.use?.('user');if(u&&(await u.can('data.write'))===false)canW=false;}catch(_){}showDrum();if(cur)render(cur.r,cur.model,cur.code,cur.verified);}catch(_){db=null}})();
+(async()=>{try{
+  sample=await window.claude?.use?.('sample');
+  if(sample){try{const l=await sample.limits();if(l?.images)$('fileWrap').hidden=false;}catch(_){}}
+}catch(_){sample=null}})();
+}
+</script>
+</body>
+</html>
