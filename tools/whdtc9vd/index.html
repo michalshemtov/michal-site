@@ -100,8 +100,8 @@ box-shadow:0 4px 0 var(--keyd);transition:transform .08s}
 .step{margin-top:16px}
 .lbl{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;margin-bottom:8px}
 .lbl i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--key);color:#fff;font-size:14px}
-.brands{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.bb{min-height:56px;border-radius:14px;border:2px solid var(--edge);background:var(--paper);color:var(--ink);font:700 17px Rubik,sans-serif;cursor:pointer;padding:6px 10px}
+.brands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bb{min-height:58px;line-height:1.15;border-radius:14px;border:2px solid var(--edge);background:var(--paper);color:var(--ink);font:700 17px Rubik,sans-serif;cursor:pointer;padding:6px 10px}
 .bb:hover{border-color:var(--mute)}
 .bb[aria-pressed=true]{border-color:var(--key);background:light-dark(#fff1ea,#3a2a22);box-shadow:0 0 0 3px light-dark(#ffd9c7,#5a3220)}
 select,input,textarea{min-height:52px;border-radius:12px;font-size:17px}
@@ -125,7 +125,7 @@ input.code{font-size:24px;letter-spacing:.06em;min-height:60px}
 .sheet ol li::before{content:counter(n);position:absolute;inset-inline-start:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:14px;font-weight:700}
 .sheet .tag{margin:4px 0 0 6px;padding:4px 12px;font-size:14px}
 .src details summary{cursor:pointer;margin-top:8px;font-family:Rubik,sans-serif;direction:rtl;text-align:right}
-@media(max-width:600px){.wrap{padding-top:16px}.lcd{min-height:70px}.lcd .c{font-size:30px}.sheet{padding-inline:14px}.top h1{font-size:28px}}
+@media(max-width:600px){.bb{font-size:15px;padding:6px 4px}.wrap{padding-top:16px}.lcd{min-height:70px}.lcd .c{font-size:30px}.sheet{padding-inline:14px}.top h1{font-size:28px}}
 </style>
 
 <style>
@@ -133,11 +133,13 @@ input.code{font-size:24px;letter-spacing:.06em;min-height:60px}
 .gate form{background:var(--panel);border:1px solid var(--edge);border-radius:22px;padding:28px;width:min(380px,100%);box-shadow:0 18px 40px -22px rgba(0,0,0,.45)}
 .gate h1{font-size:28px;margin:14px 0 6px}.gate form{text-align:center}.gate .logo{margin:0 auto;width:64px;height:64px}
 .pw{position:relative;margin-bottom:12px}.pw input{margin:0;padding-inline-end:70px;text-align:left;min-height:56px}
-.pw button{position:absolute;inset-inline-end:6px;top:6px;bottom:6px;width:auto;min-height:0;padding:0 12px;background:transparent;color:var(--mute);border:1px solid var(--edge);border-radius:8px;font:500 14px Rubik,sans-serif}
+
 .ghint{color:var(--mute);font-size:14px;margin:6px 0 0!important}.gate p{color:var(--mute);margin:0 0 18px}
 .gate input{width:100%;font:18px 'Share Tech Mono',monospace;padding:12px 14px;border-radius:10px;border:1px solid var(--edge);background:var(--paper);color:var(--ink);margin-bottom:12px}
 .gate button{width:100%;min-height:50px;border:0;border-radius:12px;background:var(--key);color:#fff;font:700 18px Rubik,sans-serif;cursor:pointer}
 .gate button:disabled{opacity:.6}.gate .gerr{color:var(--warn);min-height:1.4em;margin:10px 0 0;font-size:15px}
+.gate .pw button{position:absolute;left:6px;top:6px;bottom:6px;width:auto;min-height:0;padding:0 12px;background:transparent;color:var(--mute);border:1px solid var(--edge);border-radius:8px;font:500 14px Rubik,sans-serif}
+.gate .pw input{margin:0;padding:12px 76px;text-align:center}
 body.locked>.wrap{display:none}body:not(.locked)>.gate{display:none}
 </style>
 <meta name="app-api" content="">
@@ -235,7 +237,7 @@ document.getElementById('gf').addEventListener('submit',async e=>{e.preventDefau
     <input id="code" class="code" placeholder="E000-0001" required inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="search">
   </div>
   <details class="more" id="more">
-    <summary>הוספת פרטים או תמונה של הצג <span>(לא חובה)</span></summary>
+    <summary>פרטים נוספים או תמונה <span>(לא חובה)</span></summary>
     <label for="extra">מה עוד רואים או שומעים?</label>
     <textarea id="extra" placeholder="למשל: הנייר נתקע ביציאה, יש רעש מהיחידה האחורית, הקוד מופיע אחרי הדלקה"></textarea>
     <label class="file" id="fileWrap" hidden><input type="file" id="img" accept="image/*"><span id="fileTxt">📷 צרפו תמונה של הצג</span></label>
