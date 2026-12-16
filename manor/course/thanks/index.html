@@ -26,6 +26,8 @@ li{margin:8px 0}
 .note b{color:#3a2226}
 small{display:block;margin-top:18px;font-size:14px;color:#76585c}
 a{color:#8c3346}
+.btn-wa{display:block;margin:14px auto 0;max-width:360px;background:#fffdf9;color:#8c3346;border:2px solid #8c3346;box-shadow:none;font-size:17px;padding:13px 22px}
+.wa-hint{font-size:14px;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -39,8 +41,14 @@ a{color:#8c3346}
     <li>פרטי הכניסה לקורס מגיעים אלייך במייל, ואפשר להתחיל מיד.</li>
   </ol>
   <a class="btn" href="https://my.schooler.biz/s/124944/manor-branding?tid=21113">לכניסה לקורס</a>
+  <a class="btn btn-wa" id="wa-self" href="#">לשלוח לעצמי את הקישור בוואטסאפ</a>
+  <p class="wa-hint">ככה הקישור לקורס נשמר אצלך גם אם המייל לא מגיע. בוואטסאפ בוחרים את עצמך (או צ'אט "הודעות שמורות") ושולחים.</p>
   <div class="note"><b>לא מוצאת את המייל?</b> הוא לפעמים מגיע לתיקייה "קידומי מכירות" או "עדכונים", או לספאם. כדאי להעביר אותו לתיבה הראשית כדי שגם העדכונים הבאים יגיעו.</div>
   <small>שמרי את הדף הזה, או את המייל, לכניסה בפעם הבאה. שאלה על הקורס? אפשר לכתוב למנור מסלם בוואטסאפ: <a href="https://wa.me/972524850808">052-4850808</a></small>
 </main>
+<script>
+(function(){var u='https://my.schooler.biz/s/124944/manor-branding?tid=21113',m='הקישור שלי לקורס המיתוג של מנור:\n'+u+'\n\nלא מוצאת את מייל הכניסה? לבדוק ב"קידומי מכירות", "עדכונים" או ספאם.';
+document.getElementById('wa-self').href='https://wa.me/?text='+encodeURIComponent(m)})();
+</script>
 </body>
 </html>
