@@ -75,6 +75,7 @@ description: "קביעת פגישה ראשונה עם מיכל שם טוב: טי
 .bk legend{font-weight:800;margin-bottom:8px;font-size:1.05rem}
 .bk .chips{display:flex;flex-wrap:wrap;gap:8px}
 .bk .chips button{font:inherit;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--nude-2,#e6d6c9);background:#fffaf6;color:inherit;font-weight:600;cursor:pointer}
+.bk .chips button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
 .bk .chips button.sel{background:var(--acc,#7a2e3a);border-color:var(--acc,#7a2e3a);color:#fff}
 .bk label{display:block;font-weight:800;margin:6px 0 6px}
 .bk input[type=text],.bk input[type=tel],.bk input[type=email]{width:100%;max-width:420px;min-height:46px;border:1.5px solid var(--nude-2,#e6d6c9);border-radius:10px;padding:8px 12px;font:inherit;background:#fff;margin-bottom:12px}
@@ -99,8 +100,15 @@ var box=document.getElementById('dates'),d=new Date();d.setHours(12,0,0,0);
 d.setDate(d.getDate()+1);while(d.getDay()!==DAY)d.setDate(d.getDate()+1);
 for(var i=0;i<WEEKS;i++){var b=document.createElement('button');b.type='button';
   var lbl=d.getDate()+'.'+(d.getMonth()+1);b.dataset.v=lbl;b.dataset.iso=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);b.textContent=lbl;box.appendChild(b);d.setDate(d.getDate()+7)}
-form.querySelectorAll('.chips').forEach(function(g){g.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
+var BUSY={};
+function mark(){var hs=form.querySelectorAll('[data-name=hour] button');
+  hs.forEach(function(h){var off=!!(sel.iso&&BUSY[sel.iso+' '+h.dataset.v]);h.disabled=off;if(off&&h.classList.contains('sel')){h.classList.remove('sel');h.setAttribute('aria-pressed',false);delete sel.hour}});
+  box.querySelectorAll('button').forEach(function(b){var all=true;hs.forEach(function(h){if(!BUSY[b.dataset.iso+' '+h.dataset.v])all=false});b.disabled=all;if(all&&b.classList.contains('sel')){b.classList.remove('sel');delete sel.date;delete sel.iso}})}
+if(CAL){try{var ds=[].map.call(box.querySelectorAll('button'),function(b){return b.dataset.iso}).join(','),hrs=[].map.call(form.querySelectorAll('[data-name=hour] button'),function(b){return b.dataset.v}).join(',');
+  fetch(CAL+'?a=slots&dates='+ds+'&hours='+hrs).then(function(r){return r.json()}).then(function(j){(j.busy||[]).forEach(function(k){BUSY[k]=1});mark()}).catch(function(){})}catch(x){}}
+form.querySelectorAll('.chips').forEach(function(g){g.addEventListener('click',function(e){var t=e.target.closest('button');if(!t||t.disabled)return;
   g.querySelectorAll('button').forEach(function(x){x.classList.toggle('sel',x===t);x.setAttribute('aria-pressed',x===t)});sel[g.dataset.name]=t.dataset.v;if(t.dataset.iso)sel.iso=t.dataset.iso;document.getElementById('bk-err').hidden=true;
+  if(g.dataset.name==='date')mark();
   if(g.dataset.name==='type')who(t.dataset.v);
   if(g.dataset.name==='type')document.getElementById('bk-note-l').textContent=t.dataset.v==='other'?'במשפט אחד, במה מדובר?':'משפט אחד על מה שמביא אתכם (לא חובה)'})});
 var q=new URLSearchParams(location.search).get('t');if(q&&TYPES[q]){var pre=form.querySelector('[data-name=type] [data-v='+q+']');pre&&pre.click()}
