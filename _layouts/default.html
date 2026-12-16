@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/theme-lp.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {% if en %}<link rel="stylesheet" href="{{ '/assets/css/ltr.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
   {% if site.data.settings.google_tag and site.data.settings.google_tag != "" %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.data.settings.google_tag }}"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ site.data.settings.google_tag }}');
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ site.data.settings.google_tag }}');{% if site.data.settings.ga4_id and site.data.settings.ga4_id != "" %}gtag('config','{{ site.data.settings.ga4_id }}');{% endif %}
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="cardcom"],a[href*="schooler"]');if(a)gtag('event','begin_checkout',{link_url:a.href});});</script>{% endif %}
 </head>
 <body class="lp-theme accent-{{ page.accent | default: 'wine' }}">
