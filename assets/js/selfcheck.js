@@ -1,13 +1,20 @@
 /* מנוע שאלונים "להכיר את עצמי" · מיכל שם טוב
-   טקסט מגדרי: "נקבה|זכר". בכל אלמנט עם data-g="נקבה|זכר" הטקסט מוחלף לפי המסלול שנבחר.
-   שימוש: SelfCheck({questions:[{t:'נקבה|זכר', d:'key'}], options:[...], onDone:function(answers,g){...}})
-   כפתורי התחלה: <button data-start="f"> ו-<button data-start="m"> */
+   לא שואלים מגדר, שואלים איך לפנות: f = בלשון נקבה, m = בלשון זכר, p = ברבים.
+   טקסט לפי הפנייה: "נקבה|זכר|רבים". בכל אלמנט עם data-g="נקבה|זכר|רבים" הטקסט מוחלף לפי הבחירה.
+   טקסט בלי "|" (ניטרלי ביחיד) מקבל ברבים המרה של כינויים: לך→לכם, שלך→שלכם, עצמך→עצמכם וכו'.
+   שימוש: SelfCheck({questions:[{t:'נקבה|זכר|רבים', d:'key'}], options:[...], onDone:function(answers,g){...}})
+   כפתורי התחלה: <button data-start="f">, <button data-start="m"> ו-<button data-start="p"> */
 (function(){
 var KEY='self_gender';
 function load(){try{return localStorage.getItem(KEY)}catch(e){return null}}
 function save(g){try{localStorage.setItem(KEY,g)}catch(e){}}
 var gender=load()||'f';
-function G(s){if(s==null)return '';var p=String(s).split('|');return gender==='m'&&p.length>1?p[1]:p[0]}
+var PL={'לך':'לכם','שלך':'שלכם','עצמך':'עצמכם','אצלך':'אצלכם','אותך':'אתכם','איתך':'איתכם','ממך':'מכם','בשבילך':'בשבילכם','עלייך':'עליכם','עליך':'עליכם','אלייך':'אליכם','אליך':'אליכם','בך':'בכם','לעצמך':'לעצמכם','מעצמך':'מעצמכם','בעצמך':'בעצמכם'};
+function plural(t){return t.replace(/(^|[^\u0590-\u05ff])(ו?)([\u0590-\u05ff]+)(?=$|[^\u0590-\u05ff])/g,function(m,a,v,w){return PL[w]?a+v+PL[w]:m})}
+function G(s){if(s==null)return '';var p=String(s).split('|');
+  if(gender==='m'&&p.length>1)return p[1];
+  if(gender==='p')return p.length>2?p[2]:plural(p.length>1?p[1]:p[0]);
+  return p[0]}
 function apply(){document.querySelectorAll('[data-g]').forEach(function(el){el.textContent=G(el.getAttribute('data-g'))});
   document.querySelectorAll('[data-start]').forEach(function(b){b.classList.toggle('alt',b.getAttribute('data-start')!==gender)})}
 window.G=G;
