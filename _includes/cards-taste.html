@@ -1,6 +1,6 @@
 {% comment %}
 טעימה במשחק "על השולחן" (דף /cards/): 7 קלפים מכל חפיסה פתוחים, ועוד 14 מכל חפיסה במייל.
-הטופס: שלושה טפסי רב מסר, אחד לכל צורת פנייה (settings.forms.rv.cards_taste_p / _f / _m), כל אחד לרשימה ולסדרת מיילים משלו.
+הטופס: שני טפסי רב מסר, אחד לכל צורת פנייה (settings.forms.rv.cards_taste_f / _m; בזוגיות אין פנייה ברבים, לבקשת מיכל), כל אחד לרשימה ולסדרת מיילים משלו.
 עמוד התודה של שלושת הטפסים ברב מסר: /cards/taste/
 {% endcomment %}
 {% assign rv = site.data.settings.forms.rv %}
@@ -43,9 +43,9 @@
 <h3>רוצים עוד 14 קלפים מכל חפיסה?</h3>
 <p style="margin:0">אשלח לכם אותם במייל, יחד עם כמה מילים ממני על איך משחקים בלי שזה נגמר בריב.</p>
 <p class="q" id="tzQ">איך לפנות אליך במיילים?</p>
-<div class="addr" role="group" aria-labelledby="tzQ"><button type="button" data-k="f" aria-pressed="false">לפנות אליי בלשון נקבה</button><button type="button" data-k="m" aria-pressed="false">לפנות אליי בלשון זכר</button><button type="button" data-k="p" aria-pressed="false">לפנות אליי ברבים</button></div>
+<div class="addr" role="group" aria-labelledby="tzQ"><button type="button" data-k="f" aria-pressed="false">לפנות אליי בלשון נקבה</button><button type="button" data-k="m" aria-pressed="false">לפנות אליי בלשון זכר</button></div>
 {% assign cons = "מאשר/ת לקבל ממיכל שם טוב את הקלפים, כמה מיילים על המשחק ועל I DO, ותכנים נוספים. אפשר להסיר את עצמכם בכל רגע." %}
-{% assign keys = "f,m,p" | split: "," %}
+{% assign keys = "f,m" | split: "," %}
 {% for k in keys %}{% assign key = "cards_taste_" | append: k %}
 <div class="tzf" data-k="{{ k }}" hidden>
 {% if rv[key] and rv[key] != "" %}{% include rv-form.html key=key button="שלחו לי את הקלפים" consent=cons %}{% else %}<p class="soon">הטופס יתחבר לרב מסר לפני העלייה לאוויר.</p>{% endif %}
