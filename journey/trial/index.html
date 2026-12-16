@@ -467,7 +467,7 @@ footer{position:relative}footer::before{top:0}
     </div>
     <ol class="ritual" aria-label="לפני שמתחילים">
       <li style="--c:var(--blue)"><b>עוצרים</b><span>שלוש נשימות איטיות, והטלפון בשקט</span></li>
-      <li style="--c:var(--green)"><b>מכוונים</b><span>שואלים בלב: מה אני צריך/ה היום?</span></li>
+      <li style="--c:var(--green)"><b>מכוונים</b><span>שואלים בלב: מה נחוץ לי היום?</span></li>
       <li style="--c:var(--bord)"><b>שולפים</b><span>בוחרים דרך ושולפים בלי לחשוב יותר מדי</span></li>
       <li style="--c:var(--blue)"><b>מקשיבים</b><span>קוראים לאט, נותנים לזה להדהד וכותבים</span></li>
     </ol>
@@ -491,7 +491,7 @@ footer{position:relative}footer::before{top:0}
       <label for="note">מה עולה בך מול הקלפים?</label>
       <textarea id="note" placeholder="כותבים בחופשיות. רק לך זה גלוי"></textarea>
       <div class="close2"><b>לסיום</b>
-        <label for="take">משפט אחד שאני לוקח/ת מכאן<input id="take" maxlength="200"></label>
+        <label for="take">משפט אחד שנשאר איתי מכאן<input id="take" maxlength="200"></label>
         <label for="step">צעד אחד שאני עושה, ומתי<input id="step" maxlength="200"></label>
       </div>
       <div class="row">
@@ -640,7 +640,7 @@ footer{position:relative}footer::before{top:0}
       <label>מה היית משנה או מוסיפה/מוסיף?<textarea name="change" rows="3"></textarea></label>
       <fieldset><legend>האם היית קונה את הערכה?</legend><div class="ch">
         <label><input type="radio" name="buy" value="כן, מודפסת"> כן, מודפסת</label><label><input type="radio" name="buy" value="כן, דיגיטלית"> כן, דיגיטלית</label><label><input type="radio" name="buy" value="אולי"> אולי</label><label><input type="radio" name="buy" value="לא"> לא</label></div></fieldset>
-      <label>כמה היית מוכן/ה לשלם? (לא חובה)<input name="price" maxlength="60"></label>
+      <label>כמה נראה לך הוגן לשלם? (לא חובה)<input name="price" maxlength="60"></label>
       <label>משפט המלצה שאפשר לפרסם, אם בא לך<textarea name="quote" rows="2"></textarea></label>
       <label class="ok"><input type="checkbox" name="pub" value="1"> מותר לפרסם את משפט ההמלצה עם השם שלי</label>
       <div class="row"><button class="btn" type="submit">שליחה בוואטסאפ</button><span class="saved" id="fbMsg" role="status"></span></div>
@@ -778,7 +778,7 @@ $('#again').onclick=()=>{setMode(mode);$('#try').scrollIntoView({behavior:reduce
 
 // journal
 const JK='kit-journal-v1';
-const renderJ=()=>{const j=store.get(JK,[]);$('#jrSum').textContent=`היומן שלי (${j.length})`;$('#entries').innerHTML=j.length?j.map((e,x)=>`<article class="entry" style="--c:${DECKS[e.cards[0].i].c}"><div class="d"><span>${esc(e.date)}</span><button data-x="${x}">מחיקה</button></div>${e.cards.map(c=>`<q><span>${DECKS[c.i].name}.</span> ${esc(tx(DECKS[c.i],c.k))}</q>`).join('')}${e.note?`<p>${esc(e.note)}</p>`:''}${e.take?`<p class="tk"><b>לוקח/ת מכאן:</b> ${esc(e.take)}</p>`:''}${e.step?`<p class="tk"><b>הצעד שלי:</b> ${esc(e.step)}</p>`:''}</article>`).join(''):'<p class="note" style="text-align:center">עוד אין כאן כלום. שולפים קלף, כותבים ושומרים.</p>';
+const renderJ=()=>{const j=store.get(JK,[]);$('#jrSum').textContent=`היומן שלי (${j.length})`;$('#entries').innerHTML=j.length?j.map((e,x)=>`<article class="entry" style="--c:${DECKS[e.cards[0].i].c}"><div class="d"><span>${esc(e.date)}</span><button data-x="${x}">מחיקה</button></div>${e.cards.map(c=>`<q><span>${DECKS[c.i].name}.</span> ${esc(tx(DECKS[c.i],c.k))}</q>`).join('')}${e.note?`<p>${esc(e.note)}</p>`:''}${e.take?`<p class="tk"><b>נשאר איתי:</b> ${esc(e.take)}</p>`:''}${e.step?`<p class="tk"><b>הצעד שלי:</b> ${esc(e.step)}</p>`:''}</article>`).join(''):'<p class="note" style="text-align:center">עוד אין כאן כלום. שולפים קלף, כותבים ושומרים.</p>';
   document.querySelectorAll('.entry .d button').forEach(b=>b.onclick=()=>{const j=store.get(JK,[]);j.splice(+b.dataset.x,1);store.set(JK,j);renderJ()})};
 $('#save').onclick=()=>{if(!drawn.length)return;const j=store.get(JK,[]);j.unshift({date:new Date().toLocaleDateString('he-IL',{day:'numeric',month:'long',year:'numeric'}),cards:drawn.slice(),note:$('#note').value.trim(),take:$('#take').value.trim(),step:$('#step').value.trim()});store.set(JK,j);renderJ();$('#saved').textContent='נשמר ביומן';$('#jr').open=true};
 renderJ();
@@ -824,7 +824,7 @@ document.querySelectorAll('input[name=voice]').forEach(r=>{r.checked=r.value===G
 {const FL='kit-flags-v1';
 const flags=()=>store.get(FL,[]);
 const syncUnclear=()=>{const u=$('#unclear');if(u&&!u.dataset.touched)u.value=flags().join('\n')};
-const RATES=[['clear','עד כמה הניסוחים היו ברורים?','בכלל לא','מאוד'],['deep','עד כמה הקלפים נגעו בך?','בכלל לא','מאוד'],['ease','עד כמה היה קל להשתמש?','קשה','קל מאוד'],['again','עד כמה סביר שתשתמש/י שוב?','לא סביר','בטוח']];
+const RATES=[['clear','עד כמה הניסוחים היו ברורים?','בכלל לא','מאוד'],['deep','עד כמה הקלפים נגעו בך?','בכלל לא','מאוד'],['ease','עד כמה היה קל להשתמש?','קשה','קל מאוד'],['again','עד כמה סביר שיהיה שימוש חוזר?','לא סביר','בטוח']];
 $('#rates').innerHTML=RATES.map(([n,q,lo,hi],x)=>`<div class="rate" style="--c:${['var(--blue)','var(--green)','var(--bord)','var(--blue)'][x]}" role="radiogroup" aria-label="${q}"><span>${q}</span><div class="sc">${[1,2,3,4,5].map(v=>`<label><input type="radio" name="${n}" value="${v}" aria-label="${v}"><span>${v}</span></label>`).join('')}</div><small>1 = ${lo} · 5 = ${hi}</small></div>`).join('');
 $('#unclear').addEventListener('input',e=>e.target.dataset.touched=1);
 syncUnclear();

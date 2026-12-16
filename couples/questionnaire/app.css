@@ -78,6 +78,10 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 .row .primary{flex:1}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .three{display:grid;gap:10px}
+.fld-q{font-weight:700;margin:16px 0 8px}
+.pgpick{display:grid;gap:8px}
+.pgpick .ghost{color:var(--ink,inherit);text-align:start}
+.pgpick .ghost.on{background:var(--borbg);border-color:var(--bor);box-shadow:inset 0 0 0 1px var(--bor)}
 .pick{display:grid;gap:12px}
 .opt{background:var(--sand);text-align:start;font-size:18px;line-height:1.45;padding:18px;transition:background .15s}
 .two .opt{text-align:center;font-weight:600}

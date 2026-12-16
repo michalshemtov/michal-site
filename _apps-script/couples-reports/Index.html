@@ -140,7 +140,7 @@ document.addEventListener('change', function(e){
 function prefix(html, p){ return html.replace(/(id="|href="#)(d-|report\b|fb\b)/g, '$1' + p + '-$2'); }
 function one(st, p){
   var r = withS(st, function(){ var sc = score(); return {rep: report(sc, st.me || ''), fb: feedback(sc)}; });
-  var who = st.g === 'f' ? 'ראתה' : 'ראה', on = st.g === 'f' ? 'שלה' : 'שלו';
+  var who = st.g === 'f' ? 'ראתה' : st.g === 'p' ? 'ראו' : 'ראה', on = st.g === 'f' ? 'שלה' : st.g === 'p' ? 'שלהם' : 'שלו';
   return prefix(r.rep, p) + '<details class="card"><summary>מה ' + h(st.me || 'בן או בת הזוג') + ' ' + who + ' בסוף על המסך ' + on + '</summary>' + prefix(r.fb, p) + '</details>';
 }
 function asS(rec){ var a = rec.answers; a.me = rec.name || a.me; a.pa = rec.partner || a.pa; a.g = rec.g || a.g; return a; }
