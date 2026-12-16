@@ -129,3 +129,30 @@ html{scroll-behavior:smooth}
 @media(max-width:600px){.stack tr:first-child{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.chk circle,.chk path{stroke-dashoffset:0}}
 @media print{#top,#toast,#sheet,.fin,.noprint,#rep,#brand{display:none!important}.in{animation:none}body{background:#fff;color:#000}.card{border:0;padding:0}.gc{background:#f6efe8}}
+/* השמעה: הכפתור מוצג תמיד. אם אין גישה לקול עברי, לחיצה מציגה הסבר קצר */
+.qrow{display:flex;align-items:flex-start;gap:10px}
+.qrow>:first-child{flex:1}
+.say{display:inline-flex;position:relative;flex:none;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 16px 6px 14px;border-radius:999px;background:var(--borbg);border:1.5px solid var(--bor);color:var(--ink);font-size:15px;font-weight:700;line-height:1;white-space:nowrap;transition:background .15s,color .15s}
+.saynote{background:var(--sand);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:15px;line-height:1.5}
+.saynote a{color:var(--ink);font-weight:700}
+.say svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.say .st,.say .stt{display:none}
+.say.on{background:var(--bor);color:var(--onbor)}
+.say.on .pl,.say.on .plt{display:none}.say.on .st{display:block}.say.on .stt{display:inline}
+.say.on::after{content:'';position:absolute;inset:-5px;border-radius:999px;border:2px solid var(--bor);opacity:0;animation:ring 1.4s ease-out infinite}
+@keyframes ring{0%{opacity:.5;transform:scale(.92)}100%{opacity:0;transform:scale(1.12)}}
+.say.ic{width:42px;height:42px;min-height:42px;padding:0}.say.ic .plt,.say.ic .stt{display:none!important}
+.qrow .stmt{margin-top:6px}.qrow h2{margin-top:6px}
+.lsn{display:flex;justify-content:flex-end;margin:-4px 0 6px}
+.chhead .say{margin-inline-start:auto}
+.sent .qrow{display:flex;align-items:center;margin-bottom:4px}.sent .qrow span{margin:0}
+/* גודל טקסט: שלוש דרגות, נשמר בטלפון */
+.aa{min-width:44px;font-weight:700;letter-spacing:-.3px}
+.aa small{font-size:.72em;font-weight:700}
+.tops{display:flex;gap:8px;flex:none}
+.aarow{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:-6px 0 8px}
+.aarow .say{margin-inline-end:auto}
+.vc{display:none}.tts2 .vc{display:inline-flex;align-items:center}
+:root[data-fs="1"] #app,:root[data-fs="1"] .sheetbox{zoom:1.15}
+:root[data-fs="2"] #app,:root[data-fs="2"] .sheetbox{zoom:1.3}
+@media print{:root[data-fs] #app{zoom:1}.say,.aarow,.saynote{display:none!important}}

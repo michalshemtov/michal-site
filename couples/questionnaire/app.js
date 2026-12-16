@@ -140,7 +140,117 @@ const CHEER = {
 function cheer(kind, i){ const f = CHEER[kind][i]; if (f && dir === 'fwd') setTimeout(() => toast(f()), 250); }
 
 const app = $('#app');
-function view(html){ app.innerHTML = html; $('#brand').hidden = app.dataset.start === '1'; const c = app.firstElementChild; if (c) c.classList.add('in', dir); window.scrollTo(0, 0); const f = app.querySelector('[autofocus]'); if (f) f.focus({preventScroll:true}); }
+function view(html){ TTS.stop(); app.innerHTML = html; applyFs(); $('#brand').hidden = app.dataset.start === '1'; const c = app.firstElementChild; if (c) c.classList.add('in', dir); window.scrollTo(0, 0); const f = app.querySelector('[autofocus]'); if (f) f.focus({preventScroll:true}); }
+
+// ===== השמעת שאלות בקול העברי של המכשיר (Web Speech API) =====
+// אין הקראה אוטומטית: רק לחיצה על כפתור הרמקול. לחיצה שנייה עוצרת, ומעבר מסך עוצר.
+// הכפתור מוצג תמיד. אם אין קול עברי (למשל בתוך חלון של אפליקציה), לחיצה מציגה הסבר קצר במקום שקט.
+const TTS = (() => {
+  const ok = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function';
+  let voice = null, cur = null;
+  const isHe = v => /^(he|iw)([-_]|$)/i.test(v.lang || '');
+  // קול נשי קודם: שמות הקולות העבריים המוכרים (Hila, Carmit נשיים; Asaf, Avri גבריים).
+  // בכרום באנדרואיד הדפדפן מציג רק קול עברי אחד, והמין שלו נקבע בהגדרות ההקראה של הטלפון.
+  const FEM = /hila|carmit|female|woman|נשי|הילה|כרמית/i, MAL = /asaf|avri|\bmale\b|\bman\b|גבר|אסף|אברי/i;
+  let list = [];
+  function heVoices(){
+    const rank = v => (FEM.test(v.name) ? 8 : 0) - (MAL.test(v.name) ? 8 : 0) + (/^he[-_]IL$/i.test(v.lang) ? 4 : 0) + (/natural|online|google/i.test(v.name) ? 2 : 0) + (v.localService ? 1 : 0);
+    return speechSynthesis.getVoices().filter(isHe).sort((a, b) => rank(b) - rank(a));
+  }
+  function pick(){
+    list = heVoices();
+    if (!list.length) return null;
+    let saved = ''; try { saved = localStorage.getItem(KEY + '-voice') || ''; } catch(e){}
+    return list.find(v => v.voiceURI === saved || v.name === saved) || list[0];
+  }
+  function label(v){ return FEM.test(v.name) ? 'קול נשי' : MAL.test(v.name) ? 'קול גברי' : 'קול ' + (list.indexOf(v) + 1); }
+  function next(){
+    if (list.length < 2) return '';
+    stop(); voice = list[(list.indexOf(voice) + 1) % list.length];
+    try { localStorage.setItem(KEY + '-voice', voice.voiceURI || voice.name); } catch(e){}
+    const u = new SpeechSynthesisUtterance('שלום, ככה אני נשמע.'.replace('נשמע', FEM.test(voice.name) ? 'נשמעת' : 'נשמע'));
+    u.voice = voice; u.lang = voice.lang || 'he-IL'; u.rate = 0.95; speechSynthesis.speak(u);
+    return label(voice);
+  }
+  function refresh(){ voice = pick(); document.body.classList.toggle('tts2', list.length > 1); }
+  function mark(b, on){ if (!b) return; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.dataset.al = b.dataset.al || b.getAttribute('aria-label'); b.setAttribute('aria-label', on ? 'עצירת ההשמעה' : b.dataset.al); }
+  function stop(){ if (!ok) return; const b = cur; cur = null; mark(b, false); try { speechSynthesis.cancel(); } catch(e){} }
+  function clean(t){ return String(t).replace(/\s*\/\s*/g, ', או ').replace(/[׳']/g, '').replace(/\.{2,}/g, ',').replace(/\s+-\s*|\s*-\s+/g, ', ').replace(/\s+/g, ' ').trim(); }
+  // אין קול עברי: הסבר קצר מתחת לכפתור, עם קישור לפתיחה בכרום כשאפשר
+  function help(b){
+    stop();
+    const box = b.closest('.qrow,.aarow,.lsn,.chhead,label') || b;
+    if (box.nextElementSibling && box.nextElementSibling.classList.contains('saynote')) return;
+    const n = document.createElement('div'); n.className = 'saynote'; n.setAttribute('role', 'status');
+    n.textContent = 'בחלון הזה אין גישה לקול של הטלפון. כדי לשמוע את השאלות, פתחו את השאלון בדפדפן כרום.';
+    if (/Android/i.test(navigator.userAgent) && window.top === window && /^https:/.test(location.href)) {
+      const a = document.createElement('a');
+      a.href = 'intent://' + location.host + location.pathname + location.search + '#Intent;scheme=https;package=com.android.chrome;end';
+      a.textContent = 'לפתיחה בכרום'; n.append(' ', a);
+    }
+    box.after(n);
+  }
+  function toggle(b){
+    if (cur === b) return stop();
+    if (!ok) return help(b);
+    if (!voice) refresh();
+    // יש קולות במכשיר, אבל אף אחד מהם לא עברי
+    if (!voice && speechSynthesis.getVoices().length) return help(b);
+    stop();
+    const text = b.hasAttribute('data-card') ? cardText(b.closest('section') || app) : b.dataset.say;
+    // משפט אחרי משפט: בכרום יש באג שעוצר הקראה ארוכה אחרי כ־15 שניות
+    const parts = clean(text).match(/[^.?!:]+[.?!:]*/g) || [];
+    const chunks = parts.map(t => t.trim()).filter(Boolean);
+    if (!chunks.length) return;
+    const end = () => { if (cur === b) { cur = null; mark(b, false); } };
+    cur = b; mark(b, true);
+    try { speechSynthesis.resume(); } catch(e){}
+    // בלי רשימת קולות (קורה בחלק מהמכשירים): מנסים בקול ברירת המחדל לעברית,
+    // ואם ההקראה לא התחילה תוך 2.5 שניות, מציגים את ההסבר
+    let started = !!voice;
+    chunks.forEach((t, k) => {
+      const u = new SpeechSynthesisUtterance(t);
+      if (voice) u.voice = voice; u.lang = (voice && voice.lang) || 'he-IL'; u.rate = 0.95; u.pitch = 1;
+      u.onstart = () => { started = true; };
+      u.onerror = () => { end(); if (!started) help(b); }; if (k === chunks.length - 1) u.onend = end;
+      speechSynthesis.speak(u);
+    });
+    if (!voice) setTimeout(() => { if (!started && cur === b) help(b); }, 2500);
+  }
+  document.body.classList.add('tts');
+  if (ok) {
+    refresh();
+    if (!voice) { speechSynthesis.addEventListener ? speechSynthesis.addEventListener('voiceschanged', refresh) : (speechSynthesis.onvoiceschanged = refresh); setTimeout(refresh, 800); setTimeout(refresh, 2500); }
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+    window.addEventListener('pagehide', stop);
+  }
+  return {toggle, stop, next};
+})();
+const SPK = '<svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>';
+const SPT = '<span class="plt">השמעה</span><span class="stt">עצירה</span>';
+// say(text): כפתור שמקריא טקסט נתון. say(text, 1): גרסה עגולה בלי מילים (להשלמת משפטים).
+function say(text, ic){ return `<button type="button" class="say${ic ? ' ic' : ''}" data-say="${esc(text)}" aria-label="השמעה" aria-pressed="false">${SPK}${ic ? '' : SPT}</button>`; }
+// listen(): כפתור שמקריא את כל ההסבר שבכרטיס שבו הוא נמצא (כותרות, פסקאות ורשימות).
+function listen(){ return `<button type="button" class="say" data-say="" data-card aria-label="השמעת ההסבר" aria-pressed="false">${SPK}${SPT}</button>`; }
+function cardText(sec){
+  const skip = n => n.nodeType === 1 && n.matches('svg,button,input,textarea,[hidden],[aria-hidden="true"]');
+  const txt = el => [...el.childNodes].map(n => n.nodeType === 3 ? n.textContent : skip(n) ? '' : txt(n)).filter(t => t.trim()).join(el.matches('li') ? ', ' : ' ');
+  return [...sec.querySelectorAll('h1,h2,h3,h4,p,li')].filter(el => !el.hidden && !el.parentElement.closest('li,p,button,label'))
+    .map(el => txt(el).replace(/\s+/g, ' ').trim()).filter(Boolean).map(t => /[.?!:]$/.test(t) ? t : t + '.').join(' ');
+}
+
+// ===== גודל טקסט =====
+const FS = ['טקסט רגיל', 'טקסט גדול', 'טקסט גדול מאוד'];
+let fs = 0; try { fs = +localStorage.getItem(KEY + '-fs') || 0; } catch(e){}
+function applyFs(){ if (fs) document.documentElement.dataset.fs = fs; else delete document.documentElement.dataset.fs;
+  document.querySelectorAll('[data-aa]').forEach(b => { b.innerHTML = fs ? `Aa<small>${'+'.repeat(fs)}</small>` : 'Aa'; b.setAttribute('aria-label', 'גודל הטקסט: ' + FS[fs]); }); }
+function aaBtn(l){ return `<div class="aarow">${l ? listen() : ''}<button class="pill vc" data-voice aria-label="החלפת קול ההשמעה">קול</button><button class="pill aa" data-aa aria-label="גודל הטקסט">Aa</button></div>`; }
+document.addEventListener('click', e => {
+  const v = e.target.closest('[data-voice]'); if (v) { const l = TTS.next(); if (l) toast(l); return; }
+  const b = e.target.closest('[data-aa]'); if (!b) return;
+  fs = (fs + 1) % 3; try { localStorage.setItem(KEY + '-fs', fs); } catch(err){}
+  applyFs(); toast(FS[fs]);
+});
 
 function go(n){ dir = n >= S.step ? 'fwd' : 'bwd'; S.step = n; save(); render(); }
 
@@ -214,7 +324,7 @@ function render(){
 function chMins(c){ const m = [30 * SEC.ll, 68 * SEC.q2, 10 * SEC.q3, 57 * SEC.q1][c] / 60; return m < 1.5 ? 'כדקה' : `בערך ${Math.round(m)} דקות`; }
 function intro(c, text, count, tip, top){
   view(`${top}<section class="card chap">
-  <div class="chhead">${icon(c)}<p class="part">חלק ${c + 1} מתוך 4</p></div>
+  <div class="chhead">${icon(c)}<p class="part">חלק ${c + 1} מתוך 4</p>${listen()}</div>
   <h2>${CH[c].n}</h2><p>${text}</p>
   <ul class="facts small"><li>${count}</li><li>${chMins(c)}</li></ul>
   <p class="tip">${tip}</p>
@@ -226,7 +336,7 @@ function done(n, line){
 function reveal(){
   if (S.ll.some(x => x === null)) return done(1, G('שפת האהבה מאחורייך.', 'שפת האהבה מאחוריך.', 'שפת האהבה מאחוריכם.'));
   const top = score().llr[0];
-  return `<section class="card done">${check}<p class="part">חלק 1 מתוך 4 הושלם</p>
+  return `<section class="card done"><div class="lsn">${listen()}</div>${check}<p class="part">חלק 1 מתוך 4 הושלם</p>
   <p class="doneline">${G('והנה ההפתעה. שפת האהבה המובילה שלך:', 'והנה ההפתעה. שפת האהבה המובילה שלך:', 'והנה ההפתעה. שפת האהבה המובילה שלכם:')}</p>
   <p class="big reveal">${LN[top]}</p><p>${LT[top]().d}</p>
   <p class="muted small">התמונה המלאה, עם כל חמש השפות, מחכה בסוף.</p></section>`;
@@ -234,7 +344,8 @@ function reveal(){
 
 function llQ(i){
   const r = ITEMS('ll', S)[i], v = S.ll[i];
-  view(`<section class="card">${head('שפת האהבה · ' + (i + 1) + ' מתוך 30', G('מה מתאים לך יותר?', 'מה מתאים לך יותר?', 'מה מתאים לכם יותר?'))}
+  const t = G('מה מתאים לך יותר?', 'מה מתאים לך יותר?', 'מה מתאים לכם יותר?');
+  view(`<section class="card"><p class="part">שפת האהבה · ${i + 1} מתוך 30</p><div class="qrow"><h2>${t}</h2>${say(`${t} ${r[0]}. או: ${r[2]}.`)}</div>
   <p class="muted small">${G('גם אם אף אחד לא מדויק, בחרי את הקרוב יותר.', 'גם אם אף אחד לא מדויק, בחר את הקרוב יותר.', 'גם אם אף אחד לא מדויק, בחרו את הקרוב יותר.')}</p>
   <div class="pick">
     <button class="opt card2${v === 0 ? ' on' : ''}" data-ll="0">${esc(r[0])}</button>
@@ -247,7 +358,7 @@ function llQ(i){
 function q2Q(k){
   const i = S.ord[k], v = S.q2[i];
   view(`<section class="card">${head('מאפייני הזוגיות · ' + (k + 1) + ' מתוך 68', '')}
-  <p class="stmt">${esc(ITEMS('q2', S)[i])}</p>
+  <div class="qrow"><p class="stmt">${esc(ITEMS('q2', S)[i])}</p>${say(ITEMS('q2', S)[i])}</div>
   <div class="two">
     <button class="opt${v === 1 ? ' on' : ''}" data-q2="1">נכון</button>
     <button class="opt${v === 0 ? ' on' : ''}" data-q2="0">לא נכון</button>
@@ -258,7 +369,7 @@ function q2Q(k){
 function q3Q(i){
   const v = S.q3[i];
   view(`<section class="card">${head('רגעים קשים · ' + (i + 1) + ' מתוך 10', 'עד כמה זה מאפיין את הזוגיות שלכם?')}
-  <p class="stmt">${esc(Q3[i].t)}</p>
+  <div class="qrow"><p class="stmt">${esc(Q3[i].t)}</p>${say(`${Q3[i].t}. ${Q3O[0]}, ${Q3O[1]}, או ${Q3O[2]}?`)}</div>
   <div class="three">${Q3O.map((o, j) => `<button class="opt${v === j ? ' on' : ''}" data-q3="${j}">${o}</button>`).join('')}</div>
   <div class="row">${back()}${more('q3' + i)}</div></section>`);
 }
@@ -266,7 +377,7 @@ function q3Q(i){
 function q1Page(p){
   const a = p * Q1PER, b = Math.min(57, a + Q1PER);
   const items = [];
-  for (let i = a; i < b; i++) items.push(`<label class="sent"><span>${esc(ITEMS('q1', S)[i])}</span>
+  for (let i = a; i < b; i++) items.push(`<label class="sent"><span class="qrow"><span>${esc(ITEMS('q1', S)[i])}</span>${say(ITEMS('q1', S)[i], 1)}</span>
     <textarea rows="1" data-q1="${i}" enterkeyhint="next" placeholder="...">${esc(S.q1[i])}</textarea></label>`);
   view(`<section class="card">${head('השלמת משפטים · ' + (a + 1) + ' עד ' + b + ' מתוך 57', '')}
   <p class="muted mic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
@@ -308,7 +419,7 @@ function feedback(sc){
   const bars = sc.llr.map(k => `<div class="lb"><span>${LN[k]}</span><b style="--w:${Math.round(100 * sc.ll[k] / max)}%"></b><em>${sc.ll[k]}</em></div>`).join('');
   return `<section class="card fb" id="fb">
     <img class="logo" src="/couples/questionnaire/logo.png" alt="מיכל שם טוב">
-    <p class="part">המשוב האישי</p><h2>${G('שפת האהבה שלך', 'שפת האהבה שלך', 'שפת האהבה שלכם')}</h2>
+    <div class="lsn">${listen()}</div><p class="part">המשוב האישי</p><h2>${G('שפת האהבה שלך', 'שפת האהבה שלך', 'שפת האהבה שלכם')}</h2>
     <p>${G('הנה מה שבלט בתשובות שלך בחלק הראשון.', 'הנה מה שבלט בתשובות שלך בחלק הראשון.', 'הנה מה שבלט בתשובות שלכם בחלק הראשון.')}</p>
     <p class="big">${LN[top]}</p><p>${LT[top]().d}</p>
     <div class="bars">${bars}</div>
@@ -548,7 +659,7 @@ function results(){
   const sc = score();
   if (!S.done) { S.done = true; save(); }
   const framed = window.self !== window.top;
-  view(`<section class="card done fin">${check}
+  view(`<section class="card done fin">${aaBtn()}${check}
     <h2>${G('סיימת', 'סיימת', 'סיימתם')}</h2>
     <p class="doneline">${G('תודה על הכנות ועל הזמן שהקדשת. זה כבר צעד אמיתי בשביל הזוגיות שלכם.', 'תודה על הכנות ועל הזמן שהקדשת. זה כבר צעד אמיתי בשביל הזוגיות שלכם.', 'תודה על הכנות ועל הזמן שהקדשתם. זה כבר צעד אמיתי בשביל הזוגיות שלכם.')}</p>
     <p class="muted small">${G('למטה מחכה המשוב האישי שלך, ואחריו שני כפתורים: להדפיס אותו ולשלוח את התשובות למיכל.', 'למטה מחכה המשוב האישי שלך, ואחריו שני כפתורים: להדפיס אותו ולשלוח את התשובות למיכל.', 'למטה מחכה המשוב האישי שלכם, ואחריו שני כפתורים: להדפיס אותו ולשלוח את התשובות למיכל.')}</p></section>
@@ -557,7 +668,7 @@ function results(){
     <button class="ghost wide" data-print>הדפסת המשוב שלי</button>
     <p class="muted small" id="printnote" hidden>ההדפסה תעבוד כשהשאלון יעלה לאתר.</p>
     <hr>
-    <h3>שליחת התשובות למיכל, המטפלת שלכם</h3>
+    <div class="qrow"><h3>שליחת התשובות למיכל, המטפלת שלכם</h3>${listen()}</div>
     <p>${G('בלחיצה על הכפתור, כל התשובות שלך יישלחו למיכל בלבד, כולל השלמות המשפטים. מיכל תקבל דוח מקצועי שתעבור עליו לקראת הפגישה. המשוב שעל המסך הוא שלך.', 'בלחיצה על הכפתור, כל התשובות שלך יישלחו למיכל בלבד, כולל השלמות המשפטים. מיכל תקבל דוח מקצועי שתעבור עליו לקראת הפגישה. המשוב שעל המסך הוא שלך.', 'בלחיצה על הכפתור, כל התשובות שלכם יישלחו למיכל בלבד, כולל השלמות המשפטים. מיכל תקבל דוח מקצועי שתעבור עליו לקראת הפגישה. המשוב שעל המסך הוא שלכם.')}</p>
     <label class="fld">שם פרטי, כדי שמיכל תדע של מי התשובות<input id="nm" autocomplete="given-name" maxlength="40" value="${esc(S.me || '')}"></label>
     <button class="primary wide" data-send>שליחה למיכל</button>
@@ -602,6 +713,7 @@ async function send(){
 // ===== events =====
 app.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.say !== undefined) { e.preventDefault(); return TTS.toggle(b); }
   if (b.dataset.g) { S = fresh(b.dataset.g); g = S.g; return names(); }
   if (b.dataset.pg) {
     S.pg = b.dataset.pg; $('#pghint').hidden = true;
@@ -670,13 +782,13 @@ app.addEventListener('input', e => {
 
 function names(){
   app.dataset.start = ''; $('#top').hidden = true; dir = 'fwd';
-  view(`<section class="card"><h2>רגע לפני שמתחילים</h2>
+  view(`<section class="card"><div class="qrow"><h2>רגע לפני שמתחילים</h2>${listen()}</div>
     <p>${G('כל אחד ממלא בטלפון שלו, בשקט שלו. השמות עוזרים למיכל לחבר בין השאלון שלך לשאלון של בן או בת הזוג.', 'כל אחד ממלא בטלפון שלו, בשקט שלו. השמות עוזרים למיכל לחבר בין השאלון שלך לשאלון של בן או בת הזוג.', 'כל אחד ממלא בטלפון שלו, בשקט שלו. השמות עוזרים למיכל לחבר בין השאלון שלכם לשאלון של בן או בת הזוג.')}</p>
     <label class="fld">${G('השם הפרטי שלך', 'השם הפרטי שלך', 'השם הפרטי שלכם')}<input id="me" autocomplete="given-name" maxlength="40" autofocus></label>
     <p class="muted small" id="mehint" hidden>${G('בלי השם שלך מיכל לא תדע של מי השאלון. אפשר רק שם פרטי.', 'בלי השם שלך מיכל לא תדע של מי השאלון. אפשר רק שם פרטי.', 'בלי השם שלכם מיכל לא תדע של מי השאלון. אפשר רק שם פרטי.')}</p>
     <label class="fld">השם הפרטי של בן או בת הזוג<input id="pa" maxlength="40"></label>
     <p class="fld-q">${G('איך לכתוב בשאלון על בן או בת הזוג שלך?', 'איך לכתוב בשאלון על בן או בת הזוג שלך?', 'איך לכתוב בשאלון על בן או בת הזוג שלכם?')}</p>
-    <div class="pgpick" role="radiogroup">${[['m','בן הזוג שלי'],['f','בת הזוג שלי'],['n','בן או בת הזוג שלי']].map(([v, t]) => `<button type="button" class="ghost${S.pg === v ? ' on' : ''}" role="radio" aria-checked="${S.pg === v}" data-pg="${v}">${t}</button>`).join('')}</div>
+    <div class="pgpick" role="radiogroup">${[['m','בן הזוג שלי'],['f','בת הזוג שלי']].map(([v, t]) => `<button type="button" class="ghost${S.pg === v ? ' on' : ''}" role="radio" aria-checked="${S.pg === v}" data-pg="${v}">${t}</button>`).join('')}</div>
     <p class="muted small" id="pghint" hidden>${G('בחרי אחת מהאפשרויות, כדי שהמשפטים בשאלון ינוסחו נכון.', 'בחר אחת מהאפשרויות, כדי שהמשפטים בשאלון ינוסחו נכון.', 'בחרו אחת מהאפשרויות, כדי שהמשפטים בשאלון ינוסחו נכון.')}</p>
     <p class="muted small">${G('השמות נשארים בטלפון שלך, ויגיעו למיכל רק אם תבחרו לשלוח לה בסוף.', 'השמות נשארים בטלפון שלך, ויגיעו למיכל רק אם תבחרו לשלוח לה בסוף.', 'השמות נשארים בטלפון שלכם, ויגיעו למיכל רק אם תבחרו לשלוח לה בסוף.')}</p>
     <div class="row"><button class="primary" data-names>להמשיך</button></div></section>`);
@@ -688,12 +800,12 @@ function start(force){
   if (old && old.ord && !old.done) {
     S = old; g = S.g;
     return view(`<section class="card hero"><img class="logo" src="/couples/questionnaire/logo.png" alt="מיכל שם טוב, טיפול בשיטה משולבת">
-      <h2>טוב שחזרת${S.me ? ', ' + esc(S.me) : ''}</h2>
+      <div class="qrow"><h2>טוב שחזרת${S.me ? ', ' + esc(S.me) : ''}</h2>${listen()}</div>
       <p>עצרת בחלק ${chap(S.step) + 1} מתוך 4, ${CH[chap(S.step)].n}. ${leftText()}.</p>
       <p class="muted small">התשובות שמורות רק בטלפון הזה, עד הסיום.</p>
       <div class="row"><button class="primary" data-resume>להמשיך</button><button class="ghost" data-restart>להתחיל מחדש</button></div></section>`);
   }
-  view(`<section class="card hero">
+  view(`<section class="card hero">${aaBtn(1)}
     <img class="logo" src="/couples/questionnaire/logo.png" alt="מיכל שם טוב, טיפול בשיטה משולבת">
     <h1>שאלון אבחון זוגי</h1>
     <p>השאלון הזה הוא חלק משלב האבחון בתהליך הזוגי. כל אחד ממלא בנפרד, בטלפון שלו. אין כאן תשובות נכונות או לא נכונות, רק מה שקורה אצלכם היום.</p>
@@ -702,7 +814,7 @@ function start(force){
     <div class="gift"><p class="part">מה מחכה בסוף</p><p>הצצה קטנה לשפת האהבה שלך, שאפשר גם להדפיס. את שאר התשובות שולחים למיכל, והיא תעבור איתכם על התמונה המלאה בפגישה. אף אחד מכם לא רואה את התשובות של השני.</p></div>
     <p class="muted">התשובות שנשלחות בסוף נשמרות רק אצל מיכל, בחשבון פרטי, ואף אחד אחר לא רואה אותן.</p>
     <p class="fld-q">איך לפנות אליך בשאלון?</p>
-    <div class="three"><button class="primary" data-g="f">לפנות אליי בלשון נקבה</button><button class="primary" data-g="m">לפנות אליי בלשון זכר</button><button class="primary" data-g="p">לפנות אליי ברבים</button></div>
+    <div class="two"><button class="primary" data-g="f">לפנות אליי בלשון נקבה</button><button class="primary" data-g="m">לפנות אליי בלשון זכר</button></div>
   </section>`);
 }
 start();
