@@ -393,6 +393,26 @@ footer{position:relative}footer::before{top:0}
 .wbox h3{font-size:24px;font-weight:400;color:var(--c);margin:0 0 10px}.wbox p,.wbox li{font-size:16px;line-height:1.6}.wbox p+p{margin-top:10px}
 .wbox ol+p{margin-top:12px}.wbox ol{margin:0;padding-inline-start:20px;display:grid;gap:8px}
 </style>
+<!--tts--><style>
+.tts-b{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 14px 4px 16px;border-radius:999px;border:1.5px solid var(--green,#2f6a34);background:#fff;color:var(--green,#2f6a34);font:inherit;font-size:15px;cursor:pointer;vertical-align:middle;margin:6px 0;justify-self:center}
+.tts-b::after{content:attr(data-l)}
+.tts-b svg{width:20px;height:20px;fill:currentColor;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.tts-b:hover,.tts-b.on{background:var(--green,#2f6a34);color:#fff}
+.tts-b.big{font-size:18px;min-height:52px;padding:8px 24px;background:var(--green,#2f6a34);color:#fff}
+.tts-b.big.on{background:var(--bord,#7a2236);border-color:var(--bord,#7a2236)}
+.tts-wrap{display:flex;justify-content:center;width:100%;margin-top:10px}
+.tts-bar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fcfaf6;border-top:3px solid var(--green,#2f6a34);box-shadow:0 -6px 20px rgba(0,0,0,.08);font-size:15px}
+.tts-bar[hidden],.tts-set[hidden]{display:none}
+.tts-bar button{min-height:42px;padding:4px 16px;border-radius:999px;border:1.5px solid var(--line,#e2dacd);background:#fff;font:inherit;cursor:pointer;color:var(--ink,#33303a)}
+.tts-bar .p{background:var(--green,#2f6a34);color:#fff;border-color:var(--green,#2f6a34)}
+.tts-bar .now{color:var(--mute,#7b7480);max-width:36ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tts-set{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center}
+.tts-set label{display:grid;gap:2px;font-size:14px;color:var(--mute,#7b7480);min-width:150px}
+.tts-set select{min-height:38px;border:1.5px solid var(--line,#e2dacd);border-radius:10px;font:inherit;font-size:16px;background:#fff}
+.tts-set input{accent-color:var(--green,#2f6a34)}
+.tts-set small{display:flex;justify-content:space-between;font-size:12px}
+body.tts-open{padding-bottom:96px}
+</style><!--/tts-->
 </head>
 <body>
 <header>
@@ -819,5 +839,47 @@ document.querySelectorAll('input[name=voice]').forEach(r=>{r.checked=r.value===G
 {const oc=$('#openCard');if(oc)oc.onclick=()=>{setMode('one');const d=DECKS[0];deal(d,0,d.open);updateStacks();$('#hint').textContent='קלף הפתיחה. לוחצים עליו כדי להפוך';$('#spread').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};}
 }
 </script>
+<!--tts--><div class="tts-bar" id="ttsBar" hidden role="region" aria-label="הקראה">
+<button type="button" class="p" id="ttsP">השהיה</button><button type="button" id="ttsS">עצירה</button><button type="button" id="ttsG" aria-expanded="false">קול, קצב וטון</button><span class="now" id="ttsNow"></span>
+<div class="tts-set" id="ttsSet" hidden><label>קול<select id="ttsV"></select></label><label>קצב<input type="range" id="ttsR" min="0.6" max="1.4" step="0.05" value="0.95"></label><label>טון<input type="range" id="ttsT" min="0.6" max="1.4" step="0.05" value="1"><small><span>נמוך</span><span>גבוה</span></small></label></div>
+<span class="now" id="ttsMsg" role="status"></span></div>
+<script>
+{const ss=window.speechSynthesis;if(ss&&window.SpeechSynthesisUtterance){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const st={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none"/></svg>';
+const bar=$('#ttsBar'),P=$('#ttsP'),V=$('#ttsV'),R=$('#ttsR'),T=$('#ttsT'),now=$('#ttsNow'),msg=$('#ttsMsg');
+const pref=st.get('kit-tts',{});if(pref.rate)R.value=pref.rate;if(pref.pitch)T.value=pref.pitch;
+const fem=/carmit|hila|female|google/i,mal=/asaf|avri|male/i;let voices=[],q=[],i=0,state='idle',cur=null;
+const nm=v=>v.name.replace(/Microsoft |Google |Online \(Natural\)|- Hebrew \(Israel\)|\(Hebrew\)|Hebrew/g,'').trim()||'קול עברי';
+const load=()=>{voices=ss.getVoices().filter(v=>/^(he|iw)/i.test(v.lang)).sort((a,b)=>(mal.test(a.name)-mal.test(b.name))||(fem.test(b.name)-fem.test(a.name)));
+ V.innerHTML=voices.map((v,n)=>'<option value="'+n+'">'+nm(v).replace(/[<&]/g,'')+(mal.test(v.name)?' · קול גבר':fem.test(v.name)?' · קול אישה':'')+'</option>').join('');
+ const k=voices.findIndex(v=>v.name===pref.voice);if(k>=0)V.value=k};
+load();ss.addEventListener('voiceschanged',load);
+const save=()=>st.set('kit-tts',{voice:(voices[V.value]||{}).name,rate:R.value,pitch:T.value});[V,R,T].forEach(e=>e.addEventListener('change',save));
+const ui=s=>{state=s;bar.hidden=s==='idle';document.body.classList.toggle('tts-open',s!=='idle');P.textContent=s==='pause'?'המשך':'השהיה';$$('.tts-b').forEach(b=>b.classList.toggle('on',b===cur&&s!=='idle'))};
+const split=t=>t.split(/\n+|(?<=[.?!:])\s+/).map(x=>x.replace(/[⏱•·]/g,' ').trim()).filter(x=>x&&!/^(MAST|הקראה|הקראת הקלפים|הקראת ההנחיות|בלשון נקבה|בלשון זכר|בפנייה לאישה|בפנייה לגבר|לאישה|לגבר)$/.test(x));
+const say=()=>{if(i>=q.length){cur=null;ui('idle');return}const u=new SpeechSynthesisUtterance(q[i]);const v=voices[V.value];if(v)u.voice=v;u.lang='he-IL';u.rate=+R.value;u.pitch=+T.value;
+ u.onend=()=>{if(state==='play'){i++;say()}};u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled'){cur=null;ui('idle')}};ss.speak(u)};
+const flash=t=>{msg.textContent=t;bar.hidden=false;setTimeout(()=>{if(state==='idle'){bar.hidden=true;msg.textContent=''}},6000)};
+const start=(btn,label,lines)=>{ss.cancel();if(!voices.length){flash('בדפדפן הזה לא מותקן קול בעברית. אפשר לנסות בטלפון, באדג׳ או במק.');return}
+ if(!lines.length)return;q=lines;i=0;cur=btn;now.textContent=label;msg.textContent='';ui('play');say()};
+P.onclick=()=>{if(state==='play'){ss.pause();ui('pause')}else if(state==='pause'){ui('play');ss.resume();setTimeout(()=>{if(!ss.speaking&&state==='play')say()},300)}};
+$('#ttsS').onclick=()=>{ss.cancel();cur=null;ui('idle')};
+$('#ttsG').onclick=()=>{const s=$('#ttsSet');s.hidden=!s.hidden;$('#ttsG').setAttribute('aria-expanded',!s.hidden)};
+const mk=(label,big)=>{const b=document.createElement('button');b.type='button';b.className='tts-b'+(big?' big':'');b.dataset.l=label;b.setAttribute('aria-label',label);b.innerHTML=ICON;return b};
+const textOf=el=>el?split(el.innerText):[];
+const add=(host,label,get,where,big)=>{if(!host)return;const b=mk(label,big);b.onclick=()=>{if(cur===b&&state!=='idle'){$('#ttsS').click();return}start(b,label,get())};
+ if(where==='wrap'){const w=document.createElement('div');w.className='tts-wrap';w.appendChild(b);host.insertAdjacentElement('afterend',w)}else host.insertAdjacentElement(where||'beforeend',b)};
+const vis=s=>s&&!s.hidden;
+const sh=$('#start .head');if(vis($('#start'))&&sh)add(sh,'הקראה',()=>textOf(sh));
+$$('#start .wbox').forEach(b=>{const h=b.querySelector('h3');add(h||b,'הקראה',()=>textOf(b),h?'afterend':'afterbegin')});
+const sp=$('#spread');if(sp)add(sp,'הקראת הקלפים',()=>{const c=$$('#spread .flipc.on');if(!c.length){flash('קודם הופכים קלף, ואז לוחצים על הקראה.');return []}
+ return c.flatMap(x=>{const f=x.querySelector('.fr');if(!f)return [];const tp=f.querySelector('.tp');return [f.querySelector('.nm')?.innerText||'',tp&&tp.firstChild?tp.firstChild.textContent:''].concat(split(f.querySelector('q')?.innerText||''))}).concat(textOf($('#guide')))},'wrap',true);
+['how','about','truth'].forEach(id=>{const s=document.getElementById(id);if(!vis(s))return;const h=s.querySelector('.head')||s.querySelector('h2');add(h,'הקראה',()=>textOf(s))});
+const g=$('#guide-full');if(vis(g)){const h=g.querySelector('.head');add(h,'הקראת ההנחיות',()=>{const p=g.querySelector('[role=tabpanel]:not([hidden])');return textOf(p||g)},'beforeend',true)}
+$$('[role=tab], .pv button').forEach(b=>b.addEventListener('click',()=>{if(state!=='idle'){ss.cancel();cur=null;ui('idle')}}));
+addEventListener('pagehide',()=>ss.cancel())}}
+</script><!--/tts-->
 </body>
 </html>
