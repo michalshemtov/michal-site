@@ -54,6 +54,16 @@ sitemap: false
 </div>
 </div></div>
 <script>
+/* מדידת רכישה באנליטיקס: פעם אחת לכל דפדפן, כדי לדעת מאיזה מקור (גוגל, אינסטגרם, וואטסאפ...) הגיעו הקונים. בלי שום שלב לקונה. */
+(function(){
+  try{
+    if (typeof gtag !== 'function' || localStorage.getItem('cards_purchase_sent')) return;
+    gtag('event','purchase',{transaction_id:'cards-'+Date.now(),value:49,currency:'ILS',items:[{item_id:'couple-cards',item_name:'על השולחן · רגע לשניים',price:49,quantity:1}]});
+    localStorage.setItem('cards_purchase_sent','1');
+  }catch(e){}
+})();
+</script>
+<script>
 (function(){
   var u = location.origin + "{{ '/cards/play/' | relative_url }}";
   if (!/^https?:/.test(location.origin)) u = "https://michalshemtov.com/cards/play/";
