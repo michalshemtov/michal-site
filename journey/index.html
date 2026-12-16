@@ -425,7 +425,7 @@ alt_lang_url: /journey/en/
     </div>
     <ol class="ritual" aria-label="לפני שמתחילים">
       <li style="--c:var(--blue)"><b>עוצרים</b><span>שלוש נשימות איטיות, והטלפון בשקט</span></li>
-      <li style="--c:var(--green)"><b>מכוונים</b><span>שואלים בלב: מה נחוץ לי היום?</span></li>
+      <li style="--c:var(--green)"><b>מכוונים</b><span>שואלים בלב: מה אני צריך/ה היום?</span></li>
       <li style="--c:var(--bord)"><b>שולפים</b><span>בוחרים דרך ושולפים בלי לחשוב יותר מדי</span></li>
       <li style="--c:var(--blue)"><b>מקשיבים</b><span>קוראים לאט, נותנים לזה להדהד וכותבים</span></li>
     </ol>
@@ -449,7 +449,7 @@ alt_lang_url: /journey/en/
       <label for="note">מה עולה בך מול הקלפים?</label>
       <textarea id="note" placeholder="כותבים בחופשיות. רק לך זה גלוי"></textarea>
       <div class="close2"><b>לסיום</b>
-        <label for="take">משפט אחד שנשאר איתי מכאן<input id="take" maxlength="200"></label>
+        <label for="take">משפט אחד שאני לוקח/ת מכאן<input id="take" maxlength="200"></label>
         <label for="step">צעד אחד שאני עושה, ומתי<input id="step" maxlength="200"></label>
       </div>
       <div class="row">
@@ -706,7 +706,7 @@ $('#again').onclick=()=>{setMode(mode);$('#try').scrollIntoView({behavior:reduce
 
 // journal
 const JK='kit-journal-v1';
-const renderJ=()=>{const j=store.get(JK,[]);$('#jrSum').textContent=`היומן שלי (${j.length})`;$('#entries').innerHTML=j.length?j.map((e,x)=>`<article class="entry" style="--c:${DECKS[e.cards[0].i].c}"><div class="d"><span>${esc(e.date)}</span><button data-x="${x}">מחיקה</button></div>${e.cards.map(c=>`<q><span>${DECKS[c.i].name}.</span> ${esc(tx(DECKS[c.i],c.k))}</q>`).join('')}${e.note?`<p>${esc(e.note)}</p>`:''}${e.take?`<p class="tk"><b>נשאר איתי:</b> ${esc(e.take)}</p>`:''}${e.step?`<p class="tk"><b>הצעד שלי:</b> ${esc(e.step)}</p>`:''}</article>`).join(''):'<p class="note" style="text-align:center">עוד אין כאן כלום. שולפים קלף, כותבים ושומרים.</p>';
+const renderJ=()=>{const j=store.get(JK,[]);$('#jrSum').textContent=`היומן שלי (${j.length})`;$('#entries').innerHTML=j.length?j.map((e,x)=>`<article class="entry" style="--c:${DECKS[e.cards[0].i].c}"><div class="d"><span>${esc(e.date)}</span><button data-x="${x}">מחיקה</button></div>${e.cards.map(c=>`<q><span>${DECKS[c.i].name}.</span> ${esc(tx(DECKS[c.i],c.k))}</q>`).join('')}${e.note?`<p>${esc(e.note)}</p>`:''}${e.take?`<p class="tk"><b>לוקח/ת מכאן:</b> ${esc(e.take)}</p>`:''}${e.step?`<p class="tk"><b>הצעד שלי:</b> ${esc(e.step)}</p>`:''}</article>`).join(''):'<p class="note" style="text-align:center">עוד אין כאן כלום. שולפים קלף, כותבים ושומרים.</p>';
   document.querySelectorAll('.entry .d button').forEach(b=>b.onclick=()=>{const j=store.get(JK,[]);j.splice(+b.dataset.x,1);store.set(JK,j);renderJ()})};
 $('#save').onclick=()=>{if(!drawn.length)return;const j=store.get(JK,[]);j.unshift({date:new Date().toLocaleDateString('he-IL',{day:'numeric',month:'long',year:'numeric'}),cards:drawn.slice(),note:$('#note').value.trim(),take:$('#take').value.trim(),step:$('#step').value.trim()});store.set(JK,j);renderJ();$('#saved').textContent='נשמר ביומן';$('#jr').open=true};
 renderJ();

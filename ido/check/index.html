@@ -94,18 +94,18 @@ h2+.note{text-align:start;margin:0 0 10px}
 </div>
 <script>
 const Q = [
- ["קל לי לדבר עם בן או בת הזוג על כסף בלי שזה הופך לריב.","4.1","כסף","כסף"],
+ ["אני יודע/ת לדבר עם בן/בת הזוג על כסף בלי שזה הופך לריב.","4.1","כסף","כסף"],
  ["אנחנו יודעים מה כל אחד מאיתנו מצפה שיקרה בשנים הקרובות.","1.1","ציפיות מול מציאות","ציפיות"],
  ["אנחנו מכירים את הערכים של כל אחד, ויודעים איפה הם נפגשים ואיפה לא.","2.1","ערכים ועוגנים","ערכים"],
- ["ברור לי מה הבאתי מהבית שלי לזוגיות שלנו.","2.2","מה הבאנו מהבית","מהבית"],
+ ["אני מבין/ה מה הבאתי מהבית שלי לזוגיות שלנו.","2.2","מה הבאנו מהבית","מהבית"],
  ["יש לנו הסכמות ברורות איך מתנהלים מול ההורים של שנינו.","2.3","המשפחה המורחבת","ההורים"],
- ["כשמשהו פוגע בי, יש לי יכולת להבחין בין מה שקרה לבין הפרשנות שלי.","3.1","מודל אפר\"ת","פרשנות"],
- ["קל לי לבקש את מה שחסר לי, במקום לחכות שינחשו.","3.2ב","לבקש במקום לבקר","לבקש"],
- ["כשאנחנו רבים, יש לי יכולת לעצור לפני שזה מתלקח.","3.5","ויסות רגשי בריב","ויסות"],
+ ["כשמשהו פוגע בי, אני מבחין/ה בין מה שקרה לבין הפרשנות שלי.","3.1","מודל אפר\"ת","פרשנות"],
+ ["אני יודע/ת לבקש מה שאני צריך/ה, במקום לחכות שינחשו.","3.2ב","לבקש במקום לבקר","לבקש"],
+ ["כשאנחנו רבים, אני יודע/ת לעצור לפני שזה מתלקח.","3.5","ויסות רגשי בריב","ויסות"],
  ["אחרי ריב, אנחנו יודעים לחזור זה לזה.","3.4","איך רבים נכון","תיקון"],
  ["חלוקת העבודה בבית מרגישה לי הוגנת.","4.3","חלוקת תפקידים ועומס מנטלי","הבית"],
- ["קל לי לדבר עם בן או בת הזוג על מיניות ואינטימיות.","4.4","מיניות ואינטימיות","אינטימיות"],
- ["יש לי יכולת להבחין בין ספק טבעי לבין משהו שצריך לבדוק.","1.4","נורות אזהרה","נורות"]
+ ["קל לי לדבר עם בן/בת הזוג על מיניות ואינטימיות.","4.4","מיניות ואינטימיות","אינטימיות"],
+ ["אני יודע/ת להבחין בין ספק טבעי לבין משהו שצריך לבדוק.","1.4","נורות אזהרה","נורות"]
 ];
 const LBL = ["בכלל לא","קצת","חלקית","די כן","לגמרי"];
 const N = Q.length;
@@ -129,7 +129,7 @@ let base = st.get("base", null);
 let run = st.get("run-"+stage, null);
 if(!run) run = {n: base ? base.n.slice() : ["",""], p:0, i:0, a:[[],[]]};
 const save = () => st.set("run-"+stage, run);
-const nm = k => run.n[k] || (k ? "בן או בת זוג ב׳" : "בן או בת זוג א׳");
+const nm = k => run.n[k] || (k ? "בן/בת הזוג" : "את/ה");
 
 function screen(html){ app.innerHTML = `<div class="screen">${html}</div>`; scrollTo({top:0}); }
 
@@ -142,7 +142,7 @@ function intro(){
   screen(`${head}
   <div class="panel">
     <label class="f" for="n0">איך קוראים לך?</label><input type="text" id="n0" autocomplete="off" value="${esc(run.n[0])}">
-    <label class="f" for="n1">ולבן או בת הזוג?</label><input type="text" id="n1" autocomplete="off" value="${esc(run.n[1])}">
+    <label class="f" for="n1">ולבן/בת הזוג?</label><input type="text" id="n1" autocomplete="off" value="${esc(run.n[1])}">
     <div class="row" style="margin-top:18px"><button class="btn" id="go">${run.a[0].length ? "ממשיכים מאיפה שעצרנו" : "מתחילים"}</button></div>
     ${run.a[0].length ? `<div class="row" style="margin-top:8px"><button class="back" id="fresh">להתחיל מההתחלה</button></div>` : ""}
   </div>
@@ -180,9 +180,9 @@ function question(){
 function handoff(){
   screen(`<div class="hand">
     <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62" fill="#efe3d6"/><rect x="50" y="34" width="40" height="70" rx="8" fill="#fbf7f2" stroke="#2f4a3a" stroke-width="3"/><path d="M28 86c10-8 20-8 26-2" fill="none" stroke="#2f4a3a" stroke-width="3" stroke-linecap="round"/><path d="M112 86c-10-8-20-8-26-2" fill="none" stroke="#a8645e" stroke-width="3" stroke-linecap="round"/><path d="M62 112h16" stroke="#a8645e" stroke-width="3" stroke-linecap="round"/></svg>
-    <h1>${run.n[0] ? 'החלק של ' + esc(run.n[0]) + ' הסתיים' : 'החלק הראשון הסתיים'}</h1>
-    <p class="sub">עכשיו הטלפון עובר ל${run.n[1] ? esc(run.n[1]) : "בן או בת הזוג"}. בלי להציץ במה שענו לפניך, ובלי לנחש מה השני רוצה לשמוע.</p>
-    <div class="row"><button class="btn" id="go" style="background:var(--rose)">אפשר להתחיל</button></div>
+    <h1>${esc(nm(0))} סיימ/ה</h1>
+    <p class="sub">עכשיו הטלפון עובר ל${run.n[1] ? esc(run.n[1]) : "בן/בת הזוג"}. בלי להציץ במה שענו לפניך, ובלי לנחש מה השני רוצה לשמוע.</p>
+    <div class="row"><button class="btn" id="go" style="background:var(--rose)">אני מוכן/ה</button></div>
     <div class="row" style="margin-top:8px"><button class="back" id="bk">→ רגע, אני רוצה לתקן משהו</button></div>
   </div>`);
   $("go").onclick = () => question();
