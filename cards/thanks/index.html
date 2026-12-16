@@ -8,9 +8,9 @@ sitemap: false
 <meta name="robots" content="noindex">
 {% assign wa = site.data.settings.contact.whatsapp | default: site.data.settings.whatsapp %}
 <style>
-.cp{--ink:#3b2f29;--soft:#6f5f55;--bg:#f6eee6;--paper:#fbf7f2;--green:#2f4a3a;--rose:#a8645e;--wa:#1f7a4d;--line:#e2d3c4;background:var(--bg);color:var(--ink);padding:clamp(28px,7vw,70px) 0}
+.cp{--ink:#3b2f29;--soft:#6f5f55;--bg:#faf7f2;--paper:#fff;--green:#1f4a3b;--rose:#a8645e;--wa:#1f7a4d;--line:#e2d3c4;background:var(--bg);color:var(--ink);padding:clamp(28px,7vw,70px) 0}
 .cp .w{width:min(600px,calc(100% - 36px));margin:auto;text-align:center}
-.cp h1{font-size:clamp(2rem,6.5vw,3rem);line-height:1.1;color:var(--green);margin:0 0 8px}
+.cp h1{font-size:clamp(2rem,6.5vw,3rem);line-height:1.1;font-weight:300;color:var(--ink);margin:0 0 8px}
 .cp .sub{color:#7a2e3a;font-weight:800;font-size:1.15rem;margin:0 0 14px}
 .cp .lead{font-size:1.15rem;color:var(--soft);margin:0 auto 6px;max-width:44ch}
 .cp .box{background:var(--paper);border-radius:20px;padding:clamp(18px,4vw,28px);margin:20px 0;box-shadow:0 6px 20px rgba(80,50,30,.10)}
@@ -27,8 +27,10 @@ sitemap: false
 .cp .help{color:var(--green);font-weight:800}
 </style>
 <div class="cp"><div class="w">
+<img src="{{ '/assets/img/cards-butterfly-sm.webp' | relative_url }}" alt="" width="130" height="87" style="display:block;margin:0 auto 6px;width:130px;height:auto">
 <h1>תודה! המשחק שלכם כאן</h1>
 <p class="sub">על השולחן · רגע לשניים</p>
+<div style="display:flex;justify-content:center;gap:6px;margin:0 0 14px" aria-hidden="true"><i style="width:34px;height:3px;border-radius:3px;background:#1c2d4f"></i><i style="width:34px;height:3px;border-radius:3px;background:#1f4a3b"></i><i style="width:34px;height:3px;border-radius:3px;background:#5e1a2a"></i></div>
 <p class="lead">שתי חפיסות של 56 קלפים, לטלפון. שומרים את הקישור, ופותחים אותו בכל ערב שמתאים לכם.</p>
 
 <div class="box">

@@ -15,8 +15,7 @@ sitemap: false
    PICTURE: each tool is the picture; the card deck and the timer ring are drawn large
    COLOUR and TYPE: linen #f6eee6, bottle green, muted rose; Assistant
    LAYOUT: tab row, one tool at a time in a calm single column up to 760px */
-:root{color-scheme:light dark;--bg:light-dark(#f6eee6,#1d2520);--paper:light-dark(#fbf7f2,#26302a);--ink:light-dark(#3b2f29,#efe6dc);--soft:light-dark(#7d6b60,#b5a89b);--green:light-dark(#2f4a3a,#9cc3a9);--rose:light-dark(#a8645e,#e0a39b);--line:light-dark(#dccbbb,#3d4a42)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#faf7f2;--paper:#fff;--ink:#2a2522;--soft:#6e625a;--green:#1f4a3b;--rose:#5e1a2a;--blue:#1c2d4f;--line:#e6ddd2}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Assistant,Arial,sans-serif;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -24,6 +23,7 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--rose);outline-offset:2px}
 </style>
+
 </head><body>
 <style>
 header{position:relative;overflow:hidden;padding:26px max(5vw,18px) 10px;background:radial-gradient(600px 300px at 85% 0%,light-dark(#ffe9c9,#3a3a2c),transparent 70%);text-align:center}
@@ -68,11 +68,46 @@ details p{margin:8px 0 0}
 .saynote{font-size:14px;color:var(--soft);text-align:center;margin-top:6px}
 .saybig{display:flex;justify-content:center;margin:0 0 12px}
 </style>
+<style>
+
+body header{background:none;padding-top:22px}
+body header .bfly{animation:flt 5s ease-in-out infinite}
+@keyframes flt{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+body .trk{transition:transform .2s,box-shadow .2s}body .trk:hover,body .trk:focus-visible{transform:translateY(-3px);box-shadow:0 16px 34px rgba(60,40,30,.14)}body .trk:active{transform:scale(.98)}
+body .btn,body .say{transition:transform .12s}body .btn:active,body .say:active{transform:scale(.96)}
+body #game{perspective:1100px}
+body .dcard.flip{animation:flp .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes flp{0%{transform:rotateY(-95deg) translateY(14px) scale(.94);opacity:0}55%{opacity:1}100%{transform:none}}
+body .dcard .qq{animation:qin .5s .25s both}@keyframes qin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body header .bfly{display:block;margin:0 auto 2px;width:132px;height:auto;filter:drop-shadow(0 6px 10px rgba(60,40,30,.10))}
+body h1{font-weight:300;font-size:clamp(40px,10vw,58px);letter-spacing:.02em;color:var(--ink)}
+body .tag{margin:2px 0 8px;color:var(--rose);font-weight:600;font-size:19px;letter-spacing:.04em}
+body .rule{display:flex;justify-content:center;gap:6px;margin:0 auto 12px}.rule i{width:34px;height:3px;border-radius:3px;background:var(--blue)}.rule i:nth-child(2){background:var(--green)}.rule i:nth-child(3){background:var(--rose)}
+body .brand{color:var(--soft);font-weight:600;letter-spacing:.03em}
+body .trk{position:relative;overflow:hidden;border:1px solid var(--line);border-inline-start:1px solid var(--line);box-shadow:0 10px 26px rgba(60,40,30,.08);padding:24px 22px 20px}
+body .trk::before{content:"";position:absolute;inset:7px;border:1px solid var(--c);border-radius:12px;opacity:.35;pointer-events:none}
+body .trk::after{content:"";position:absolute;inset-inline-end:-14px;bottom:-12px;width:120px;height:80px;background:url(/assets/img/cards-butterfly-sm.webp) center/contain no-repeat;opacity:.16;transform:rotate(-12deg)}
+body .trk b{font-weight:600;font-size:26px}
+body .dcard{border:1px solid var(--line);box-shadow:0 14px 34px rgba(60,40,30,.12);padding:40px 30px 22px}
+body .dcard::before{content:"";position:absolute;inset:9px;border:1px solid var(--cc,var(--line));border-radius:12px;opacity:.45;pointer-events:none}
+body .dcard .band{height:5px;inset-inline:30%;top:20px;border-radius:5px}
+body .dcard .ct{text-align:center;letter-spacing:.04em;font-weight:700}
+body .dcard .qq{justify-content:center;text-align:center;font-weight:600;color:var(--ink)}
+body .dcard .bb{border-top:0;padding-top:4px}
+body .dcard .bb::before{content:"";display:block;margin:0 auto 4px;width:58px;height:38px;background:url(/assets/img/cards-butterfly-sm.webp) center/contain no-repeat;opacity:.9}
+body .btn{background:var(--green);color:#fff;font-weight:700;letter-spacing:.02em}
+body .btn.alt{background:#fff}
+body .say{border-color:var(--rose);color:var(--rose);background:#fff}.say.on{background:var(--rose);color:#fff}
+body .pl{border:1px solid var(--line);box-shadow:none}
+body .two button.sel{color:#fff}
+body details{border:1px solid var(--line)}
+body .foot{background:#fff}
+</style>
 <header>
-<svg viewBox="0 0 400 360" aria-hidden="true"><g fill="currentColor" style="filter:blur(6px)"><path d="M40 20C120 40 170 110 150 190 90 170 40 100 40 20Z"/><path d="M160 0C230 30 260 90 240 150 190 120 160 60 160 0Z"/><path d="M250 60C330 70 380 130 370 200 310 190 260 130 250 60Z"/></g></svg>
+<img class="bfly" src="/assets/img/cards-butterfly-sm.webp" alt="" width="150" height="100">
 <div class="brand">I DO · מיכל שם טוב</div>
 <h1>על השולחן</h1>
-<p style="margin:-2px 0 6px;color:#7a2e3a;font-weight:800;font-size:18px">רגע לשניים</p>
+<p class="tag">רגע לשניים</p><div class="rule" aria-hidden="true"><i></i><i></i><i></i></div>
 <p class="sub" id="sub">באיזה שלב אתם? לכל שלב יש חפיסה משלו.</p>
 </header>
 <main>
@@ -143,7 +178,7 @@ function askWho(t){pending=t;TTS.stop();$("choose").hidden=true;$("game").hidden
 $("go").onclick=()=>{if(!ready())return;$("who").hidden=true;const t=pending||T;pending=null;if(t===T&&DECK){$("game").hidden=false;$("sub").textContent="שולפים קלף, עונים בכנות, והשני רק מקשיב.";const h=hist[hist.length-1];if(h)show(h[0],h[1]);}else start(t);};
 function pool(){const o=[];DECK.forEach((c,ci)=>{if(cat===-1||cat===ci)c[2].forEach((q,qi)=>o.push([ci,qi]));});return o;}
 function renderCats(){$("cats").innerHTML=`<button data-c="-1" class="${cat===-1?"sel":""}" style="${cat===-1?"background:var(--green);border-color:var(--green)":""}">הכל</button>`+DECK.map((c,i)=>`<button data-c="${i}" class="${cat===i?"sel":""}" style="${cat===i?`background:${c[1]};border-color:${c[1]}`:`color:${c[1]}`}">${esc(c[0])}</button>`).join("");$("cats").querySelectorAll("button").forEach(b=>b.onclick=()=>{cat=+b.dataset.c;renderCats();draw();});}
-function show(c,q){TTS.stop();const isTask=DECK[c][0]===TASK;$("turn").innerHTML=isTask?"משימה לשניכם":`שאלה ל${esc(pname(turn))} <button type="button" id="swap">להחליף</button>`;const sw=$("swap");if(sw)sw.onclick=()=>{turn=1-turn;show(c,q);};const d=$("dcard");d.classList.remove("flip");void d.offsetWidth;d.classList.add("flip");d.innerHTML=`<div class="band" style="background:${DECK[c][1]}"></div><div class="ct" style="color:${DECK[c][1]}">${esc(DECK[c][0])}</div><div class="qq">${esc(G(DECK[c][2][q],isTask?"f":P[turn].g))}</div><div class="bb"><b>על השולחן</b> · רגע לשניים</div>`;}
+function show(c,q){TTS.stop();const isTask=DECK[c][0]===TASK;$("turn").innerHTML=isTask?"משימה לשניכם":`שאלה ל${esc(pname(turn))} <button type="button" id="swap">להחליף</button>`;const sw=$("swap");if(sw)sw.onclick=()=>{turn=1-turn;show(c,q);};const d=$("dcard");d.style.setProperty("--cc",DECK[c][1]);d.classList.remove("flip");void d.offsetWidth;d.classList.add("flip");d.innerHTML=`<div class="band" style="background:${DECK[c][1]}"></div><div class="ct" style="color:${DECK[c][1]}">${esc(DECK[c][0])}</div><div class="qq">${esc(G(DECK[c][2][q],isTask?"f":P[turn].g))}</div><div class="bb"><b>על השולחן</b> · רגע לשניים</div>`;}
 function draw(){if(hist.length&&DECK[hist[hist.length-1][0]][0]!==TASK)turn=1-turn;let p=pool();let fresh=p.filter(([c,q])=>!seen.has(c+"-"+q));if(!fresh.length){p.forEach(([c,q])=>seen.delete(c+"-"+q));fresh=p;}const [c,q]=fresh[Math.floor(Math.random()*fresh.length)];seen.add(c+"-"+q);st.set("seen-"+T,[...seen]);hist.push([c,q,turn]);show(c,q);$("left").textContent=`נשארו ${fresh.length-1} קלפים שעוד לא יצאו`;$("back").disabled=hist.length<2;}
 function start(t){if(!ready())return askWho(t);T=t;turn=0;DECK=DECKS[t].d;cat=-1;hist=[];seen=new Set(st.get("seen-"+t,[]));$("choose").hidden=true;$("game").hidden=false;$("tname").textContent=DECKS[t].n;$("sub").textContent="שולפים קלף, עונים בכנות, והשני רק מקשיב.";if(location.hash!=="#"+t)history.replaceState(null,"","#"+t);renderCats();draw();}
 function choose(){TTS.stop();$("who").hidden=true;$("choose").hidden=false;$("game").hidden=true;$("sub").textContent="באיזה שלב אתם? לכל שלב יש חפיסה משלו.";history.replaceState(null,"",location.pathname);}
