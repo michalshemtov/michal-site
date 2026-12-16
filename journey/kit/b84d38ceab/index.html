@@ -881,5 +881,8 @@ const g=$('#guide-full');if(vis(g)&&!$('#ttsPlay')){const h=g.querySelector('.he
 $$('[role=tab], .pv button').forEach(b=>b.addEventListener('click',()=>{if(state!=='idle'&&ok){ss.cancel();cur=null;ui('idle')}}));
 addEventListener('pagehide',()=>{if(ok)ss.cancel()})}}
 </script><!--/tts-->
+{% assign S = site.data.settings %}{% assign J = S.products.journey %}{% if S.google_tag and S.google_tag != "" %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ S.google_tag }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","{{ S.google_tag }}");{% if S.ga4_id and S.ga4_id != "" %}gtag("config","{{ S.ga4_id }}");{% endif %}</script>
+{% include purchase-event.html key='journey-kit-he' name='ערכת הקלפים הדיגיטלית' value=J.launch_digital %}{% endif %}
 </body>
 </html>

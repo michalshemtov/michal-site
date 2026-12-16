@@ -1,0 +1,3 @@
+{% comment %} רכישה לאנליטיקס, פעם אחת לכל דפדפן, כדי לדעת מאיזה מקור הגיעו הקונים. בלי שום שלב לקונה.
+פרמטרים: key (מזהה קצר), name, value, currency (ברירת מחדל ILS). צריך gtag בדף. {% endcomment %}
+<script>(function(){try{var k='buy_{{ include.key }}';if(typeof gtag!=='function'||localStorage.getItem(k))return;var q=new URLSearchParams(location.search);gtag('event','purchase',{transaction_id:q.get('lowprofilecode')||q.get('internaldealnumber')||('{{ include.key }}-'+Date.now()),value:{{ include.value | default: 0 }},currency:'{{ include.currency | default: "ILS" }}',items:[{item_id:'{{ include.key }}',item_name:{{ include.name | jsonify }},price:{{ include.value | default: 0 }},quantity:1}]});localStorage.setItem(k,'1');}catch(e){}})();</script>
