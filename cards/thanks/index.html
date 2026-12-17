@@ -53,6 +53,7 @@ sitemap: false
 <p class="small" style="margin-top:10px">{% if wa and wa != "" %}<b>משהו לא עובד?</b> <a class="help" href="https://wa.me/{{ wa }}?text={{ 'היי מיכל, קניתי את על השולחן ואשמח לעזרה' | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener">כתבו לי בוואטסאפ</a> ואסדר את זה.{% endif %}</p>
 </div>
 </div></div>
+{% include purchase-event.html key='couple-cards' name='על השולחן · רגע לשניים' value=49 %}
 <script>
 (function(){
   var u = location.origin + "{{ '/cards/play/' | relative_url }}";
