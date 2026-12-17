@@ -66,7 +66,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 input[type=text]{width:100%;border:2px solid var(--ink);border-radius:14px;padding:10px 14px;background:#fff;min-height:52px;font-size:18px}
 .moods{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .mood{border:0;background:none;padding:0;text-align:right;font-weight:800;font-size:19px}
-.mood .sw{display:grid;grid-template-columns:2fr 1fr 1fr;height:120px;border-radius:14px;overflow:hidden;margin-bottom:6px;box-shadow:0 4px 0 rgba(0,0,0,.15);transform:rotate(var(--r))}
+.mood .sw{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;height:120px;border-radius:14px;overflow:hidden;margin-bottom:6px;box-shadow:0 4px 0 rgba(0,0,0,.15);transform:rotate(var(--r))}
 .mood small{display:block;font-weight:400;color:var(--soft);font-size:15px}
 .mood.sel .sw{outline:4px solid var(--ink);outline-offset:3px}
 .breathe{display:flex;align-items:center;gap:14px;margin:4px 0 16px}
@@ -90,11 +90,13 @@ input[type=text]{width:100%;border:2px solid var(--ink);border-radius:14px;paddi
 .mast .disp{font-size:clamp(56px,14vw,84px)}
 .mast p{margin:6px 0 0}.mast a{color:#f3d9c8;font-weight:800}
 .mast .letters{font-size:18px;margin:6px 0}.mast .letters b{color:#f3b9a8;font-size:1.25em}
+.social-icons{display:flex;justify-content:center;gap:14px;margin:6px 0 4px}.social-icons a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(122,46,58,.35);color:var(--wine)}.social-icons svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.social-icons .dot{fill:currentColor;stroke:none}
 @media (max-width:520px){body{padding-top:0!important}}
 .foot{text-align:center;color:var(--soft);font-size:13px;padding:22px 0 34px}.foot a{color:var(--wine)}
 </style>
 </head><body>
 <link rel="alternate" hreflang="he" href="https://michalshemtov.com/vision-2027/"><link rel="alternate" hreflang="en" href="https://michalshemtov.com/en/vision-2027/"><style>.enpill{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:3px 12px;border:1px solid #e2d6cb;border-radius:999px;background:#fffdf9;color:inherit;font-weight:600;font-size:14px;text-decoration:none;margin-inline-start:10px;direction:ltr}.enpill:hover{border-color:#7a2e3a;color:#7a2e3a}.enpill.abs{position:absolute;top:12px;left:12px;margin:0;z-index:5}@media (max-width:520px){body{padding-top:8px}}</style>
+
 <a class="enpill abs" href="/en/vision-2027/" lang="en" hreflang="en">English</a>
 <header class="field" id="field">
  <div class="wrap">
@@ -135,12 +137,18 @@ input[type=text]{width:100%;border:2px solid var(--ink);border-radius:14px;paddi
   {% include lead-capsule.html %}
  </section>
 </main>
-<div class="foot">מיכל שם טוב · מטפלת רגשית ויועצת זוגית · <a href="https://michalshemtov.com/">michalshemtov.com</a></div>
+<footer class="foot">
+ <img src="/assets/img/logo-icon.png" alt="" width="72" height="59" style="display:block;margin:0 auto 8px">
+ <p style="margin:0;font-weight:700;color:var(--ink)">מיכל שם טוב | מטפלת רגשית</p>
+ <p style="margin:4px 0 10px">מפתחת שיטת <a href="/mast/" lang="en" dir="ltr">MAST</a>: מודעות, מיומנות ושינוי</p>
+ {% include social.html %}
+ <p style="margin:10px 0 0"><a href="/">michalshemtov.com</a> · <a href="/accessibility/">הצהרת נגישות</a> · <a href="/privacy/">מדיניות פרטיות</a></p>
+</footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const S={g:'f',areas:[],words:[],mood:null,place:null,body:[],look:[],sound:null,self:'',photos:[],name:''};
+const S={g:'f',age:null,areas:[],words:[],mood:null,place:null,body:[],look:[],sound:null,self:'',photos:[],name:''};
 function G(s){const p=String(s).split('|');if(S.g==='p')return p[2]||p[1]||p[0];if(S.g==='m')return p[1]||p[0];return p[0]}
 function R(seed){var s=seed>>>0||1;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
 
@@ -212,6 +220,7 @@ moon:function(x,w,h,P,r){x.fillStyle=lin(x,0,h,'#5d4650','#9b7f86');x.fillRect(0
 
 var SCENE_KEYS=Object.keys(SC);
 function paintScene(kind,w,h,P,seed){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');(SC[kind]||SC.cutouts)(x,w,h,P,R(seed));x.fillStyle=x.createPattern(GRAIN,'repeat');x.fillRect(0,0,w,h);x.globalAlpha=.07;x.fillStyle=x.createPattern(DOTS,'repeat');x.fillRect(0,0,w,h);x.globalAlpha=1;return c}
+const LOGO=new Image();LOGO.src='/assets/img/logo-icon.png';
 const DOTS=(()=>{const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');x.fillStyle='#000';x.beginPath();x.arc(4,4,1.6,0,7);x.fill();return c})();
 
 /* ============ palettes ============ */
@@ -219,7 +228,17 @@ const MOODS={
  sand:{n:'חול וים',d:'ניוד, חול ותכלת רך',bg:'#f1e7dc',p:['#efe2d4','#e2c9b4','#c9a891','#b9ccd1','#93aeb6','#f8f1e9'],ink:'#2e2220',acc:'#7a2e3a',sky:['#f3e3d3','#dfe7e6'],field:'#93aeb6'},
  sage:{n:'גן מרווה',d:'ירוק רך, שמנת וטרקוטה',bg:'#eeece2',p:['#e3e8db','#bfcbb2','#8fa287','#e9d6c4','#c98f72','#f7f3ea'],ink:'#26302a',acc:'#7a2e3a',sky:['#f1ead8','#e3e9dc'],field:'#8fa287'},
  blush:{n:'ורוד אבקה',d:'ורוד עדין, אפרסק וניוד',bg:'#f6eae4',p:['#f3ddd5','#e8c0b3','#cf9586','#f0e1cf','#b9a9b8','#fcf5f1'],ink:'#3d2b2a',acc:'#7a2e3a',sky:['#f6dcd0','#f3e6dc'],field:'#cf9586'},
- dusk:{n:'ערב יין',d:'בורדו, מוקה וקרם',bg:'#efe4dc',p:['#e6d3c6','#c7a191','#8f5a58','#7a2e3a','#a9b8b4','#f6eee6'],ink:'#2e2220',acc:'#7a2e3a',sky:['#e9c9bb','#d9c7cb'],field:'#7a2e3a'}
+ dusk:{n:'ערב יין',d:'בורדו, מוקה וקרם',bg:'#efe4dc',p:['#e6d3c6','#c7a191','#8f5a58','#7a2e3a','#a9b8b4','#f6eee6'],ink:'#2e2220',acc:'#7a2e3a',sky:['#e9c9bb','#d9c7cb'],field:'#7a2e3a'},
+ med:{n:'ים תיכון',d:'טרקוטה, זית ולבן',bg:'#f3ede4',p:['#efe3d2','#d9a07c','#b5603e','#a8ad7f','#6f7a4a','#fbf7f0'],ink:'#2f2a22',acc:'#b5603e',sky:['#f2e2cf','#e8ece0'],field:'#b5603e'},
+ lav:{n:'לבנדר',d:'סגול רך, שזיף ואפור',bg:'#f1edf2',p:['#e7e0ea','#c3b3cb','#8e7397','#d9c9c0','#5e4a66','#f9f6fa'],ink:'#2d2430',acc:'#6b3f74',sky:['#ece3ef','#e9e4e8'],field:'#8e7397'},
+ choco:{n:'שוקולד',d:'קרמל, קפה וקרם',bg:'#f2e9df',p:['#eadbc8','#c99c6e','#8a5a36','#d9c2a5','#4e3426','#faf4ec'],ink:'#2b1f17',acc:'#8a5a36',sky:['#efdcc6','#e9dccd'],field:'#6b4630'},
+ mint:{n:'מנטה ואפרסק',d:'מנטה, אפרסק ושמנת',bg:'#f1f4ee',p:['#dcefe6','#a9d6c2','#5fa58a','#f6d2bd','#e08e6d','#fbfaf5'],ink:'#23332c',acc:'#e0704f',sky:['#e6f3ec','#fbe6da'],field:'#5fa58a',bold:1},
+ coral:{n:'קורל חם',d:'קורל, אדום ורוד עז',bg:'#fdf1ec',p:['#ffd9cc','#ff8a6e','#e0402f','#ffc2d6','#d6266b','#fff8f4'],ink:'#2e1612',acc:'#d6266b',sky:['#ffe1d3','#ffd6e2'],field:'#e0402f',bold:1},
+ citrus:{n:'הדרים',d:'כתום, לימון וירוק עלה',bg:'#fdf8ea',p:['#fff0bf','#ffc94a','#f07a1a','#bfe08a','#3f8f3a','#fffbef'],ink:'#2b2410',acc:'#f07a1a',sky:['#fff3cc','#eef6dc'],field:'#f07a1a',bold:1},
+ pop:{n:'פופ',d:'פוקסיה, חרדל וכחול עז',bg:'#fbf6ee',p:['#ffe3f1','#ff5fa8','#c8157a','#ffd25a','#2747d6','#fffaf3'],ink:'#1d1a2b',acc:'#2747d6',sky:['#ffe8f3','#fff1c9'],field:'#c8157a',bold:1},
+ ocean:{n:'אוקיינוס',d:'טורקיז עמוק, נייבי וחול',bg:'#eef4f4',p:['#d4ecec','#5fb8b8','#14707a','#f2dcc0','#13325c','#f7fbfb'],ink:'#0f2230',acc:'#e3643c',sky:['#d9efef','#f3e6d3'],field:'#14707a',bold:1},
+ mono:{n:'שחור לבן ואדום',d:'גרפי, נקי ונועז',bg:'#f4f2ef',p:['#e8e5e1','#b5b0aa','#4a4743','#ffffff','#1b1a19','#fbfaf8'],ink:'#111',acc:'#d7261e',sky:['#efedea','#dedbd7'],field:'#1b1a19',bold:1},
+ night:{n:'לילה',d:'כחול לילה, סגול וורוד ניאון',bg:'#efeaf3',p:['#e2dcef','#8f7fd1','#3b2d8f','#ffb3d9','#1b1740','#f8f6fc'],ink:'#18142e',acc:'#ff4fa3',sky:['#d9d2f0','#f3d6ea'],field:'#3b2d8f',bold:1}
 };
 
 /* ============ content ============ */
@@ -227,8 +246,11 @@ const AREAS=[
  ['love','אהבה',['hearts','glasses']],['home','בית',['door','arch']],['travel','לראות עולם',['plane','mountains']],['health','גוף חזק',['walk','sea']],
  ['career','קריירה',['stairs','desk']],['money','שפע',['jar','sprout']],['calm','שקט',['candle','sea']],['self','ערך עצמי',['cutouts','mirror']],
  ['friends','חברים',['glasses','table']],['family','משפחה',['table','door']],['create','יצירה',['brush','flowers']],['learn','ללמוד',['books','coffee']],['meaning','משמעות',['moon','mountains']],['faith','אמונה',['candle','moon']]];
-const AMAP=Object.fromEntries(AREAS.map(a=>[a[0],a]));
-const area=k=>AMAP[k]||[k,k.slice(2),['cutouts','flowers']];
+const XA={study:['study','לימודים',['books','desk']],flat:['flat','דירה ראשונה',['door','arch']],discover:['discover','לגלות מה אני אוהבת|לגלות מה אני אוהב|לגלות מה אנחנו אוהבים',['brush','plane']],kids:['kids','ילדים',['table','door']],metime:['metime','זמן לעצמי',['candle','coffee']],couple:['couple','זוגיות שמתחדשת',['hearts','glasses']],career2:['career2','קריירה שנייה',['stairs','desk']],grand:['grand','נכדים',['table','door']],free:['free','חופש',['plane','sea']]};
+const AGE_X={a:['study','flat','discover','love'],b:['kids','metime','couple','career'],c:['metime','career2','couple','kids'],d:['grand','free','health','meaning']};
+const AMAP=Object.fromEntries(AREAS.concat(Object.values(XA)).map(a=>[a[0],a]));
+function areaList(){const first=(AGE_X[S.age]||[]).map(k=>AMAP[k]);return first.concat(AREAS.filter(a=>first.indexOf(a)<0))}
+const area=k=>{const a=AMAP[k];return a?[a[0],G(a[1]),a[2]]:[k,k.slice(2),['cutouts','flowers']]};
 const WORDS=['שקט','אומץ','צמיחה','חופש','שפע','חיבור','בריאות','יצירה','ביטחון','קלילות','אהבה','דיוק','נוכחות','שמחה','איזון','התחדשות','עוצמה','רכות','סקרנות','אמונה','הרפתקה','שייכות','בהירות','נדיבות','תשוקה','בית','כסף','זמן','הנאה','גבולות'];
 const PLACES=[['sea','ליד הים'],['door','בבית שלי|בבית שלי|בבית שלנו'],['mountains','בטבע'],['table','סביב שולחן מלא אנשים'],['plane','בדרך למקום חדש'],['desk','בעבודה שאני אוהבת|בעבודה שאני אוהב|בעבודה שאנחנו אוהבים'],['candle','בפינה שקטה משלי|בפינה שקטה משלי|בפינה שקטה משלנו'],['arch','במרפסת מלאה אור']];
 const BODY=['קלילות','חום בחזה','כתפיים רפויות','נשימה מלאה','עוצמה','פרפרים בבטן','שקט','שמחה','הודיה','אמון'];
@@ -304,7 +326,7 @@ function drawBg(x,W,H,P,p){x.fillStyle=P.bg;x.fillRect(0,0,W,H);x.fillStyle=x.cr
  x.strokeStyle='rgba(0,0,0,.035)';x.lineWidth=2;for(let i=0;i<W;i+=54){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}for(let i=0;i<H;i+=54){x.beginPath();x.moveTo(0,i);x.lineTo(W,i);x.stroke()}
  if(!B.head)B.head=paintScene(S.place?S.place[0]:'sea',W,B.top-10,P,B.seed||3);
  x.save();x.globalAlpha=Math.min(1,p*2);x.translate(0,(1-Math.min(1,p*2))*-80);torn(x,-20,-20,W+40,B.top-20,R(5),22);x.clip();x.drawImage(B.head,0,0);x.restore();
- x.direction='rtl';x.textAlign='center';x.textBaseline='middle';x.fillStyle=P.ink;x.globalAlpha=.6;x.font='600 26px '+FONT;x.fillText('מיכל שם טוב · מטפלת רגשית · michalshemtov.com',W/2,H-(B.fmt==='wall'?70:55));x.globalAlpha=1;
+ x.direction='rtl';x.textAlign='center';x.textBaseline='middle';const fy=H-(B.fmt==='wall'?70:55);x.fillStyle=P.ink;x.globalAlpha=.7;x.font='600 26px '+FONT;x.fillText('מיכל שם טוב · מטפלת רגשית · michalshemtov.com',W/2+34,fy);if(LOGO.complete&&LOGO.naturalWidth){const tw=x.measureText('מיכל שם טוב · מטפלת רגשית · michalshemtov.com').width;x.drawImage(LOGO,W/2+34-tw/2-62,fy-24,58,48)}x.globalAlpha=1;
  if(B.fmt==='story'){x.save();x.fillStyle='#fffaf4';x.font='700 120px Karantina,'+FONT;x.shadowColor='rgba(0,0,0,.25)';x.shadowOffsetY=6;x.fillText(S.name?'השנה של '+S.name:G('השנה שלי|השנה שלי|השנה שלנו'),W/2,150);x.restore()}}
 const ease=p=>1-Math.pow(1-p,3),back=p=>{const c=1.6;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
 function drawItem(x,it,p,P,W){if(p<=0)return;p=Math.min(1,p);
@@ -379,8 +401,8 @@ function chipList(list,key,max,auto){const d=document.createElement('div');d.cla
 function drawQ(){const q=Q[qi],b=$('qb');setField(q.f);$('qh').textContent=G(q.h);$('qs').textContent=G(q.s);$('stepNo').textContent=(qi+1)+' / '+Q.length;$('qx').innerHTML='';b.innerHTML='';drawSteps();
  if(q.im){$('qx').innerHTML='<div class="breathe" style="margin-top:14px"><i></i><span style="color:inherit;opacity:.85">שואפים... נושפים...</span></div><button class="say" id="sayQ">'+SPK+'להקריא לי</button>';$('sayQ').onclick=()=>speak(G(q.h)+'. '+G(q.s))}
  $('back').style.visibility=qi?'visible':'hidden';$('next').textContent=qi===Q.length-1?'לבנות את הלוח ←':'הלאה ←';
- if(q.k==='areas'){const d=document.createElement('div');d.className='pins';AREAS.forEach((a,i)=>{const btn=document.createElement('button');btn.type='button';const j=S.areas.indexOf(a[0]);btn.className='pin'+(j>-1?' sel':'');btn.dataset.n=j+1;btn.style.setProperty('--r',(((i*37)%7)-3)*.6+'deg');
-  btn.appendChild(paintScene(a[2][0],260,Math.round(260*[1.3,1,1.15,.9][i%4]),MOODS[S.mood||['sand','sage','blush','dusk'][i%4]],i*37+5));const sp=document.createElement('span');sp.textContent=a[1];btn.appendChild(sp);
+ if(q.k==='areas'){const d=document.createElement('div');d.className='pins';areaList().forEach((a,i)=>{const btn=document.createElement('button');btn.type='button';const j=S.areas.indexOf(a[0]);btn.className='pin'+(j>-1?' sel':'');btn.dataset.n=j+1;btn.style.setProperty('--r',(((i*37)%7)-3)*.6+'deg');
+  btn.appendChild(paintScene(a[2][0],260,Math.round(260*[1.3,1,1.15,.9][i%4]),MOODS[S.mood||['sand','sage','blush','dusk'][i%4]],i*37+5));const sp=document.createElement('span');sp.textContent=G(a[1]);btn.appendChild(sp);
   btn.onclick=()=>{const j=S.areas.indexOf(a[0]);if(j>-1)S.areas.splice(j,1);else if(S.areas.length<6)S.areas.push(a[0]);drawQ()};d.appendChild(btn)});
   S.areas.filter(k=>!AMAP[k]).forEach(k=>{const btn=document.createElement('button');btn.type='button';btn.className='pin sel';btn.dataset.n=S.areas.indexOf(k)+1;btn.style.setProperty('--r','1deg');btn.appendChild(paintScene('cutouts',260,260,MOODS[S.mood||'blush'],k.length*13));const sp=document.createElement('span');sp.textContent=k.slice(2);btn.appendChild(sp);btn.onclick=()=>{S.areas.splice(S.areas.indexOf(k),1);drawQ()};d.appendChild(btn)});
   b.appendChild(d);b.appendChild(other('אחר: מה עוד נכנס ל־2027?',v=>{const k='x:'+v;if(S.areas.indexOf(k)<0&&S.areas.length<6){S.areas.push(k);drawQ()}}))}
@@ -388,7 +410,7 @@ function drawQ(){const q=Q[qi],b=$('qb');setField(q.f);$('qh').textContent=G(q.h
    if(w){[['↑',-1],['↓',1],['✕',0]].forEach(([t,dv])=>{const bb=document.createElement('button');bb.type='button';bb.textContent=t;bb.setAttribute('aria-label',dv<0?'להעלות':dv>0?'להוריד':'להוריד מהרשימה');bb.onclick=()=>{if(!dv)S.words.splice(i,1);else{const j=i+dv;if(j<0||j>=S.words.length)return;[S.words[i],S.words[j]]=[S.words[j],S.words[i]]}drawQ()};if((dv<0&&i===0)||(dv>0&&i===S.words.length-1))bb.style.visibility='hidden';li.appendChild(bb)})}ol.appendChild(li)}b.appendChild(ol);
   const d=document.createElement('div');d.className='chips';WORDS.forEach(w=>{const bb=document.createElement('button');bb.type='button';bb.textContent=w;const j=S.words.indexOf(w);if(j>-1){bb.className='sel';bb.innerHTML='<span class="n">'+(j+1)+'</span>';bb.append(w)}bb.onclick=()=>{const j=S.words.indexOf(w);if(j>-1)S.words.splice(j,1);else if(S.words.length<5)S.words.push(w);drawQ()};d.appendChild(bb)});b.appendChild(d);
   const aw=document.createElement('div');aw.className='addw';aw.innerHTML='<input type="text" id="cw" maxlength="12" placeholder="מילה משלך"><button class="btn alt" type="button" id="cwb">להוסיף</button>';b.appendChild(aw);$('cwb').onclick=()=>{const v=$('cw').value.trim();if(v&&S.words.length<5&&S.words.indexOf(v)<0){S.words.push(v);drawQ()}}}
- if(q.k==='mood'){const d=document.createElement('div');d.className='moods';Object.keys(MOODS).forEach((k,i)=>{const m=MOODS[k],bb=document.createElement('button');bb.type='button';bb.className='mood'+(S.mood===k?' sel':'');bb.innerHTML='<div class="sw" style="--r:'+(i%2?1.2:-1.2)+'deg"><i style="background:'+m.p[1]+'"></i><i style="background:'+m.p[3]+'"></i><i style="background:'+m.acc+'"></i></div>'+m.n+'<small>'+m.d+'</small>';bb.onclick=()=>{S.mood=k;drawQ();setTimeout(()=>{if(Q[qi].k==='mood')nextStep()},350)};d.appendChild(bb)});b.appendChild(d)}
+ if(q.k==='mood'){[[0,'רכים'],[1,'נועזים']].forEach(([bold,t])=>{const h=document.createElement('h3');h.className='disp';h.style.cssText='font-size:44px;margin:18px 0 8px';h.textContent=t;b.appendChild(h);const d=document.createElement('div');d.className='moods';Object.keys(MOODS).filter(k=>!!MOODS[k].bold===!!bold).forEach((k,i)=>{const m=MOODS[k],bb=document.createElement('button');bb.type='button';bb.className='mood'+(S.mood===k?' sel':'');bb.innerHTML='<div class="sw" style="--r:'+(i%2?1.2:-1.2)+'deg"><i style="background:'+m.p[1]+'"></i><i style="background:'+m.p[3]+'"></i><i style="background:'+m.acc+'"></i><i style="background:'+m.p[2]+'"></i></div>'+m.n+'<small>'+m.d+'</small>';bb.onclick=()=>{S.mood=k;drawQ();setTimeout(()=>{if(Q[qi].k==='mood')nextStep()},350)};d.appendChild(bb)});b.appendChild(d)})}
  if(q.k==='place'){const d=document.createElement('div');d.className='pins';PLACES.forEach((pl,i)=>{const bb=document.createElement('button');bb.type='button';bb.className='pin'+(S.place===pl?' sel':'');bb.dataset.n='✓';bb.style.setProperty('--r',(((i*41)%7)-3)*.6+'deg');bb.appendChild(paintScene(pl[0],260,Math.round(260*[1.1,.9,1.2,1][i%4]),MOODS[S.mood||'sand'],i*11+3));const sp=document.createElement('span');sp.textContent=G(pl[1]);bb.appendChild(sp);bb.onclick=()=>{S.place=pl;drawQ();setTimeout(()=>{if(Q[qi].k==='place')nextStep()},350)};d.appendChild(bb)});b.appendChild(d);
   const cur=S.place&&PLACES.indexOf(S.place)<0?S.place[1]:'';const o=other('אחר: איפה? למשל: בסטודיו שלי',v=>{S.place=['cutouts',v];drawQ()});if(cur){o.querySelector('input').value=cur;const n=document.createElement('p');n.className='note';n.textContent='נבחר: '+cur;b.appendChild(n)}b.appendChild(o)}
  if(q.k==='body')b.appendChild(chipList(BODY,'body',3));
@@ -403,17 +425,20 @@ function drawQ(){const q=Q[qi],b=$('qb');setField(q.f);$('qh').textContent=G(q.h
  $('next').disabled=!ok()}
 function nextStep(){if(!ok())return;if(qi<Q.length-1)go(qi+1);else finish()}
 $('next').onclick=nextStep;$('back').onclick=()=>{if(qi>0)go(qi-1)};
-function finish(){seen=Q.length;$('quiz').hidden=true;$('out').hidden=false;setField(MOODS[S.mood].field);$('qh').textContent=G('הנה היא. 2027 שלך.|הנה היא. 2027 שלך.|הנה היא. 2027 שלכם.');$('qs').textContent=G('תסתכלי איך היא נבנית. אחר כך אפשר לשמור, לערבב, או לחזור לכל שלב ולתקן.|תסתכל איך היא נבנית. אחר כך אפשר לשמור, לערבב, או לחזור לכל שלב ולתקן.|תסתכלו איך היא נבנית. אחר כך אפשר לשמור, לערבב, או לחזור לכל שלב ולתקן.');$('qx').innerHTML='';$('stepNo').textContent='';drawSteps();drawTips();
+function finish(){seen=Q.length;$('quiz').hidden=true;$('out').hidden=false;setField(MOODS[S.mood].field);$('qh').textContent=G('הנה היא. 2027 שלך.|הנה היא. 2027 שלך.|הנה היא. 2027 שלכם.');$('qs').textContent=G('תסתכלי איך היא נבנית. אחר כך אפשר לשמור, לערבב, או לחזור לכל שלב ולתקן.|תסתכל איך היא נבנית. אחר כך אפשר לשמור, לערבב, או לחזור לכל שלב ולתקן.|תסתכלו איך היא נבנית. אחר כך אפשר לשמור, לערבב, או לחזור לכל שלב ולתקן.');$('qx').innerHTML='';$('stepNo').textContent='';drawSteps();drawTips();if(window.LeadCapsule)LeadCapsule.offer(G('ואם בא לך עוד מקום כזה, שקט ובלי רעש:|ואם בא לך עוד מקום כזה, שקט ובלי רעש:|ואם בא לכם עוד מקום כזה, שקט ובלי רעש:'));
  B.tiles=buildTiles();B.seed=Date.now()%997+1;scrollTo({top:0});(document.fonts?Promise.all(['700 40px Karantina','700 40px "Amatic SC"','800 40px Assistant','200 40px Assistant'].map(f=>document.fonts.load(f))):Promise.resolve()).then(()=>render(true))}
 
 /* ============ start ============ */
-document.querySelectorAll('#sg button').forEach(b=>b.onclick=()=>{S.g=b.dataset.v;$('heroStart').hidden=true;$('steps').hidden=false;go(0)});
+window.SelfGender={get:()=>S.g};window.SelfAge={get:()=>S.age};
+const AGES=[['a','18 עד 25'],['b','26 עד 35'],['c','36 עד 50'],['d','51 ומעלה']];
+document.querySelectorAll('#sg button').forEach(b=>b.onclick=()=>{S.g=b.dataset.v;const box=$('sg');box.innerHTML='<p style="margin:0;font-weight:800;font-size:22px">'+G('ובאיזה גיל את?|ובאיזה גיל אתה?|ובאיזה גיל אתם?')+'</p>';
+ AGES.forEach(([v,l])=>{const a=document.createElement('button');a.type='button';a.textContent=l+' ←';a.onclick=()=>{S.age=v;$('heroStart').hidden=true;$('steps').hidden=false;go(0)};box.appendChild(a)});box.querySelector('button').focus()});
 // living demo on the start screen: a board that keeps building itself
 (function demo(){const keep={...S};Object.assign(S,{areas:['travel','love','calm','create'],words:['אומץ','חופש','שקט','יצירה','בית'],mood:'blush',place:PLACES[0],body:['קלילות','חום בחזה'],look:['זוהרת','רגועה'],sound:'גלים',self:'זה רק ההתחלה',photos:[],name:''});
- const cv=$('demo'),off=document.createElement('canvas');const run=()=>{if(!$('heroStart').hidden){B.tiles=buildTiles();B.seed=Math.floor(Math.random()*999);B.fmt='wall';render(true,off,()=>{});const x=cv.getContext('2d');const t0=performance.now();const cp=()=>{x.drawImage(off,0,0,cv.width,cv.height);if(performance.now()-t0<B.dur+2500&&$('heroStart').hidden===false)requestAnimationFrame(cp);else if(!$('heroStart').hidden)run()};cp()}};
+ const cv=$('demo'),off=document.createElement('canvas');let on=true;const run=()=>{if(on&&!$('heroStart').hidden){B.tiles=buildTiles();B.seed=Math.floor(Math.random()*999);B.fmt='wall';render(true,off,()=>{});const x=cv.getContext('2d');const t0=performance.now();const cp=()=>{x.drawImage(off,0,0,cv.width,cv.height);if(!on)return;if(performance.now()-t0<B.dur+2500)requestAnimationFrame(cp);else run()};cp()}};
  const snapshot={...S};document.fonts.ready.then(run);
  // restore real state the moment the visitor starts
- document.querySelectorAll('#sg button').forEach(b=>b.addEventListener('click',()=>{cancelAnimationFrame(raf);Object.assign(S,{areas:[],words:[],mood:null,place:null,body:[],look:[],sound:null,self:'',photos:[],name:''})},true))})();
+ document.querySelectorAll('#sg button').forEach(b=>b.addEventListener('click',()=>{on=false;cancelAnimationFrame(raf);Object.assign(S,{age:null,areas:[],words:[],mood:null,place:null,body:[],look:[],sound:null,self:'',photos:[],name:''})},true))})();
 if(/demo/.test(location.search)){S.g='f';$('heroStart').hidden=true;$('steps').hidden=false;Object.assign(S,{areas:['travel','love','calm','create'],words:['אומץ','חופש','שקט','יצירה','בית'],mood:(location.search.match(/mood=(\w+)/)||[])[1]||'blush',place:PLACES[0],body:['קלילות','חום בחזה'],look:['זוהרת','רגועה'],sound:'גלים',self:'זה רק ההתחלה'});finish()}
 }
 </script>
