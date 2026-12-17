@@ -6,12 +6,19 @@ noindex: true
 sitemap: false
 description: "תודה על הרכישה של I DO, ערכת הנישואים."
 ---
+{% assign p = site.data.settings.products.ido %}
 <div class="ido-page">
 <section class="ido-hero">
   <div class="wrap narrow">
     <p class="ido-mark"><span lang="en" dir="ltr">I DO</span> ערכת הנישואים</p>
     <h1>תודה. הערכה בדרך.</h1>
-    <p class="lead">בדקות הקרובות יגיע מייל עם הקישור לערכה, לכתובת שמילאתם בדף התשלום.</p>
+    <p class="lead">בדקות הקרובות יגיע מייל עם הקישור לערכה, לכתובת שמילאתם בדף התשלום. אפשר גם להיכנס מכאן, בלי לחכות למייל.</p>
+    <div class="ido-access">
+      <a class="btn" href="{{ p.access_link }}">כניסה לערכה</a>
+      <a class="btn btn-ghost" id="ido-wa" href="https://wa.me/?text={{ 'הקישור לערכת I DO: ' | append: p.access_link | url_encode | replace: '+', '%20' }}">לשלוח לעצמי בוואטסאפ</a>
+    </div>
+    <p class="ido-access-note">נכנסים עם כתובת המייל שמילאתם בדף התשלום. הגישה נפתחת בתוך כמה דקות מהתשלום. שמרו את הקישור, כדי לחזור לערכה מתי שתרצו.</p>
+<style>.ido-access{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 8px}.ido-access .btn{margin:0}.ido-access .btn-ghost{background:transparent;color:var(--bordeaux);border:1.5px solid currentColor}.ido-access-note{color:var(--lp-muted);font-size:.95rem}</style>
     <p>לא מוצאים את המייל? בדקו בתיקיות ״קידומי מכירות״, ״עדכונים״ או בספאם, והעבירו אותו לתיבה הראשית. מחפשים אותו בחיפוש במייל ולא מוצאים? שנו את סדר התוצאות מ״הרלוונטיים ביותר״ ל״החדשים ביותר״. ועדיין לא הגיע? כתבו ל־<a href="mailto:{{ site.data.settings.contact.email }}">{{ site.data.settings.contact.email }}</a>.</p>
     <p><strong>קניתם במתנה?</strong> אפשר להכין כאן כרטיס ברכה לזוג.</p>
     <a class="btn" href="{{ '/ido/gift/#card' | relative_url }}">להכנת כרטיס ברכה</a>
