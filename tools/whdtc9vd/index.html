@@ -265,7 +265,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const W=s=>s.split('|');
 const norm=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9]+/g,'');
 const MODELS={
- 'Canon':W('imageRUNNER 1133|imageRUNNER 1435|imageRUNNER 1643i|imageRUNNER 2002|imageRUNNER 2004|imageRUNNER 2202|imageRUNNER 2204|imageRUNNER 2206|imageRUNNER 2206iF|imageRUNNER 2224|imageRUNNER 2318|imageRUNNER 2420|imageRUNNER 2422|imageRUNNER 2520|imageRUNNER 2525|imageRUNNER 2530|imageRUNNER 2425|imageRUNNER 2625i|imageRUNNER 2630i|imageRUNNER 2645i|imageRUNNER ADVANCE 4025|imageRUNNER ADVANCE 4035|imageRUNNER ADVANCE 4045|imageRUNNER ADVANCE 4051|imageRUNNER ADVANCE 4225|imageRUNNER ADVANCE 4235|imageRUNNER ADVANCE 4245|imageRUNNER ADVANCE 4251|imageRUNNER ADVANCE 4525i|imageRUNNER ADVANCE 4535i|imageRUNNER ADVANCE 4545i|imageRUNNER ADVANCE 4551i|imageRUNNER ADVANCE 6055|imageRUNNER ADVANCE 6065|imageRUNNER ADVANCE 6075|imageRUNNER ADVANCE 6255|imageRUNNER ADVANCE 6265|imageRUNNER ADVANCE 6275|imageRUNNER ADVANCE 6555i|imageRUNNER ADVANCE 6565i|imageRUNNER ADVANCE 6575i|imageRUNNER ADVANCE C2020|imageRUNNER ADVANCE C2025|imageRUNNER ADVANCE C2030|imageRUNNER ADVANCE C2220|imageRUNNER ADVANCE C2225|imageRUNNER ADVANCE C2230|imageRUNNER ADVANCE C3320|imageRUNNER ADVANCE C3325|imageRUNNER ADVANCE C3330|imageRUNNER ADVANCE C3520i|imageRUNNER ADVANCE C3525i|imageRUNNER ADVANCE C3530i|imageRUNNER ADVANCE C5030|imageRUNNER ADVANCE C5035|imageRUNNER ADVANCE C5235|imageRUNNER ADVANCE C5240|imageRUNNER ADVANCE C5535i|imageRUNNER ADVANCE C5540i|imageRUNNER ADVANCE C5550i|imageRUNNER ADVANCE C5560i|imageRUNNER ADVANCE C7055|imageRUNNER ADVANCE C7065|imageRUNNER ADVANCE C7270|imageRUNNER ADVANCE C7280|imageRUNNER ADVANCE DX 4725i|imageRUNNER ADVANCE DX 4735i|imageRUNNER ADVANCE DX 4745i|imageRUNNER ADVANCE DX 4751i|imageRUNNER ADVANCE DX 6855i|imageRUNNER ADVANCE DX 6860i|imageRUNNER ADVANCE DX 6870i|imageRUNNER ADVANCE DX C3720i|imageRUNNER ADVANCE DX C3725i|imageRUNNER ADVANCE DX C3730i|imageRUNNER ADVANCE DX C3826i|imageRUNNER ADVANCE DX C3830i|imageRUNNER ADVANCE DX C3835i|imageRUNNER ADVANCE DX C5840i|imageRUNNER ADVANCE DX C5850i|imageRUNNER ADVANCE DX C5860i|imageRUNNER ADVANCE DX C5870i|imageRUNNER ADVANCE DX 8786|imageRUNNER ADVANCE DX 8795|imageRUNNER ADVANCE DX 8705|i-SENSYS MF443dw|i-SENSYS MF445dw|i-SENSYS MF453dw|i-SENSYS MF455dw|i-SENSYS MF465dw|i-SENSYS MF542x|i-SENSYS MF552dw|i-SENSYS MF641Cw|i-SENSYS MF643Cdw|i-SENSYS MF645Cx|i-SENSYS MF655Cdw|i-SENSYS MF657Cdw|i-SENSYS MF742Cdw|i-SENSYS MF746Cx|i-SENSYS MF754Cdw'),
+ 'Canon':W('imageRUNNER ADVANCE DX 8786|imageRUNNER ADVANCE DX 8795|imageRUNNER ADVANCE DX 8705|imageRUNNER ADVANCE 8585|imageRUNNER ADVANCE 8595|imageRUNNER ADVANCE 8505|imageFORCE 8186|imageFORCE 8195|imageFORCE 8105|imageFORCE 8186P|imageFORCE 8195P|imageFORCE 8105P'),
  'Konica Minolta':W('bizhub 163|bizhub 211|bizhub 215|bizhub 223|bizhub 283|bizhub 363|bizhub 423|bizhub 224e|bizhub 284e|bizhub 364e|bizhub 454e|bizhub 554e|bizhub 225i|bizhub 227|bizhub 287|bizhub 367|bizhub 300i|bizhub 308|bizhub 360i|bizhub 368|bizhub 458|bizhub 558|bizhub 450i|bizhub 550i|bizhub 650i|bizhub 750i|bizhub 301i|bizhub 361i|bizhub 451i|bizhub 551i|bizhub 651i|bizhub 751i|bizhub 4000i|bizhub 4020i|bizhub 4050i|bizhub 4052|bizhub 4422|bizhub 4750i|bizhub 658e|bizhub 758|bizhub 808|bizhub 958|bizhub C220|bizhub C280|bizhub C360|bizhub C224|bizhub C284|bizhub C364|bizhub C454|bizhub C554|bizhub C224e|bizhub C284e|bizhub C364e|bizhub C454e|bizhub C554e|bizhub C227|bizhub C287|bizhub C258|bizhub C308|bizhub C368|bizhub C458|bizhub C558|bizhub C658|bizhub C659|bizhub C759|bizhub C250i|bizhub C300i|bizhub C360i|bizhub C450i|bizhub C550i|bizhub C650i|bizhub C750i|bizhub C251i|bizhub C301i|bizhub C361i|bizhub C451i|bizhub C551i|bizhub C651i|bizhub C751i|bizhub C3100i|bizhub C3300i|bizhub C3320i|bizhub C3350i|bizhub C4000i|bizhub C4050i'),
  'Lexmark':W('MB2236adw|MB2338adw|MB2442adwe|MB2546ade|MB2650adwe|MB3442adw|MX310dn|MX317dn|MX410de|MX417de|MX421ade|MX431adn|MX331adn|MX432adwe|XM3142|MX510de|MX511de|MX517de|MX521ade|MX522adhe|MX532adwe|MX610de|MX611de|MX617de|MX622ade|MX632adwe|MX711de|MX722ade|MX811de|MX812dfe|MX822ade|MX826ade|MX910de|MX911dte|MX912dxe|MX931dse|MC3224dwe|MC3326adwe|MC3426adw|CX310dn|CX317dn|CX331adwe|CX410de|CX417de|CX421adn|CX431adw|CX510de|CX517de|CX522ade|CX532adwe|CX622ade|CX625ade|CX635adwe|CX725de|CX730de|CX735adse|CX820de|CX825de|CX860de|CX920de|CX921de|CX922de|CX923dte|CX924dte|XC2235|XC4240|XM1242|XM3250|XM7355'),
 };
@@ -280,18 +280,17 @@ const series=m=>{const t=m.split(' ');if(t[0]==='i-SENSYS')return 'i-SENSYS';if(
 const setBrand=b=>{$('brand').value=b;syncB(b);const ms=MODELS[b]||[],sel=$('msel');
   if(!ms.length){sel.innerHTML='<option value="">בחרו קודם יצרן</option>';sel.disabled=true;$('model').hidden=true;$('model').value='';return;}
   const g={};ms.forEach(m=>(g[series(m)]=g[series(m)]||[]).push(m));
-  sel.innerHTML=`<option value="">בחרו דגם (${ms.length})</option>`+Object.entries(g).map(([k,v])=>`<optgroup label="${esc(k)}">${v.map(m=>`<option>${esc(m)}</option>`).join('')}</optgroup>`).join('')+`<option value="${OTHER}">הדגם שלי לא ברשימה — הקלדה ידנית</option>`;
+  sel.innerHTML=`<option value="">בחרו דגם (${ms.length})</option>`+Object.entries(g).map(([k,v])=>`<optgroup label="${esc(k)}">${v.map(m=>`<option>${esc(m)}</option>`).join('')}</optgroup>`).join('');
   sel.disabled=false;sel.value='';$('model').hidden=true;$('model').value='';};
 const setModel=m=>{const ms=MODELS[$('brand').value]||[];
   if(!m){$('msel').value='';$('model').hidden=true;$('model').value='';}
   else if(ms.includes(m)){$('msel').value=m;$('model').hidden=true;$('model').value=m;}
-  else{$('msel').value=OTHER;$('model').hidden=false;$('model').value=m;}};
+  else{$('msel').value='';$('model').hidden=true;$('model').value='';}};
 const fullModel=()=>{const b=$('brand').value,m=$('model').value.trim();
   return !b||b==='other'||m.toLowerCase().startsWith(b.toLowerCase())?m:`${b} ${m}`.trim();};
 $('brand').addEventListener('change',()=>{setBrand($('brand').value);lcd();showDrum?.();});
 $('msel').addEventListener('change',()=>{const v=$('msel').value;
-  if(v===OTHER){$('model').hidden=false;$('model').value='';$('model').focus();}
-  else{$('model').hidden=true;$('model').value=v;}lcd();showDrum();});
+  $('model').hidden=true;$('model').value=v;lcd();showDrum();});
 $('model').addEventListener('change',()=>showDrum());
 const KEY='copier-codes-hist';
 let hist=[];try{hist=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
@@ -303,9 +302,11 @@ function official(brand,code){
   let q=code.toUpperCase().replace(/\s+/g,'');
   if(brand==='Canon'){ if(!CANON)return null;
     let cq=q.replace(/-/g,'');if(/^E000\d{3}$/.test(cq))cq='E'+cq.slice(4);
-    if(!/^E\d{3}/.test(cq))return null;
-    const same=/DX\s*87\d\d/i.test(cur_model);
-    const hit=CANON.filter(e=>e.c[0].replace(/-/g,'').startsWith(cq)).map(e=>Object.assign({},e,{same}));
+    if(!/^E[0-9A-F]{3}/.test(cq))return null;
+    const ser=/DX\s*87\d\d/i.test(cur_model)?'DX87':/(^|\D)85[089]5(\D|$)/.test(cur_model)?'ADV85':/imageFORCE\s*81\d\d/i.test(cur_model)?'IF81':null;
+    const all=CANON.filter(e=>e.c[0].replace(/-/g,'').startsWith(cq));
+    const mine=ser?all.filter(e=>e.series===ser):[];
+    const hit=(mine.length?mine:all).map(e=>Object.assign({},e,{same:mine.length>0}));
     if(!hit.length)return null;
     const r=hit.slice(0,10);r.more=hit.length-r.length;return r;}
   if(!CODES)return null;
@@ -379,7 +380,7 @@ function render(r,model,code,verified,off){
    <h2>${esc(r.title||'פענוח הקוד')}</h2>
    <div>${r.officialOnly?'':s?`<span class="tag ${s[1]}">${esc(s[0])}</span>`:''}${r.officialOnly?'':r.userFixable?'<span class="tag">אפשר לטפל לבד</span>':'<span class="tag hi">דורש טכנאי</span>'}<span class="tag" dir="ltr">${esc(model)} · ${esc(code)}</span>${verified?'<span class="tag ok">✓ מאומת על ידיכם</span>':''}</div>
    ${r.meaning?`<h3>מה זה אומר</h3><p style="margin:0">${esc(r.meaning)}</p>`:''}
-   ${off?off.map(e=>`<div class="src off" dir="ltr" lang="en"><small>מקור רשמי · ${esc(e.src)}${e.m?` · ${esc(e.m.join(', '))}`:''}</small><b>${esc(e.c.length>3?code:e.c.join(', '))}: ${esc(e.t)}</b>${e.d?`<br>${esc(e.d)}`:''}${e.b==='Canon'?(e.s?`<details><summary>פירוט לטכנאי מהמדריך</summary>${esc(e.s)}</details>`:''):(e.s?`<br>${esc(e.s)}`:'')}${/^https:\/\//.test(e.url)?`<br><a href="${esc(e.url)}" target="_blank" rel="noopener">לעמוד המקור</a>`:''}</div>`).join('')+(off.more?`<p class="small">ועוד ${off.more} תתי-קודים. הקלידו את הקוד המלא (למשל E000-0001) כדי לצמצם.</p>`:'')+(off[0].b==='Canon'&&!off[0].same?'<p class="small">הטקסט נלקח ממדריך השירות של סדרת DX 8700. בדגם שלך המשמעות הכללית של הקוד בדרך כלל זהה, אבל תתי-הקודים והחלקים יכולים להיות שונים.</p>':''):''}
+   ${off?off.map(e=>`<div class="src off" dir="ltr" lang="en"><small>מקור רשמי · ${esc(e.src)}${e.m?` · ${esc(e.m.join(', '))}`:''}</small><b>${esc(e.c.length>3?code:e.c.join(', '))}: ${esc(e.t)}</b>${e.d?`<br>${esc(e.d)}`:''}${e.b==='Canon'?(e.s?`<details><summary>פירוט לטכנאי מהמדריך</summary>${esc(e.s)}</details>`:''):(e.s?`<br>${esc(e.s)}`:'')}${/^https:\/\//.test(e.url)?`<br><a href="${esc(e.url)}" target="_blank" rel="noopener">לעמוד המקור</a>`:''}</div>`).join('')+(off.more?`<p class="small">ועוד ${off.more} תתי-קודים. הקלידו את הקוד המלא (למשל E000-0001) כדי לצמצם.</p>`:'')+(off[0].b==='Canon'&&!off[0].same?'<p class="small">הטקסט נלקח מ${esc(off[0].src)}, שאינו המדריך של הדגם שבחרת. בדגם שלך המשמעות הכללית של הקוד בדרך כלל זהה, אבל תתי-הקודים והחלקים יכולים להיות שונים.</p>':''):''}
    ${!off&&(r.english||r.englishDetail)?`<div class="src" dir="ltr" lang="en"><b>${esc(r.english||'')}</b>${r.englishDetail?`<br>${esc(r.englishDetail)}`:''}</div>`:''}
    ${list(r.causes)?`<h3>סיבות אפשריות</h3><ul>${list(r.causes)}</ul>`:''}
    ${list(r.techSteps)?`<h3>מה לבדוק (לטכנאי)</h3><ol>${list(r.techSteps)}</ol>`:''}
@@ -399,7 +400,7 @@ Extra details: ${JSON.stringify(extra||'none')}
 ${hasImg?'A photo of the display is attached: read the exact code and message from it, it overrides the typed code if they differ.':''}
 ${off?`OFFICIAL MANUFACTURER TEXT for this code (authoritative — base your whole answer on it, never contradict it, do not add other meanings):
 ${off.map(e=>`- ${e.c.join(', ')}: ${e.t}${e.d?` | Detection: ${e.d}`:''}${e.s?` | ${e.b==='Canon'?'Remedy':'Solution'}: ${e.s.slice(0,900)}`:''} (${e.src}${e.m?', models '+e.m.join(', '):''})`).join('\n')}
-${off[0].b==='Canon'&&!off[0].same?'NOTE: this text is from the service manual of the imageRUNNER ADVANCE DX 8700 series, and the user\'s model is a different series. The main meaning of the E### group is usually the same across imageRUNNER ADVANCE models, but detail codes, thresholds, connector and part names can differ: explain the general meaning, mention this in "caution", set confidence "medium".':'Set confidence "high".'}
+${off[0].b==='Canon'&&!off[0].same?'NOTE: this text is from '+off[0].src+', and the user\'s model is a different series. The main meaning of the E### group is usually the same across imageRUNNER ADVANCE models, but detail codes, thresholds, connector and part names can differ: explain the general meaning, mention this in "caution", set confidence "medium".':'Set confidence "high".'}
 ${off.length>1?'Several detail codes match: summarise what they share, then list each detail code briefly in "alternatives" as "CODE: meaning".':'Alternatives empty.'}
 Set "english" to the official title text exactly. Use the Remedy for "techSteps" (translated, concise).
 `:''}Work carefully:
