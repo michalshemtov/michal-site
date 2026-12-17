@@ -472,6 +472,12 @@ body.tts-open{padding-bottom:96px}
       <h1 class="th">ברוכים הבאים. הקלפים האלה שלכם עכשיו.</h1>
       <span class="tri" aria-hidden="true"><i></i><i></i><i></i></span>
       <p class="lead"><b>שמרו את הדף הזה.</b> זה הקישור האישי שלכם לערכה. הוסיפו אותו למועדפים או למסך הבית בטלפון, וחזרו אליו בכל פעם שאתם צריכים רגע שקט עם עצמכם.</p>
+      <div class="savelink" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px auto 0;max-width:520px">
+        <a id="saveWa" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1 1 260px;min-height:52px;padding:12px 18px;border-radius:999px;background:var(--wa);color:#fff;font-weight:800;text-decoration:none"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;fill:currentColor;flex:none"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>לשלוח לעצמי את הקישור בוואטסאפ</a>
+        <button type="button" id="saveCopy" style="flex:1 1 160px;min-height:52px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--wa);background:transparent;color:var(--wa);font:inherit;font-weight:800;cursor:pointer">להעתיק את הקישור</button>
+        <p class="note" style="flex-basis:100%;margin:2px 0 0;text-align:center">בוואטסאפ בוחרים את עצמכם (בדרך כלל בראש רשימת אנשי הקשר, עם המילה "אני" או "You"), ושולחים.</p>
+      </div>
+      <script>(function(){var u=location.href.split("#")[0].split("?")[0];var w=document.getElementById("saveWa"),c=document.getElementById("saveCopy");w.href="https://wa.me/?text="+encodeURIComponent("ערכת הקלפים התעוררות · שחרור · הגשמה\nהקישור האישי שלי לערכה:\n"+u);c.onclick=function(){var d=function(){c.textContent="הקישור הועתק ✓";setTimeout(function(){c.textContent="להעתיק את הקישור"},2500)};if(navigator.clipboard)navigator.clipboard.writeText(u).then(d,function(){prompt("",u)});else prompt("",u)};})();</script>
       <p class="note" style="margin-top:10px">הקבלה נשלחה למייל שמילאתם בדף התשלום. לא מוצאים אותה? בדקו בתיקיות ״קידומי מכירות״, ״עדכונים״ או בספאם. איבדתם את הקישור לערכה? כתבו ל־<a class="mailto2" href="mailto:{{ site.data.settings.contact.email }}">{{ site.data.settings.contact.email }}</a> ונשלח אותו שוב.</p>
     </div>
     <div class="wgrid">
@@ -884,5 +890,6 @@ addEventListener('pagehide',()=>{if(ok)ss.cancel()})}}
 {% assign S = site.data.settings %}{% assign J = S.products.journey %}{% if S.google_tag and S.google_tag != "" %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ S.google_tag }}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","{{ S.google_tag }}");{% if S.ga4_id and S.ga4_id != "" %}gtag("config","{{ S.ga4_id }}");{% endif %}</script>
 {% include purchase-event.html key='journey-kit-he' name='ערכת הקלפים הדיגיטלית' value=J.launch_digital %}{% endif %}
+<script src="/assets/js/mailcheck.js" defer></script>
 </body>
 </html>

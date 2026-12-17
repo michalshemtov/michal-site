@@ -16,6 +16,7 @@ description: "למדנו כמעט הכול בבית הספר. חוץ מאיך ל
     <p>לומדים יחד. מדברים על מה שחשוב באמת. מתרגלים ובונים את הזוגיות שמתאימה לכם.</p>
     <a class="btn" id="ido-top-btn" href="{{ p.buy_link }}">אני רוצה את ערכת הנישואים</a>
     <p class="ido-top-price"><b>{{ p.regular_price }} ₪</b> · במתנה: משחק הקלפים ״על השולחן״</p>
+    {% include read-aloud.html target=".ido-page" %}
     <figure class="ido-cover"><img width="1600" height="902" src="{{ '/assets/img/ido-cover.jpg' | relative_url }}" alt="I DO ערכת הנישואים: קופסה עם מחברת, טבעות ותמונה של זוג"></figure>
   </div>
 </section>
@@ -199,7 +200,7 @@ body{padding-bottom:64px}.ido-bar.on{transform:none;visibility:visible}.ido-bar-
 <section class="ido-soft">
   <div class="wrap narrow">
     <h2>רוצים לתת את <span lang="en" dir="ltr">I DO</span> במתנה?</h2>
-    <p>מתנה לזוג שמתחתן, שנשארת גם אחרי החתונה. בדף התשלום כותבים את המייל של הזוג, והקישור לערכה נשלח אליהם. את כרטיס הברכה מכינים כאן באתר.</p>
+    <p>מתנה לזוג שמתחתן, שנשארת גם אחרי החתונה. בדף התשלום כותבים את המייל של הזוג בשדה המתנה, והקישור לערכה נשלח אליהם. הקבלה נשלחת אליכם. את כרטיס הברכה מכינים כאן באתר.</p>
     <a class="btn" href="{{ '/ido/gift/' | relative_url }}">לתת במתנה</a>
   </div>
 </section>

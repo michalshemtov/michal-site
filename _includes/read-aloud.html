@@ -1,0 +1,24 @@
+{% comment %}
+  כפתור "להקשיב לדף": מקריא את התוכן של הדף בקול (הקראה של הדפדפן, בלי שירות חיצוני).
+  שימוש: {% include read-aloud.html target=".ido-page" %}
+  target = האזור שמקריאים. הכפתור מוסתר כשאין בדפדפן קול בעברית.
+{% endcomment %}
+<button type="button" class="ra-btn" data-target="{{ include.target | default: 'main' }}" hidden aria-pressed="false"><span class="ra-ic" aria-hidden="true"></span><span class="ra-t">להקשיב לדף</span></button>
+<style>.ra-btn{display:inline-flex;align-items:center;gap:10px;margin:16px 0 0;padding:10px 20px;border-radius:999px;border:1.5px solid var(--bordeaux);background:#fffaf5;color:var(--bordeaux);font:inherit;font-weight:700;cursor:pointer}.ra-btn[hidden]{display:none}.ra-ic{width:0;height:0;border-style:solid;border-width:7px 12px 7px 0;border-color:transparent currentColor transparent transparent}.ra-btn[aria-pressed=true] .ra-ic{width:12px;height:14px;border:0;border-inline:4px solid currentColor}</style>
+<script>
+(function(){
+  var b=document.currentScript.previousElementSibling.previousElementSibling, S=window.speechSynthesis;
+  if(!S||!window.SpeechSynthesisUtterance)return;
+  var voice=null, q=[], on=false;
+  function pick(){var v=S.getVoices();if(!v.length)return false;voice=v.find(function(x){return /^he|^iw/i.test(x.lang)})||null;b.hidden=!voice;return true}
+  if(!pick())S.addEventListener('voiceschanged',pick);
+  function text(){var root=document.querySelector(b.dataset.target)||document.body,c=root.cloneNode(true);
+    c.querySelectorAll('script,style,noscript,figure,iframe,svg,button,.ido-bar,.ra-btn,[aria-hidden=true],details:not([open]) > :not(summary)').forEach(function(e){e.remove()});
+    return c.innerText.replace(/\s*\n\s*/g,'. ').replace(/\.\s*\./g,'.').replace(/\s+/g,' ').trim()}
+  function chunks(t){var out=[],cur='';t.split(/(?<=[.!?:])\s+/).forEach(function(s){if((cur+' '+s).length>220&&cur){out.push(cur);cur=s}else cur=cur?cur+' '+s:s});if(cur)out.push(cur);return out}
+  function next(){if(!on||!q.length){stop();return}var u=new SpeechSynthesisUtterance(q.shift());try{u.voice=voice}catch(e){}u.lang=voice.lang;u.rate=0.95;u.onend=next;u.onerror=next;S.speak(u)}
+  function stop(){on=false;q=[];S.cancel();b.setAttribute('aria-pressed','false');b.querySelector('.ra-t').textContent='להקשיב לדף'}
+  b.addEventListener('click',function(){if(on){stop();return}S.cancel();q=chunks(text());on=true;b.setAttribute('aria-pressed','true');b.querySelector('.ra-t').textContent='לעצור את ההקראה';next()});
+  window.addEventListener('pagehide',stop);
+})();
+</script>
