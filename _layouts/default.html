@@ -14,6 +14,7 @@
   {% if en %}{% assign site_title = "Michal Shem Tov | Emotional & Couples Therapist" %}{% assign site_desc = "Therapy, couples counseling, parent guidance, talks and workshops. Some difficulties are simply skills that haven't developed yet, and skills can be learned." %}{% else %}{% assign site_title = site.title %}{% assign site_desc = site.description %}{% endif %}
   <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site_title }}</title>
   {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+  {% include canonical.html %}
   <meta name="description" content="{{ page.description | default: site_desc }}">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="{% if en %}en_US{% else %}he_IL{% endif %}">

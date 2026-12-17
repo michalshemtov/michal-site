@@ -5,3 +5,8 @@ url: "https://michalshemtov.com"
 exclude: [CLAUDE.md, README.md, Gemfile, Gemfile.lock, assets/img/logo-original.png]
 plugins:
   - jekyll-sitemap
+defaults:
+  - scope:
+      path: "googlec6c6976eb0cfac77.html"
+    values:
+      sitemap: false
