@@ -161,4 +161,5 @@ function drawLog(){var l=get('emo_log')||[],ul=$('loglist');ul.innerHTML='';
  l.slice(0,60).forEach(function(e){var li=document.createElement('li');li.textContent=e.t+' · '+(e.w||[]).join(', ')+' · '+e.i+'/10'+(e.why?' · '+e.why:'');ul.appendChild(li)})}
 })();
 </script>
+<script src="/assets/js/listen.js" defer></script>
 </body></html>
