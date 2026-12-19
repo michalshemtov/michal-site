@@ -29,6 +29,7 @@ products:
     launch_price_until: ""     # תאריך סיום מחיר ההשקה. ריק = לא מציגים תאריך. כשיהיה: "2027-01-31"
     buy_link: "https://secure.cardcom.solutions/EA/EA5/iMNMxySW1Uu40GCTlHh3g/PaymentSP"   # לאן מובילים כפתורי הרכישה: ישר לדף התשלום בקארדקום (לפני כן: https://mic.ravpage.co.il/ido)
     cardcom_link: "https://secure.cardcom.solutions/EA/EA5/iMNMxySW1Uu40GCTlHh3g/PaymentSP"   # דף התשלום. שמור לעתיד, לא בשימוש כרגע
+    access_link: "https://my.schooler.biz/s/123852/i-do?tid=21113"   # כניסה לערכה בסקולר (כפתור בדף התודה). מתחברים עם המייל שמולא בדף התשלום
     free_lesson_video: "aqGM9FoUPCw"      # השיעור החינמי (3.2ב לבקש במקום לבקר): מזהה סרטון ביוטיוב (לא רשום). ריק = בדף השיעור מופיעה הודעה שהסרטון יגיע במייל
     free_lesson_deck: "https://drive.google.com/file/d/1BY414tvoceTDh5_rQaxT0C9V8XsYaAIM/view"   # מצגת ההעמקה של השיעור החינמי
   toolkit:

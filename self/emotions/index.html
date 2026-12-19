@@ -2,7 +2,8 @@
 layout: null
 ---
 <!DOCTYPE html>
-<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+{% include canonical.html %}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מה אני מרגיש/ה? תרגול זיהוי רגשות | מיכל שם טוב</title>
 <meta name="description" content="כלי לזיהוי רגשות: מתחילים מהגוף או מהמשפחה של הרגש, מגיעים למילה המדויקת, ומבינים מה הרגש מבקש. עם יומן רגשות יומי.">
 <meta property="og:title" content="מה אני מרגישה? תרגול זיהוי רגשות"><meta property="og:image" content="https://michalshemtov.com/assets/img/og-share-v2.jpg">
@@ -161,4 +162,5 @@ function drawLog(){var l=get('emo_log')||[],ul=$('loglist');ul.innerHTML='';
  l.slice(0,60).forEach(function(e){var li=document.createElement('li');li.textContent=e.t+' · '+(e.w||[]).join(', ')+' · '+e.i+'/10'+(e.why?' · '+e.why:'');ul.appendChild(li)})}
 })();
 </script>
+<script src="/assets/js/listen.js" defer></script>
 </body></html>

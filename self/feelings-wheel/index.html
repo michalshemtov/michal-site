@@ -2,7 +2,8 @@
 layout: null
 ---
 <!DOCTYPE html>
-<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+{% include canonical.html %}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>גלגל הרגשות · מה אני מרגיש/ה עכשיו? | מיכל שם טוב</title>
 <meta name="description" content="גלגל רגשות אינטראקטיבי בעברית: מגיעים מהרגש הכללי אל המילה המדויקת, מבינים מה הרגש מבקש, ולומדים להבחין בין רגשות קרובים כמו פחד וחרדה, אשמה ובושה.">
 <meta property="og:title" content="גלגל הרגשות · מה אני מרגיש/ה עכשיו?"><meta property="og:image" content="https://michalshemtov.com/assets/img/og-share-v2.jpg">
@@ -294,4 +295,5 @@ function openPair(id){var p=PAIRS.filter(function(x){return x.id===id})[0],box=$
  box.scrollIntoView({behavior:'smooth',block:'start'})}
 })();
 </script>
+<script src="/assets/js/listen.js" defer></script>
 </body></html>
