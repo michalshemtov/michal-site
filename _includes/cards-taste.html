@@ -1,0 +1,77 @@
+{% comment %}
+טעימה במשחק "על השולחן" (דף /cards/): 7 קלפים מכל חפיסה פתוחים, ועוד 14 מכל חפיסה במייל.
+הטופס: שני טפסי רב מסר, אחד לכל צורת פנייה (settings.forms.rv.cards_taste_f / _m; בזוגיות אין פנייה ברבים, לבקשת מיכל), כל אחד לרשימה ולסדרת מיילים משלו.
+עמוד התודה של שלושת הטפסים ברב מסר: /cards/taste/
+{% endcomment %}
+{% assign rv = site.data.settings.forms.rv %}
+<style>
+.tz{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,44px);align-items:start}
+.tz .decks{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.tz .decks button{font:inherit;font-weight:700;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+.tz .decks button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.tz .tcard{position:relative;max-width:320px;aspect-ratio:63/88;background:var(--paper);border-radius:16px;box-shadow:0 8px 24px rgba(80,50,30,.14);padding:30px 22px 16px;display:flex;flex-direction:column;overflow:hidden;margin:0 0 14px}
+.tz .tcard::before{content:"";position:absolute;top:0;inset-inline:0;height:12px;background:var(--c,#2f4a3a)}
+.tz .tcard b{color:var(--c);font-size:.95rem}
+.tz .tcard p{flex:1;display:flex;align-items:center;font-weight:800;font-size:clamp(1.2rem,3.4vw,1.45rem);line-height:1.3;margin:0;text-wrap:balance}
+.tz .tcard small{text-align:center;color:var(--soft);border-top:1px solid var(--line);padding-top:6px}
+.tz .tcard.in{animation:tzin .35s ease}
+@keyframes tzin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tz .tcard.in{animation:none}}
+.tz .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.tz .btn2{font:inherit;font-weight:800;border:0;border-radius:999px;background:var(--green);color:#fff;padding:12px 24px;min-height:48px;cursor:pointer}
+.tz .count{color:var(--soft);font-size:.95rem}
+.tz .gate{background:var(--paper);border-radius:18px;padding:clamp(18px,4vw,30px);border-top:6px solid var(--rose)}
+.tz .gate.lit{box-shadow:0 0 0 3px var(--rose)}
+.tz .gate h3{color:var(--green);font-size:1.45rem;margin:0 0 8px;line-height:1.2}
+.tz .gate .q{font-weight:800;margin:14px 0 8px}
+.tz .addr{display:flex;flex-direction:column;gap:8px}
+.tz .addr button{font:inherit;text-align:right;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;min-height:46px;cursor:pointer;font-weight:700}
+.tz .addr button[aria-pressed=true]{border-color:var(--green);background:#eef3ef;color:var(--green)}
+.tz .note{font-size:.88rem;color:var(--soft);margin:10px 0 0}
+.tz .soon{color:var(--soft);font-style:italic}
+@media(max-width:760px){.tz{grid-template-columns:1fr}.tz .tcard{margin-inline:auto}}
+</style>
+<div class="tz" id="taste">
+<div>
+<h2>טעימה: שולפים קלף</h2>
+<p class="lead" style="margin-bottom:14px">בוחרים חפיסה ושולפים. 7 קלפים מכל חפיסה פתוחים כאן, אחד מכל נושא.</p>
+<div class="decks" role="group" aria-label="בחירת חפיסה"><button type="button" data-d="begin" aria-pressed="true">בתחילת הדרך</button><button type="button" data-d="years" aria-pressed="false">עם ותק</button></div>
+<div class="tcard" id="tzCard" aria-live="polite"><b>לפתוח את הערב</b><p>לוחצים "שולפים קלף" ומתחילים.</p><small>על השולחן · רגע לשניים</small></div>
+<div class="row"><button class="btn2" type="button" id="tzDraw">שולפים קלף</button><span class="count" id="tzCount"></span></div>
+</div>
+<div class="gate" id="tzGate">
+<h3>רוצים עוד 14 קלפים מכל חפיסה?</h3>
+<p style="margin:0">אשלח לכם אותם במייל, יחד עם כמה מילים ממני על איך משחקים בלי שזה נגמר בריב.</p>
+<p class="q" id="tzQ">איך לפנות אליך במיילים?</p>
+<div class="addr" role="group" aria-labelledby="tzQ"><button type="button" data-k="f" aria-pressed="false">לפנות אליי בלשון נקבה</button><button type="button" data-k="m" aria-pressed="false">לפנות אליי בלשון זכר</button></div>
+{% assign cons = "כן, תשלחי לי את הקלפים, כמה מיילים על המשחק ועל ⁦I DO⁩ ותכנים נוספים. אפשר להסיר את עצמכם בכל רגע." %}
+{% assign keys = "f,m" | split: "," %}
+{% for k in keys %}{% assign key = "cards_taste_" | append: k %}
+<div class="tzf" data-k="{{ k }}" hidden>
+{% if rv[key] and rv[key] != "" %}{% include rv-form.html key=key button="שלחו לי את הקלפים" consent=cons %}{% else %}<p class="soon">הטופס יתחבר לרב מסר לפני העלייה לאוויר.</p>{% endif %}
+</div>{% endfor %}
+<p class="note">שם ומייל בלבד. הם נשמרים במערכת הדיוור (רב מסר), ורק אני רואה אותם. אפשר להסיר את עצמכם בכל רגע. <a href="{{ '/privacy/' | relative_url }}">מדיניות פרטיות</a></p>
+</div>
+</div>
+<p class="fine" style="margin-top:18px">משחק לשיחה זוגית, לא טיפול. אם ריב אצלכם מרגיש מפחיד או לא בטוח, אפשר לדבר עם ער"ן בכל שעה: 1201.</p>
+<script>
+(function(){
+var F={"begin": [["לפתוח את הערב", "#c98a5e", "מה הרגע הראשון שבו הבנת שזה רציני בינינו?"], ["מה מחכה לנו", "#2f4a3a", "איך נראה אצלך יום רגיל בעוד חמש שנים?"], ["מאיפה באנו", "#8a5a6e", "מה אהבת בבית שבו גדלת, ורוצה שיהיה גם אצלנו?"], ["איך אנחנו מדברים", "#a8645e", "מה אני עושה בריב שהכי קשה לך?"], ["כסף ובית", "#b08a3e", "מה כסף אומר לך: ביטחון, חופש, הנאה, או משהו אחר?"], ["קרבה", "#7a3e48", "איזה מגע קטן ביום יום עושה לך טוב?"], ["משימה לזוג", "#5e7a6a", "כל אחד אומר שלושה דברים שהוא מעריך בשני. בלי \"אבל\"."]], "years": [["לפתוח את הערב", "#c98a5e", "מה הדבר הראשון שמשך אותך אליי, והאם הוא עדיין שם?"], ["מה השתנה בינינו", "#2f4a3a", "מה השתנה בינינו מאז שהתחלנו, לטוב?"], ["בתוך הבית", "#8a5a6e", "מתי היינו לאחרונה זוג, ולא רק הורים או שותפים לניהול הבית?"], ["איך אנחנו מדברים", "#a8645e", "איזה ריב אנחנו רבים כבר שנים, ועל מה הוא באמת?"], ["קרבה ותשוקה", "#7a3e48", "מה עוזר לך לרצות קרבה בסוף יום ארוך?"], ["מה עוד לפנינו", "#b08a3e", "מה חשוב לך שיהיה לנו כשנזדקן ביחד?"], ["משימה לזוג", "#5e7a6a", "כל אחד אומר שלושה דברים שהוא מעריך בשני היום, שלא היו בהתחלה."]]};
+var d='begin', seen={begin:[],years:[]}, bag={};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var card=document.getElementById('tzCard'),cnt=document.getElementById('tzCount'),gate=document.getElementById('tzGate'),btn=document.getElementById('tzDraw');
+function upd(){var n=seen[d].length;cnt.textContent=n?n+' מתוך 7 בטעימה':'';btn.textContent=n>=7?'מתחילים שוב':'שולפים קלף'}
+function show(c){card.style.setProperty('--c',c[1]);card.innerHTML='';var b=document.createElement('b');b.textContent=c[0];var p=document.createElement('p');p.textContent=c[2];var s=document.createElement('small');s.textContent='על השולחן · רגע לשניים';card.append(b,p,s);card.classList.remove('in');void card.offsetWidth;card.classList.add('in')}
+btn.addEventListener('click',function(){
+  if(seen[d].length>=7){seen[d]=[];bag[d]=null}
+  if(!bag[d]||!bag[d].length)bag[d]=shuffle(F[d]);
+  var c=bag[d].pop();seen[d].push(c);show(c);upd();
+  if(seen[d].length===7){gate.classList.add('lit');gate.scrollIntoView({behavior:'smooth',block:'nearest'})}
+});
+document.querySelectorAll('.tz .decks button').forEach(function(b){b.addEventListener('click',function(){d=b.dataset.d;document.querySelectorAll('.tz .decks button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});upd()})});
+document.querySelectorAll('.tz .addr button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.tz .addr button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  document.querySelectorAll('.tzf').forEach(function(f){f.hidden=f.dataset.k!==b.dataset.k});
+})});
+})();
+</script>

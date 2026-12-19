@@ -205,6 +205,8 @@ forms:
     parents_waitlist: "https://form2.ravpage.co.il/c5203688d9cf81c6a67654c4c94607136B1ED873"   # טופס "הורים - רשימת המתנה (גשר)" > רשימה "הורים - רשימת המתנה לקורס"
     parents_orgs: "https://form2.ravpage.co.il/742c8f2adf74fe62ca4520bb7eefc5b06B1ED8D3"       # טופס "הורים - ארגונים (גשר)" > רשימה "הורים - ארגונים ורשויות"
     ido_free: "https://form2.ravpage.co.il/cea5c38557996a445990d841bdb76e946B1ED2A6"           # טופס "I DO - שיעור חינם (אתר)" > רשימה "I DO - שיעור חינם" (וממנה סדרת המיילים)
+    cards_taste_f: "https://form2.ravpage.co.il/17d059d218611684d5c8ae5a4a4de3466B2386E8"   # טופס "על השולחן - טעימה (נקבה)" > רשימה "על השולחן - טעימה · נקבה" (וממנה סדרת המיילים בלשון נקבה). תודה: /cards/taste/
+    cards_taste_m: "https://form2.ravpage.co.il/c1e07e9e33a5303ce7276ef9f7affb516B23879A"   # טופס "על השולחן - טעימה (זכר)" > רשימה "על השולחן - טעימה · זכר". תודה: /cards/taste/
   # מכאן והלאה: טפסים של רב מסר הישן (subscribe.responder.co.il). לא בשימוש יותר באתר.
   action: "https://subscribe.responder.co.il"
   therapy: "2899655"     # רשימה: אתר - פניות לטיפול וייעוץ
