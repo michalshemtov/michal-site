@@ -1449,12 +1449,12 @@
     <script>
       /* ============================================================
          CONTRIBUTIONS ENDPOINT
-         Paste the Google Apps Script Web App URL between the quotes
-         below to switch on saved contributions (load on open + save
-         on submit). While it stays "PASTE_APPS_SCRIPT_URL_HERE" the
-         page makes no network calls and works in-page only.
+         Google Apps Script Web App URL for saved contributions
+         (load on open + save on submit). If the value below is not
+         a real URL, the page makes no network calls and works
+         in-page only.
          ============================================================ */
-      const CONTRIBUTIONS_ENDPOINT = "PASTE_APPS_SCRIPT_URL_HERE";
+      const CONTRIBUTIONS_ENDPOINT = "https://script.google.com/macros/s/AKfycbxDy7q6mHPG8qCwoxY8xy2MTAcCyHPtR2IidJ5fM1B-_C3EaJK0TRbR1yX5sBTY_wk0Wg/exec";
 
       function contributionsEndpointActive() {
         return typeof CONTRIBUTIONS_ENDPOINT === "string" &&
