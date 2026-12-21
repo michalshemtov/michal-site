@@ -2358,20 +2358,30 @@
         });
       });
 
-      /* --- "Who am I in the family" example chips fill the field --- */
-      var whoInput = document.getElementById("addWho");
+      /* --- "Who am I in the family": pick a side; "Other" opens a short free-text field --- */
+      var selectedWho = "";
+      var whoOtherInput = document.getElementById("addWhoOther");
+      function getWhoValue() {
+        if (!selectedWho) { return ""; }
+        if (selectedWho === "other") {
+          return whoOtherInput.value.trim();
+        }
+        return selectedWho;
+      }
       document.querySelectorAll(".who-chip").forEach(function (chip) {
         chip.addEventListener("click", function () {
-          whoInput.value = chip.textContent.trim();
+          selectedWho = chip.getAttribute("data-who-value") || "";
           document.querySelectorAll(".who-chip").forEach(function (c) {
-            c.classList.toggle("selected", c === chip);
+            var isSelected = c === chip;
+            c.classList.toggle("selected", isSelected);
+            c.setAttribute("aria-checked", isSelected ? "true" : "false");
           });
-          whoInput.focus({ preventScroll: true });
-        });
-      });
-      whoInput.addEventListener("input", function () {
-        document.querySelectorAll(".who-chip").forEach(function (c) {
-          c.classList.toggle("selected", c.textContent.trim() === whoInput.value.trim());
+          if (selectedWho === "other") {
+            whoOtherInput.hidden = false;
+            whoOtherInput.focus({ preventScroll: true });
+          } else {
+            whoOtherInput.hidden = true;
+          }
         });
       });
 
@@ -2383,6 +2393,62 @@
           setTimeout(function () { document.getElementById("addName").focus({ preventScroll: true }); }, 600);
         });
       });
+
+      /* --- Recipe cards start closed: a thumbnail click opens the card in place --- */
+      function setNavState(id, isOpen) {
+        document.querySelectorAll('[data-open-recipe="' + id + '"]').forEach(function (b) {
+          b.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+      }
+      function closeRecipe(card) {
+        card.classList.remove("open");
+        setNavState(card.id, false);
+      }
+      function openRecipe(id, scroll) {
+        var card = document.getElementById(id);
+        if (!card || !card.classList.contains("recipe")) { return; }
+        var section = card.closest(".chapter");
+        if (section) {
+          section.querySelectorAll(".recipe.open").forEach(function (other) {
+            if (other !== card) { closeRecipe(other); }
+          });
+        }
+        card.classList.add("open");
+        setNavState(id, true);
+        if (scroll) {
+          setTimeout(function () { card.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+        }
+      }
+      document.querySelectorAll("[data-open-recipe]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.getAttribute("data-open-recipe");
+          var card = document.getElementById(id);
+          if (card && card.classList.contains("open")) {
+            closeRecipe(card);
+            btn.scrollIntoView({ behavior: "smooth", block: "center" });
+          } else {
+            openRecipe(id, true);
+          }
+        });
+      });
+      document.querySelectorAll(".recipe").forEach(function (card) {
+        var closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.className = "recipe-close no-print";
+        closeBtn.textContent = "✕ סגירת המתכון";
+        closeBtn.addEventListener("click", function () {
+          var navBtn = document.querySelector('[data-open-recipe="' + card.id + '"]');
+          closeRecipe(card);
+          if (navBtn) { navBtn.scrollIntoView({ behavior: "smooth", block: "center" }); }
+        });
+        card.appendChild(closeBtn);
+      });
+      function openRecipeFromHash() {
+        var id = (location.hash || "").replace("#", "");
+        if (id) { openRecipe(id, false); }
+      }
+      window.addEventListener("hashchange", openRecipeFromHash);
+      openRecipeFromHash();
 
       /* --- Show a single recipe in a clean print-ready view --- */
       document.querySelectorAll("[data-print]").forEach(function (btn) {
@@ -2459,7 +2525,7 @@
       document.getElementById("addForm").addEventListener("submit", function (e) {
         e.preventDefault();
         var name = fieldValue("addName");
-        var who = fieldValue("addWho");
+        var who = getWhoValue();
         var title = fieldValue("addTitle");
         var body = fieldValue("addBody");
         var f = TYPE_FIELDS[currentType];
@@ -2483,6 +2549,7 @@
           mediaUrl: file ? URL.createObjectURL(file) : "",
           mediaType: file ? file.type : ""
         });
+
         sendContributionToServer({
           ts: new Date().toISOString(),
           name: name,
@@ -2499,6 +2566,7 @@
         if (mediaInput) { mediaInput.value = ""; }
         document.getElementById("fresh").scrollIntoView({ behavior: "smooth", block: "start" });
       });
+    
 
       /* --- Load saved contributions from the server, if connected ---
          The server returns objects {ts, name, relation, type, recipe,
