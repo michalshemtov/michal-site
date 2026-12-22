@@ -57,6 +57,10 @@ layout: default
     <p class="hp-self"><a href="{{ '/ido/' | relative_url }}">מתחתנים בעצמכם? הערכה בשבילכם</a></p>
    </div>
   </div>
+  <a class="hp-crisis" href="{{ '/crisis/' | relative_url }}">
+   <img src="{{ '/assets/img/crisis/garden.webp' | relative_url }}" alt="" width="1672" height="941" loading="lazy">
+   <span><em class="hp-tag">השקה בקרוב</em><b>לצאת מהמשבר</b><span>קורסים קצרים לרגעים שבהם משהו נתקע: צעד אחד לקושי אחד, מסלול שלם, או המסע כולו.</span><u>להציץ בפנים</u></span>
+  </a>
   <div class="hp-duo">
    <a class="hp-chip" id="v27" href="{{ '/vision-2027/' | relative_url }}"><img src="{{ '/assets/img/vision-2027-sample.jpg' | relative_url }}" alt="" width="520" height="766" loading="lazy"><span><em>חינם · לשנה החדשה</em><b>לוח החזון שלי 2027</b><span>חמש מילים, תמונות ודמיון קצר של דצמבר, והלוח נבנה מול העיניים.</span></span></a>
    <a class="hp-chip" href="{{ '/journey/' | relative_url }}"><img class="contain" src="{{ '/assets/img/kit-gift.webp' | relative_url }}" alt="" width="476" height="280" loading="lazy"><span><em>ערכת הקלפים</em><b>התעוררות · שחרור · הגשמה</b><span>111 קלפים לפי שלושת השלבים של שיטת <span lang="en" dir="ltr">MAST</span>.</span></span></a>
@@ -216,6 +220,14 @@ layout: default
 .hp-pola::before{right:22px;rotate:-5deg}.hp-pola::after{left:26px;rotate:6deg}
 .hp-pola img{width:100%;aspect-ratio:10/6.4;object-fit:cover}
 .hp-pola figcaption{position:absolute;bottom:12px;right:16px;font-size:15px;color:var(--muted)}
+.hp-crisis{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;margin:34px 0 0;background:var(--paper);border-radius:22px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 10px 28px rgba(62,54,49,.1)}
+.hp-crisis img{display:block;width:100%;height:100%;object-fit:cover}
+.hp-crisis>span{padding:20px 22px 22px}
+.hp-crisis .hp-tag{font-style:normal;background:#6e5747}
+.hp-crisis b{display:block;margin:10px 0 4px;font-size:26px;line-height:1.15}
+.hp-crisis span span{display:block;color:var(--muted)}
+.hp-crisis u{display:inline-block;margin-top:10px;font-weight:700;text-underline-offset:4px}
+@media(max-width:700px){.hp-crisis{grid-template-columns:1fr}.hp-crisis img{height:auto}}
 .hp-tag{display:inline-block;background:var(--wine);color:#fff;font-weight:700;font-size:13.5px;padding:4px 12px;border-radius:999px}
 .hp-gift h3{font-size:clamp(26px,4vw,36px);margin:10px 0 10px}
 .hp-gift p{margin:0 0 14px}
@@ -320,7 +332,7 @@ layout: default
   {t:'לקליניקה',s:'קביעת פגישה',c:'lav',big:1,href:U('/booking/'),b:[9,23,33,61],l:[20,45]},
   {t:'הרצאות',c:'ter',href:U('/lectures/'),b:[50,35,67,62],l:[59,47]},
   {t:'כלים חינמיים',c:'och',href:U('/self/'),b:[85,16,99,48],l:[92,51]},
-  {t:'לצאת מהמשבר',s:'בקרוב',href:'',soon:1,b:[68,23,82,66],l:[75,58]}
+  {t:'לצאת מהמשבר',s:'בקרוב',href:U('/crisis/'),soon:1,b:[68,23,82,66],l:[75,58]}
  ];
  var zones=document.getElementById('hp-zones'),art=document.getElementById('hp-art'),canvas=document.getElementById('hp-canvas'),toast=document.getElementById('hp-toast');
  var soon=function(e){e.preventDefault();toast.classList.add('on');clearTimeout(soon.t);soon.t=setTimeout(function(){toast.classList.remove('on')},1800)};
