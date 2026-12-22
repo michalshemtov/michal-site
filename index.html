@@ -2,281 +2,356 @@
 layout: default
 ---
 {% assign s = site.data.settings %}
-{% capture wa %}https://wa.me/{{ s.contact.whatsapp }}?text={{ "היי מיכל, אשמח לתאם פגישה." | url_encode | replace: "+", "%20" }}{% endcapture %}
+{% assign ido = s.products.ido %}
+{% comment %}
+דף הבית (22.12.2026, באישור מיכל): המרחב המאויר בצבעי מים (ChatGPT) הוא הפתיחה, וכל חפץ בו לחיץ.
+את האזורים הלחיצים מגדירים ברשימה HOT בסקריפט למטה: b = גבולות החפץ, l = איפה התווית, הכול באחוזים מהציור.
+בטלפון הציור רחב מהמסך: נפתח על הספר של I DO וגוללים הצידה כדי להסתובב במרחב.
+{% endcomment %}
 
+<div class="hp">
 
-
-<section class="hero accent-blue">
-  <div class="wrap hero-grid hero-stack">
-    <div class="hero-text">
-      <p class="eyebrow topics"><a href="{{ '/therapy/' | relative_url }}">טיפול רגשי</a> | <a href="{{ '/couples/' | relative_url }}">ייעוץ זוגי</a> | <a href="{{ '/parenting/' | relative_url }}">הדרכת הורים</a> | <a href="{{ '/lectures/' | relative_url }}">הרצאות וסדנאות</a> | <a href="{{ '/retreat/' | relative_url }}">הנחיית קבוצות</a> | <a href="{{ '/ido/' | relative_url }}">קורסים דיגיטליים</a> | <a href="{{ '/toolkit/' | relative_url }}">כלי עבודה דיגיטליים</a></p>
-      <h1><span class="scribble-under">חלק מהקשיים</span> הם מיומנויות שעוד לא התפתחו.<br>
-        ומיומנויות אפשר ללמוד.</h1>
-      <p class="name-line"><strong>מיכל שם טוב</strong><br>מטפלת רגשית, יועצת זוגית, מדריכת הורים ומרצה</p>
-      <p class="creds">20 שנה של ניסיון ניהולי, עסקי וטיפולי: בקליניקה, בארגונים ועל הבמה<br>ייעוץ זוגי · CBT ו-ACT · טיפול בהתמכרויות · הדרכת הורים · גישור</p>
-      <p class="lead">בדרך כלל אני מתחילה משלוש שאלות פשוטות:</p>
-      <ul class="questions">
-        <li>מה אתם רוצים שיקרה?</li>
-        <li>האם אמרתם את זה בקול?</li>
-        <li>ומה בידיים שלכם לשנות?</li>
-      </ul>
-      <p class="lead">משם אנחנו מתחילים את העבודה המשותפת.</p>
-      <p class="hero-cta"><a class="btn" href="{{ '/booking/' | relative_url }}">לקביעת פגישה</a></p>
-    </div>
-    <div class="hero-photo" role="img" aria-label="תמונה של מיכל שם טוב">
-      <svg class="doodle leaf" viewBox="0 0 120 160" aria-hidden="true"><path d="M60 155 C58 110 62 70 60 10 M60 40 C40 30 25 38 18 55 C35 58 50 52 60 40 M60 70 C80 58 98 64 104 82 C86 86 70 82 60 70 M60 100 C42 92 26 100 22 116 C40 118 52 112 60 100" /></svg>
-      <img src="{{ '/assets/img/michal-hero-retreat.jpg' | relative_url }}" alt="" width="682" height="853" fetchpriority="high">
-    </div>
+<section class="hp-world" aria-labelledby="hp-h1">
+ <div class="hp-stage">
+  <h1 id="hp-h1" class="hp-ttl"><span class="hp-u">חלק מהקשיים<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 9 C40 3 80 12 120 6 S180 4 198 8"/></svg></span> הם מיומנויות שעוד לא התפתחו. ומיומנויות אפשר ללמוד.</h1>
+  <div class="hp-art" id="hp-art" tabindex="0" aria-label="המרחב המאויר, אפשר לגלול הצידה">
+   <div class="hp-canvas" id="hp-canvas">
+    <img id="hp-img" src="{{ '/assets/img/home/home-v3.jpg' | relative_url }}" width="1920" height="1080" fetchpriority="high" alt="איור בצבעי מים של מרחב מואר: שולחן עץ עם ספר פתוח, ארגז עץ, קלפים, בד עם קערה, פינת כורסאות, במה עם מיקרופון, גלגל רגשות ממוסגר ודלת פתוחה לגינה">
+    <span class="hp-mid" id="hp-mid" aria-hidden="true"></span>
+    <div class="hp-zones" id="hp-zones"></div>
+    <div class="hp-toast" id="hp-toast" role="status">לצאת מהמשבר · בקרוב באתר</div>
+   </div>
   </div>
+  <div class="hp-pan"><button type="button" id="hp-pan-r" aria-label="ימינה במרחב">→</button><span>גוללים הצידה כדי להסתובב במרחב</span><button type="button" id="hp-pan-l" aria-label="שמאלה במרחב">←</button></div>
+ </div>
+ <div class="wrap hp-under">
+  <p class="hp-who"><b>מיכל שם טוב</b> · מטפלת רגשית, יועצת זוגית, מדריכת הורים ומרצה</p>
+  <p class="hp-hint">כל מה שבמרחב לחיץ</p>
+  <p class="hp-topics"><a href="{{ '/therapy/' | relative_url }}">טיפול רגשי</a><a href="{{ '/couples/' | relative_url }}">ייעוץ זוגי</a><a href="{{ '/parenting/' | relative_url }}">הדרכת הורים</a><a href="{{ '/lectures/' | relative_url }}">הרצאות וסדנאות</a><a href="{{ '/retreat/' | relative_url }}">הנחיית קבוצות</a><a href="{{ '/ido/' | relative_url }}">קורסים דיגיטליים</a><a href="{{ '/toolkit/' | relative_url }}">כלי עבודה דיגיטליים</a></p>
+ </div>
 </section>
 
-<style>
-.creds{font-size:.92rem;color:var(--ink-soft);margin:-4px 0 14px}
-.hero-cta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;margin-top:6px}
-.hero-cta-alt{color:var(--ink-soft);font-size:.95rem}
-@media (max-width:720px){.lp-theme .hero-stack .hero-photo{max-width:230px}}
-.wa-float{display:none}
-@media (max-width:720px){.lp-theme a.wa-float,.wa-float{display:flex;color:#fff;position:fixed;bottom:16px;left:16px;z-index:50;align-items:center;gap:6px;background:#7a2e3a;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px;box-shadow:0 8px 22px rgba(90,40,40,.28);transition:opacity .3s,transform .3s}
-.wa-float.off{opacity:0;transform:translateY(12px);pointer-events:none}}
-</style>
-{% comment %} הכפתור הצף בטלפון: מוביל ל-I DO במתנה (הכיוון שמביא את רוב הקליקים). נעלם כשקוביית המתנה כבר על המסך {% endcomment %}
-<a class="wa-float" id="float-cta" href="{{ '/ido/gift/' | relative_url }}"><span lang="en" dir="ltr">I DO</span> · מתנה לחתונה</a>
-<script>document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('float-cta'),t=document.querySelector('.hs-gift');if(!b||!t||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){b.classList.toggle('off',e[0].isIntersecting)}).observe(t)});</script>
-
-{% comment %} שורת "חדש אצלי": I DO במתנה כקובייה המובילה, ולידה לוח החזון וערכת הקלפים כקוביות קטנות {% endcomment %}
-{% assign ido = site.data.settings.products.ido %}
-<section class="hs" aria-label="חדש אצלי">
-  <div class="wrap hs-row">
-
-    <article class="hs-gift hs-in" aria-labelledby="hs-gift-title">
-      <a class="hs-gift-pic" href="{{ '/ido/gift/' | relative_url }}" tabindex="-1" aria-hidden="true">
-        <img src="{{ '/assets/img/ido-gift-box.jpg' | relative_url }}" alt="" width="1000" height="570" loading="eager">
-        <span class="hs-tag">שובר מתנה</span>
-      </a>
-      <div class="hs-gift-text">
-        <p class="hs-kicker">מתנה לחתונה · <span lang="en" dir="ltr">I DO</span> ערכת הנישואים</p>
-        <h2 id="hs-gift-title">במקום עוד סט כלים, מתנה לזוגיות.</h2>
-        <p>שיעורי וידאו ותרגילים לשניים, על כסף, משפחה, ריבים וקרבה. שולחים לזוג שובר מעוצב בוואטסאפ, והערכה מגיעה אליהם במייל.</p>
-        <p class="hs-cta"><a class="btn" href="{{ '/ido/free/' | relative_url }}">לשיעור חינם מתוך <span lang="en" dir="ltr">I DO</span></a></p>
-        <p class="hs-self hs-alt"><a href="{{ '/ido/gift/' | relative_url }}">לתת את <span lang="en" dir="ltr">I DO</span> במתנה · {{ ido.regular_price }} ₪</a></p>
-        <p class="hs-self"><a href="{{ '/ido/' | relative_url }}">מתחתנים בעצמכם? הערכה בשבילכם</a></p>
-      </div>
-    </article>
-
-    <a class="hs-tile hs-v27 hs-in" id="v27" href="{{ '/vision-2027/' | relative_url }}">
-      <span class="hs-tile-pic"><img src="{{ '/assets/img/vision-2027-sample.jpg' | relative_url }}" alt="" width="520" height="766" loading="lazy"></span>
-      <span class="hs-tile-text">
-        <span class="hs-kicker">חינם · לשנה החדשה</span>
-        <span class="hs-tile-title">לוח החזון שלי 2027</span>
-        <span class="hs-tile-sub">חמש מילים, תמונות ודמיון קצר של דצמבר, והלוח נבנה מול העיניים.</span>
-        <span class="hs-go">לצייר את השנה שלי</span>
-      </span>
-    </a>
-
-    <a class="hs-tile hs-kit hs-in" href="{{ '/journey/' | relative_url }}">
-      <span class="hs-tile-pic"><img src="{{ '/assets/img/kit-gift.webp' | relative_url }}" alt="" width="476" height="280" loading="lazy"></span>
-      <span class="hs-tile-text">
-        <span class="hs-kicker">ערכת הקלפים</span>
-        <span class="hs-tile-title"><span style="color:#1f3a68">התעוררות</span> · <span style="color:#2f6a34">שחרור</span> · <span style="color:#7a2236">הגשמה</span></span>
-        <span class="hs-tile-sub">111 קלפים לפי שלושת השלבים של שיטת <span lang="en" dir="ltr">MAST</span>.</span>
-        <span class="hs-go">לשלוף קלף</span>
-      </span>
-    </a>
-
+<section class="hp-intro">
+ <div class="wrap">
+  <p class="hp-creds">20 שנה של ניסיון ניהולי, עסקי וטיפולי: בקליניקה, בארגונים ועל הבמה<br>ייעוץ זוגי · CBT ו-ACT · טיפול בהתמכרויות · הדרכת הורים · גישור</p>
+  <div class="hp-q">
+   <p>בדרך כלל אני מתחילה משלוש שאלות פשוטות:</p>
+   <ol><li>מה אתם רוצים שיקרה?</li><li>האם אמרתם את זה בקול?</li><li>ומה בידיים שלכם לשנות?</li></ol>
+   <p>משם אנחנו מתחילים את העבודה המשותפת.</p>
   </div>
-  {% comment %} שורת הקורסים הדיגיטליים: אחד ליד השני, כמו קוביות החזון והקלפים (לבקשת מיכל, 13.12.2026) {% endcomment %}
-  {% assign pc = site.data.settings.products.parents_course %}
-  <div class="wrap hs-courses">
-    <h2 class="hs-courses-title">הקורסים הדיגיטליים שלי</h2>
-    <div class="hs-courses-row">
-      <a class="hs-tile hs-course hs-in" href="{{ '/ido/' | relative_url }}">
-        <span class="hs-tile-pic"><img src="{{ '/assets/img/ido-cover.jpg' | relative_url }}" alt="" width="1600" height="902" loading="lazy"></span>
-        <span class="hs-tile-text">
-          <span class="hs-kicker">קורס דיגיטלי לזוגות</span>
-          <span class="hs-tile-title"><span lang="en" dir="ltr">I DO</span> ערכת הנישואים</span>
-          <span class="hs-tile-sub">לבנות זוגיות חזקה כבר מההתחלה, בקצב שלכם.</span>
-          <span class="hs-go">לקורס</span>
-        </span>
-      </a>
-      <a class="hs-tile hs-course hs-in" href="{{ '/parents/' | relative_url }}">
-        <span class="hs-tile-pic"><img src="{{ '/assets/img/parents-cover.jpg' | relative_url }}" alt="" width="1000" height="563" loading="lazy"></span>
-        <span class="hs-tile-text">
-          <span class="hs-kicker">קורס דיגיטלי להורים</span>
-          <span class="hs-tile-title">להיות הורים</span>
-          <span class="hs-tile-sub">להכיר את הבית שלכם ולמצוא את הדרך שמתאימה לכם. נפתח ב-1.1.2027.</span>
-          <span class="hs-go">לקורס</span>
-        </span>
-      </a>
-    </div>
-  </div>
+  <p class="hp-row"><a class="btn" href="{{ '/booking/' | relative_url }}">לקביעת פגישה</a></p>
+ </div>
 </section>
+
+<section class="hp-new" aria-labelledby="hp-new-h">
+ <div class="wrap">
+  <h2 class="hp-h" id="hp-new-h">חדש אצלי</h2>
+  <div class="hp-gift" id="hp-gift">
+   <figure class="hp-pola"><a href="{{ '/ido/gift/' | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/assets/img/ido-gift-box.jpg' | relative_url }}" alt="" width="1000" height="570"></a><figcaption>שובר מתנה</figcaption></figure>
+   <div>
+    <span class="hp-tag">מתנה לחתונה · <span lang="en" dir="ltr">I DO</span> ערכת הנישואים</span>
+    <h3>במקום עוד סט כלים, מתנה לזוגיות.</h3>
+    <p>שיעורי וידאו ותרגילים לשניים, על כסף, משפחה, ריבים וקרבה. שולחים לזוג שובר מעוצב בוואטסאפ, והערכה מגיעה אליהם במייל.</p>
+    <p class="hp-row"><a class="btn" href="{{ '/ido/free/' | relative_url }}">לשיעור חינם מתוך <span lang="en" dir="ltr">I DO</span></a></p>
+    <p class="hp-alt"><a href="{{ '/ido/gift/' | relative_url }}">לתת את <span lang="en" dir="ltr">I DO</span> במתנה · {{ ido.regular_price }} ₪</a></p>
+    <p class="hp-self"><a href="{{ '/ido/' | relative_url }}">מתחתנים בעצמכם? הערכה בשבילכם</a></p>
+   </div>
+  </div>
+  <div class="hp-duo">
+   <a class="hp-chip" id="v27" href="{{ '/vision-2027/' | relative_url }}"><img src="{{ '/assets/img/vision-2027-sample.jpg' | relative_url }}" alt="" width="520" height="766" loading="lazy"><span><em>חינם · לשנה החדשה</em><b>לוח החזון שלי 2027</b><span>חמש מילים, תמונות ודמיון קצר של דצמבר, והלוח נבנה מול העיניים.</span></span></a>
+   <a class="hp-chip" href="{{ '/journey/' | relative_url }}"><img class="contain" src="{{ '/assets/img/kit-gift.webp' | relative_url }}" alt="" width="476" height="280" loading="lazy"><span><em>ערכת הקלפים</em><b>התעוררות · שחרור · הגשמה</b><span>111 קלפים לפי שלושת השלבים של שיטת <span lang="en" dir="ltr">MAST</span>.</span></span></a>
+  </div>
+  <div class="hp-courses">
+   <h3>הקורסים הדיגיטליים שלי</h3>
+   <div class="hp-crow">
+    <a class="hp-course" href="{{ '/ido/' | relative_url }}"><img src="{{ '/assets/img/ido-cover.jpg' | relative_url }}" alt="" width="1600" height="902" loading="lazy"><span><b><span lang="en" dir="ltr">I DO</span> ערכת הנישואים</b><span>לבנות זוגיות חזקה כבר מההתחלה, בקצב שלכם.</span></span></a>
+    <a class="hp-course" href="{{ '/parents/' | relative_url }}"><img src="{{ '/assets/img/parents-cover.jpg' | relative_url }}" alt="" width="1000" height="563" loading="lazy"><span><b>להיות הורים</b><span>להכיר את הבית שלכם ולמצוא את הדרך שמתאימה לכם. נפתח ב-1.1.2027.</span></span></a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="hp-paths" id="paths" aria-labelledby="hp-paths-h">
+ <div class="wrap">
+  <h2 class="hp-h" id="hp-paths-h">מה הביא אותך לכאן?</h2>
+  <div class="hp-pgrid">
+   <a class="hp-p" href="{{ '/therapy/' | relative_url }}"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 18 C10 12 14 9 20 9 L38 9 C44 9 47 12 47 18 L47 28 C47 34 44 37 38 37 L24 37 L15 44 L17 37 C12 36 10 33 10 28 Z M30 44 C30 47 33 50 38 50 L46 50 L54 56 L52 49 C56 48 57 45 57 42 L57 32 C57 28 55 26 52 25"/></svg><b>טיפול אחד על אחד</b><span>טיפול רגשי פרטני, בקליניקה או בזום</span></a>
+   <a class="hp-p" href="{{ '/couples/' | relative_url }}"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 22 C22 16 30 16 30 22 C30 28 22 28 22 22 M34 22 C34 16 42 16 42 22 C42 28 34 28 34 22 M12 52 C12 40 17 33 26 33 C29 33 31 34 32 36 C33 34 35 33 38 33 C47 33 52 40 52 52 M32 36 L32 52"/></svg><b>ייעוץ זוגי</b><span>לזוגות שרוצים לצאת מהלופ שחוזר על עצמו (ריב, התעלמות, בגידה), בקליניקה או בזום</span></a>
+   <a class="hp-p" href="{{ '/parenting/' | relative_url }}"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 20 C22 14 30 14 30 20 C30 26 22 26 22 20 M40 26 C40 22 46 22 46 26 C46 30 40 30 40 26 M14 52 C14 40 18 32 26 32 C34 32 38 40 38 52 M36 52 C36 44 38 38 43 38 C48 38 50 44 50 52"/></svg><b>הדרכת הורים</b><span>בגישה האדפטיבית: כלי שמתאים לילד שלכם, לגיל ולתקופה</span></a>
+   <a class="hp-p" href="{{ '/lectures/' | relative_url }}"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M26 10 C26 6 38 6 38 10 L38 28 C38 33 26 33 26 28 Z M20 26 C20 36 25 40 32 40 C39 40 44 36 44 26 M32 40 L32 52 M24 54 L40 54"/></svg><b>הרצאות וסדנאות</b><span>לעיריות, לארגונים, לבתי ספר ולכנסים, עם הומור וכלים מהקליניקה</span></a>
+   <a class="hp-p" href="{{ '/retreat/' | relative_url }}"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 48 C16 40 24 42 32 46 C40 50 48 46 58 40 M20 40 C20 31 26 25 32 25 C38 25 44 31 44 40 M32 17 L32 12 M18 23 L15 19 M46 23 L49 19 M10 54 L54 54"/></svg><b>ריטריטון לנשים</b><span>אירוע קפסולה: ערב אחד של שיחה, עומק, צחוק ונוף</span></a>
+   <a class="hp-p" href="{{ '/ido/' | relative_url }}"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M33 34 C34 24 27 18 20 18 C12 18 6 25 7 33 C8 41 15 47 23 46 C29 45 33 40 33 34 M31 34 C30 24 37 18 44 18 C52 18 58 25 57 33 C56 41 49 47 41 46 C35 45 31 40 31 34 M18 12 L20 8 L22 12"/></svg><b><span lang="en" dir="ltr">I DO</span></b><span>ערכת הנישואים, לזוגות שמתכוננים גם לחיים שאחרי החתונה</span></a>
+   <a class="hp-p" href="{{ '/toolkit/' | relative_url }}"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 24 L32 14 L56 24 L56 50 L32 58 L8 50 Z M8 24 L32 33 L56 24 M32 33 L32 58 M22 10 C24 6 28 6 30 9"/></svg><b>ארגז הכלים לקליניקה</b><span>150 כלים ודפי עבודה לאנשים שעובדים עם אנשים</span></a>
+   <div class="hp-more">
+    <p>מוצרים נוספים</p>
+    <ul>
+     <li><a href="{{ '/book/' | relative_url }}">מה שיוצא אני מרוצה · ספר הילדים שלי לדפדוף, במתנה</a></li>
+     <li><a href="{{ '/parents/' | relative_url }}">להיות הורים · משפחה במקסימום (בקרוב)</a></li>
+     <li><a href="{{ '/journey/' | relative_url }}">התעוררות · שחרור · הגשמה · קלפים לעבודה אישית ובקליניקה</a></li>
+     <li><a href="{{ '/cards/' | relative_url }}">על השולחן · משחק קלפים לשיחה זוגית</a></li>
+     <li><a href="{{ '/family/' | relative_url }}">גם אני כאן · לבני משפחה מטפלים</a></li>
+     <li><a href="{{ '/anxiety/' | relative_url }}">רגע לנשום · עזרה ראשונה לחרדה</a></li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+</div>
+
+{% include mast-moment.html %}
+
+<div class="hp">
+
+<section class="hp-strip" aria-labelledby="hp-strip-h">
+ <div class="wrap hp-strip-h">
+  <div><h2 class="hp-h" id="hp-strip-h">ריטריטון לנשים</h2><p class="hp-sub">ערב אחד של שיחה, עומק, צחוק ונוף. <a href="{{ '/retreat/' | relative_url }}">לפרטים</a></p></div>
+  <div class="hp-strip-nav"><button type="button" id="hp-fprev" aria-label="הקודמת">→</button><button type="button" id="hp-fnext" aria-label="הבאה">←</button></div>
+ </div>
+ <div class="hp-film" id="hp-film" tabindex="0" aria-label="תמונות מהריטריטון">
+  <figure><img src="{{ '/assets/img/retreat-view.jpg' | relative_url }}" alt="שולחן מול נוף" loading="lazy"></figure>
+  <figure><img src="{{ '/assets/img/retreat-circle.jpg' | relative_url }}" alt="מעגל נשים בשיחה" loading="lazy"></figure>
+  <figure><img src="{{ '/assets/img/retreat-glasses.jpg' | relative_url }}" alt="כוסות ערוכות על השולחן" loading="lazy"></figure>
+  <figure><img src="{{ '/assets/img/retreat-writing.jpg' | relative_url }}" alt="נשים כותבות" loading="lazy"></figure>
+  <figure><img src="{{ '/assets/img/retreat-food.jpg' | relative_url }}" alt="שולחן אוכל" loading="lazy"></figure>
+  <figure><img src="{{ '/assets/img/retreat-gifts.jpg' | relative_url }}" alt="מתנות קטנות" loading="lazy"></figure>
+ </div>
+</section>
+
+<section class="hp-how" aria-labelledby="hp-how-h">
+ <div class="wrap hp-letter">
+  <figure class="hp-ph"><img src="{{ '/assets/img/michal-desk.jpg' | relative_url }}" alt="מיכל שם טוב ליד שולחן העבודה" width="720" height="900" loading="lazy"></figure>
+  <div class="hp-txt">
+   <h2 class="hp-h" id="hp-how-h">איך אני עובדת</h2>
+   <p>את העבודה עם אנשים אני מכירה גם מחדר הטיפולים וגם מחדר הישיבות. לכל מפגש אני מביאה איתי את כל העולמות האלה: שנים של עבודה בקליניקה, ניהול צוותים, עבודה עם אנשים מכל הסוגים, ניסיון על במה, הרבה שנים של למידה, וגם לא מעט ניסיון חיים.</p>
+   <p>מכל עולם לקחתי משהו אחר. ביחד הם מה שמאפשר לי לחבר בין עומק לבין מה שאפשר לעשות עם זה כבר מחר בבוקר.</p>
+   <a class="btn hp-ghost" href="{{ '/about/' | relative_url }}">עוד על הגישה שלי</a>
+  </div>
+ </div>
+</section>
+
+<section class="hp-nl newsletter" aria-labelledby="hp-nl-h">
+ <div class="wrap">
+  <div class="hp-env">
+   <h2 id="hp-nl-h">מכתב ממני, פעם בכמה שבועות</h2>
+   <p>כלי אחד, מחשבה אחת, ומה חדש אצלי. בלי ספאם, ואפשר לצאת בכל רגע.</p>
+   <p class="hp-gnote"><b>ומתנה מיד אחרי ההרשמה:</b> מזג האוויר הזוגי, תמונה קצרה לשניים של איפה אתם עומדים עכשיו. לא מבחן ולא ציון.</p>
+   {% include rv-form.html key="community" button="הרשמה" consent="כן, תשלחי לי תוכן ועדכונים במייל, גם על ערכות ומפגשים חדשים. אפשר להסיר את עצמך בכל רגע." %}
+   {% include social.html %}
+  </div>
+ </div>
+</section>
+
+</div>
+
+{% comment %} הכפתור הצף בטלפון: מוביל ל-I DO במתנה. נעלם כשקוביית המתנה על המסך {% endcomment %}
+<a class="hp-float" id="hp-float" href="{{ '/ido/gift/' | relative_url }}"><span lang="en" dir="ltr">I DO</span> · מתנה לחתונה</a>
+
 <style>
-.hs-courses{max-width:1120px;margin-top:26px}
-.hs-courses-title{font-size:clamp(20px,2.2vw,26px);margin:0 0 12px;color:var(--acc-head)}
-.hs-courses-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.hs-course{grid-template-columns:1fr;grid-template-rows:auto 1fr}
-.hs-course .hs-tile-pic{aspect-ratio:16/9;min-height:0;background:#f6e9de}
-.hs-course .hs-tile-pic img{object-fit:cover}
-@media (max-width:900px){.hs-courses-row{gap:12px}.hs-course .hs-tile-sub{display:none}}
-.hs{padding:34px 0 40px;border-top:1.5px solid var(--nude-2);background:linear-gradient(180deg,#fbf6f0,#f6ece3)}
-.hs-row{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr;gap:18px;max-width:1120px}
-.hs-gift{grid-row:span 2;display:flex;flex-direction:column;background:#fffdf9;border:1.5px solid #e6d3c6;border-radius:24px;overflow:hidden;position:relative;box-shadow:0 14px 36px rgba(90,55,40,.12)}
-.hs-gift::before{content:"";position:absolute;inset:8px;border:1px dashed rgba(119,62,47,.28);border-radius:18px;pointer-events:none;z-index:1}
-.hs-gift-pic{position:relative;display:block;aspect-ratio:1000/400;overflow:hidden;background:#f6e9de}
-.hs-gift-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block;transition:transform .8s ease}
-.hs-gift:hover .hs-gift-pic img{transform:scale(1.04)}
-.hs-tag{position:absolute;bottom:16px;right:18px;z-index:2;background:#5c2b20;color:#fff;font-weight:700;font-size:.9rem;padding:5px 14px;border-radius:999px;box-shadow:0 6px 16px rgba(60,25,15,.25)}
-.hs-gift-text{padding:20px 28px 24px;flex:1;display:flex;flex-direction:column;justify-content:center}
-.hs-kicker{display:block;color:#7a2e3a;font-weight:800;font-size:.88rem;letter-spacing:.02em;margin:0 0 6px}
-.hs-gift h2{font-size:clamp(24px,2.6vw,32px);line-height:1.2;margin:0 0 8px;color:var(--acc-head)}
-.hs-gift-text p{margin:0 0 12px}
-.hs-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
-.hs-price{font-weight:700;color:var(--lp-ink)}
-.hs-self{font-size:.93rem;margin:0!important}
-.hs-self a{color:var(--lp-muted)}
-.hs-self.hs-alt{margin-bottom:6px!important}.hs-self.hs-alt a{color:#7a2e3a;font-weight:700}
-.hs-tile{display:grid;grid-template-columns:44% 1fr;text-decoration:none;color:inherit;background:#fffdf9;border:1.5px solid #e6d3c6;border-radius:24px;overflow:hidden;box-shadow:0 10px 28px rgba(90,55,40,.08);transition:transform .35s ease,box-shadow .35s ease}
-.hs-tile[hidden]{display:none}
-.hs-tile:hover,.hs-tile:focus-visible{transform:translateY(-5px) rotate(-.5deg);box-shadow:0 18px 40px rgba(90,55,40,.15)}
-.hs-tile-pic{display:block;overflow:hidden;min-height:100%}
-.hs-tile-pic img{width:100%;height:100%;display:block;transition:transform .6s ease}
-.hs-tile:hover .hs-tile-pic img{transform:scale(1.05)}
-.hs-v27 .hs-tile-pic{background:linear-gradient(135deg,#fbf3ec,#f3e3d8)}
-.hs-v27 .hs-tile-pic img{object-fit:cover;object-position:50% 0}
-.hs-kit .hs-tile-pic{background:linear-gradient(135deg,#f8f5ef,#efeae1);border-inline-start:3px solid;border-image:linear-gradient(180deg,#7a2236 0 33.3%,#2f6a34 0 66.6%,#1f3a68 0) 1}
-.hs-kit .hs-tile-pic img{object-fit:contain;padding:10px;box-sizing:border-box}
-.hs-tile-text{display:flex;flex-direction:column;gap:4px;padding:16px 18px;justify-content:center}
-.hs-tile-title{font-size:1.15rem;font-weight:700;line-height:1.25;color:#3a2f2c}
-.hs-tile-sub{font-size:.9rem;color:var(--lp-muted);line-height:1.45}
-.hs-go{padding-top:6px;font-weight:700;color:#773e2f}
-.hs-go::after{content:" ←";display:inline-block;transition:transform .3s}
-.hs-tile:hover .hs-go::after{transform:translateX(-4px)}
-.hs-row.hs-two{grid-template-rows:1fr}.hs-row.hs-two .hs-gift{grid-row:auto}.hs-row.hs-two .hs-tile{grid-template-columns:1fr;grid-template-rows:auto 1fr}.hs-row.hs-two .hs-tile-pic{aspect-ratio:4/3;min-height:0;border:0}
-@media (max-width:900px){
-  .hs{padding:22px 0 28px}
-  .hs-row,.hs-row.hs-two{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:12px}
-  .hs-gift,.hs-row.hs-two .hs-gift{grid-row:auto;grid-column:1/-1;text-align:center}
-  .hs-gift-pic{aspect-ratio:1000/520}
-  .hs-tag{top:14px;bottom:auto;right:auto;left:14px}
-  .hs-gift-text{padding:16px 18px 20px}
-  .hs-cta{justify-content:center}
-  .hs-tile,.hs-row.hs-two .hs-tile{grid-template-columns:1fr;grid-template-rows:auto 1fr;border-radius:18px}
-  .hs-row.hs-two .hs-tile{grid-column:1/-1}
-  .hs-tile-pic{aspect-ratio:1/1;min-height:0}
-  .hs-kit .hs-tile-pic{border-inline-start:0;border-bottom:3px solid;border-image:linear-gradient(90deg,#7a2236 0 33.3%,#2f6a34 0 66.6%,#1f3a68 0) 1}
-  .hs-tile-text{padding:10px 12px 14px;justify-content:flex-start}
-  .hs-tile-title{font-size:1rem}
-  .hs-tile-sub{display:none}
-  .hs-go{font-size:.9rem;margin-top:auto}
-}
-/* תנועה עדינה: הקוביות עולות כשהן נכנסות למסך, והתג של השובר "מנצנץ" פעם אחת */
+.hp{--paper:#fffaf4;--ink:#3a2e29;--muted:#6e5d53;--wine:#7a2236;--wine2:#5e1a2a;--ease:cubic-bezier(.23,1,.32,1);color:var(--ink)}
+.hp img{max-width:100%;display:block}
+.hp h1,.hp h2,.hp h3{color:var(--ink);font-weight:800;line-height:1.1;text-wrap:balance;margin:0}
+.hp .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:999px;background:var(--wine);color:#fff;font-weight:700;text-decoration:none;transition:transform .16s var(--ease),background .2s}
+.hp .btn:hover{background:var(--wine2)}.hp .btn:active{transform:scale(.97)}
+.hp .btn.hp-ghost{background:transparent;color:var(--wine);box-shadow:inset 0 0 0 1.5px var(--wine)}
+.hp .hp-h{font-size:clamp(28px,4.6vw,40px);margin:0 0 20px}
+.hp-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+
+/* opening */
+.hp-world{background:#f6e7d8}
+.hp-stage{position:relative;max-width:1920px;margin:0 auto}
+.hp-art{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+.hp-art::-webkit-scrollbar{display:none}
+.hp-canvas{position:relative;container-type:inline-size;height:min(66vh,560px);width:calc(min(66vh,560px) * 16 / 9);max-width:none}
+.hp-canvas img{width:100%;height:100%;object-fit:cover}
+.hp-mid{position:absolute;left:50%;top:50%;width:1px;height:1px}
+.hp .hp-ttl{padding:18px 18px 14px;font-size:clamp(27px,7.4vw,40px);line-height:1.1;letter-spacing:-.01em;color:#3a2a22}
+.hp-u{position:relative;white-space:nowrap}
+.hp-u svg{position:absolute;inset-inline:-4px;bottom:-.2em;width:calc(100% + 8px);height:.4em;overflow:visible}
+.hp-u path{fill:none;stroke:var(--wine);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:hpDraw 1.1s .6s var(--ease) forwards}
+@keyframes hpDraw{to{stroke-dashoffset:0}}
+.hp-pan{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 18px 0;font-size:14px;color:var(--muted)}
+.hp-pan button,.hp-strip-nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid #dcc6b4;background:var(--paper);font:inherit;font-size:18px;cursor:pointer;color:var(--ink);flex:none}
+.hp-zones{position:absolute;inset:0}
+.hp-zone{position:absolute;border-radius:28px;background:radial-gradient(closest-side,#fff8ee66,transparent);opacity:0;transition:opacity .3s var(--ease)}
+.hp-zone:hover,.hp-zone.hl{opacity:1}
+.hp a.hp-lbl{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:7px;white-space:nowrap;background:#fffaf4ee;color:var(--ink);text-decoration:none;font-size:max(13.5px,1.05cqw);font-weight:700;line-height:1;padding:9px 13px;border-radius:999px;box-shadow:0 1px 0 #e3cfbe,0 8px 22px #5a32201f;transition:transform .2s var(--ease),box-shadow .2s;min-height:34px}
+.hp-lbl::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--wine);flex:none}
+.hp-lbl small{font-weight:400;color:var(--muted);font-size:.92em}
+.hp a.hp-lbl:hover,.hp a.hp-lbl.hl{transform:translate(-50%,-50%) translateY(-2px);box-shadow:0 1px 0 #e3cfbe,0 12px 26px #5a322030}
+.hp a.hp-lbl.main{background:var(--wine);color:#fff;font-size:max(15px,1.25cqw);padding:11px 16px}
+.hp-lbl.main::before{background:#fff}.hp-lbl.main small{color:#f3d9dd}
+.hp a.hp-lbl.soon{background:#fffaf4cc;color:var(--muted)}
+.hp-toast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.hp-toast.on{opacity:1}
+.hp-under{padding-block:16px 8px;display:grid;gap:6px}
+.hp-who{margin:0;font-size:16.5px}.hp-who b{font-size:18px}
+.hp-hint{margin:0;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.hp-hint::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--wine)}
+.hp-topics{margin:4px 0 8px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px}
+.hp .hp-topics a{color:inherit;text-decoration:none}.hp .hp-topics a:hover{color:var(--wine)}
+
+/* intro */
+.hp-intro{background:var(--paper);padding:34px 0 40px;border-top:1px solid #ead9ca}
+.hp-intro .wrap{display:grid;gap:22px}
+.hp-creds{margin:0;color:var(--muted);font-size:15.5px}
+.hp-q{background:#fff;border-radius:4px 18px 6px 16px;padding:20px 22px 18px;box-shadow:0 1px 0 #e9d8c9,0 14px 30px #6b3f2a12;position:relative;max-width:520px;rotate:-.6deg}
+.hp-q::before{content:"";position:absolute;top:-10px;right:34px;width:70px;height:22px;background:#efdfc9cc;rotate:3deg}
+.hp-q p{margin:0;color:var(--muted)}
+.hp-q ol{list-style:none;margin:10px 0;padding:0;counter-reset:q}
+.hp-q li{font-size:20px;font-weight:700;padding:6px 0;border-bottom:1px dashed #e4d0c0;counter-increment:q;display:flex;gap:12px;align-items:baseline}
+.hp-q li::before{content:counter(q);font-size:14px;color:var(--wine);font-weight:800}
+
+/* new */
+.hp-new{padding:46px 0 50px;background:#f6ebe0}
+.hp-gift{display:grid;gap:22px;align-items:center}
+.hp-pola{background:#fff;padding:12px 12px 46px;margin:0;box-shadow:0 2px 0 #eadbcc,0 20px 40px #6b3f2a1f;position:relative;rotate:-1.6deg;max-width:560px}
+.hp-pola::before,.hp-pola::after{content:"";position:absolute;top:-12px;width:84px;height:26px;background:#eedfca;opacity:.9;z-index:1}
+.hp-pola::before{right:22px;rotate:-5deg}.hp-pola::after{left:26px;rotate:6deg}
+.hp-pola img{width:100%;aspect-ratio:10/6.4;object-fit:cover}
+.hp-pola figcaption{position:absolute;bottom:12px;right:16px;font-size:15px;color:var(--muted)}
+.hp-tag{display:inline-block;background:var(--wine);color:#fff;font-weight:700;font-size:13.5px;padding:4px 12px;border-radius:999px}
+.hp-gift h3{font-size:clamp(26px,4vw,36px);margin:10px 0 10px}
+.hp-gift p{margin:0 0 14px}
+.hp .hp-alt a{font-weight:700;color:var(--wine)}.hp .hp-self a{color:var(--muted)}
+.hp-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:34px}
+.hp a.hp-chip{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--paper);border-radius:18px;padding:12px;text-decoration:none;color:var(--ink);box-shadow:0 1px 0 #e7d6c7;transition:transform .25s var(--ease),box-shadow .25s}
+.hp a.hp-chip:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 1px 0 #e7d6c7,0 14px 30px #6b3f2a18}
+.hp-chip img{width:96px;height:96px;object-fit:cover;border-radius:10px;background:#f3e6da}
+.hp-chip img.contain{object-fit:contain;padding:6px}
+.hp-chip b{display:block;font-size:17px}
+.hp-chip span span{font-size:14.5px;color:var(--muted);display:block;line-height:1.45}
+.hp-chip em{font-style:normal;font-size:13px;font-weight:800;color:var(--wine)}
+.hp a.hp-chip[hidden]{display:none}
+.hp-courses{margin-top:34px}
+.hp-courses h3{font-size:22px;margin-bottom:12px}
+.hp-crow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hp a.hp-course{text-decoration:none;color:var(--ink);background:var(--paper);border-radius:16px;overflow:hidden;box-shadow:0 1px 0 #e7d6c7;transition:transform .25s var(--ease)}
+.hp a.hp-course:hover{transform:translateY(-3px)}
+.hp-course img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.hp-course>span{display:block;padding:10px 14px 14px}
+.hp-course b{display:block}
+.hp-course>span>span{font-size:14px;color:var(--muted)}
+
+/* paths */
+.hp-paths{background:var(--paper);padding:46px 0 52px}
+.hp-pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.hp a.hp-p{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;align-items:start;padding:16px;border-radius:14px;text-decoration:none;color:var(--ink);background:#f6ebe0;transition:background .2s,transform .25s var(--ease)}
+.hp a.hp-p:hover{background:#f1e1d3;transform:translateY(-2px)}
+.hp-p svg{grid-row:span 2;width:44px;height:44px;fill:none;stroke:var(--wine);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hp-p b{font-size:17.5px;text-align:start}
+.hp-p>span{font-size:14.5px;color:var(--muted);line-height:1.45}
+.hp-more{grid-column:1/-1;border:1.5px dashed #e0cbb9;border-radius:14px;padding:14px 18px}
+.hp-more p{margin:0 0 6px;font-weight:800}
+.hp-more ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:2px 24px}
+.hp .hp-more a{display:block;padding:8px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid #eadbcc;font-size:15.5px}
+.hp .hp-more a:hover{color:var(--wine)}
+
+/* retreat strip */
+.hp-strip{background:var(--paper);padding:46px 0 44px;overflow:hidden}
+.hp-strip-h{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.hp-sub{margin:-12px 0 0;color:var(--muted)}
+.hp-strip-nav{display:flex;gap:8px}
+.hp-film{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px max(18px,calc((100vw - 1180px)/2 + 18px)) 30px;scrollbar-width:none}
+.hp-film::-webkit-scrollbar{display:none}
+.hp-film figure{flex:none;margin:0;background:#fff;padding:9px 9px 30px;box-shadow:0 2px 0 #eadbcc,0 14px 26px #6b3f2a18;scroll-snap-align:center;width:min(68vw,270px)}
+.hp-film figure:nth-child(odd){rotate:-1.8deg}.hp-film figure:nth-child(even){rotate:1.4deg;margin-top:14px}
+.hp-film img{width:100%;aspect-ratio:4/5;object-fit:cover}
+
+/* letter */
+.hp-how{background:#f6ebe0;padding:52px 0}
+.hp-letter{display:grid;gap:26px;align-items:center;max-width:1000px}
+.hp-ph{background:#fff;padding:10px 10px 34px;margin:0 auto;box-shadow:0 18px 36px #6b3f2a1c;rotate:2deg;max-width:300px}
+.hp-ph img{aspect-ratio:4/5;object-fit:cover}
+.hp-txt{background:var(--paper);padding:26px 26px 22px;border-radius:6px 20px 8px 18px;box-shadow:0 1px 0 #e7d6c7;background-image:repeating-linear-gradient(transparent 0 33px,#f0e2d5 33px 34px);line-height:34px}
+.hp-txt p{margin:0 0 34px}
+
+/* newsletter */
+.hp-nl{background:var(--paper);padding:52px 0 60px}
+.hp-env{max-width:640px;margin:0 auto;background:#fff;border-radius:8px;padding:30px 24px 26px;position:relative;box-shadow:0 1px 0 #e7d6c7,0 20px 40px #6b3f2a14;overflow:hidden}
+.hp-env::before{content:"";position:absolute;inset:0 0 auto 0;height:70px;background:linear-gradient(170deg,#f3e3d5 49.6%,transparent 50%),linear-gradient(-170deg,#f3e3d5 49.6%,transparent 50%);background-size:50% 100%;background-repeat:no-repeat;background-position:left top,right top;opacity:.7}
+.hp-env>*{position:relative}
+.hp-env h2{font-size:clamp(26px,4.4vw,34px);margin-top:26px}
+.hp-gnote{background:#fbf3ec;border-radius:12px;padding:12px 16px;margin:14px 0 18px;font-size:15.5px}
+
+.hp-float{display:none}
+@media (max-width:899px){.lp-theme a.hp-float,.hp-float{display:inline-flex;position:fixed;bottom:16px;left:16px;z-index:50;align-items:center;gap:6px;background:#7a2236;color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px;box-shadow:0 10px 24px #5a28282e;transition:opacity .3s,transform .3s}.hp-float.off{opacity:0;transform:translateY(12px);pointer-events:none}}
 @media (prefers-reduced-motion:no-preference){
-  .js-reveal .hs-in,.js-reveal .path{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-  .js-reveal .hs-in.is-in,.js-reveal .path.is-in{opacity:1;transform:none}
-  .hs-tag{animation:hsTag 2.8s ease-in-out 1.2s 2}
-  @keyframes hsTag{0%,100%{transform:none}10%{transform:rotate(-6deg) scale(1.08)}20%{transform:rotate(4deg)}30%{transform:none}}
-  .hs-gift .btn{background-image:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);background-size:250% 100%;background-position:120% 0;background-repeat:no-repeat;animation:hsShine 4.5s ease-in-out 2s infinite}
-  @keyframes hsShine{0%,60%{background-position:120% 0}100%{background-position:-120% 0}}
+ .hp-canvas img{animation:hpEnter 1.8s var(--ease) both}
+ .hp a.hp-lbl{animation:hpPop .5s var(--ease) both;animation-delay:calc(.5s + var(--i,0) * 70ms)}
+ .hp-lbl.main::before{animation:hpPulse 2.4s ease-in-out 1.6s infinite}
+}
+@keyframes hpEnter{from{transform:scale(1.045)}to{transform:none}}
+@keyframes hpPop{from{opacity:0;transform:translate(-50%,-40%)}to{opacity:1;transform:translate(-50%,-50%)}}
+@keyframes hpPulse{0%,100%{box-shadow:0 0 0 0 #fff8}60%{box-shadow:0 0 0 7px #fff0}}
+@media (prefers-reduced-motion:reduce){.hp-u path{animation:none;stroke-dashoffset:0}}
+@media (min-width:900px){
+ .hp-stage{container-type:inline-size}
+ .hp-art{overflow:hidden}
+ .hp-canvas{height:auto;width:100%;aspect-ratio:16/9}
+ .hp .hp-ttl{position:absolute;z-index:2;top:3%;left:33%;right:29%;padding:0;text-align:center;font-size:2.35cqw;text-shadow:0 1px 18px #fbf3ea}
+ .hp-pan{display:none}
+ .hp-under{grid-template-columns:auto auto 1fr;align-items:center;gap:6px 26px}
+ .hp-topics{justify-content:end;margin:0}
+ .hp-intro .wrap{grid-template-columns:1fr 1fr;align-items:center}
+ .hp-gift{grid-template-columns:1.1fr 1fr;gap:44px}
+ .hp-letter{grid-template-columns:300px 1fr}
 }
 </style>
 <script>
 (function(){
-  try{if(new Date()>=new Date('{{ site.data.settings.vision_banner_until | default: "2027-01-01" }}T00:00:00+02:00')){document.getElementById('v27').hidden=true;document.querySelector('.hs-row').classList.add('hs-two')}}catch(e){}
-  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  document.documentElement.classList.add('js-reveal');
-  document.addEventListener('DOMContentLoaded',function(){
-  var els=document.querySelectorAll('.hs-in,.path');
-  var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,i=Array.prototype.indexOf.call(el.parentNode.children,el);el.style.transitionDelay=(i%4)*110+'ms';el.classList.add('is-in');ob.unobserve(el)})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
-  els.forEach(function(el){ob.observe(el)});
+ /* אזורים לחיצים בציור. b = x1,y1,x2,y2 באחוזים, l = מקום התווית */
+ var base='{{ "/" | relative_url }}'.replace(/\/$/,''),U=function(p){return base+p};
+ var HOT=[
+  {t:'I DO · ערכת הנישואים',s:'חדש',href:U('/ido/'),main:1,b:[26,68,73,96],l:[50,79]},
+  {t:'ארגז הכלים לקליניקה',href:U('/toolkit/'),b:[4,50,28,80],l:[16,63]},
+  {t:'על השולחן',s:'קלפים',href:U('/cards/'),b:[2,80,20,94],l:[10,87]},
+  {t:'רגע לנשום',s:'חרדה',href:U('/anxiety/'),b:[74,74,100,100],l:[86,87]},
+  {t:'לקליניקה',s:'קביעת פגישה',href:U('/booking/'),b:[9,23,33,61],l:[20,45]},
+  {t:'הרצאות',href:U('/lectures/'),b:[50,35,67,62],l:[59,47]},
+  {t:'כלים חינמיים',href:U('/self/'),b:[85,16,99,48],l:[92,51]},
+  {t:'לצאת מהמשבר',s:'בקרוב',href:'',soon:1,b:[68,23,82,66],l:[75,58]}
+ ];
+ var zones=document.getElementById('hp-zones'),art=document.getElementById('hp-art'),canvas=document.getElementById('hp-canvas'),toast=document.getElementById('hp-toast');
+ var soon=function(e){e.preventDefault();toast.classList.add('on');clearTimeout(soon.t);soon.t=setTimeout(function(){toast.classList.remove('on')},1800)};
+ var els=HOT.map(function(h,i){
+  var z=document.createElement('a');z.className='hp-zone';z.tabIndex=-1;z.setAttribute('aria-hidden','true');
+  var a=document.createElement('a');a.className='hp-lbl'+(h.main?' main':'')+(h.soon?' soon':'');a.style.setProperty('--i',i);
+  a.textContent=h.t;if(h.s){var sm=document.createElement('small');sm.textContent=h.s;a.appendChild(sm)}
+  [z,a].forEach(function(el){if(h.href)el.href=h.href;else{el.href='#';el.addEventListener('click',soon)}});
+  if(!h.href)a.setAttribute('role','button');
+  var on=function(){z.classList.add('hl');a.classList.add('hl')},off=function(){z.classList.remove('hl');a.classList.remove('hl')};
+  [z,a].forEach(function(el){el.addEventListener('mouseenter',on);el.addEventListener('mouseleave',off)});
+  a.addEventListener('focus',on);a.addEventListener('blur',off);
+  zones.appendChild(z);zones.appendChild(a);return {h:h,z:z,a:a};
+ });
+ function place(){
+  var W=canvas.clientWidth;
+  els.forEach(function(o){var b=o.h.b;
+   o.z.style.left=b[0]+'%';o.z.style.top=b[1]+'%';o.z.style.width=(b[2]-b[0])+'%';o.z.style.height=(b[3]-b[1])+'%';
+   o.a.style.top=o.h.l[1]+'%';
+   var w=o.a.offsetWidth,x=o.h.l[0]/100*W;x=Math.min(Math.max(x,w/2+8),W-w/2-8);o.a.style.left=x+'px';
   });
+ }
+ if('ResizeObserver' in window){var hpObs=new ResizeObserver(place);hpObs.observe(canvas)}else{addEventListener('resize',place)}
+ place();if(document.fonts)document.fonts.ready.then(place);
+ /* בטלפון: נפתח על הספר */
+ var big=matchMedia('(min-width:900px)'),img=document.getElementById('hp-img');
+ var centre=function(){if(!big.matches){var r=document.getElementById('hp-mid').getBoundingClientRect(),ar=art.getBoundingClientRect();art.scrollLeft+=r.left-ar.left-art.clientWidth/2}};
+ if(img.complete)centre();else img.addEventListener('load',centre);
+ var smooth=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+ var pan=function(d){art.scrollBy({left:d*art.clientWidth*.6,behavior:smooth})};
+ document.getElementById('hp-pan-l').addEventListener('click',function(){pan(-1)});
+ document.getElementById('hp-pan-r').addEventListener('click',function(){pan(1)});
+ /* פס התמונות */
+ var film=document.getElementById('hp-film'),step=function(d){film.scrollBy({left:d*(film.querySelector('figure').offsetWidth+18),behavior:smooth})};
+ document.getElementById('hp-fnext').addEventListener('click',function(){step(-1)});
+ document.getElementById('hp-fprev').addEventListener('click',function(){step(1)});
+ film.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+ /* לוח החזון רק עד השנה החדשה */
+ try{if(new Date()>=new Date('{{ s.vision_banner_until | default: "2027-01-01" }}T00:00:00+02:00'))document.getElementById('v27').hidden=true}catch(e){}
+ /* הכפתור הצף נעלם כשקוביית המתנה על המסך */
+ var fl=document.getElementById('hp-float'),gift=document.getElementById('hp-gift');
+ if('IntersectionObserver' in window){new IntersectionObserver(function(e){fl.classList.toggle('off',e[0].isIntersecting)}).observe(gift)}
 })();
 </script>
-
-<section class="paths accent-green" id="paths">
-  <div class="wrap">
-    <h2>מה הביא אותך לכאן?</h2>
-    <div class="path-grid">
-
-      <a class="path" href="{{ '/therapy/' | relative_url }}">
-        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 18 C10 12 14 9 20 9 L38 9 C44 9 47 12 47 18 L47 28 C47 34 44 37 38 37 L24 37 L15 44 L17 37 C12 36 10 33 10 28 Z M30 44 C30 47 33 50 38 50 L46 50 L54 56 L52 49 C56 48 57 45 57 42 L57 32 C57 28 55 26 52 25"/></svg>
-        <span class="path-title">טיפול אחד על אחד</span>
-        <span class="path-sub">טיפול רגשי פרטני, בקליניקה או בזום</span>
-      </a>
-
-      <a class="path" href="{{ '/couples/' | relative_url }}">
-        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 22 C22 16 30 16 30 22 C30 28 22 28 22 22 M34 22 C34 16 42 16 42 22 C42 28 34 28 34 22 M12 52 C12 40 17 33 26 33 C29 33 31 34 32 36 C33 34 35 33 38 33 C47 33 52 40 52 52 M32 36 L32 52"/></svg>
-        <span class="path-title">ייעוץ זוגי</span>
-        <span class="path-sub">לזוגות שרוצים לצאת מהלופ שחוזר על עצמו (ריב, התעלמות, בגידה), בקליניקה או בזום</span>
-      </a>
-
-      <a class="path" href="{{ '/parenting/' | relative_url }}">
-        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 20 C22 14 30 14 30 20 C30 26 22 26 22 20 M40 26 C40 22 46 22 46 26 C46 30 40 30 40 26 M14 52 C14 40 18 32 26 32 C34 32 38 40 38 52 M36 52 C36 44 38 38 43 38 C48 38 50 44 50 52"/></svg>
-        <span class="path-title">הדרכת הורים</span>
-        <span class="path-sub">בגישה האדפטיבית: כלי שמתאים לילד שלכם, לגיל ולתקופה</span>
-      </a>
-
-      <a class="path" href="{{ '/lectures/' | relative_url }}">
-        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M26 10 C26 6 38 6 38 10 L38 28 C38 33 26 33 26 28 Z M20 26 C20 36 25 40 32 40 C39 40 44 36 44 26 M32 40 L32 52 M24 54 L40 54"/></svg>
-        <span class="path-title">הרצאות וסדנאות</span>
-        <span class="path-sub">לעיריות, לארגונים, לבתי ספר ולכנסים, עם הומור וכלים מהקליניקה</span>
-      </a>
-
-      <a class="path" href="{{ '/retreat/' | relative_url }}">
-        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 48 C16 40 24 42 32 46 C40 50 48 46 58 40 M20 40 C20 31 26 25 32 25 C38 25 44 31 44 40 M32 17 L32 12 M18 23 L15 19 M46 23 L49 19 M10 54 L54 54"/></svg>
-        <span class="path-title">ריטריטון לנשים</span>
-        <span class="path-sub">אירוע קפסולה: ערב אחד של שיחה, עומק, צחוק ונוף</span>
-      </a>
-
-      <a class="path" href="{{ '/ido/' | relative_url }}">
-        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M33 34 C34 24 27 18 20 18 C12 18 6 25 7 33 C8 41 15 47 23 46 C29 45 33 40 33 34 M31 34 C30 24 37 18 44 18 C52 18 58 25 57 33 C56 41 49 47 41 46 C35 45 31 40 31 34 M18 12 L20 8 L22 12"/></svg>
-        <span class="path-title" lang="en" dir="ltr">I DO</span>
-        <span class="path-sub">ערכת הנישואים, לזוגות שמתכוננים גם לחיים שאחרי החתונה</span>
-      </a>
-
-      <a class="path" href="{{ '/toolkit/' | relative_url }}">
-        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 24 L32 14 L56 24 L56 50 L32 58 L8 50 Z M8 24 L32 33 L56 24 M32 33 L32 58 M22 10 C24 6 28 6 30 9"/></svg>
-        <span class="path-title">ארגז הכלים לקליניקה</span>
-        <span class="path-sub">150 כלים ודפי עבודה לאנשים שעובדים עם אנשים</span>
-      </a>
-
-      <div class="path more-path">
-        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58 C32 46 32 38 32 30 M32 34 C24 24 14 24 10 28 C16 36 26 36 32 34 M32 30 C38 18 50 16 56 20 C50 30 40 32 32 30"/></svg>
-        <span class="path-title">מוצרים נוספים</span>
-        <ul class="more-list">
-          <li><a href="{{ '/book/' | relative_url }}">📖 מה שיוצא אני מרוצה · ספר הילדים שלי לדפדוף, במתנה</a></li>
-          <li><a href="{{ '/parents/' | relative_url }}">להיות הורים · משפחה במקסימום (בקרוב)</a></li>
-          <li><a href="{{ '/journey/' | relative_url }}">התעוררות · שחרור · הגשמה · קלפים לעבודה אישית ובקליניקה</a></li>
-          <li><a href="{{ '/cards/' | relative_url }}">על השולחן · משחק קלפים לשיחה זוגית</a></li>
-          <li><a href="{{ '/family/' | relative_url }}">גם אני כאן · לבני משפחה מטפלים</a></li>
-          <li><a href="{{ '/anxiety/' | relative_url }}">רגע לנשום · עזרה ראשונה לחרדה</a></li>
-        </ul>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-{% include mast-moment.html %}
-
-<section class="approach accent-blue">
-  <div class="wrap">
-    <h2>איך אני עובדת</h2>
-    <div class="how-box">
-      <p>את העבודה עם אנשים אני מכירה גם מחדר הטיפולים וגם מחדר הישיבות. לכל מפגש אני מביאה איתי את כל העולמות האלה: שנים של עבודה בקליניקה, ניהול צוותים, עבודה עם אנשים מכל הסוגים, ניסיון על במה, הרבה שנים של למידה, וגם לא מעט ניסיון חיים.</p>
-      <p>מכל עולם לקחתי משהו אחר. ביחד הם מה שמאפשר לי לחבר בין עומק לבין מה שאפשר לעשות עם זה כבר מחר בבוקר.</p>
-      <a class="btn" href="{{ '/about/' | relative_url }}">עוד על הגישה שלי</a>
-    </div>
-  </div>
-</section>
-
-<section class="newsletter accent-green">
-  <div class="wrap">
-    <h2>מכתב ממני, פעם בכמה שבועות</h2>
-    <p>כלי אחד, מחשבה אחת, ומה חדש אצלי. בלי ספאם, ואפשר לצאת בכל רגע.</p>
-    <p class="nl-gift"><b>ומתנה מיד אחרי ההרשמה:</b> מזג האוויר הזוגי, תמונה קצרה לשניים של איפה אתם עומדים עכשיו. לא מבחן ולא ציון.</p>
-    {% include rv-form.html key="community" button="הרשמה" consent="כן, תשלחי לי תוכן ועדכונים במייל, גם על ערכות ומפגשים חדשים. אפשר להסיר את עצמך בכל רגע." %}
-    <style>.nl-gift{background:#fffaf5;border:1.5px dashed #c98f98;border-radius:14px;padding:12px 16px;max-width:620px}.nl-thanks{background:#fffaf5;border-radius:16px;padding:16px 20px;margin:18px 0;box-shadow:0 4px 16px rgba(90,55,40,.08)}.nl-next{font-size:.95rem;color:var(--lp-muted)}</style>
-    {% include social.html %}
-  </div>
-</section>
-{% include sketch-draw.html %}
