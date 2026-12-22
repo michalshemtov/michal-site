@@ -1,19 +1,19 @@
 ---
 layout: default
 title: "לצאת מהמשבר"
-description: "גן אחד, חמישה שבילים ושער. מתחילים מצעד אחד לקושי אחד, הולכים מסלול שלם בתחום אחד בחיים, או נכנסים למסע השלם. בקרוב אצל מיכל שם טוב."
+description: "גן אחד, חמישה שבילים ושער. מתחילים מצעד אחד לקושי אחד, הולכים מסלול שלם בתחום אחד בחיים, או נכנסים למסע השלם. עכשיו במחיר השקה אצל מיכל שם טוב."
 og_image: /assets/img/crisis/og.jpg
 ---
 {% comment %}
 לצאת מהמשבר (22.12.2026, באישור מיכל): האיור הוא הניווט. אבן = צעד, שביל = מסלול, שער = המסע השלם.
-התוכן והמיקומים על האיור ברשימה TRACKS בסקריפט (five = חמש התחנות של הצעד, tool = הכלי של המסלול). הטופס: settings.forms.rv.crisis. צעד נפתח לרכישה כשיש לו buy_link בהגדרות (products.crisis_self_again) ושורה ב-OPEN. כל השאר "בקרוב", בלי מחיר.
+התוכן והמיקומים על האיור ברשימה TRACKS בסקריפט (five = חמש התחנות של הצעד, tool = הכלי של המסלול). הטופס: settings.forms.rv.crisis. צעד נפתח לרכישה כשיש לו buy_link בהגדרות (products.crisis_self_again) ושורה ב-OPEN. כל השאר מסומן "עוד לא נפתח": המחיר מוצג, ואין תשלום. הפס הצף למעלה (bar) מראה תמיד את המחיר, לבקשת מיכל.
 {% endcomment %}
-{% assign sa = site.data.settings.products.crisis_self_again %}
+{% assign sa = site.data.settings.products.crisis_self_again %}{% assign cr = site.data.settings.products.crisis %}
 <div class="lz"><div class="lz-wrap">
- {% if sa.buy_link != "" %}<a class="lz-soon lz-open" href="#step/self-again">הצעד הראשון נפתח: אני שוב שם</a>{% else %}<p class="lz-soon">השקה בקרוב</p>{% endif %}
+ {% if sa.buy_link != "" %}<div class="lz-bar" id="lz-bar" role="region" aria-label="מחיר ורכישה"></div>{% else %}<p class="lz-soon">השקה בקרוב</p>{% endif %}
  <div class="lz-thanks" id="lz-thanks" role="status" tabindex="-1" hidden><b>המקום שמור.</b> ברגע שזה נפתח, תגיע הודעה למייל. עד אז, אפשר להמשיך להסתובב בגן.</div>
  <div id="lz-app"></div>
- <noscript><h1>לצאת מהמשבר</h1><p>צעד הוא קורס אחד לקושי אחד. מסלול הוא כל הצעדים של תחום אחד בחיים. המסע השלם הוא כל המסלולים יחד. בקרוב.</p></noscript>
+ <noscript><h1>לצאת מהמשבר</h1><p>צעד הוא קורס אחד לקושי אחד. מסלול הוא כל הצעדים של תחום אחד בחיים. המסע השלם הוא כל המסלולים יחד.</p></noscript>
  <div class="lz-book" id="lz-book" role="region" aria-labelledby="lz-book-h">
   <h2 id="lz-book-h" tabindex="-1">לשריין מקום, ולדעת ראשונים</h2>
   <p>{% if sa.buy_link != "" %}"אני שוב שם" כבר פתוח, והשאר בדרך.{% else %}עוד לא פתחנו.{% endif %} משאירים שם ומייל, וברגע שזה מושק מגיעה הודעה למייל. בלי תשלום ובלי התחייבות.</p>
@@ -101,12 +101,16 @@ og_image: /assets/img/crisis/og.jpg
 .lz-five span{font-size:16px;line-height:1.5;color:var(--soft)}
 .lz .lz-cta{display:block;width:100%;max-width:360px;min-height:52px;margin:20px 0 0;padding:12px 22px;border:0;border-radius:999px;background:#6e5747;color:#fff;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
 .lz a.lz-cta{text-align:center;text-decoration:none;line-height:28px}
+.lz-bar{position:sticky;top:var(--top,0px);z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:8px 8px 8px 14px;padding-inline:16px 8px;background:var(--paper);border:1.5px solid #b79f8b;border-radius:18px;box-shadow:0 6px 18px rgba(62,54,49,.16)}
+.lz-bar p{margin:0;font-size:14px;line-height:1.35;color:var(--soft)}.lz-bar b{display:block;font-size:19px;line-height:1.25;color:var(--ink)}
+.lz .lz-bar .lz-cta{flex:none;width:auto;max-width:none;min-height:46px;margin:0;padding:9px 20px;font-size:17px}
+.lz .lz-bar .lz-cta.wait{background:transparent;color:var(--wood);border:1.5px solid var(--wood)}
 .lz-pay{margin-top:24px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px}
 .lz-pay p{margin:0;font-size:16px;line-height:1.55;color:var(--soft)}.lz-pay .lz-cta{margin:14px 0}
 .lz-price b{display:block;font-size:34px;line-height:1.2;color:var(--ink)}
 .lz .lz-cta:hover{background:#594638}
 .lz .lz-cta:focus-visible,.lz-book select:focus-visible{outline:3px solid #b9aacb;outline-offset:3px}
-.lz-book{margin-top:36px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px;scroll-margin-top:90px;--bordeaux:#6e5747}
+.lz-book{margin-top:36px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px;scroll-margin-top:calc(var(--top,84px) + 90px);--bordeaux:#6e5747}
 .lz .lz-book h2{margin-top:0}.lz-book h2:focus,.lz-thanks:focus{outline:none}
 .lz-book p{margin:0 0 12px;font-size:17px;line-height:1.55;color:var(--soft);max-width:620px}
 .lz-book>label{display:block;font-weight:700;margin-bottom:6px}
@@ -114,7 +118,7 @@ og_image: /assets/img/crisis/og.jpg
 .lz-book p.lz-priv{font-size:14px;margin:8px 0 0}
 .lz .lz-small{margin:14px 0 0;text-align:center;font-size:14px;color:#6b5f56}
 .lz-thanks{background:#e9efe2;border:1px solid #b9c8a9;border-radius:16px;padding:14px 16px;margin:0 0 10px;font-size:17px;line-height:1.5}
-@media (min-width:761px){.lz-book{scroll-margin-top:205px}.lz-hero{height:240px;background-size:200% auto}}
+@media (min-width:761px){.lz-hero{height:240px;background-size:200% auto}}
 @media (max-width:760px){.lz-cards{grid-template-columns:1fr}.lz a.lz-lab{font-size:13px;padding-inline:2px}.lz-lab br{display:inline}.lz-arrows .h{stroke-width:3.5}.lz-arrows .l{stroke-width:1.5}}
 @media (max-width:600px){.lz-wide{display:none}.lz-tall{display:block}}
 @media (max-width:340px){.lz a.lz-lab{font-size:12px}}
@@ -192,8 +196,8 @@ const arrow=([p,q,e],k,r)=>{const g=Math.atan2(e[1]-q[1],e[0]-q[0]),h=d=>`${(e[0
 const scene=(src,w,h,gate,poly,arrows,inner='')=>`<div class="lz-scene"><img src="${src}" alt="${ALT}" width="${w}" height="${h}" loading="lazy" style="transform-origin:${gate}">
 <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${MARKS.map(m=>`<polygon class="lz-hot" data-to="${m.to}" points="${poly(m).join(' ')}"/>`).join('')}</svg>
 <svg class="lz-arrows" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${MARKS.map(arrows).join('')}</svg>${inner}<div class="lz-veil"></div></div>`;
-const row=(t,s,n)=>`<a class="lz-row" href="#step/${s.id}" style="--c:${t.c};--k:${t.k}">${n?`<em class="lz-num">${n}</em>`:'<i></i>'}<span><b>${s.name}</b><span>${s.line}</span></span><small>${OPEN[s.id]?'פתוח':'בקרוב'}</small></a>`;
-const rows=(t,num)=>t.steps.map((s,i)=>row(t,s,num&&i+1)).join('')||`<div class="lz-row" style="--c:${t.c}"><i></i><span><b>הצעדים במסלול הזה בדרך</b></span><small>בקרוב</small></div>`;
+const row=(t,s,n)=>`<a class="lz-row" href="#step/${s.id}" style="--c:${t.c};--k:${t.k}">${n?`<em class="lz-num">${n}</em>`:'<i></i>'}<span><b>${s.name}</b><span>${s.line}</span></span><small>${OPEN[s.id]?'פתוח':'עוד לא נפתח'}</small></a>`;
+const rows=(t,num)=>t.steps.map((s,i)=>row(t,s,num&&i+1)).join('')||`<div class="lz-row" style="--c:${t.c}"><i></i><span><b>הצעדים במסלול הזה בדרך</b></span><small>עוד לא נפתח</small></div>`;
 const names=t=>t.steps.map(s=>s.name).join(' · ')||'הצעדים בדרך';
 const STATIONS=['עוצרים','מבינים','מתרגלים','זזים','ממשיכים'];
 const gets=(h,a)=>`<h2>${h}</h2><ul class="lz-gets">${a.filter(Boolean).map(x=>`<li>${x}</li>`).join('')}</ul>`;
@@ -202,6 +206,18 @@ const book=(v,txt)=>`<button type="button" class="lz-cta" data-book="${v}">${txt
 const OPEN={% if sa.buy_link != "" %}{'self-again':{price:'{{ sa.price }}',regular:'{{ sa.regular_price }}',until:'{{ sa.launch_until }}',buy:'{{ sa.buy_link }}',
  gets:['חמש מצגות חיות, אחת לכל תחנה: לוחצים, משחקים ומגלים','תרגול בטלפון, בלי דפים להדפיס, בגרסה לאישה או בגרסה לגבר','כלים לרגע קשה, כמו לחצן עצירה והזאב שמאכילים','כרטיס אישי עם מה שעבד לך','גישה לכל החיים']}}{% else %}{}{% endif %};
 const pay=o=>`<div class="lz-pay"><p class="lz-price"><b>${o.price} ₪</b>${o.until?`<span>מחיר השקה עד ${o.until}${o.regular?`. אחר כך המחיר הרגיל, ${o.regular} ₪`:''}</span>`:''}</p><a class="lz-cta" href="${o.buy}">לרכישה ולהתחיל</a><p>תשלום מאובטח. מיד אחריו מגיע מייל עם הכניסה לקורס. לא רואים אותו? לבדוק בקידומי מכירות, בעדכונים ובספאם.</p></div>`;
+/* הפס הצף: מחיר בכל מסך. מה שפתוח מוביל לתשלום, מה שלא פתוח מוביל להרשמה */
+const PRICE={step:['צעד','{{ sa.price }}','{{ sa.regular_price }}'],track:['מסלול','{{ cr.track_price }}','{{ cr.track_regular }}'],journey:['המסע השלם','{{ cr.journey_price }}','{{ cr.journey_regular }}']},UNTIL='{{ sa.launch_until }}';
+const barEl=document.getElementById('lz-bar');
+const bar=(v,arg)=>{
+ if(!barEl)return;
+ const o=v==='step'&&OPEN[arg],wait=!o&&(v==='step'||v==='track'||v==='journey'),k=v==='track'||v==='paths'?'track':v==='journey'?'journey':'step';
+ const [n,p,r]=PRICE[k],b=app.querySelector('[data-book]');
+ const when=UNTIL?`מחיר השקה עד ${UNTIL}`:'';
+ barEl.innerHTML=`<p><b>${n} · ${p} ₪</b>${wait?(UNTIL?'מחיר השקה · ':'')+'עוד לא נפתח':when}</p>`+(o?`<a class="lz-cta" href="${o.buy}">לרכישה</a>`:wait?`<button type="button" class="lz-cta wait" data-book="${b?b.dataset.book:''}">להודיע לי</button>`:v==='paths'?'':`<a class="lz-cta" href="#step/self-again">לצעד הפתוח</a>`)};
+/* הפס יושב בדיוק מתחת לכותרת האתר, כשהיא קבועה */
+const head=document.querySelector('.site-header'),place=()=>{const h=head&&getComputedStyle(head).position==='sticky'?head.offsetHeight:0;app.parentElement.style.setProperty('--top',h+6+'px')};
+place();addEventListener('resize',place);if(head&&window.ResizeObserver)new ResizeObserver(place).observe(head);
 const V={
 home(){
  const lab=top=>MARKS.filter(m=>!!m.top===top).sort((a,b)=>b.x-a.x).map(m=>`<a class="lz-lab" href="#${m.to}" style="left:${m.x}%">${top?m.name:m.name.replace(' ',' <br>')}</a>`).join('');
@@ -253,6 +269,7 @@ let depth=0,first=true,swap=false;
 function draw(){
  const [v,arg]=location.hash.slice(1).split('/');
  app.innerHTML=(Object.hasOwn(V,v)?V[v]:V.home)(arg);
+ bar(v,arg);
  if(!first&&!swap){scrollTo({top:0,behavior:'instant'});app.querySelector('h1').focus({preventScroll:true})}
  first=swap=false}
 const calm=matchMedia('(prefers-reduced-motion:reduce)');let entering=false;
@@ -263,7 +280,7 @@ const go=to=>{
  /* עוברים בשער: האיור מתקרב אליו, ואז נפתח המסע השלם */
  entering=true;const was=location.hash;sc.scrollIntoView({block:'nearest',behavior:'smooth'});sc.classList.add('enter');
  setTimeout(()=>{entering=false;if(location.hash===was&&sc.isConnected){depth++;location.hash=to}},1050)};
-app.addEventListener('click',e=>{
+app.parentElement.addEventListener('click',e=>{
  const p=e.target.closest('.lz-hot'),a=e.target.closest('a');
  if(p)return go(p.dataset.to);
  if(!a||!a.getAttribute('href').startsWith('#')||e.ctrlKey||e.metaKey||e.shiftKey)return;
@@ -287,7 +304,7 @@ pick.addEventListener('change',()=>{chosen=true;fill()});
 const suggest=()=>{if(chosen)return;const b=app.querySelector('[data-book]');pick.value=b?b.dataset.book:ANY;fill()};
 document.getElementById('lz-book').addEventListener('submit',fill,true);
 let tries=0;const wait=setInterval(()=>{const i=field();if(i){(i.closest('.field')||i).style.setProperty('display','none','important');fill()}if(i||++tries>100)clearInterval(wait)},200);
-app.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;pick.value=b.dataset.book;fill();
+app.parentElement.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;pick.value=b.dataset.book;fill();
  document.getElementById('lz-book').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});document.getElementById('lz-book-h').focus({preventScroll:true})});
 addEventListener('hashchange',()=>{draw();suggest()});
 draw();suggest();

@@ -57,7 +57,7 @@ layout: default
   </div>
   <a class="hp-crisis" href="{{ '/crisis/' | relative_url }}">
    <img src="{{ '/assets/img/crisis/garden-900.webp' | relative_url }}" alt="" width="1672" height="941" loading="lazy">
-   <span><em class="hp-tag">השקה בקרוב</em><b>לצאת מהמשבר</b><span>קורסים קצרים לרגעים שבהם משהו נתקע: צעד אחד לקושי אחד, מסלול שלם, או המסע כולו.</span><u>להציץ בפנים</u></span>
+   <span>{% assign sa = site.data.settings.products.crisis_self_again %}<em class="hp-tag">מחיר השקה · צעד ב-{{ sa.price }} ₪</em><b>לצאת מהמשבר</b><span>קורסים קצרים לרגעים שבהם משהו נתקע: צעד אחד לקושי אחד, מסלול שלם, או המסע כולו.</span><u>להציץ בפנים</u></span>
   </a>
   <div class="hp-duo">
    <a class="hp-chip" id="v27" href="{{ '/vision-2027/' | relative_url }}"><img src="{{ '/assets/img/vision-2027-sample.jpg' | relative_url }}" alt="" width="520" height="766" loading="lazy"><span><em>חינם · לשנה החדשה</em><b>לוח החזון שלי 2027</b><span>חמש מילים, תמונות ודמיון קצר של דצמבר, והלוח נבנה מול העיניים.</span></span></a>
@@ -329,7 +329,7 @@ layout: default
   {t:'לקליניקה',s:'קביעת פגישה',c:'bm',k:'big',href:U('/booking/'),b:[9,23,33,61],l:[20,45]},
   {t:'הרצאות',c:'bl',href:U('/lectures/'),b:[50,35,67,62],l:[59,47]},
   {t:'כלים חינמיים',c:'gl',href:U('/self/'),b:[85,16,99,48],l:[92,52]},
-  {t:'לצאת\nמהמשבר',s:'השקה בקרוב',c:'bd',k:'door',href:U('/crisis/'),b:[73.5,22,83.5,66],l:[78.5,43]}
+  {t:'לצאת\nמהמשבר',s:'מחיר השקה',c:'bd',k:'door',href:U('/crisis/'),b:[73.5,22,83.5,66],l:[78.5,43]}
  ];
  var big=matchMedia('(min-width:900px)'),zones=document.getElementById('hp-zones'),art=document.getElementById('hp-art'),canvas=document.getElementById('hp-canvas');
  var els=HOT.map(function(h,i){
