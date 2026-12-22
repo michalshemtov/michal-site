@@ -65,8 +65,8 @@ layout: default
   <div class="hp-courses">
    <h3>הקורסים הדיגיטליים שלי</h3>
    <div class="hp-crow">
-    <a class="hp-course" href="{{ '/ido/' | relative_url }}"><img src="{{ '/assets/img/ido-cover.jpg' | relative_url }}" alt="" width="1600" height="902" loading="lazy"><span><b><span lang="en" dir="ltr">I DO</span> ערכת הנישואים</b><span>לבנות זוגיות חזקה כבר מההתחלה, בקצב שלכם.</span></span></a>
-    <a class="hp-course" href="{{ '/parents/' | relative_url }}"><img src="{{ '/assets/img/parents-cover.jpg' | relative_url }}" alt="" width="1000" height="563" loading="lazy"><span><b>להיות הורים</b><span>להכיר את הבית שלכם ולמצוא את הדרך שמתאימה לכם. נפתח ב-1.1.2027.</span></span></a>
+    <a class="hp-course" href="{{ '/ido/' | relative_url }}"><img src="{{ '/assets/img/ido-cover.jpg' | relative_url }}" alt="" width="1600" height="901" loading="lazy"><span><b><span lang="en" dir="ltr">I DO</span> ערכת הנישואים</b><span>לבנות זוגיות חזקה כבר מההתחלה, בקצב שלכם.</span></span></a>
+    <a class="hp-course" href="{{ '/parents/' | relative_url }}"><img src="{{ '/assets/img/parents-cover.jpg' | relative_url }}" alt="" width="1600" height="900" loading="lazy"><span><b>להיות הורים</b><span>להכיר את הבית שלכם ולמצוא את הדרך שמתאימה לכם. נפתח ב-1.1.2027.</span></span></a>
    </div>
   </div>
  </div>
@@ -237,7 +237,7 @@ layout: default
 .hp-crow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .hp a.hp-course{text-decoration:none;color:var(--ink);background:var(--paper);border-radius:16px;overflow:hidden;box-shadow:0 1px 0 #e7d6c7;transition:transform .25s var(--ease)}
 .hp a.hp-course:hover{transform:translateY(-3px)}
-.hp-course img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.hp-course img{aspect-ratio:16/9;object-fit:cover;width:100%;height:auto}
 .hp-course>span{display:block;padding:10px 14px 14px}
 .hp-course b{display:block}
 .hp-course>span>span{font-size:14px;color:var(--muted)}
