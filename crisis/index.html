@@ -6,16 +6,17 @@ og_image: /assets/img/crisis/og.jpg
 ---
 {% comment %}
 לצאת מהמשבר (22.12.2026, באישור מיכל): האיור הוא הניווט. אבן = צעד, שביל = מסלול, שער = המסע השלם.
-התוכן והמיקומים על האיור ברשימה TRACKS בסקריפט (five = חמש התחנות של הצעד, tool = הכלי של המסלול). הטופס: settings.forms.rv.crisis. אין כאן מחירים ואין תשלום עד שמיכל מאשרת.
+התוכן והמיקומים על האיור ברשימה TRACKS בסקריפט (five = חמש התחנות של הצעד, tool = הכלי של המסלול). הטופס: settings.forms.rv.crisis. צעד נפתח לרכישה כשיש לו buy_link בהגדרות (products.crisis_self_again) ושורה ב-OPEN. כל השאר "בקרוב", בלי מחיר.
 {% endcomment %}
+{% assign sa = site.data.settings.products.crisis_self_again %}
 <div class="lz"><div class="lz-wrap">
- <p class="lz-soon">השקה בקרוב</p>
+ {% if sa.buy_link != "" %}<a class="lz-soon lz-open" href="#step/self-again">הצעד הראשון נפתח: אני שוב שם</a>{% else %}<p class="lz-soon">השקה בקרוב</p>{% endif %}
  <div class="lz-thanks" id="lz-thanks" role="status" tabindex="-1" hidden><b>המקום שמור.</b> ברגע שזה נפתח, תגיע הודעה למייל. עד אז, אפשר להמשיך להסתובב בגן.</div>
  <div id="lz-app"></div>
  <noscript><h1>לצאת מהמשבר</h1><p>צעד הוא קורס אחד לקושי אחד. מסלול הוא כל הצעדים של תחום אחד בחיים. המסע השלם הוא כל המסלולים יחד. בקרוב.</p></noscript>
  <div class="lz-book" id="lz-book" role="region" aria-labelledby="lz-book-h">
   <h2 id="lz-book-h" tabindex="-1">לשריין מקום, ולדעת ראשונים</h2>
-  <p>עוד לא פתחנו. משאירים שם ומייל, וברגע שזה מושק מגיעה הודעה למייל. בלי תשלום ובלי התחייבות.</p>
+  <p>{% if sa.buy_link != "" %}"אני שוב שם" כבר פתוח, והשאר בדרך.{% else %}עוד לא פתחנו.{% endif %} משאירים שם ומייל, וברגע שזה מושק מגיעה הודעה למייל. בלי תשלום ובלי התחייבות.</p>
   <label for="lz-pick">מה לשמור לך?</label>
   <select id="lz-pick"></select>
   {% include rv-form.html key="crisis" button="לשמור לי מקום" consent="כן, תשלחי לי מייל כשזה נפתח. אפשר להסיר את עצמך בכל רגע." %}
@@ -99,6 +100,10 @@ og_image: /assets/img/crisis/og.jpg
 .lz-five b{font-size:17px;line-height:1.3}
 .lz-five span{font-size:16px;line-height:1.5;color:var(--soft)}
 .lz .lz-cta{display:block;width:100%;max-width:360px;min-height:52px;margin:20px 0 0;padding:12px 22px;border:0;border-radius:999px;background:#6e5747;color:#fff;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.lz a.lz-cta{text-align:center;text-decoration:none;line-height:28px}
+.lz-pay{margin-top:24px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px}
+.lz-pay p{margin:0;font-size:16px;line-height:1.55;color:var(--soft)}.lz-pay .lz-cta{margin:14px 0}
+.lz-price b{display:block;font-size:34px;line-height:1.2;color:var(--ink)}
 .lz .lz-cta:hover{background:#594638}
 .lz .lz-cta:focus-visible,.lz-book select:focus-visible{outline:3px solid #b9aacb;outline-offset:3px}
 .lz-book{margin-top:36px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px;scroll-margin-top:90px;--bordeaux:#6e5747}
@@ -187,12 +192,16 @@ const arrow=([p,q,e],k,r)=>{const g=Math.atan2(e[1]-q[1],e[0]-q[0]),h=d=>`${(e[0
 const scene=(src,w,h,gate,poly,arrows,inner='')=>`<div class="lz-scene"><img src="${src}" alt="${ALT}" width="${w}" height="${h}" loading="lazy" style="transform-origin:${gate}">
 <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${MARKS.map(m=>`<polygon class="lz-hot" data-to="${m.to}" points="${poly(m).join(' ')}"/>`).join('')}</svg>
 <svg class="lz-arrows" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${MARKS.map(arrows).join('')}</svg>${inner}<div class="lz-veil"></div></div>`;
-const row=(t,s,n)=>`<a class="lz-row" href="#step/${s.id}" style="--c:${t.c};--k:${t.k}">${n?`<em class="lz-num">${n}</em>`:'<i></i>'}<span><b>${s.name}</b><span>${s.line}</span></span><small>בקרוב</small></a>`;
+const row=(t,s,n)=>`<a class="lz-row" href="#step/${s.id}" style="--c:${t.c};--k:${t.k}">${n?`<em class="lz-num">${n}</em>`:'<i></i>'}<span><b>${s.name}</b><span>${s.line}</span></span><small>${OPEN[s.id]?'פתוח':'בקרוב'}</small></a>`;
 const rows=(t,num)=>t.steps.map((s,i)=>row(t,s,num&&i+1)).join('')||`<div class="lz-row" style="--c:${t.c}"><i></i><span><b>הצעדים במסלול הזה בדרך</b></span><small>בקרוב</small></div>`;
 const names=t=>t.steps.map(s=>s.name).join(' · ')||'הצעדים בדרך';
 const STATIONS=['עוצרים','מבינים','מתרגלים','זזים','ממשיכים'];
 const gets=(h,a)=>`<h2>${h}</h2><ul class="lz-gets">${a.filter(Boolean).map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const book=(v,txt)=>`<button type="button" class="lz-cta" data-book="${v}">${txt}</button>`;
+/* צעדים שכבר אפשר לקנות. המחיר והקישור בקובץ ההגדרות */
+const OPEN={% if sa.buy_link != "" %}{'self-again':{price:'{{ sa.price }}',regular:'{{ sa.regular_price }}',until:'{{ sa.launch_until }}',buy:'{{ sa.buy_link }}',
+ gets:['חמש מצגות חיות, אחת לכל תחנה: לוחצים, משחקים ומגלים','תרגול בטלפון, בלי דפים להדפיס, בגרסה לאישה או בגרסה לגבר','כלים לרגע קשה, כמו לחצן עצירה והזאב שמאכילים','כרטיס אישי עם מה שעבד לך','גישה לכל החיים']}}{% else %}{}{% endif %};
+const pay=o=>`<div class="lz-pay"><p class="lz-price"><b>${o.price} ₪</b>${o.until?`<span>מחיר השקה עד ${o.until}${o.regular?`. אחר כך המחיר הרגיל, ${o.regular} ₪`:''}</span>`:''}</p><a class="lz-cta" href="${o.buy}">לרכישה ולהתחיל</a><p>תשלום מאובטח. מיד אחריו מגיע מייל עם הכניסה לקורס. לא רואים אותו? לבדוק בקידומי מכירות, בעדכונים ובספאם.</p></div>`;
 const V={
 home(){
  const lab=top=>MARKS.filter(m=>!!m.top===top).sort((a,b)=>b.x-a.x).map(m=>`<a class="lz-lab" href="#${m.to}" style="left:${m.x}%">${top?m.name:m.name.replace(' ',' <br>')}</a>`).join('');
@@ -232,8 +241,8 @@ step(id){
  return `${back}<p class="lz-crumb"><a href="#track/${t.id}"><span class="lz-dot" style="--c:${t.c}"></span>צעד במסלול ${t.name}</a></p>
 <h1 tabindex="-1">${s.name}</h1><p class="lz-lead">${s.line}</p>
 <h2>מה יש בפנים</h2>${s.five?`<p class="lz-lead">חמש תחנות קצרות, אחת אחרי השנייה.</p><ol class="lz-five" style="--c:${t.k}">${s.five.map((x,i)=>`<li><b>${STATIONS[i]}</b><span>${x}</span></li>`).join('')}</ol>`:`<ul class="lz-gets">${s.topics.map(x=>`<li>${x}</li>`).join('')}</ul>`}
-${gets('מה מקבלים בצעד',['קורס אחד בסרטונים קצרים','תרגול בטלפון, בלי דפים להדפיס','ערכת החילוץ: כלים קבועים לרגע קשה, כמו לחצן עצירה והזאב שמאכילים','גישה לכל החיים'])}
-${book('צעד · '+t.name,'לשריין מקום בצעד')}`},
+${gets('מה מקבלים בצעד',OPEN[id]?OPEN[id].gets:['קורס אחד בסרטונים קצרים','תרגול בטלפון, בלי דפים להדפיס','ערכת החילוץ: כלים קבועים לרגע קשה, כמו לחצן עצירה והזאב שמאכילים','גישה לכל החיים'])}
+${OPEN[id]?pay(OPEN[id]):book('צעד · '+t.name,'לשריין מקום בצעד')}`},
 journey(){return `${back}<div class="lz-hero lz-in" style="background-position:93% 22%" role="img" aria-label="השער הפתוח והדרך שמעבר לו"></div>
 <h1 tabindex="-1" style="margin-top:14px">המסע השלם</h1><p class="lz-lead">מעבר לשער כל השבילים נפגשים: כל המסלולים וכל הצעדים.</p>
 ${gets('מה מקבלים במסע השלם',['כל המסלולים וכל הצעדים, גם אלה שייפתחו בהמשך','כל הכלים: רגע לנשום, על השולחן, גם אני כאן','111 קלפים דיגיטליים: התעוררות, שחרור, הגשמה','שלושה מפגשים אישיים איתי, בזום: בפתיחה, באמצע ובסיום','גישה לכל החיים'])}
@@ -257,7 +266,7 @@ const go=to=>{
 app.addEventListener('click',e=>{
  const p=e.target.closest('.lz-hot'),a=e.target.closest('a');
  if(p)return go(p.dataset.to);
- if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ if(!a||!a.getAttribute('href').startsWith('#')||e.ctrlKey||e.metaKey||e.shiftKey)return;
  e.preventDefault();
  if('back' in a.dataset){if(depth>0){depth--;history.back()}else{history.replaceState(null,'',location.pathname);draw();scrollTo(0,0)}}
  else if('swap' in a.dataset){swap=true;history.replaceState(null,'',a.getAttribute('href'));draw()}

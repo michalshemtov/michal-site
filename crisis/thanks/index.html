@@ -1,0 +1,23 @@
+---
+layout: default
+title: "תודה | אני שוב שם"
+description: "תודה על הרכישה של \"אני שוב שם\", הצעד הראשון של לצאת מהמשבר."
+noindex: true
+sitemap: false
+---
+{% assign p = site.data.settings.products.crisis_self_again %}
+<style>
+.lp-theme main .lzt{background:#f8f4ec;color:#3e3631;padding:clamp(28px,6vw,64px) 20px}
+.lzt .in{max-width:620px;margin:auto;font-size:18px;line-height:1.65}
+.lzt h1{font-size:clamp(2rem,6vw,2.8rem);line-height:1.2;margin:0 0 12px}
+.lzt .go{display:block;max-width:360px;margin:22px 0;padding:13px 22px;border-radius:999px;background:#6e5747;color:#fff;font-weight:700;text-align:center;text-decoration:none}
+.lzt .go:hover{background:#594638}.lzt small{font-size:15px;color:#5e524a}
+</style>
+<div class="lzt"><div class="in">
+<h1>איזה כיף שבאת.</h1>
+<p>"אני שוב שם" מחכה לך. עוד רגע יגיע גם מייל עם הכניסה לקורס, לכתובת שמילאת בתשלום.</p>
+<a class="go" href="{{ p.access_link }}">להיכנס לקורס</a>
+<p>המייל לא בתיבה הנכנסת? לבדוק בקידומי מכירות, בעדכונים ובספאם, ולהעביר אותו לתיבה הראשית. אם מחפשים אותו, לשנות את המיון מ"רלוונטיות" ל"החדשים ביותר". עדיין לא שם? כותבים לי ל־<a href="mailto:{{ site.data.settings.contact.email }}">{{ site.data.settings.contact.email }}</a>.</p>
+<p><small>הקורס לא מחליף טיפול ולא אבחון. כשמשבר מפריע לחיות, או כשיש מחשבות לפגוע בעצמך, פונים לעזרה מיד: ער״ן <a href="tel:1201">1201</a>, מד״א <a href="tel:101">101</a>.</small></p>
+</div></div>
+{% if p.price != "" %}{% include purchase-event.html key='crisis-self-again' name=p.name value=p.price %}{% endif %}
