@@ -361,7 +361,7 @@ layout: default
  /* לוח החזון רק עד השנה החדשה */
  try{if(new Date()>=new Date('{{ s.vision_banner_until | default: "2027-01-01" }}T00:00:00+02:00'))document.getElementById('v27').hidden=true}catch(e){}
  /* הכפתור הצף נעלם כשקוביית המתנה על המסך */
- var fl=document.getElementById('hp-float'),gift=document.getElementById('hp-gift');
- if('IntersectionObserver' in window){new IntersectionObserver(function(e){fl.classList.toggle('off',e[0].isIntersecting)}).observe(gift)}
+ var fl=document.getElementById('hp-float'),seen={};
+ if('IntersectionObserver' in window){var flObs=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.id]=e.isIntersecting});fl.classList.toggle('off',!!(seen['hp-gift']||seen['hp-art']))});flObs.observe(document.getElementById('hp-gift'));flObs.observe(art)}
 })();
 </script>
