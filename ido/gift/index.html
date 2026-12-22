@@ -2,7 +2,7 @@
 layout: default
 accent: wine
 title: "I DO במתנה | ערכת הנישואים"
-og_image: /assets/img/ido-og-v2.jpg
+og_image: /assets/img/ido-og.jpg
 description: "מתנה לזוג שמתחתן, שנשארת גם אחרי החתונה. ערכה דיגיטלית לשיחות על כסף, משפחה, ריבים וקרבה, עם כרטיס ברכה שמכינים כאן."
 ---
 {% assign p = site.data.settings.products.ido %}
@@ -91,7 +91,7 @@ description: "מתנה לזוג שמתחתן, שנשארת גם אחרי החת�
   var $=function(i){return document.getElementById(i)};
   var W=1080,H=1350,cv=$('gc-canvas'),x=cv.getContext('2d');
   var box=new Image(),logo=new Image(),ready=0;
-  box.src='{{ "/assets/img/ido-cover-v2.jpg" | relative_url }}';logo.src='{{ "/assets/img/logo-icon.png" | relative_url }}';
+  box.src='{{ "/assets/img/ido-cover.jpg" | relative_url }}';logo.src='{{ "/assets/img/logo-icon.png" | relative_url }}';
   function vals(){
     var to=$('gc-to').value.trim(),fr=$('gc-from').value.trim();
     return {to:to?'ל'+to.replace(/^ל/,''):'לזוג המאושר',msg:$('gc-msg').value.trim(),from:fr?'באהבה, '+fr:''};
