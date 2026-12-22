@@ -46,6 +46,13 @@ products:
     name: "גם אני כאן · ערכה לבני משפחה מטפלים"
     price: 49
     buy_link: "https://my.schooler.biz/s/124866/family-kit?tid=21113"   # קישור הרכישה בסקולר
+  crisis_self_again:
+    name: "אני שוב שם · לצאת מהמשבר"
+    price: "250"            # מה משלמים, בש"ח. חייב להיות זהה למחיר בסקולר
+    regular_price: "555"    # המחיר הרגיל אחרי ההשקה. ריק = לא מוצג
+    launch_until: ""        # עד מתי מחיר ההשקה, כמו שיופיע באתר. לדוגמה: "11.1.2027"
+    buy_link: ""            # הרכישה בסקולר: https://my.schooler.biz/s/125381/shuv-sham?tid=21113 . ריק = הצעד מופיע "בקרוב"
+    access_link: "https://my.schooler.biz/s/125381/shuv-sham?tid=21113"   # כניסה לקורס, בדף התודה
   course:
     name: "ממשמעות לקליניקה · קורס דיגיטלי"
     price: ""               # מחיר הקורס הדיגיטלי בש"ח. ריק = מופיע "המחיר יפורסם בקרוב"
