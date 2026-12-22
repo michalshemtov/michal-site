@@ -103,7 +103,7 @@ description: "מתנה לזוג שמתחתן, שנשארת גם אחרי החת�
     var v=vals(),cx=W/2;
     x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);
     x.fillStyle='#fffaf3';x.fillRect(0,0,W,H);
-    x.strokeStyle='#7a2a3c';x.lineWidth=3;rr(34,34,W-68,H-68,30);x.stroke();
+    x.strokeStyle='#86a47e';x.lineWidth=3;rr(34,34,W-68,H-68,30);x.stroke();
     x.strokeStyle='#e6d6c9';x.lineWidth=2;rr(50,50,W-100,H-100,22);x.stroke();
     var ix=90,iy=90,iw=900,ih=470;
     x.save();rr(ix,iy,iw,ih,22);x.clip();
@@ -111,15 +111,15 @@ description: "מתנה לזוג שמתחתן, שנשארת גם אחרי החת�
     x.restore();
     x.textAlign='center';x.direction='rtl';x.textBaseline='alphabetic';
     x.font='700 34px Assistant, sans-serif';var pt='שובר מתנה',pw=x.measureText(pt).width+64;
-    x.fillStyle='#5a1a2a';rr(cx-pw/2,582,pw,58,29);x.fill();x.fillStyle='#f7f1e8';x.fillText(pt,cx,623);
+    x.fillStyle='#3f6655';rr(cx-pw/2,582,pw,58,29);x.fill();x.fillStyle='#f7f1e8';x.fillText(pt,cx,623);
     var fs=42,lines;do{x.font='400 '+fs+'px Assistant, sans-serif';lines=wrap(v.msg,820);fs-=3}while(lines.length>4&&fs>28);
     fs+=3;lines=lines.slice(0,5);var lh=fs*1.5+4,bh=60+30+lines.length*lh+(v.from?70:0),y=670+Math.max(0,(440-bh)/2)+52;
     x.fillStyle='#302823';x.font='800 64px Assistant, sans-serif';x.fillText(v.to,cx,y);y+=30+lh;
     x.font='400 '+fs+'px Assistant, sans-serif';lines.forEach(function(l){x.fillText(l,cx,y);y+=lh});
     if(v.from){x.font='700 44px Assistant, sans-serif';x.fillText(v.from,cx,y+26)}
-    var dy=H-205;x.strokeStyle='#7a2a3c';x.lineWidth=3;x.beginPath();x.moveTo(cx-230,dy);x.lineTo(cx-40,dy);x.moveTo(cx+40,dy);x.lineTo(cx+230,dy);x.stroke();heart(cx,dy+4,22);
+    var dy=H-205;x.strokeStyle='#86a47e';x.lineWidth=3;x.beginPath();x.moveTo(cx-230,dy);x.lineTo(cx-40,dy);x.moveTo(cx+40,dy);x.lineTo(cx+230,dy);x.stroke();heart(cx,dy+4,22);
     x.fillStyle='#62534a';x.font='400 29px Assistant, sans-serif';x.fillText('בפנים: שיעורי וידאו · מצגות העמקה · דפי עבודה · משחק קלפים זוגי',cx,H-148);
-    x.fillStyle='#5a1a2a';x.font='700 34px Assistant, sans-serif';x.fillText('הקישור לערכה מחכה לכם במייל',cx,H-102);
+    x.fillStyle='#3f6655';x.font='700 34px Assistant, sans-serif';x.fillText('הקישור לערכה מחכה לכם במייל',cx,H-102);
     x.fillStyle='#62534a';x.font='400 26px Assistant, sans-serif';x.direction='ltr';var u='michalshemtov.com/ido',uw=x.measureText(u).width;x.fillText(u,cx+24,H-62);x.direction='rtl';
     if(logo.complete&&logo.naturalWidth){var lh2=38,lw=logo.naturalWidth*lh2/logo.naturalHeight;x.drawImage(logo,cx-uw/2-lw-6+24,H-62-30,lw,lh2)}
   }
