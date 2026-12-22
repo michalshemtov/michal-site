@@ -46,6 +46,11 @@ products:
     name: "גם אני כאן · ערכה לבני משפחה מטפלים"
     price: 49
     buy_link: "https://my.schooler.biz/s/124866/family-kit?tid=21113"   # קישור הרכישה בסקולר
+  crisis:                   # מחירי "לצאת מהמשבר" בפס הצף, בש"ח. התאריך: launch_until של הצעד, למטה
+    track_price: "1,350"    # מסלול, מחיר השקה
+    track_regular: "2,999"
+    journey_price: "2,500"  # המסע השלם, מחיר השקה
+    journey_regular: "5,555"
   crisis_self_again:
     name: "אני שוב שם · לצאת מהמשבר"
     price: "250"            # מה משלמים, בש"ח. חייב להיות זהה למחיר בסקולר
