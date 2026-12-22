@@ -27,7 +27,7 @@ layout: default
  </div>
  <div class="wrap hp-under">
   <p class="hp-who"><b>מיכל שם טוב</b> מטפלת רגשית, יועצת זוגית, מדריכת הורים ומרצה</p>
-  <p class="hp-hint">כל מה שבמרחב לחיץ</p>
+  <p class="hp-hint"><span class="hp-u">כל מה שבמרחב לחיץ<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M198 7 C170 2 150 11 118 6 S62 3 40 8 S14 9 2 5"/></svg></span></p>
   <p class="hp-topics"><a href="{{ '/therapy/' | relative_url }}">טיפול רגשי</a><a href="{{ '/couples/' | relative_url }}">ייעוץ זוגי</a><a href="{{ '/parenting/' | relative_url }}">הדרכת הורים</a><a href="{{ '/lectures/' | relative_url }}">הרצאות וסדנאות</a><a href="{{ '/retreat/' | relative_url }}">הנחיית קבוצות</a><a href="{{ '/ido/' | relative_url }}">קורסים דיגיטליים</a><a href="{{ '/toolkit/' | relative_url }}">כלי עבודה דיגיטליים</a></p>
  </div>
 </section>
@@ -205,7 +205,8 @@ layout: default
 .hp-zone.door{opacity:.9;border-radius:8px;background:radial-gradient(closest-side,#fffdf2cc,transparent)}
 .hp-under{padding-block:20px 14px;display:grid;gap:10px;justify-items:center;text-align:center}
 .hp-who{margin:0;font-size:17px;line-height:1.35}.hp-who b{display:block;font-size:30px;font-weight:800;line-height:1.15}
-.hp-hint{margin:0;font-size:19px;font-weight:800;line-height:1.2;color:#1f3a48;padding:17px 34px;background:url({{ '/assets/img/home/wash-blue-mid.webp' | relative_url }}) center/100% 100% no-repeat}
+.hp-hint{margin:4px 0 10px;font-size:19px;font-weight:800;line-height:1.3;color:var(--ink)}
+.hp-hint .hp-u svg{bottom:-.38em;inset-inline:0;width:100%}.hp-hint .hp-u path{stroke-width:2.6}
 .hp-topics{margin:2px 0 6px;font-size:15px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px}
 .hp .hp-topics a{color:inherit;text-decoration:none}.hp .hp-topics a:hover{color:var(--wine)}
 
