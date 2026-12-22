@@ -8,17 +8,17 @@
 .lp-theme{
   --lp-ink:#302823; --lp-muted:#62534a; --lp-bg:#f7f1e8; --lp-paper:#fffdf9;
   --lp-line:#dfd2c5; --lp-art:#e8dacb; --lp-art-line:#d6c0ab; --lp-dark:#342720;
-  --acc:#773e2f; --acc-dark:#5c2b20; --acc-soft:#f3c2a7; --acc-head:#5e3328;
+  --acc:#8c5560; --acc-dark:#6f4049; --acc-soft:#f2dcd8; --acc-head:#6a3f47;
 }
-/* הצבעים מהלוגו + הבורדו */
-.accent-wine  {--acc-head:#5e3328;--acc:#773e2f;--acc-dark:#5c2b20;--acc-soft:#f3c2a7}
-/* כחול וירוק רכים מהפרפר של ערכת הקלפים */
-.accent-blue  {--acc-head:#2f5577;--acc:#3d6a93;--acc-dark:#2f5577;--acc-soft:#e3ecf5}
-.accent-green {--acc-head:#3f5a28;--acc:#4f6e32;--acc-dark:#3f5a28;--acc-soft:#e8eedb}
-.accent-brown {--acc-head:#4a3a14;--acc:#6b5420;--acc-dark:#4a3a14;--acc-soft:#e6d7b0}
+/* 22.12.2026, לבקשת מיכל: כל הצבעים בגווני צבעי מים רכים, כמו באיור של דף הבית. בורדו רך במקום בורדו חזק */
+.accent-wine  {--acc-head:#6a3f47;--acc:#8c5560;--acc-dark:#6f4049;--acc-soft:#f2dcd8}
+/* "כחול" הפך ללבנדר רך (בלי כחול), ירוק למרווה, חום לאוקר */
+.accent-blue  {--acc-head:#574a69;--acc:#6e5f82;--acc-dark:#574a69;--acc-soft:#ece6f1}
+.accent-green {--acc-head:#4c5d41;--acc:#5f7351;--acc-dark:#4c5d41;--acc-soft:#e6eddc}
+.accent-brown {--acc-head:#6b5229;--acc:#8a6a35;--acc-dark:#6b5229;--acc-soft:#f3e8d2}
 /* נגיעות מצבעי הפרפר של ערכת הקלפים: כחול רך וירוק רך, תמיד לצד הבורדו ולא במקומו.
    הסדר קבוע: כחול = מודעות (התעוררות), ירוק = מיומנות (שחרור), בורדו = שינוי (הגשמה) */
-.lp-theme{--bf-blue:#3d6a93;--bf-blue-soft:#e3ecf5;--bf-green:#4f6e32;--bf-green-soft:#e8eedb;--bf-wine:#7a2e3a;--bf-wine-soft:#f6e6dc}
+.lp-theme{--bf-blue:#6f8199;--bf-blue-soft:#e8ecf1;--bf-green:#6f8a5c;--bf-green-soft:#e6eddc;--bf-wine:#9a5664;--bf-wine-soft:#f4e1df}
 /* אייקונים בכרטיסים בדף הבית: מתחלפים בין שלושת הצבעים */
 .lp-theme .path .icon{color:var(--bf-wine)!important}
 .lp-theme .path:nth-child(3n+1) .icon{color:var(--bf-blue)!important}
@@ -155,7 +155,7 @@
 .site-footer .mast-line a{color:inherit;font-weight:700;text-decoration:none;letter-spacing:.06em}
 .signup .consent{flex-basis:100%;display:flex;gap:8px;align-items:flex-start;font-size:.92rem;line-height:1.5}
 .signup .consent label{position:static;width:auto;height:auto;overflow:visible;clip:auto}
-.signup .consent input{min-width:0;flex:0 0 auto;width:18px;height:18px;margin-top:3px;accent-color:#7a2e3a}
+.signup .consent input{min-width:0;flex:0 0 auto;width:18px;height:18px;margin-top:3px;accent-color:#9a5664}
 .form-note{font-size:.88rem;opacity:.85;margin:4px 0 10px}
 /* כותרת עליונה: תפריט מימין, לוגו משמאל */
 .header-inner .menu-btn{order:1}
@@ -185,7 +185,7 @@
 .lp-theme .header-inner .main-nav.open{order:1;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;width:100%;gap:2px 16px;padding:6px 0 10px;border-top:1px solid var(--lp-line);margin-top:6px}
 .lp-theme .main-nav a{padding:4px 0;border-top:0;white-space:nowrap;font-size:.95rem;font-weight:600;text-decoration:none}
 .lp-theme .main-nav a[aria-current="page"]{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
-.lp-theme .main-nav a.nav-gift{color:#7a2e3a;font-weight:800;background:#f6e6dc;border-radius:999px;padding:3px 12px}
+.lp-theme .main-nav a.nav-gift{color:#9a5664;font-weight:800;background:#f6e6dc;border-radius:999px;padding:3px 12px}
 .lp-theme .main-nav .nav-sep{width:1px;height:16px;background:var(--lp-line);flex:0 0 1px}
 .lp-theme .header-inner .menu-btn{display:block;order:0;margin-inline-start:auto;color:var(--lp-ink);border-color:var(--lp-line);background:var(--lp-paper);font-weight:600}
 .lp-theme .menu-panel{display:none;order:2;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 28px;padding:6px 0 18px;border-top:1px solid var(--lp-line)}
@@ -193,7 +193,7 @@
 .lp-theme .menu-h{margin:10px 0 4px;font-weight:800;font-size:.85rem;color:var(--acc);letter-spacing:.02em}
 .lp-theme .menu-panel a{display:block;padding:7px 0;color:var(--lp-ink);text-decoration:none;border-bottom:1px solid var(--lp-line);font-size:.95rem}
 .lp-theme .menu-panel a:hover{color:var(--acc)}
-.lp-theme .menu-panel a.nav-gift-row{color:#7a2e3a;font-weight:700}
+.lp-theme .menu-panel a.nav-gift-row{color:#9a5664;font-weight:700}
 .lp-theme .main-nav a.nav-book{color:var(--bf-green);font-weight:800;background:var(--bf-green-soft);border-radius:999px;padding:3px 12px}
 .lp-theme .menu-panel a.nav-book-row{color:var(--bf-green);font-weight:700}
 .lp-theme .main-nav a.nav-kit{color:#1f3a68;font-weight:800;background:#e6ecf5;border-radius:999px;padding:3px 12px}
@@ -217,7 +217,7 @@
 /* language switch pill (pages with alt_lang_url) */
 .lp-theme .header-inner .lang-pill{order:0;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:4px 14px 4px 12px;border:1px solid var(--lp-line);border-radius:999px;background:var(--lp-paper);color:var(--lp-ink);font-weight:600;font-size:.95rem;text-decoration:none;direction:ltr}
 .lp-theme .header-inner .lang-pill img{width:26px;height:auto}
-.lp-theme .header-inner .lang-pill:hover{border-color:#7a2e3a;color:#7a2e3a}
+.lp-theme .header-inner .lang-pill:hover{border-color:#9a5664;color:#9a5664}
 @media (max-width:520px){.lp-theme .header-inner{column-gap:8px}.lp-theme .header-inner .lang-pill{min-height:36px;padding:3px 10px;gap:5px;font-size:.88rem}.lp-theme .header-inner .lang-pill img{width:20px}}
 
 /* סרטונים בטלפון: שורה אחת שגוללים הצידה, במקום סרטון מתחת לסרטון */
@@ -245,7 +245,7 @@
 /* ---------- מוצרים דיגיטליים: אייקונים חיים ל־I DO ולקלפים ----------
    ריחוף/נגיעה מפעילים את האייקון; בפתיחת התפריט השורות נכנסות אחת אחרי השנייה */
 .pic{display:inline-block;flex:0 0 auto;overflow:visible;vertical-align:middle}
-.pic-ido{width:2.1em;height:1.5em;color:#7a2e3a;fill:currentColor}
+.pic-ido{width:2.1em;height:1.5em;color:#9a5664;fill:currentColor}
 .pic-ido-he,.pic-ido-she{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
 .pic-ido-hands{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
 .pic-ido-heart{fill:#e0566e;opacity:0;transform:translateY(4px) scale(.4);transform-origin:24px 12px;transition:opacity .3s,transform .45s cubic-bezier(.34,1.56,.64,1)}
@@ -270,7 +270,7 @@ a:hover>.pic-cards .c3,a:focus-visible>.pic-cards .c3,a:active>.pic-cards .c3{tr
 
 /* שורות בתפריט */
 .lp-theme .menu-panel a.row-pic{display:flex;align-items:center;gap:10px;font-weight:700;transition:color .2s,padding .25s ease,background .25s}
-.lp-theme .menu-panel a.row-ido{color:#7a2e3a}
+.lp-theme .menu-panel a.row-ido{color:#9a5664}
 .lp-theme .menu-panel a.row-cards{color:#8a4b3c}
 .lp-theme .menu-panel a.row-cards.nav-kit-row{color:#1f3a68}
 .lp-theme .menu-panel a.row-pic .pic{font-size:1.15rem}
@@ -279,7 +279,7 @@ a:hover>.pic-cards .c3,a:focus-visible>.pic-cards .c3,a:active>.pic-cards .c3{tr
 
 /* כפתורים בשורה העליונה */
 .lp-theme .main-nav a.nav-pic{display:inline-flex;align-items:center;gap:6px;font-weight:800;border-radius:999px;padding:3px 12px 3px 10px;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
-.lp-theme .main-nav a.nav-ido{color:#7a2e3a;background:#f6e6e6}
+.lp-theme .main-nav a.nav-ido{color:#9a5664;background:#f6e6e6}
 .lp-theme .main-nav a.nav-cards{color:#8a4b3c;background:#f7eadf}
 .lp-theme .main-nav a.nav-pic:hover,.lp-theme .main-nav a.nav-pic:focus-visible{transform:translateY(-2px);box-shadow:0 6px 16px rgba(122,46,58,.14)}
 .lp-theme .main-nav a.nav-pic:active{transform:scale(.96)}
