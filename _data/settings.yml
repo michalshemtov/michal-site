@@ -50,8 +50,8 @@ products:
     name: "אני שוב שם · לצאת מהמשבר"
     price: "250"            # מה משלמים, בש"ח. חייב להיות זהה למחיר בסקולר
     regular_price: "555"    # המחיר הרגיל אחרי ההשקה. ריק = לא מוצג
-    launch_until: ""        # עד מתי מחיר ההשקה, כמו שיופיע באתר. לדוגמה: "11.1.2027"
-    buy_link: ""            # הרכישה בסקולר: https://my.schooler.biz/s/125381/shuv-sham?tid=21113 . ריק = הצעד מופיע "בקרוב"
+    launch_until: "11.1.2027"        # עד מתי מחיר ההשקה, כמו שיופיע באתר. לדוגמה: "11.1.2027"
+    buy_link: "https://my.schooler.biz/s/125381/shuv-sham?tid=21113"            # הרכישה בסקולר: https://my.schooler.biz/s/125381/shuv-sham?tid=21113 . ריק = הצעד מופיע "בקרוב"
     access_link: "https://my.schooler.biz/s/125381/shuv-sham?tid=21113"   # כניסה לקורס, בדף התודה
   course:
     name: "ממשמעות לקליניקה · קורס דיגיטלי"
