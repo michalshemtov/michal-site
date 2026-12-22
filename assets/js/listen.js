@@ -19,6 +19,7 @@
 
   var css = document.createElement("style");
   css.textContent =
+    ".foot{padding-bottom:88px!important}" +
     ".lsn-btn{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));inset-inline-start:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;" +
     "min-height:52px;padding:0 20px;border:0;border-radius:999px;background:#7a2e3a;color:#fff;font:800 17px/1 Assistant,Arial,sans-serif;" +
     "box-shadow:0 6px 18px rgba(60,30,20,.28);cursor:pointer}" +

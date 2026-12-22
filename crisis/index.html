@@ -6,12 +6,22 @@ og_image: /assets/img/crisis/og.jpg
 ---
 {% comment %}
 לצאת מהמשבר (22.12.2026, באישור מיכל): האיור הוא הניווט. אבן = צעד, שביל = מסלול, שער = המסע השלם.
-התוכן והמיקומים על האיור ברשימה TRACKS בסקריפט. אין כאן מחירים ואין תשלום עד שמיכל מאשרת.
+התוכן והמיקומים על האיור ברשימה TRACKS בסקריפט (five = חמש התחנות של הצעד, tool = הכלי של המסלול). הטופס: settings.forms.rv.crisis. אין כאן מחירים ואין תשלום עד שמיכל מאשרת.
 {% endcomment %}
 <div class="lz"><div class="lz-wrap">
  <p class="lz-soon">השקה בקרוב</p>
+ <div class="lz-thanks" id="lz-thanks" role="status" tabindex="-1" hidden><b>המקום שמור.</b> ברגע שזה נפתח, תגיע הודעה למייל. עד אז, אפשר להמשיך להסתובב בגן.</div>
  <div id="lz-app"></div>
  <noscript><h1>לצאת מהמשבר</h1><p>צעד הוא קורס אחד לקושי אחד. מסלול הוא כל הצעדים של תחום אחד בחיים. המסע השלם הוא כל המסלולים יחד. בקרוב.</p></noscript>
+ <div class="lz-book" id="lz-book" role="region" aria-labelledby="lz-book-h">
+  <h2 id="lz-book-h" tabindex="-1">לשריין מקום, ולדעת ראשונים</h2>
+  <p>עוד לא פתחנו. משאירים שם ומייל, וברגע שזה מושק מגיעה הודעה למייל. בלי תשלום ובלי התחייבות.</p>
+  <label for="lz-pick">מה לשמור לך?</label>
+  <select id="lz-pick"></select>
+  {% include rv-form.html key="crisis" button="לשמור לי מקום" consent="כן, תשלחי לי מייל כשזה נפתח. אפשר להסיר את עצמך בכל רגע." %}
+  <p class="lz-priv">נשמרים רק השם, המייל והתחום שנבחר, ברשימת הדיוור של מיכל ברב מסר. את הצעד המדויק לא שומרים, ולא צריך לספר מה עובר עליכם.</p>
+ </div>
+ <p class="lz-small">התכולה עוד מתעדכנת עד ההשקה.</p>
  <p class="lz-foot">הקורסים לא מחליפים טיפול ולא אבחון. כשמשבר מפריע לחיות, או כשיש מחשבות לפגוע בעצמך, פונים לעזרה מיד: ער״ן <a href="tel:1201">1201</a>, מד״א <a href="tel:101">101</a>.</p>
 </div></div>
 
@@ -61,10 +71,33 @@ og_image: /assets/img/crisis/og.jpg
 .lz-row small{flex:none;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;background:#f1e8db;color:var(--wood)}
 .lz-hero{height:170px;border-radius:18px;margin-top:10px;background-image:url('{{ "/assets/img/crisis/garden.webp" | relative_url }}');background-size:330% auto;box-shadow:0 8px 22px rgba(62,54,49,.1)}
 .lz-groups{display:grid;gap:22px 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:6px}
-.lz-groups h2{font-size:21px;margin:8px 0 0}
+.lz-groups section h2{font-size:21px;margin:8px 0 0}
 .lz .lz-more{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-weight:700;color:var(--wood);text-decoration:underline;text-underline-offset:4px}
 .lz .lz-foot{margin:28px auto 0;max-width:620px;font-size:14px;line-height:1.6;color:#6b5f56;text-align:center}
 .lz .lz-foot a{font-weight:700;text-decoration:underline}
+.lz .lz-groups section{padding:0;border:0}
+.lz .lz-crumb{margin:12px 0 0;font-size:15px;font-weight:700;color:var(--wood)}
+.lz .lz-crumb a{display:inline-flex;align-items:center;min-height:44px}
+.lz-card .lz-in-it{font-size:15px;color:var(--wood)}
+.lz .lz-gets{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;max-width:620px}
+.lz .lz-gets li{position:relative;margin:0;padding-inline-start:22px;font-size:17px;line-height:1.5}
+.lz .lz-gets li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:9px;height:9px;border-radius:50%;background:#b79f8b}
+.lz .lz-five{list-style:none;counter-reset:f;margin:10px 0 0;padding:0;display:grid;gap:8px;max-width:620px}
+.lz .lz-five li{counter-increment:f;display:grid;grid-template-columns:34px 1fr;column-gap:12px;margin:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.lz .lz-five li::before{content:counter(f);grid-row:1/3;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;display:grid;place-items:center}
+.lz-five b{font-size:17px;line-height:1.3}
+.lz-five span{font-size:16px;line-height:1.5;color:var(--soft)}
+.lz .lz-cta{display:block;width:100%;max-width:360px;min-height:52px;margin:20px 0 0;padding:12px 22px;border:0;border-radius:999px;background:#6e5747;color:#fff;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.lz .lz-cta:hover{background:#594638}
+.lz .lz-cta:focus-visible,.lz-book select:focus-visible{outline:3px solid #b9aacb;outline-offset:3px}
+.lz-book{margin-top:36px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px;scroll-margin-top:90px;--bordeaux:#6e5747}
+.lz .lz-book h2{margin-top:0}.lz-book h2:focus,.lz-thanks:focus{outline:none}
+.lz-book p{margin:0 0 12px;font-size:17px;line-height:1.55;color:var(--soft);max-width:620px}
+.lz-book>label{display:block;font-weight:700;margin-bottom:6px}
+.lz-book select{width:100%;max-width:460px;min-height:50px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid #cbb8a6;border-radius:12px;padding:8px 12px}
+.lz-book p.lz-priv{font-size:14px;margin:8px 0 0}
+.lz .lz-small{margin:14px 0 0;text-align:center;font-size:14px;color:#6b5f56}
+.lz-thanks{background:#e9efe2;border:1px solid #b9c8a9;border-radius:16px;padding:14px 16px;margin:0 0 10px;font-size:17px;line-height:1.5}
 @media (min-width:761px){.lz-hero{height:240px;background-size:200% auto}}
 @media (max-width:760px){.lz-cards{grid-template-columns:1fr}.lz a.lz-lab{font-size:13px;padding-inline:2px}.lz-lab br{display:inline}.lz-arrows .h{stroke-width:3.5}.lz-arrows .l{stroke-width:1.5}}
 @media (max-width:340px){.lz a.lz-lab{font-size:12px}}
@@ -77,32 +110,46 @@ og_image: /assets/img/crisis/og.jpg
 /* מוסיפים מסלול או צעד כאן. id קבוע, הוא גם הקישור (#track/relations).
    poly = אזור הלחיצה, a = החץ, x = מקום השם באחוזים, top = שם מעל האיור. לפי איור של 1672x941. */
 const TRACKS=[
-{id:'self',name:'התפתחות אישית',c:'#A9B89A',k:'#6F8560',line:'כשהמשבר יושב בפנים.',
+{id:'self',name:'התפתחות אישית',tool:'רגע לנשום, ערכת עזרה ראשונה לחרדה',c:'#A9B89A',k:'#6F8560',line:'כשהמשבר יושב בפנים.',
  poly:[[380,408],[332,426],[318,450],[340,476],[388,500],[398,545],[390,572],[442,588],[448,558],[474,520],[480,480],[432,462],[395,442],[388,424]],
  x:27,a:[[451,0],[455,250],[392,408]],top:1,
- steps:[{id:'self-again',name:'אני שוב שם',line:'כשחוזרים לאותו מקום שפוגע, שוב ושוב.'},
- {id:'self-anxiety',name:'כשהחרדה מנהלת',line:'מערכת אזעקה מצוינת, שמצלצלת גם כשאין שרפה.'},
- {id:'self-heavy',name:'כשאין כוח לקום',line:'תקופה שהכל כבד. איך זזים קצת, ומתי פונים לעזרה.'},
- {id:'self-critic',name:'הקול הביקורתי',line:'יש בפנים שני זאבים. מנצח זה שמאכילים.'}]},
-{id:'relations',name:'יחסים',c:'#D9AFA8',k:'#A8706A',line:'בבית, בעבודה ובמשפחה.',
+ steps:[{id:'self-again',name:'אני שוב שם',line:'כשחוזרים לאותו מקום שפוגע, שוב ושוב.',
+   five:['לתפוס את הרגע שבו זה מתחיל שוב.','מה קרה, מה סיפרתי לעצמי, ומאיפה הסיפור הזה מוכר.','מפת הדפוס: מה מדליק, מה אני עושה, ומה זה עולה לי.','תגובה אחת אחרת, במצב אחד.','מה עושים כשחוזרים אחורה. כי חוזרים.']},
+ {id:'self-anxiety',name:'כשהחרדה מנהלת',line:'מערכת אזעקה מצוינת, שמצלצלת גם כשאין שרפה.',
+   five:['נשימה וקרקוע, לרגע שהגל עולה.','למה הגוף מצלצל, ולמה הימנעות מאכילה את החרדה.','לתת לחרדה דמות, ולדבר איתה במקום להילחם בה.','לעשות דבר קטן אחד שנמנעתי ממנו.','יומן קצר שמראה דפוס, ומתי הולכים לבדוק.']},
+ {id:'self-heavy',name:'כשאין כוח לקום',line:'תקופה שהכל כבד. איך זזים קצת, ומתי פונים לעזרה.',
+   five:['להוריד את הרף ליום אחד.','מה ההבדל בין תקופה קשה לדיכאון.','פעולה קטנה לפני החשק, כי החשק מגיע אחריה.','שלושה עוגנים ליום: גוף, אדם, משימה.','סימנים שפונים איתם לטיפול, ולמי. דיכאון קליני דורש טיפול, לא קורס.']},
+ {id:'self-critic',name:'הקול הביקורתי',line:'יש בפנים שני זאבים. מנצח זה שמאכילים.',
+   five:['לשמוע את הקול, ולדעת שהוא קול ולא עובדה.','ממי למדתי לדבר אליי ככה.','לנסח מחדש משפט אחד, כמו לחבר.','לעשות משהו לא מושלם, בכוונה.','איך מאכילים את הזאב השני כל יום.']}]},
+{id:'relations',name:'יחסים',tool:'הקלפים "על השולחן", לשיחה בשניים',c:'#D9AFA8',k:'#A8706A',line:'בבית, בעבודה ובמשפחה.',
  poly:[[722,437],[772,430],[778,452],[832,468],[872,500],[886,540],[878,585],[894,600],[862,662],[800,655],[795,620],[735,560],[755,505],[742,460]],
  x:43,a:[[719,941],[735,760],[815,632]],
- steps:[{id:'rel-couple',name:'זוגיות שנשחקה',line:'כשנשארנו שותפים לחשבונות, ופחות לחיים.'},
- {id:'rel-work',name:'יחסים בעבודה',line:'גבול זה לא דרישה מהבוס. זה מה שאני עושה.'},
- {id:'rel-breakup',name:'דחייה ופרידה',line:'איך נפרדים בלי לאבד את עצמי.'},
- {id:'rel-ido',name:'לפני החתונה · I DO',line:'מתכוננים לחתונה חודשים, ולנישואים כמעט לא.'}]},
+ steps:[{id:'rel-couple',name:'זוגיות שנשחקה',line:'כשנשארנו שותפים לחשבונות, ופחות לחיים.',
+   five:['הפסקה מוסכמת, לפני שהריב גולש.','פצע פוגש פצע: על מה רבים באמת.','לבקש במקום לבקר.','לחלק מחדש את עומס הבית, כולל מה שלא רואים.','הפקדות קטנות בחשבון הזוגי, ומתי הולכים לייעוץ.']},
+ {id:'rel-work',name:'יחסים בעבודה',line:'גבול זה לא דרישה מהבוס. זה מה שאני עושה.',
+   five:['לא לענות להודעה ההיא עכשיו.','מה נאמר, ומה שמעתי.','לנסח גבול שתלוי רק בי.','שיחה אחת קשה, עם פתיחה מוכנה.','איך יודעים אם נשארים או הולכים.']},
+ {id:'rel-breakup',name:'דחייה ופרידה',line:'איך נפרדים בלי לאבד את עצמי.',
+   five:['הימים הראשונים: מה לא עושים בשתיים בלילה.','מה נגמר, ומה סיפרתי לעצמי על זה.','ערך ושייכות: מה נשאר שלי.','לבנות שבוע חדש, עם אנשים בתוכו.','איך יודעים שזה מחלים, ומתי פונים לעזרה.']},
+ {id:'rel-ido',name:'לפני החתונה · I DO',line:'מתכוננים לחתונה חודשים, ולנישואים כמעט לא.',
+   topics:['תקשורת, ואיך רבים נכון','כסף ושקיפות בבית','משפחות המוצא והגבולות מול ההורים','חלוקת תפקידים, כולל העומס שלא רואים','ציפיות, אינטימיות ומיניות']}]},
 {id:'money',name:'כלכלה ועסקים',c:'#D8B67E',k:'#94784F',line:'כשהכסף או העסק מטלטלים הכל.',
  poly:[[925,428],[1030,432],[1055,470],[1085,478],[1068,530],[1072,570],[1042,610],[1040,650],[1068,682],[870,664],[905,590],[945,520],[970,470]],
  x:57,a:[[953,941],[965,800],[960,672]],
- steps:[{id:'money-fired',name:'פיטורים, ומה עכשיו',line:'המכה, הבושה, והצעד הבא.'},
- {id:'money-crisis',name:'משבר כלכלי',line:'הצד הרגשי של משבר כלכלי. לא ייעוץ פיננסי.'},
- {id:'money-business',name:'כשהעסק נתקע',line:'כשהחלום הפך לעומס.'}]},
-{id:'family',name:'משפחה והורות',c:'#B9AACB',k:'#7E6A9C',line:'מי שאנחנו דואגים להם, ומי שדואג לנו.',
+ steps:[{id:'money-fired',name:'פיטורים, ומה עכשיו',line:'המכה, הבושה, והצעד הבא.',
+   five:['השבוע הראשון: מה דחוף ומה לא.','פיטרו אותי מתפקיד, לא מהערך שלי.','מה אומרים בבית, לחברים ובראיון.','שבוע עם מבנה, גם בלי משרד.','לחזור למגרש בלי להוכיח לכולם.']},
+ {id:'money-crisis',name:'משבר כלכלי',line:'הצד הרגשי של משבר כלכלי. לא ייעוץ פיננסי.',
+   five:['לנשום לפני שפותחים את הבנק.','בושה, פחד ושתיקה סביב כסף.','לשים את המצב על דף אחד.','שיחה אחת עם מי ששותף לזה.','למי פונים לעזרה כלכלית מקצועית.']},
+ {id:'money-business',name:'כשהעסק נתקע',line:'כשהחלום הפך לעומס.',
+   five:['לעצור יום אחד בלי לכבות שריפות.','איפה נגמר העסק ואיפה מתחיל הערך שלי.','מה בשליטתי ומה לא.','החלטה אחת שדחיתי.','להמשיך, לשנות או לסגור, בלי להתרסק.']}]},
+{id:'family',name:'משפחה והורות',tool:'גם אני כאן, הערכה לבני משפחה מטפלים',c:'#B9AACB',k:'#7E6A9C',line:'מי שאנחנו דואגים להם, ומי שדואג לנו.',
  poly:[[1250,470],[1390,447],[1350,490],[1300,515],[1290,550],[1245,585],[1240,605],[1150,640],[1068,682],[1040,650],[1042,612],[1072,575],[1150,545],[1230,505]],
  x:73,a:[[1221,941],[1195,760],[1102,634]],
- steps:[{id:'family-extended',name:'המשפחה המורחבת',line:'ארוחת שישי, בלי להתפוצץ.'},
- {id:'family-parenting',name:'הורות שמוציאה מהדעת',line:'מה הילד מנסה להשיג, ואיך לא להיגרר.'},
- {id:'family-mom',name:'כשאמא חולה',line:'לטפל במישהו אחר, בלי להיעלם בעצמי.'}]},
+ steps:[{id:'family-extended',name:'המשפחה המורחבת',line:'ארוחת שישי, בלי להתפוצץ.',
+   five:['לחצן עצירה ליד השולחן.','איזה תפקיד קיבלתי במשפחה, ומי ביקש אותו.','גבול במשפט אחד, בלי נאום.','להתכונן לארוחה אחת.','קרבה במרחק שמתאים לי.']},
+ {id:'family-parenting',name:'הורות שמוציאה מהדעת',line:'מה הילד מנסה להשיג, ואיך לא להיגרר.',
+   five:['להירגע קודם, ואז לחנך.','מה הילד מנסה להשיג בהתנהגות הזאת.','גבול ברור, בלי איום ובלי נאום.','אסיפת בית אחת, עשר דקות.','מתי זה גיל, ומתי מתייעצים.']},
+ {id:'family-mom',name:'כשאמא חולה',line:'לטפל במישהו אחר, בלי להיעלם בעצמי.',
+   five:['איפה אני בתוך כל זה: בדיקת עומס קצרה.','אשמה, כעס ואהבה, הכל ביחד.','לבקש עזרה מהאחים במשפט ברור.','לשבוע הקרוב: גבול אחד, עזרה אחת ודבר אחד שלי.','מתי העומס כבר גדול מדי, ולאן פונים.']}]},
 {id:'health',name:'בריאות',c:'#A3B3C0',k:'#5F7788',line:'כשהגוף מבקש תשומת לב.',
  poly:[[1385,480],[1440,455],[1590,445],[1550,480],[1510,505],[1512,540],[1470,580],[1390,625],[1300,665],[1225,690],[1068,686],[1150,640],[1240,606],[1320,580],[1378,550]],
  x:90,a:[[1505,941],[1440,740],[1262,664]],
@@ -115,9 +162,12 @@ const MARKS=TRACKS.map(t=>({...t,to:'track/'+t.id})).concat([{...STEP,to:'steps'
 const app=document.getElementById('lz-app');
 const back='<a class="lz-back" href="#" data-back>→ חזרה</a>';
 const arrow=({a:[p,q,e],k})=>{const g=Math.atan2(e[1]-q[1],e[0]-q[0]),h=d=>`${(e[0]-30*Math.cos(g+d)).toFixed(0)} ${(e[1]-30*Math.sin(g+d)).toFixed(0)}`,d=`M${p}Q${q} ${e}M${h(.55)}L${e}L${h(-.55)}`;return `<path class="h" d="${d}"/><path class="l" style="stroke:${k}" d="${d}"/>`};
-const row=(t,s)=>`<div class="lz-row" style="--c:${t.c}"><i></i><span><b>${s.name}</b><span>${s.line}</span></span><small>בקרוב</small></div>`;
+const row=(t,s)=>`<a class="lz-row" href="#step/${s.id}" style="--c:${t.c}"><i></i><span><b>${s.name}</b><span>${s.line}</span></span><small>בקרוב</small></a>`;
 const rows=t=>t.steps.map(s=>row(t,s)).join('')||`<div class="lz-row" style="--c:${t.c}"><i></i><span><b>הצעדים במסלול הזה בדרך</b></span><small>בקרוב</small></div>`;
 const names=t=>t.steps.map(s=>s.name).join(' · ')||'הצעדים בדרך';
+const STATIONS=['עוצרים','מבינים','מתרגלים','זזים','ממשיכים'];
+const gets=(h,a)=>`<h2>${h}</h2><ul class="lz-gets">${a.filter(Boolean).map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const book=(v,txt)=>`<button type="button" class="lz-cta" data-book="${v}">${txt}</button>`;
 const V={
 home(){
  const lab=top=>MARKS.filter(m=>!!m.top===top).sort((a,b)=>b.x-a.x).map(m=>`<a class="lz-lab" href="#${m.to}" style="left:${m.x}%">${top?m.name:m.name.replace(' ',' <br>')}</a>`).join('');
@@ -129,9 +179,9 @@ home(){
 <div class="lz-labels low">${lab(false)}</div>
 <h2>אז מה זה צעד, ומה זה מסלול?</h2><p class="lz-lead">לא צריך לעשות הכל. מתחילים ממה שכואב עכשיו.</p>
 <div class="lz-cards">
-<a class="lz-card" href="#steps"><b>צעד</b><span>קורס אחד, לקושי אחד שמעסיק אותי עכשיו. בוחרים רק אותו, ומתחילים ממנו.</span><em>לכל הצעדים</em></a>
-<a class="lz-card" href="#paths"><b>מסלול</b><span>כל הצעדים של תחום אחד בחיים. למשל ביחסים: הזוגיות, העבודה וגם הפרידה.</span><em>לחמשת המסלולים</em></a>
-<a class="lz-card" href="#journey"><b>המסע השלם</b><span>כל המסלולים וכל הצעדים יחד. נכנסים מכל נקודה, ואין סדר שחייבים ללכת לפיו.</span><em>להיכנס בשער</em></a>
+<a class="lz-card" href="#steps"><b>צעד</b><span>קורס אחד, לקושי אחד שמעסיק אותי עכשיו. בוחרים רק אותו, ומתחילים ממנו.</span><span class="lz-in-it">בפנים: הקורס, דף תרגול בטלפון וערכת החילוץ.</span><em>לכל הצעדים</em></a>
+<a class="lz-card" href="#paths"><b>מסלול</b><span>כל הצעדים של תחום אחד בחיים. למשל ביחסים: הזוגיות, העבודה וגם הפרידה.</span><span class="lz-in-it">בפנים: כל הקורסים בתחום, כלים, קלפים ומפגש אישי אחד איתי.</span><em>לחמשת המסלולים</em></a>
+<a class="lz-card" href="#journey"><b>המסע השלם</b><span>כל המסלולים וכל הצעדים יחד. נכנסים מכל נקודה, ואין סדר שחייבים ללכת לפיו.</span><span class="lz-in-it">בפנים: כל הקורסים, כל הכלים, הקלפים ושלושה מפגשים אישיים איתי.</span><em>להיכנס בשער</em></a>
 </div>`},
 paths(){return `${back}<h1 tabindex="-1">מסלולים</h1><p class="lz-lead">כל שביל הוא תחום אחד בחיים. נכנסים לשביל ורואים את הצעדים שבו.</p>
 <div class="lz-list">${TRACKS.map(t=>`<a class="lz-row" href="#track/${t.id}" style="--c:${t.c}"><i></i><span><b>${t.name}</b><span>${names(t)}</span></span></a>`).join('')}</div>`},
@@ -143,11 +193,24 @@ steps(f){
 track(id){
  const t=TRACKS.find(t=>t.id===id);if(!t)return V.home();
  return `${back}<div class="lz-hero lz-in" style="background-position:${POS[t.id]||'50% 60%'}" role="img" aria-label="השביל של ${t.name}"></div>
-<h1 tabindex="-1" style="margin-top:14px">${t.name}</h1><p class="lz-lead">${t.line}</p><div class="lz-list">${rows(t)}</div>
+<h1 tabindex="-1" style="margin-top:14px">${t.name}</h1><p class="lz-lead">${t.line}</p><h2>הצעדים במסלול</h2><div class="lz-list">${rows(t)}</div>
+${gets('מה מקבלים במסלול',['כל הצעדים בתחום, גם אלה שייפתחו בהמשך','ערכת החילוץ ודף תרגול בכל צעד',t.tool&&'כלי למסלול: '+t.tool,'111 קלפים דיגיטליים: התעוררות, שחרור, הגשמה','מפגש אישי אחד איתי, בזום','גישה לכל החיים'])}
+${book('מסלול · '+t.name,'לשריין מקום במסלול')}
 <a class="lz-more" href="#journey">לראות את המסע השלם</a>`},
+step(id){
+ const t=TRACKS.find(t=>t.steps.some(s=>s.id===id));if(!t)return V.home();
+ const s=t.steps.find(s=>s.id===id);
+ return `${back}<p class="lz-crumb"><a href="#track/${t.id}"><span class="lz-dot" style="--c:${t.c}"></span>צעד במסלול ${t.name}</a></p>
+<h1 tabindex="-1">${s.name}</h1><p class="lz-lead">${s.line}</p>
+<h2>מה יש בפנים</h2>${s.five?`<p class="lz-lead">חמש תחנות קצרות, אחת אחרי השנייה.</p><ol class="lz-five" style="--c:${t.k}">${s.five.map((x,i)=>`<li><b>${STATIONS[i]}</b><span>${x}</span></li>`).join('')}</ol>`:`<ul class="lz-gets">${s.topics.map(x=>`<li>${x}</li>`).join('')}</ul>`}
+${gets('מה מקבלים בצעד',['קורס אחד בסרטונים קצרים','תרגול בטלפון, בלי דפים להדפיס','ערכת החילוץ: כלים קבועים לרגע קשה, כמו לחצן עצירה והזאב שמאכילים','גישה לכל החיים'])}
+${book('צעד · '+t.name,'לשריין מקום בצעד')}`},
 journey(){return `${back}<div class="lz-hero lz-in" style="background-position:93% 22%" role="img" aria-label="השער הפתוח והדרך שמעבר לו"></div>
 <h1 tabindex="-1" style="margin-top:14px">המסע השלם</h1><p class="lz-lead">מעבר לשער כל השבילים נפגשים: כל המסלולים וכל הצעדים.</p>
-<div class="lz-groups">${TRACKS.map(t=>`<section><h2><a href="#track/${t.id}"><span class="lz-dot" style="--c:${t.c}"></span>${t.name}</a></h2><div class="lz-list">${rows(t)}</div></section>`).join('')}</div>`}};
+${gets('מה מקבלים במסע השלם',['כל המסלולים וכל הצעדים, גם אלה שייפתחו בהמשך','כל הכלים: רגע לנשום, על השולחן, גם אני כאן','111 קלפים דיגיטליים: התעוררות, שחרור, הגשמה','שלושה מפגשים אישיים איתי, בזום: בפתיחה, באמצע ובסיום','גישה לכל החיים'])}
+${book('המסע השלם','לשריין מקום במסע השלם')}
+<h2>איך זה הולך</h2><ol class="lz-five" style="--c:#6e5747"><li><b>פותחים</b><span>מפגש ראשון, ובוחרים מאיזה צעד להתחיל.</span></li><li><b>הצעד הבוער</b><span>מה שמעסיק עכשיו, מתחילתו ועד סופו.</span></li><li><b>באמצע</b><span>מפגש שני: מה זז, ומה הצעד הבא.</span></li><li><b>בין לבין</b><span>קלף אחד בשבוע, עשר דקות עם קפה.</span></li><li><b>מסיימים</b><span>מפגש שלישי, ותוכנית להמשך.</span></li></ol>
+<h2>כל מה שבפנים</h2><div class="lz-groups">${TRACKS.map(t=>`<section><h2><a href="#track/${t.id}"><span class="lz-dot" style="--c:${t.c}"></span>${t.name}</a></h2><div class="lz-list">${rows(t)}</div></section>`).join('')}</div>`}};
 let depth=0,first=true,swap=false;
 function draw(){
  const [v,arg]=location.hash.slice(1).split('/');
@@ -166,7 +229,23 @@ app.addEventListener('click',e=>{
 /* שם ושביל נדלקים יחד */
 const lit=e=>{const a=e.target.closest&&e.target.closest('.lz-lab');app.querySelectorAll('.lz-hot.on').forEach(x=>x.classList.remove('on'));if(a&&(e.type==='mouseover'||e.type==='focusin')){const p=app.querySelector(`.lz-hot[data-to="${a.getAttribute('href').slice(1)}"]`);if(p)p.classList.add('on')}};
 ['mouseover','mouseout','focusin','focusout'].forEach(n=>app.addEventListener(n,lit));
-addEventListener('hashchange',draw);
-draw();
+/* הרשמה מראש: הבחירה נכתבת לשדה "מה לשריין" בטופס של רב מסר. נשמרים רק הרמה והתחום, לא הצעד המדויק. */
+const pick=document.getElementById('lz-pick'),ANY='עוד לא החלטתי, להודיע לי על הכל';
+pick.innerHTML=[ANY,'המסע השלם'].map(v=>`<option>${v}</option>`).join('')
+ +`<optgroup label="מסלול שלם">${TRACKS.map(t=>`<option value="מסלול · ${t.name}">מסלול ${t.name}</option>`).join('')}</optgroup>`
+ +`<optgroup label="צעד אחד, בתחום">${TRACKS.filter(t=>t.steps.length).map(t=>`<option value="צעד · ${t.name}">צעד ב${t.name}</option>`).join('')}</optgroup>`;
+const field=()=>document.querySelector('#lz-book .fieldtype_singlelineText input');
+const fill=()=>{const i=field();if(!i)return false;i.value=pick.value;['input','change'].forEach(n=>i.dispatchEvent(new Event(n,{bubbles:true})));return true};
+let chosen=false;
+pick.addEventListener('change',()=>{chosen=true;fill()});
+/* בעמוד של צעד, מסלול או מסע הבחירה כבר מסומנת, אלא אם מישהו בחר לבד */
+const suggest=()=>{if(chosen)return;const b=app.querySelector('[data-book]');pick.value=b?b.dataset.book:ANY;fill()};
+document.getElementById('lz-book').addEventListener('submit',fill,true);
+let tries=0;const wait=setInterval(()=>{const i=field();if(i){(i.closest('.field')||i).style.setProperty('display','none','important');fill()}if(i||++tries>100)clearInterval(wait)},200);
+app.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;pick.value=b.dataset.book;fill();
+ document.getElementById('lz-book').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});document.getElementById('lz-book-h').focus({preventScroll:true})});
+addEventListener('hashchange',()=>{draw();suggest()});
+draw();suggest();
+if(new URLSearchParams(location.search).has('thanks')){const n=document.getElementById('lz-thanks');n.hidden=false;n.focus({preventScroll:true});history.replaceState(null,'',location.pathname)}
 })();
 </script>

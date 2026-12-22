@@ -193,7 +193,7 @@ video{width:100%;border-radius:14px;background:#faf6f1;display:block;margin:10px
 <p class="mast">המסלול בנוי לפי <a href="https://michalshemtov.com/mast/" target="_top"><b>M</b>eta-Cognitive <b>A</b>wareness · <b>S</b>kills · <b>T</b>ransformation</a>: מודעות, מיומנות, שינוי.</p>
 <div class="next"><a class="btn alt" id="prev" href="#">→ היום הקודם</a><a class="btn" id="nxt" href="#">ליום הבא ←</a></div>
 </main>
-<div class="foot">חשוב לדעת: המסלול הוא עזרה ראשונה ותרגול, לא טיפול ולא תחליף לטיפול.<br>שאלות? mic.shem.tov@gmail.com · מיכל שם טוב · מטפלת רגשית</div>
+<div class="foot">{% endraw %}{% include foot-logo.html %}{% raw %}חשוב לדעת: המסלול הוא עזרה ראשונה ותרגול, לא טיפול ולא תחליף לטיפול.<br>שאלות? mic.shem.tov@gmail.com · מיכל שם טוב · מטפלת רגשית{% endraw %}{% include foot-mast.html %}{% raw %}</div>
 <script>
 (function(){
 var d=parseInt(new URLSearchParams(location.search).get('d'))||1; if(d<1||d>7)d=1;
