@@ -16,6 +16,16 @@ description: "טיפול רגשי עם מיכל שם טוב: חרדה, ביקו�
   </div>
 </section>
 
+<section class="videos-top">
+  <div class="wrap">
+    <h2>רגע לפני הטקסט, תכירו אותי</h2>
+    <p>שלושה סרטונים מהקליניקה, פחות מדקה כל אחד. עם כתוביות, אם מישהו ישן לידכם.</p>
+    <div class="video-grid">
+      {% for v in site.data.settings.videos_top.therapy %}{% include video.html file=v.file poster=v.poster id=v.id title=v.title shape="vertical" %}{% endfor %}
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
     <h2>על מה מגיעים לדבר</h2>

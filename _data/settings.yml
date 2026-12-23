@@ -165,6 +165,28 @@ videos:
     - id: "uCcG01pJEy0"
       title: "לפני, בתוך ובין הפגישות"
 
+# סרטונים שמופיעים גבוה בעמוד, מיד אחרי הפתיחה (בעברית). file = קובץ באתר, id = סרטון ביוטיוב.
+# סרטון יוטיוב שמופיע כאן לא מוצג שוב למטה ב"מהקליניקה, בקצרה".
+videos_top:
+  therapy:
+    - file: "/assets/video/clinic-kintsugi.mp4"
+      poster: "/assets/video/clinic-kintsugi.jpg"
+      title: "הסדקים שממלאים בזהב"
+    - file: "/assets/video/clinic-fear.mp4"
+      poster: "/assets/video/clinic-fear.jpg"
+      title: "אנחנו מפחדים מהפחד"
+    - file: "/assets/video/clinic-perfectionism.mp4"
+      poster: "/assets/video/clinic-perfectionism.jpg"
+      title: "פרפקציוניזם שווה בריחה"
+  couples:
+    - file: "/assets/video/clinic-say-it.mp4"
+      poster: "/assets/video/clinic-say-it.jpg"
+      title: "אני רוצה שהוא יבין לבד"
+    - id: "lJHLtlZi3z0"
+      title: "קונפליקט"
+    - id: "3tMSk-vEU6U"
+      title: "לקבל שונות"
+
 # קטעים מהפודקאסט (קבצים בדרייב, בתיקייה "לאתר", משותפים לכל מי שיש לו קישור). drive = מזהה הקובץ בדרייב
 tv:
   therapy:

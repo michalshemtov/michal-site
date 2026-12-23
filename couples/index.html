@@ -16,6 +16,16 @@ description: "ייעוץ זוגי עם מיכל שם טוב, מטפלת רגשי
   </div>
 </section>
 
+<section class="videos-top">
+  <div class="wrap">
+    <h2>רגע לפני הטקסט, תכירו אותי</h2>
+    <p>סרטונים קצרים מהקליניקה. אפשר לראות ביחד, ואפשר להתחיל לבד.</p>
+    <div class="video-grid">
+      {% for v in site.data.settings.videos_top.couples %}{% include video.html file=v.file poster=v.poster id=v.id title=v.title shape="vertical" %}{% endfor %}
+    </div>
+  </div>
+</section>
+
 <section class="approach">
   <div class="wrap">
     <h2>מה נאמר, ומה באמת רצו להגיד</h2>
@@ -63,7 +73,7 @@ description: "ייעוץ זוגי עם מיכל שם טוב, מטפלת רגשי
   <div class="wrap">
     <h2>מהקליניקה, בקצרה</h2>
     <div class="video-grid">
-      {% for v in site.data.settings.videos.couples %}{% include video.html id=v.id title=v.title shape=v.shape %}{% endfor %}
+      {% assign top_ids = site.data.settings.videos_top.couples | map: "id" %}{% for v in site.data.settings.videos.couples %}{% unless top_ids contains v.id %}{% include video.html id=v.id title=v.title shape=v.shape %}{% endunless %}{% endfor %}
     </div>
     {% if site.data.settings.podcast.couples %}
     <h3 class="podcast-h">מתוך הפודקאסט</h3>
