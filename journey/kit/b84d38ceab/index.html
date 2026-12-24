@@ -414,6 +414,26 @@ footer{position:relative}footer::before{top:0}
 .tts-set small{display:flex;justify-content:space-between;font-size:12px}
 body.tts-open{padding-bottom:96px}
 </style><!--/tts-->
+<!--dice--><style>
+.dice{display:flex;align-items:center;justify-content:center;gap:clamp(10px,4vw,40px);max-width:620px;margin:26px auto 0;padding:20px clamp(12px,3vw,28px);background:var(--paper);border-radius:22px;box-shadow:0 20px 50px -38px #5a4a3a}
+.dice[hidden]{display:none}
+.dice-t{display:grid;gap:10px;justify-items:start}
+.dice-t p{font-size:clamp(15px,4vw,17px);line-height:1.5}
+.dice-t .out{min-height:1.5em;color:var(--c,var(--mute));font-weight:600}
+.dice .cubew{--s:clamp(84px,22vw,108px);position:relative;flex:none;width:calc(var(--s)*1.4);height:calc(var(--s)*1.5);display:grid;place-items:center;perspective:900px;border:0;padding:0;background:none;cursor:pointer}
+.dice .cubew::after{content:"";position:absolute;bottom:0;left:16%;right:16%;height:14px;border-radius:50%;background:radial-gradient(closest-side,#5a4a3a40,transparent)}
+.dice .hop,.dice .tilt,.dice .cube{display:block;width:var(--s);height:var(--s);transform-style:preserve-3d}
+.dice .tilt{transform:rotateX(-20deg) rotateY(-26deg)}
+.dice .cube{position:relative;transition:transform 1.5s cubic-bezier(.2,.75,.25,1)}
+.dice .face{position:absolute;inset:0;border-radius:12%;background:var(--t);border:1.5px solid var(--c);color:var(--c);display:grid;place-items:center;align-content:center;gap:5px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.dice .face .bf{width:52%}
+.dice .face b{font-weight:600;font-size:calc(var(--s)*.18);line-height:1;letter-spacing:.03em}
+.dice.roll .hop{animation:hop 1.5s ease}
+.dice.roll .cubew::after{animation:hops 1.5s ease}
+@keyframes hop{0%,55%,78%,100%{transform:translateY(0)}25%{transform:translateY(-34px)}67%{transform:translateY(-10px)}}
+@keyframes hops{0%,55%,78%,100%{transform:scale(1)}25%{transform:scale(.6);opacity:.5}67%{transform:scale(.85)}}
+.dice .btn:disabled{opacity:.55;cursor:default}
+</style><!--/dice-->
 </head>
 <body>
 <header>
@@ -526,6 +546,12 @@ body.tts-open{padding-bottom:96px}
     <div class="play">
     <aside class="topics" aria-label="שליפה לפי נושא"><h3>שליפה לפי נושא</h3><p>בוחרים נושא ומקבלים את שלושת הקלפים שלו: מודעות, מיומנות ושינוי.</p><p hidden>4 נושאים בכל חפיסה פתוחים לטעימה. לוחצים על נושא ומקבלים את שלושת הקלפים שלו. כל 36 הנושאים נמצאים בערכה המלאה.</p><div id="topicList"></div></aside>
     <div class="playmain">
+    <!--dice--><div class="dice" id="dice">
+      <button type="button" class="cubew" id="diceCube" tabindex="-1" aria-hidden="true"><span class="hop"><span class="tilt"><span class="cube" id="cube"></span></span></span></button>
+      <div class="dice-t"><p>קשה להחליט מאיפה להתחיל?<br>תנו לקובייה להחליט בשבילכם.</p>
+        <button type="button" class="btn b" id="diceBtn">לזרוק את הקובייה</button>
+        <p class="out" id="diceOut" role="status"></p></div>
+    </div><!--/dice-->
     <div class="table" id="table"></div>
     <p class="hint" id="hint">בוחרים שלב, ומקבלים ממנו נושא אחד בשלוש שכבות: מודעות, מיומנות ושינוי</p>
     <div class="spread" id="spread"></div>
@@ -842,6 +868,26 @@ renderOrder();setMode('depth');
 {const fv=document.getElementById('f-ver-'+G);if(fv)fv.checked=true}
 document.querySelectorAll('input[name=voice]').forEach(r=>{r.checked=r.value===G;r.onchange=()=>{G=r.value;store.set('kit-voice',G);document.querySelectorAll('.flipc').forEach((c,n)=>{const x=drawn[n];if(!x)return;const q=c.querySelector('.f q');if(q)q.innerHTML=lines(tx(DECKS[x.i],x.k));if(c.classList.contains('on'))c.setAttribute('aria-label',`${DECKS[x.i].name}: ${tx(DECKS[x.i],x.k)}`)});if(typeof renderJ==='function')renderJ();const v=document.getElementById('f-ver-'+G);if(v)v.checked=true}});
 
+/*dice*/
+{const box=$('#dice'),cube=$('#cube'),btn=$('#diceBtn'),out=$('#diceOut');
+const F=[[0,0,0],[0,0,180],[1,0,90],[1,0,-90],[2,-90,0],[2,90,0]]; // deck, rotateX, rotateY that bring the face to the front
+const AT=['','rotateY(180deg)','rotateY(-90deg)','rotateY(90deg)','rotateX(90deg)','rotateX(-90deg)'];
+cube.innerHTML=F.map(([i],n)=>`<span class="face" style="--c:${DECKS[i].c};--t:${DECKS[i].t};transform:${AT[n]} translateZ(calc(var(--s)/2))"><span class="bf"></span><b>${DECKS[i].name}</b></span>`).join('');
+let rx=0,ry=0;
+const to=(cur,target)=>{const base=cur+720;return base+(((target-base)%360)+360)%360};
+const roll=async()=>{if(busy||mode==='three')return;
+  busy=true;btn.disabled=true;reset();out.textContent='';
+  const [i,x,y]=F[Math.floor(Math.random()*6)];rx=to(rx,x);ry=to(ry,y);
+  box.classList.add('roll');cube.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
+  await wait(1550);box.classList.remove('roll');
+  out.style.setProperty('--c',DECKS[i].c);out.textContent=`יצא: ${DECKS[i].name}`;
+  await wait(900);busy=false;btn.disabled=false;
+  if(mode!=='three')await draw(i)};
+btn.onclick=roll;$('#diceCube').onclick=roll;
+const sync=()=>{box.hidden=mode==='three';if(!busy)out.textContent=''};
+['one','three','depth'].forEach(x=>$('#m-'+x).addEventListener('click',sync));
+document.querySelectorAll('.stack,#topicList button,#openCard').forEach(b=>b.addEventListener('click',sync));sync()}
+/*enddice*/
 // kit: opening card
 {const oc=$('#openCard');if(oc)oc.onclick=()=>{setMode('one');const d=DECKS[0];deal(d,0,d.open);updateStacks();$('#hint').textContent='קלף הפתיחה. לוחצים עליו כדי להפוך';$('#spread').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};}
 }
