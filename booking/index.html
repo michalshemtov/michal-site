@@ -11,6 +11,7 @@ description: "קביעת פגישה ראשונה עם מיכל שם טוב: טי
     <p class="eyebrow">פגישה ראשונה · בקליניקה בדרום או בזום</p>
     <h1>קביעת פגישה</h1>
     <p class="lead">בוחרים מה, מתי ואיפה, ושולחים בקשה. המועד נקבע אחרי אישור בוואטסאפ.</p>
+    <div id="bk-listen">{% include narration.html files="/assets/audio/clinic/clinic-01.mp3,/assets/audio/clinic/clinic-02.mp3,/assets/audio/clinic/clinic-03.mp3" v="1" %}</div>
 
     <div class="bk-intro">
       <h2>על פגישת ההיכרות</h2>
@@ -64,6 +65,8 @@ description: "קביעת פגישה ראשונה עם מיכל שם טוב: טי
 
     <div class="bk-done" id="bk-done" hidden tabindex="-1">
       <h2>הבקשה מוכנה לשליחה</h2>
+      {% comment %}בהקלטה נאמר "ביום ראשון". אם מחליפים את היום בהגדרות, הכפתור נעלם עד שמקליטים מחדש.{% endcomment %}
+      {% if b.day_name == 'ראשון' %}{% include narration.html files="/assets/audio/clinic/clinic-04.mp3" label="להקשיב" v="1" %}{% endif %}
       <p>בוואטסאפ נפתחה הודעה עם כל הפרטים. אחרי שלוחצים שם "שלח", הבקשה מגיעה למיכל, והיא תאשר את המועד בהודעה חוזרת. אם המועד כבר תפוס, תקבלו הצעה למועד אחר ביום {{ b.day_name }}.</p>
       <p>עם האישור יגיע גם קישור לתשלום מראש. משלמים רק אחרי שהמועד אושר.</p>
       <p class="note">הוואטסאפ לא נפתח? <a id="bk-again" href="#">ללחוץ כאן כדי לפתוח שוב</a>.</p>
@@ -124,7 +127,7 @@ window.addEventListener('submit',function(e){if(e.target!==form)return;e.prevent
     if(!(navigator.sendBeacon&&navigator.sendBeacon(CAL,fd)))fetch(CAL,{method:'POST',mode:'no-cors',body:fd,keepalive:true})}catch(x){}}
   document.getElementById('bk-email').value='';form.querySelectorAll('.mailcheck').forEach(function(m){m.remove()});
   if(!window.__bkConv&&window.gtag&&CONV){window.__bkConv=true;gtag('event','conversion',{send_to:CONV});gtag('event','generate_lead',{booking_type:sel.type,booking_place:sel.place})}
-  form.hidden=true;var done=document.getElementById('bk-done');done.hidden=false;done.focus();
+  window.narrationStop&&narrationStop();document.getElementById('bk-listen').hidden=true;form.hidden=true;var done=document.getElementById('bk-done');done.hidden=false;done.focus();
   var w=window.open(url,'_blank');if(!w)window.location.href=url},true);
 document.getElementById('bk-again').addEventListener('click',function(e){e.preventDefault();if(url){var w=window.open(url,'_blank');if(!w)window.location.href=url}});
 })();
