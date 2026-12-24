@@ -8,7 +8,7 @@ var COLORS={
   peach:{name:'אפרסק',base:'#f5c8a4',p:[241,182,140],c:[251,230,205]},
   butter:{name:'צהוב חמאה',base:'#f1dfa0',p:[236,212,138],c:[250,241,208]},
   sage:{name:'מרווה',base:'#b7ccab',p:[154,178,143],c:[234,230,208]},
-  lilac:{name:'לילך',base:'#c9bce0',p:[180,165,207],c:[237,228,233]},
+  lilac:{name:'לילך',base:'#d3bdd4',p:[194,166,192],c:[239,228,224]},
   stone:{name:'אפור אבן',base:'#c3c3bf',p:[168,168,165],c:[231,229,223]},
   plum:{name:'שזיף בהיר',base:'#c39db3',p:[168,122,146],c:[234,217,220]},
   terra:{name:'טרקוטה',base:'#dc9c80',p:[206,132,106],c:[243,219,200]},
@@ -18,14 +18,16 @@ var COLORS={
 /* הכלים המצוירים. n: השם, f: לשון נקבה, color: הצבע שבו הכלי צויר (הוא נשאר בלי עיבוד). p,c: הצבע והקרם שיש בציור עצמו.
    hd: עד איזה חצי עובי משהו הוא ידית. fly: הפרפרים שבציור (מרכז ורדיוס, ביחס לתמונה), כדי שסדק לא ירוץ על השוליים שלהם */
 var SHAPES={
-  pitcher:{n:'קנקן',color:'rose',src:'kankan.webp',p:[204,140,132],c:[241,224,208],hd:11,fly:[[.578,.322,.058],[.186,.546,.064],[.584,.762,.064]]},
-  jug:{n:'כד',color:'sage',src:'kad.webp',p:[171,177,130],c:[230,216,188],hd:5,fly:[[.661,.236,.065],[.211,.417,.073],[.695,.631,.077]]},
-  deep:{n:'קערה',f:1,color:'peach',src:'keara.webp',p:[230,163,136],c:[242,223,202],fly:[[.220,.475,.060],[.720,.329,.062],[.555,.710,.060]]},
-  tray:{n:'מגש',color:'lilac',src:'magash.webp',p:[198,171,184],c:[224,207,193],hd:5,fly:[[.259,.451,.043],[.667,.285,.043],[.513,.705,.043]]},
-  cup:{n:'ספל',color:'sand',src:'sefel.webp',p:[218,177,139],c:[240,225,208],hd:11,mix:.35,fly:[[.170,.448,.057],[.575,.300,.062],[.409,.739,.062]]},
-  vase:{n:'אגרטל',color:'terra',src:'agartal.webp',p:[206,138,116],c:[240,222,204],fly:[[.232,.557,.081],[.660,.394,.077],[.749,.746,.081]]}
+  pitcher:{n:'קנקן',color:'rose',src:'kankan.webp',p:[204,140,132],c:[241,224,208],hd:11,ax:1,z:[.27,.92,.045],fly:[[.578,.322,.058],[.186,.546,.064],[.584,.762,.064]]},
+  jug:{n:'כד',color:'sage',src:'kad.webp',p:[171,177,130],c:[230,216,188],hd:5,z:[.165,.95,.03],zt:.27,fly:[[.661,.236,.065],[.211,.417,.073],[.695,.631,.077]]},
+  deep:{n:'קערה',f:1,color:'peach',src:'keara.webp',p:[230,163,136],c:[242,223,202],z:[.27,.88,.06],fly:[[.220,.475,.060],[.720,.329,.062],[.555,.710,.060]]},
+  tray:{n:'מגש',color:'lilac',src:'magash.webp',p:[198,171,184],c:[224,207,193],hd:5,z:[.16,.84,0],flat:[.105,.895],fly:[[.259,.451,.043],[.667,.285,.043],[.513,.705,.043]]},
+  cup:{n:'ספל',color:'sand',src:'sefel.webp',p:[218,177,139],c:[240,225,208],hd:11,mix:.35,ax:1,z:[.2,.88,.06],fly:[[.170,.448,.057],[.575,.300,.062],[.409,.739,.062]]},
+  vase:{n:'אגרטל',color:'terra',src:'agartal.webp',p:[206,138,116],c:[240,222,204],z:[.07,.95,.03],zt:.36,fly:[[.232,.557,.081],[.660,.394,.077],[.749,.746,.081]]}
 };
 
+/* הדוגמאות המובלטות. הפרפרים הם הציור המקורי; השאר נבנות על בסיס נקי (name-clean.webp) */
+var MOTIFS={butterfly:'פרפרים',dots:'נקודות',waves:'גלים',stripes:'פסים',flowers:'פרחים',plain:'חלק'};
 /* אקראיות קבועה: אותן מילים, אותו כלי */
 function hash(s){var a=0xdeadbeef,b=0x41c6ce57;for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
   a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);return a>>>0}
@@ -75,7 +77,65 @@ function matrix(S,T){
 function tintTo(cv,S,color){if(color===S.color)return;var M=matrix(S,COLORS[color]),x=cv.getContext('2d'),I=x.getImageData(0,0,cv.width,cv.height),a=I.data,n=a.length,i,r,g,b;
   for(i=0;i<n;i+=4)if(a[i+3]){r=a[i];g=a[i+1];b=a[i+2];a[i]=M[0]*r+M[1]*g+M[2]*b;a[i+1]=M[3]*r+M[4]*g+M[5]*b;a[i+2]=M[6]*r+M[7]*g+M[8]*b}
   x.putImageData(I,0,0)}
-function paintBowl(d,k){k=k||1;var S=SHAPES[d.shape],g=geometry(d.shape),cv=mk(W*k,H*k),x=cv.getContext('2d');x.imageSmoothingQuality='high';x.scale(k,k);x.drawImage.apply(x,[S.im].concat(g.at));tintTo(cv,S,d.color);if(k===1)g.mask=cv;cv.geo=g;return cv}
+/* ---------- דוגמאות מובלטות ----------
+   הדוגמה מצוירת כמפת גובה שעוקבת אחרי הגוף, ואז מוארת מלמעלה משמאל, באותו צבע של הכלי */
+/* המרכז וחצי הרוחב של הגוף בכל גובה, בלי הידיות */
+function profile(g){if(g.pf)return g.pf;var an=anatomy(g),y0=g.at[1],h=g.at[3],o=[],i,x,y,S=g.s;
+  for(i=0;i<=60;i++){y=y0+h*i/60;var a=1e9,b=-1e9;for(x=2;x<W;x+=4)if(an.body(x,Math.min(y,y0+h-6))){a=Math.min(a,x);b=Math.max(b,x)}o.push(a<b?[a,b]:o[i-1]||[g.at[0],g.at[0]+g.at[2]])}
+  /* קפיצה קטנה ליד חיבור של ידית מתיישרת */
+  function med(k){var v=o.map(function(p){return p[k]});return v.map(function(q,i){var w=v.slice(Math.max(0,i-4),i+5).sort(function(a,b){return a-b});return w[w.length>>1]}).map(function(q,i,u){var w=u.slice(Math.max(0,i-2),i+3);return w.reduce(function(a,b){return a+b},0)/w.length})}
+  var L=med(0),R=med(1);
+  /* ידית מצד ימין: הצד השמאלי מכתיב, סביב הציר של הבסיס */
+  if(S.ax)R=L.map(function(q){return 2*S.cx-q});
+  if(S.flat){L=L.map(function(){return g.at[0]+g.at[2]*S.flat[0]});R=R.map(function(){return g.at[0]+g.at[2]*S.flat[1]})}
+  return g.pf=function(v){var q=Math.max(0,Math.min(59.999,v*60)),i=q|0,f=q-i;return[(L[i]+(L[i+1]-L[i])*f+R[i]+(R[i+1]-R[i])*f)/2,(R[i]+(R[i+1]-R[i])*f-L[i]-(L[i+1]-L[i])*f)/2]}}
+/* נקודה על הכלי: t מצד לצד (-1 עד 1, לפי הזווית), v מלמעלה למטה. מחזיר מקום וכמה הוא פונה אלינו */
+function onBody(g,t,v){var S=g.s,p=profile(g)(v),fl=!!S.flat,c=fl?1:Math.cos(t*1.5);return[p[0]+p[1]*(fl?t:Math.sin(t*1.5)/Math.sin(1.5)),g.at[1]+g.at[3]*(v+S.z[2]*(fl?0:c-.6)),c]}
+/* איפה יושבים פרחים (או פרפרים), כדי שהסדקים יתחשבו בהם */
+function spots(g,mo){
+  if(mo==='flowers'){if(g.fl)return g.fl;var S=g.s,z=[S.zt?S.zt-.03:S.z[0],S.z[1]],r=rng('fl'+S.src),R=S.flat?35:Math.min(42,profile(g)((z[0]+z[1])/2)[1]*.19),o=[],rows=S.flat?2:Math.max(2,Math.round((z[1]-z[0])*g.at[3]/(R*3.1))),i,j;
+    for(i=0;i<rows;i++){var v=z[0]+(z[1]-z[0])*(i+.5)/rows,hw=profile(g)(v)[1],dt=R*(S.flat?4.3:3.5)/(hw*(S.flat?1:1.42)),m=S.flat?.9:.84;
+      for(j=-12;j<=12;j++){var t=(j+(i%2?.5:0)+(S.flat?0:.12))*dt;if(Math.abs(t)>m)continue;var p=onBody(g,t+(r()-.5)*dt*.16,v+(r()-.5)*.03);if(p[2]>.3)o.push([p[0],p[1],R*(.84+r()*.28),p[2],r()*6.28])}}
+    return g.fl=o}
+  return mo==='butterfly'||!mo?(g.s.fly||[]).map(function(f){return[g.at[0]+f[0]*g.at[2],g.at[1]+f[1]*g.at[3],f[2]*g.at[2]]}):[]}
+function relief(g,mo){
+  var S=g.s,z=S.z,cv=mk(W,H),x=cv.getContext('2d'),i,j,h=g.at[3]*(z[1]-z[0]);x.lineCap='round';x.lineJoin='round';
+  /* קו מובלט: כמה מעברים, מרחב ושקוף לצר ואטום */
+  function ridge(pts,w,a){[[1.9,.12],[1.4,.2],[1,.3],[.55,.38]].forEach(function(q){for(var k=1;k<pts.length;k++){var u=pts[k-1],b=pts[k],f=Math.max(.35,Math.min(1,(b[2]||1)*1.5));x.strokeStyle='rgba(0,0,0,'+q[1]*a+')';x.lineWidth=w*q[0]*f;x.beginPath();x.moveTo(u[0],u[1]);x.lineTo(b[0],b[1]);x.stroke()}})}
+  function line(fn,w,a,n){var o=[];for(var k=0;k<=n;k++)o.push(fn(k/n));
+    /* מצויר כנתיב אחד, כדי שלא יצטברו חיבורים */
+    [[1.9,.12],[1.4,.2],[1,.3],[.55,.38]].forEach(function(q){x.strokeStyle='rgba(0,0,0,'+q[1]*a+')';x.lineWidth=w*q[0];x.beginPath();o.forEach(function(p,k){k?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.stroke()})}
+  if(mo==='dots'){var step=Math.max(46,Math.min(60,h/7)),rows=Math.max(3,Math.round(h/step)),r=rng('d'+S.src);
+    for(i=0;i<rows;i++){var v=z[0]+(z[1]-z[0])*(i+.5)/rows,hw=profile(g)(v)[1],n=Math.max(3,Math.round(hw*(S.flat?2:3)/(step*1.12)));for(j=0;j<n;j++){var t=((j+.25+(i%2)*.5)/n)*2-1,p=onBody(g,t,v);if(p[2]<.26)continue;
+      var R=8.6*(.94+r()*.14);x.save();x.translate(p[0],p[1]);x.scale(Math.max(.45,Math.sqrt(p[2])),1);var q=x.createRadialGradient(0,0,0,0,0,R);q.addColorStop(0,'rgba(0,0,0,1)');q.addColorStop(.45,'rgba(0,0,0,.86)');q.addColorStop(.8,'rgba(0,0,0,.45)');q.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=q;x.beginPath();x.arc(0,0,R,0,7);x.fill();x.restore()}}}
+  if(mo==='waves'){var rw=rng('w'+S.src),zw=S.zt||z[0],hv=g.at[3]*(z[1]-zw),nw=Math.max(3,Math.round(hv/92)),am=S.flat?.05:15/g.at[3],big=0;for(i=0;i<9;i++)big=Math.max(big,profile(g)(i/8)[1]);
+    for(i=0;i<nw;i++){(function(v,p1,p2,k){var q0=S.flat?1:profile(g)(v)[1]/big;k*=.45+.55*q0;line(function(q){var t=q*2-1;return onBody(g,t*.985,v+am*(.55+.45*q0)*(Math.sin(t*k+p1)+.35*Math.sin(t*k*1.9+p2)))},5.2,.95,70)})(zw+(z[1]-zw)*(i+.5)/nw,i*1.15+rw()*.9,rw()*6,(S.flat?6.5:3.9)+rw()*.8)}}
+  if(mo==='stripes'){var ns=S.flat?17:S.zt?11:15;for(i=0;i<ns;i++){(function(t){var e=S.flat?0:(1-Math.cos(t*1.5))*.02;line(function(q){return onBody(g,t,z[0]+e+(z[1]-z[0]-e)*q)},4.6*(S.flat?1:Math.max(.5,Math.sqrt(Math.cos(t*1.5)))),.9,46)})(((i+.5)/ns*2-1)*(S.flat?.97:.95))}}
+  if(mo==='flowers')spots(g,mo).forEach(function(f){x.save();x.translate(f[0],f[1]);x.scale(Math.max(.5,f[3]),1);x.rotate(f[4]);var R=f[2];
+    for(i=0;i<5;i++){x.save();x.rotate(i*Math.PI*.4);line(function(q){var a=q*Math.PI*2,u=R*.62+Math.cos(a)*R*.4,v=Math.sin(a)*R*.31*(1+.25*Math.cos(a));return[u,v]},3.4,.95,26);x.restore()}
+    var q=x.createRadialGradient(0,0,0,0,0,R*.2);q.addColorStop(0,'rgba(0,0,0,1)');q.addColorStop(.6,'rgba(0,0,0,.8)');q.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=q;x.beginPath();x.arc(0,0,R*.2,0,7);x.fill();x.restore()});
+  return cv}
+/* הכלי עם הדוגמה, לפני הצבע. נשמרים רק האחרונים */
+/* חלון קרוב על הגוף, לתמונה הקטנה של הדוגמה */
+function zoom(shape,mo){var g=geometry(shape),z=g.s.z;if(mo==='butterfly'){var f=spots(g,mo).sort(function(a,b){return b[2]-a[2]})[0],q=f[2]*3.7;return[f[0]-q/2,f[1]-q*.375,q,q*.75]}var p=profile(g)((z[0]+z[1])*.52),w=Math.max(230,Math.min(400,p[1]*1.4)),h=w*.75,y=g.at[1]+g.at[3]*(z[0]+z[1])*.52;return[p[0]-w/2,y-h/2,w,h]}
+var bases=[];
+function base(shape,mo){
+  var g=geometry(shape),S=g.s,key=shape+'|'+mo,i;for(i=0;i<bases.length;i++)if(bases[i].k===key){bases.push(bases.splice(i,1)[0]);return bases[bases.length-1].c}
+  var cv=mk(W,H),x=cv.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage.apply(x,[S.im].concat(g.at));
+  if(mo!=='butterfly'){x.globalCompositeOperation='source-atop';x.drawImage.apply(x,[S.fix].concat(g.at));x.globalCompositeOperation='source-over';
+    if(mo!=='plain'){var hc=relief(g,mo),hx=hc.getContext('2d');hx.globalCompositeOperation='destination-out';anatomy(g).handles.forEach(function(q){hx.drawImage(q.mask,0,0,W,H)});
+      var bx=Math.max(4,Math.floor(g.at[0])-2),by=Math.max(4,Math.floor(g.at[1])),bw=Math.min(W-8-bx,Math.ceil(g.at[2])+4),bh=Math.min(H-8-by,Math.ceil(g.at[3])+4),A=hx.getImageData(bx,by,bw,bh).data,I=x.getImageData(bx,by,bw,bh),D=I.data,px,py,k,n;
+      function at(a,b){return A[((b<0?0:b>=bh?bh-1:b)*bw+(a<0?0:a>=bw?bw-1:a))*4+3]}
+      for(py=0;py<bh;py++)for(px=0;px<bw;px++){k=(py*bw+px)*4;if(!D[k+3])continue;
+        var c=at(px,py),l=at(px-2,py-2),rr=at(px+2,py+2),far=at(px-5,py-6);if(!c&&!l&&!rr&&!far)continue;
+        var s=(rr-l)/255*1.25+(at(px,py+2)-at(px,py-2))/255*.35,sh=Math.max(0,far-c)/255*.13;
+        if(s>0){var w=Math.min(.72,s*.62);for(n=0;n<3;n++)D[k+n]+=(255-D[k+n])*w}else{sh+=Math.min(.24,-s*.2)}
+        if(sh>0){D[k]*=1-sh*.85;D[k+1]*=1-sh*1.1;D[k+2]*=1-sh*1.15}}
+      x.putImageData(I,bx,by)}}
+  bases.push({k:key,c:cv});if(bases.length>8)bases.shift();return cv}
+function paintBowl(d,k){k=k||1;var S=SHAPES[d.shape],g=geometry(d.shape),cv=mk(W*k,H*k),x=cv.getContext('2d'),mo=d.motif&&S.fix?d.motif:'butterfly';x.imageSmoothingQuality='high';
+  if(mo==='butterfly'){x.scale(k,k);x.drawImage.apply(x,[S.im].concat(g.at))}else x.drawImage(base(d.shape,mo),0,0,W*k,H*k);
+  tintTo(cv,S,d.color);if(k===1)g.mask=cv;cv.geo=g;return cv}
 
 /* ---------- שבירה ----------
    מכה בנקודה שלא במרכז, ממנה יוצאים סדקים לא שווים, ואליהם מתחברים סדקים משניים. כל בחירה פותחת סדק אחד.
@@ -137,8 +197,8 @@ function cutPoly(V,i,j,L){var A=[],B=[],k;for(k=i;;k=(k+1)%V.length){A.push(V[k]
 var steps={};
 /* המצב אחרי k בחירות. כל בחירה מוסיפה סדק אחד ולא מזיזה את הקודמים */
 function grow(d,g,ids){
-  var key=d.shape+'|'+ids.join('|');if(steps[key])return steps[key];
-  var an=anatomy(g),n=ids.length,bx=an.box,bw=bx[2]-bx[0],bh=bx[3]-bx[1],flies=(g.s.fly||[]).map(function(f){return[g.at[0]+f[0]*g.at[2],g.at[1]+f[1]*g.at[3],f[2]*g.at[2]]});
+  var key=d.shape+'|'+(d.motif==='flowers'?'f|':d.motif&&d.motif!=='butterfly'?'n|':'')+ids.join('|');if(steps[key])return steps[key];
+  var an=anatomy(g),n=ids.length,bx=an.box,bw=bx[2]-bx[0],bh=bx[3]-bx[1],flies=spots(g,d.motif);
   if(!n){return steps[key]={pieces:[{poly:frame(),cells:an.grid}],cracks:[],exits:[],hub:null}}
   var prev=grow(d,g,ids.slice(0,-1)),r=rng(key),S={pieces:prev.pieces.slice(),cracks:prev.cracks.slice(),exits:prev.exits.slice(),hub:prev.hub,rad:prev.rad,joints:(prev.joints||[]).slice()},total=an.grid.length,best=null,c,i;
   if(!S.hub){for(i=0;i<60;i++){var side=r()<.5?-1:1,q=[an.c[0]+side*bw*(.1+r()*.17),an.c[1]+bh*(-.24+r()*.36)];if(!an.body(q[0],q[1])||![[60,0],[-60,0],[0,60],[0,-60]].every(function(o){return an.body(q[0]+o[0],q[1]+o[1])}))continue;var f=flies.length?Math.min.apply(0,flies.map(function(z){return dst(z,q)/z[2]})):9;if(!S.hub||f>1.5){S.hub=q;if(f>1.5)break}}S.rad=[];S.nr=r()<.55?3:4}
@@ -200,7 +260,7 @@ function fracture(d,words,shards){
   for(i=0;i<90&&extra.length<want;i++){var c=S.cracks[Math.floor(r()*S.cracks.length)],st=c.vis[5+Math.floor(r()*Math.max(1,c.vis.length-10))];if(!st||minD(st,S.joints.concat([S.hub]))<55)continue;
     var ang=r()*6.283,w=walk(r,an,[st[0]+Math.cos(ang)*5,st[1]+Math.sin(ang)*5],ang,null,48+r()*88);if(!w||w.pts.length<6)continue;
     var A=cellAt(w.pts[2][0],w.pts[2][1]);if(A<0||w.pts.some(function(p,z){return!an.body(p[0],p[1])||(z>3&&(minD(p,cells[A].poly)<17||!inside(cells[A].poly,p[0],p[1])))}))continue;
-    if((g.s.fly||[]).some(function(f){var z=[g.at[0]+f[0]*g.at[2],g.at[1]+f[1]*g.at[3]];return minD(z,w.pts)<f[2]*g.at[2]*1.2}))continue;
+    if(spots(g,d.motif).some(function(z){return minD(z,w.pts)<z[2]*1.2}))continue;
     if(extra.some(function(e){return minD(st,e.pts)<120}))continue;extra.push({pts:[st].concat(w.pts),a:A})}
   /* כל סדק מתחלק לקטעים לפי שתי החתיכות שהוא מפריד */
   S.cracks.forEach(function(c,ci){
@@ -239,7 +299,7 @@ function fracture(d,words,shards){
     cuts.forEach(function(c,z){seam(ids2[z].i,ids2[z+1].i,c.vis,.72+r()*.3,{k:-1,open:ids2[z]===ids2[z+1]})})});
   /* לכל מילה חתיכה משלה, ליד הסדק שהיא פתחה */
   var free=solid.slice();words.forEach(function(w,wi){var c=S.cracks[wi],m=1e9,b=null,mid=c&&c.vis[c.vis.length>>1];free.forEach(function(z){var q=mid?minD(mid,z.poly)*3+dst(mid,[z.x,z.y]):0;if(q<m){m=q;b=z}});if(b){b.text=w;free.splice(free.indexOf(b),1)}});
-  return{geo:g,an:an,cells:cells,seams:seams,seed:sd,last:words.length-1};
+  return{rich:/butter|sand|peach/.test(d.color),geo:g,an:an,cells:cells,seams:seams,seed:sd,last:words.length-1};
 }
 function buildSprites(fr,bowl){
   var r=rng(fr.seed+fr.cells.length),src=mk(W,H),sx=src.getContext('2d'),full=mk(W,H),fx=full.getContext('2d');sx.drawImage(bowl,0,0);
@@ -261,7 +321,8 @@ function buildSprites(fr,bowl){
   });
 }
 /* ---------- זהב ---------- */
-function goldFill(ctx,shift){var g=ctx.createLinearGradient(shift*400-200,0,shift*400+900,800),s=['#c38c2e','#ecca70','#fcedb0','#dcab46','#b98129','#e8c05c','#fdf1c2','#d09b37','#ecca70','#b98129'];s.forEach(function(c,i){g.addColorStop(i/(s.length-1),c)});return g}
+/* על כלי בהיר (חמאה, חול, אפרסק) הזהב עמוק יותר, כדי שלא ייבלע */
+function goldFill(ctx,shift,rich){var g=ctx.createLinearGradient(shift*400-200,0,shift*400+900,800),s=rich?['#a96f1c','#d6a23c','#efcd78','#c48a2a','#9c6418','#cf9a36','#f0d284','#b67c22','#d6a23c','#9c6418']:['#c38c2e','#ecca70','#fcedb0','#dcab46','#b98129','#e8c05c','#fdf1c2','#d09b37','#ecca70','#b98129'];s.forEach(function(c,i){g.addColorStop(i/(s.length-1),c)});return g}
 /* בכלי מצויר הזהב נחתך בדיוק בקו המתאר, ולא גולש ממנו */
 var goldCv=null;
 function drawGold(ctx,fr,shift){
@@ -272,7 +333,7 @@ function strokeGold(ctx,fr,shift,thin){
   var n=noise2(fr.seed%4999+1),pass,W0=11.5*thin;
   ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
   for(pass=0;pass<3;pass++){
-    ctx.strokeStyle=pass===0?'rgba(112,70,18,.62)':pass===1?goldFill(ctx,shift||0):'rgba(255,249,220,.85)';
+    ctx.strokeStyle=pass===0?fr.rich?'rgba(98,58,14,.74)':'rgba(112,70,18,.62)':pass===1?goldFill(ctx,shift||0,fr.rich):'rgba(255,249,220,.85)';
     fr.seams.forEach(function(sm){for(var i=1;i<sm.pts.length;i++){var a=sm.pts[i-1],b=sm.pts[i],v=Math.min(a.v,b.v);if(v<=.02)continue;
       var wd=W0*sm.w*b.w*(1+.4*n(b.x/46,b.y/46)+.2*n(b.x/15,b.y/15))*(.35+.65*v);
       if(pass===2&&n(b.x/30+9,b.y/30)<-.12)continue;
@@ -280,7 +341,7 @@ function strokeGold(ctx,fr,shift,thin){
       ctx.beginPath();ctx.moveTo(a.x+o,a.y+o);ctx.lineTo(b.x+o,b.y+o);ctx.stroke()}});
   }
   /* טיפות זהב ליד הסדק */
-  ctx.fillStyle=goldFill(ctx,shift||0);
+  ctx.fillStyle=goldFill(ctx,shift||0,fr.rich);
   fr.seams.forEach(function(sm,k){for(var i=3;i<sm.pts.length-2;i+=5){var p=sm.pts[i];if(p.v<.9)continue;var q=n(p.x/3+k,p.y/3);if(q>.35){ctx.beginPath();ctx.arc(p.x+n(i,k)*26,p.y+n(k,i)*26,1.3+q*2.6,0,7);ctx.fill()}}});
   ctx.restore();
 }
@@ -333,5 +394,5 @@ function card(o){ /* o: bowl, fr, color, mode, crack, line */
 /* רקע הדף: כתמי צבעי מים רכים */
 function wash(cv,color){var c=COLORS[color],x=cv.getContext('2d'),w=cv.width,h=cv.height,m=Math.min(w,h),r=rng('bg'+color);x.clearRect(0,0,w,h);
   [[.96,.03,.42,c.base,.34],[.02,.3,.26,'#f3e0c8',.42],[.03,.97,.42,'#cbdcc4',.4],[1,.8,.28,'#dcd2e8',.34]].forEach(function(b){blob(x,r,w*b[0],h*b[1],m*b[2],b[3],b[4])})}
-window.Bowl={wash:wash,W:W,H:H,COLORS:COLORS,SHAPES:SHAPES,paintBowl:paintBowl,fracture:fracture,buildSprites:buildSprites,drawGold:drawGold,drawCracks:drawCracks,drawPieces:drawPieces,shadow:shadow,card:card,geometry:geometry,hash:hash};
+window.Bowl={wash:wash,W:W,H:H,COLORS:COLORS,MOTIFS:MOTIFS,zoom:zoom,SHAPES:SHAPES,paintBowl:paintBowl,fracture:fracture,buildSprites:buildSprites,drawGold:drawGold,drawCracks:drawCracks,drawPieces:drawPieces,shadow:shadow,card:card,geometry:geometry,hash:hash};
 })();

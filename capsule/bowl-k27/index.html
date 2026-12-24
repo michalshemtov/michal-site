@@ -17,7 +17,7 @@ crack_step: true
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="מתנה לסוף השנה, רק לבנות הקפסולה.">
 <meta property="og:title" content="{{ page.gift }}"><meta property="og:description" content="מתנה לסוף השנה, רק לבנות הקפסולה. ממיכל">
-<meta property="og:type" content="website"><meta property="og:image" content="https://michalshemtov.com/capsule/bowl-k27/og.jpg?v=6"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta property="og:url" content="https://michalshemtov.com/capsule/bowl-k27/"><meta property="og:locale" content="he_IL"><meta property="og:image" content="https://michalshemtov.com/capsule/bowl-k27/og.jpg?v=7"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="theme-color" content="#fffaf4">
 <link rel="icon" type="image/png" href="/assets/img/favicon.png">
 <link rel="preload" href="kankan.webp" as="image">
@@ -45,7 +45,7 @@ p{margin:0;text-wrap:pretty}
 .glue .stage canvas{max-height:56svh;touch-action:none;cursor:pointer}
 .pick .stage{position:sticky;top:0;z-index:3;background:linear-gradient(var(--bg) 88%,transparent);padding-bottom:8px}
 .pick .stage canvas{max-height:27svh}
-.choose .stage canvas{max-height:34svh}.choose .panel{gap:9px}.choose .opts{gap:9px}.cov .stage canvas{max-height:31svh}.kin .stage canvas{max-height:21svh}.kin .panel{gap:11px}
+.choose .stage canvas{max-height:36svh}.choose .panel{gap:9px}.choose .opts{gap:9px}.cov .stage canvas{max-height:31svh}.kin .stage canvas{max-height:21svh}.kin .panel{gap:11px}
 .pick .panel,.crack .panel{padding-bottom:0}.crack .stage canvas{max-height:30svh}
 .crack .chips{gap:7px}.crack .chips button{font-size:16.5px;padding:7px 13px;min-height:42px}
 .panel{display:flex;flex-direction:column;gap:14px;flex:1;padding:6px 0 22px}
@@ -62,12 +62,13 @@ p{margin:0;text-wrap:pretty}
 .say[aria-pressed=true] b::before{border:0;width:13px;height:14px;border-inline:4.5px solid #fff;margin:0}
 .opts{display:grid;gap:12px}
 .opts div{display:grid;gap:5px}
-.lb{font-size:16.5px;font-weight:400;color:var(--soft);margin:-8px 0 0}.lb b{color:var(--ink)}
+.lb{font-size:15.5px;font-weight:600;color:var(--soft)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-bottom:1.5px solid var(--line)}.tabs button{border:0;background:none;padding:5px 2px 8px;font-size:15.5px;line-height:1.3;color:var(--soft);position:relative;min-height:48px}.tabs b{display:block;font-size:16.5px;font-weight:700;color:var(--ink);white-space:nowrap}.tabs [aria-selected=true]{color:var(--deep)}.tabs [aria-selected=true]::after{content:'';position:absolute;inset:auto 8px -2px;height:3.5px;border-radius:3px;background:linear-gradient(90deg,#b98129,#ecca70,#b98129)}
 .seg{display:flex;gap:8px;flex-wrap:wrap}
 .seg button{flex:1 1 auto;border:2px solid var(--line);background:var(--paper);border-radius:14px;min-height:46px;padding:6px 10px;font-size:16.5px;font-weight:600;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--sagefill);border-color:transparent;color:var(--deep);font-weight:700}
-.seg.pic{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.seg.pic button{padding:3px 1px;min-height:56px;display:grid;place-items:center}.seg.pic button[aria-pressed=true]{background:linear-gradient(#e6eedf,#e6eedf) padding-box,var(--rim) border-box}.seg.pic canvas{width:100%;max-width:104px;display:block}
-.seg.col{display:grid;grid-template-columns:repeat(5,1fr);gap:9px 12px;padding:3px 4px}.seg.col button{border-color:transparent;background:var(--c);min-height:34px;padding:0;border-radius:46% 54% 50% 50%/54% 48% 52% 46%}
+.seg.pic{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.seg.pic button{padding:3px 1px;min-height:56px;display:grid;place-items:center}.seg.pic button[aria-pressed=true]{background:linear-gradient(#e6eedf,#e6eedf) padding-box,var(--rim) border-box}.seg.pic button{aspect-ratio:1.32/1;overflow:hidden}.seg.pic canvas{width:100%;max-width:104px;display:block}.seg.pic canvas.sw{max-width:none;border-radius:11px}
+.seg.col{display:grid;grid-template-columns:repeat(5,1fr);gap:14px 13px;padding:5px 4px}.seg.col button{border-color:transparent;background:var(--c);min-height:0;aspect-ratio:1/1.12;max-height:76px;padding:0;border-radius:46% 54% 50% 50%/54% 48% 52% 46%}
 .seg.col button[aria-pressed=true]{background:var(--c);box-shadow:0 0 0 3px var(--bg),0 0 0 5.5px #c4933a}
 .chips{display:flex;flex-wrap:wrap;gap:9px}
 .chips button{border:2px solid var(--line);text-align:right;background:var(--paper);border-radius:18px 22px 16px 24px;padding:9px 15px;min-height:46px;font-size:17.5px;line-height:1.3;font-weight:500;transition:background .2s}
@@ -94,11 +95,13 @@ textarea{min-height:92px;resize:none;display:block}
 .nb{white-space:nowrap}
 .eran{font-size:14.5px;line-height:1.5;color:var(--soft)}.eran a{color:inherit}
 .cover{align-items:center;text-align:center}.cover img{width:92px;height:auto}
-.foot{font-size:14px;color:var(--soft);text-align:center}.foot a{color:inherit}
-@media(max-height:700px) and (max-width:699px){.choose .stage canvas{max-height:28svh}.choose .panel{gap:7px}.choose h2{font-size:25px}.seg.pic{gap:6px}.seg.pic button{min-height:48px;padding:1px}.seg.pic canvas{max-width:78px}.seg.col{gap:7px 12px}.seg.col button{min-height:28px}}
+.foot{font-size:14px;color:var(--soft);text-align:center}.foot a{color:inherit}.feet{display:grid;gap:3px}.mast{font-size:14.5px}.mast a{font-weight:700;text-decoration:none;letter-spacing:.06em}.mast span{font-weight:700}.m1{color:#5d6f88}.m2{color:#5b7549}.m3{color:#9a5664}
+@media(max-height:730px) and (max-width:699px){.cov .stage canvas{max-height:25svh}.cov .panel{gap:9px}.cov .panel img{max-height:88px;width:auto}.cov h1{font-size:42px}.choose .stage canvas{max-height:28svh}.choose .panel{gap:7px}.choose h2{font-size:25px}.seg.pic{gap:6px}.seg.pic canvas{max-width:88px}.seg.col{gap:10px 14px}.seg.col button{aspect-ratio:1/1}}
 @media(min-width:700px){
  .app{max-width:1020px;padding:0 34px}
- .grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:34px;flex:1;align-items:center}
+ .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:34px;flex:1;align-items:center}
+ /* קוראים מימין: הטקסט בצד ימין, הכלי משמאל */
+ .stage{order:2}
  .stage{margin:0}.stage canvas,.glue .stage canvas,.pick .stage canvas,.choose .stage canvas{max-height:74svh}
  .pick .stage,.crack .stage{position:sticky;top:24px;align-self:start;background:none}
  .cov .stage canvas,.kin .stage canvas,.crack .stage canvas{max-height:74svh}h1{font-size:clamp(44px,6.6vw,68px)}
@@ -125,16 +128,17 @@ textarea{min-height:92px;resize:none;display:block}
  <p class="lead">זאת המתנה שלי לסוף השנה, רק לבנות הקפסולה. לא תמצאי אותה בשום מקום אחר.</p>
  <p class="soft">קחי חמש דקות, כוס קפה, ושבי רגע עם עצמך.</p></div>
  <button class="btn go" data-next>יאללה, מתחילות</button>
- <p class="foot"><a href="/privacy/" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="/accessibility/" target="_blank" rel="noopener">הצהרת נגישות</a></p>
+ <div class="feet"><p class="foot mast">מפתחת שיטת <a href="/mast/" target="_blank" rel="noopener" lang="en" dir="ltr">MAST</a>: <span class="m1">מודעות</span>, <span class="m2">מיומנות</span> ו<span class="m3">שינוי</span></p><p class="foot"><a href="/privacy/" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="/accessibility/" target="_blank" rel="noopener">הצהרת נגישות</a></p></div>
 </template>
 
 <template id="s1">
  <h2 tabindex="-1">בחרי כלי</h2>
- <p class="lb" id="l1"><b id="kn"></b> <span id="cn"></span></p>
- <div class="opts">
-  <span class="seg pic" role="group" aria-label="הכלי" data-k="shape"></span>
-  <span class="seg col" role="group" aria-label="הצבע" data-k="color"></span>
+ <div class="tabs" role="tablist">
+  <button type="button" role="tab" id="t1" aria-controls="o1" data-tab="shape">הכלי<b id="kn"></b></button>
+  <button type="button" role="tab" id="t2" aria-controls="o1" data-tab="color">הצבע<b id="cn"></b></button>
+  <button type="button" role="tab" id="t3" aria-controls="o1" data-tab="motif">הדוגמה<b id="pn"></b></button>
  </div>
+ <div class="opts" id="o1" role="tabpanel"><span class="seg pic" role="group" data-k="opts"></span></div>
  <button class="btn go" data-next><span id="mn"></span></button>
 </template>
 
@@ -203,11 +207,13 @@ textarea{min-height:92px;resize:none;display:block}
  <p class="lead" data-read>את לא יוצאת ל-2027 סדוקה. את יוצאת חזקה יותר, יפה יותר, ועם סיפור.</p>
  <div class="inv"><p><b>ועכשיו חדשות טובות: יש ריטריטון.</b></p>
   <p class="d">{% assign when = site.data.settings.products.retreat.next_date | split: ", " %}{% if when.size > 0 %}{% for part in when %}<span class="nb">{{ part }}{% unless forloop.last %},{% endunless %}</span> {% endfor %}{% else %}התאריך יתעדכן בקרוב{% endif %}</p>
+  <p>הקדמנו את השעה, כי את השקיעה שם אי אפשר לפספס. מי שהייתה, יודעת.</p>
   <p>{{ site.data.settings.products.retreat.location }}. ערב אחד, ארבע שעות, עד 15 נשים. אוכל, יין, נוף מדברי ואנחנו.</p>
-  <p>אם כבר היית, את יודעת. אם עוד לא, בואי. כל הקודמת זוכה.</p>
+  <p>אם עוד לא היית, בואי. כל הקודמת זוכה.</p>
   <a class="btn" href="/retreat/" target="_blank" rel="noopener">לפרטים ולהרשמה</a></div>
  <p class="small" id="unsaved" hidden>עוד לא שמרת את ה@, וכשהדף נסגר {היא נעלמת|הוא נעלם}.</p>
  <div style="display:flex;justify-content:space-between"><button class="link" id="again2">לחזור ל@ שלי</button><button class="link" id="restart">להכין עוד אחד</button></div>
+ <div class="feet"><p class="foot mast">מפתחת שיטת <a href="/mast/" target="_blank" rel="noopener" lang="en" dir="ltr">MAST</a>: <span class="m1">מודעות</span>, <span class="m2">מיומנות</span> ו<span class="m3">שינוי</span></p><p class="foot"><a href="/privacy/" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="/accessibility/" target="_blank" rel="noopener">הצהרת נגישות</a></p></div>
 </template>
 
 <script src="bowl.js?v={{ site.time | date: '%s' }}"></script>
@@ -215,13 +221,14 @@ textarea{min-height:92px;resize:none;display:block}
 (function(){
 'use strict';
 var VOICE={{ page.voice }}, B=window.Bowl, $=function(i){return document.getElementById(i)};
-var OPTIONS=['צעקתי יותר ממה שרציתי','אמרתי כן כשרציתי להגיד לא','עניתי "בסדר" כשזה לא היה בסדר','הייתי קשה עם עצמי','דחיתי את עצמי למחר, כל יום','משהו בזוגיות נסדק','התרחקתי ממישהי שחשובה לי','מישהו חסר לי','בעבודה זה לא הלך כמו שתכננתי','פחדתי, והרבה','נעלבתי ולא אמרתי','השוויתי את עצמי לכל העולם','התחלתי משהו ולא סיימתי','ויתרתי על משהו שרציתי','הייתי עייפה והמשכתי','קניתי יומן כדי להיות מסודרת. הוא ריק'];
+var OPTIONS=['צעקתי יותר ממה שרציתי','אמרתי כן כשרציתי להגיד לא','אמרתי "הכל טוב" כשלא היה טוב','הייתי קשה עם עצמי','ויתרתי על עצמי יותר מדי פעמים','דחיתי דברים שאני יודעת שאני צריכה לעשות','היה לנו לא פשוט בזוגיות','התרחקתי מחברה','מישהו חסר לי','בעבודה לא הלך לי','היו לי הרבה פחדים','נעלבתי ושתקתי','השוויתי את עצמי לאחרות','התחלתי דברים ולא סיימתי','הייתי גמורה והמשכתי כרגיל','קניתי יומן ולא פתחתי אותו'];
 var IDEAS=['למדתי לבקש סליחה מהילדים','התחלתי להגיד לא. לאט','גיליתי מי באמת חברה שלי','ביקשתי עזרה, וזה לא היה נורא','עכשיו אני אומרת כשנעלבתי','הבנתי כמה אני צריכה לישון'];
 var CRACK={{ page.crack_step }};
 var CLS=['cov','choose','stop','kin','pick','glue','crack','result','end'], MAX=12, MIN=3;
 /* לכל כלי צבע פתיחה משלו, ומה שבחרו לו נשמר לו כל עוד הדף פתוח */
 var tone={};
-function one(k){return{shape:k,color:tone[k]||B.SHAPES[k].color}}
+var pat='butterfly';
+function one(k){return{shape:k,color:tone[k]||B.SHAPES[k].color,motif:pat}}
 var st={step:0,d:one('pitcher'),words:[],crack:null,line:'',skip:true,mode:'line',saved:false};
 var cv=$('cv'),ctx=cv.getContext('2d'),app=$('app'),panel=$('panel'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var bowl=null,fr=null,demo=null,phase='',burst=0,view=1,crackT=1,glint=0,hint=0,raf=0,last=0,cardUrl=null,cardBlob=null,touched=false;
@@ -290,11 +297,23 @@ function repaint(){tint();if(ready(st.d.shape))bowl=B.paintBowl(st.d)}
 var thumbHook=null;
 function seg(el,items,cur,pick,color){el.innerHTML='';Object.keys(items).forEach(function(k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',k===cur);if(color){b.style.setProperty('--c',items[k].base);b.setAttribute('aria-label',items[k].name)}else b.textContent=items[k].n||items[k];b.onclick=function(){[].forEach.call(el.children,function(c){c.setAttribute('aria-pressed',c===b)});pick(k)};el.appendChild(b)})}
 var setup={
- 1:function(){seg(panel.querySelector('[data-k=shape]'),B.SHAPES,st.d.shape,function(v){st.d=one(v);repaint();draw();cols();name()});function cols(){seg(panel.querySelector('[data-k=color]'),B.COLORS,st.d.color,function(v){tone[st.d.shape]=v;st.d=one(st.d.shape);repaint();draw();name();thumb(Object.keys(B.SHAPES).indexOf(st.d.shape))},1)}cols();function name(){$('cn').textContent='בצבע '+B.COLORS[st.d.color].name;$('kn').textContent=B.SHAPES[st.d.shape].n;$('mn').textContent=T('{זאת|זה} שלי');cv.setAttribute('aria-label',T('ה@ שלך'))}name();
-  /* תמונה קטנה של כל כלי, */
-  var tq=0,box=panel.querySelector('[data-k=shape]');Object.keys(B.SHAPES).forEach(function(k,i){var b=box.children[i];b.setAttribute('aria-label',b.textContent);b.textContent=''});thumbs();thumbHook=function(k){if(box.isConnected)thumb(Object.keys(B.SHAPES).indexOf(k))};
-  function thumbs(){var my=++tq,ks=Object.keys(B.SHAPES),i=0;(function go(){if(my!==tq||!box.isConnected||i>=ks.length)return;if(!ready(ks[i])){i++;return go()}thumb(i);i++;setTimeout(go,0)})()}
-  function thumb(i){var c=B.paintBowl(one(Object.keys(B.SHAPES)[i]),.3),o=document.createElement('canvas');o.width=300;o.height=225;o.getContext('2d').drawImage(c,0,-29);box.children[i].replaceChildren(o)}},
+ 1:function(){
+  /* שלוש לשוניות: כלי, צבע, דוגמה. בכל רגע רואים רק אחת, והכלי למעלה מתעדכן */
+  var box=panel.querySelector('[data-k=opts]'),tab=null,tq=0,TB=[].slice.call(panel.querySelectorAll('[data-tab]'));
+  function name(){var s=B.SHAPES[st.d.shape];$('kn').textContent=s.n;$('cn').textContent=B.COLORS[st.d.color].name;$('pn').textContent=B.MOTIFS[pat];$('mn').textContent=T('{זאת|זה} שלי');cv.setAttribute('aria-label',T('ה@ שלך'))}
+  function pick(v){if(tab==='shape')st.d=one(v);else{if(tab==='color')tone[st.d.shape]=v;else pat=v;st.d=one(st.d.shape)}repaint();draw();name()}
+  function open(t){tab=t;TB.forEach(function(b){var on=b.dataset.tab===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+    var it=t==='shape'?B.SHAPES:t==='color'?B.COLORS:B.MOTIFS;box.className='seg '+(t==='color'?'col':'pic');box.setAttribute('aria-labelledby','t'+(t==='shape'?1:t==='color'?2:3));
+    seg(box,it,t==='shape'?st.d.shape:t==='color'?st.d.color:pat,pick,t==='color');
+    if(t!=='color'){[].forEach.call(box.children,function(b){b.setAttribute('aria-label',b.textContent);b.textContent=''});thumbs()}if(t!=='color')box.parentNode.style.minHeight=box.offsetHeight+'px'}
+  function thumbs(){var my=++tq,t=tab,ks=Object.keys(t==='shape'?B.SHAPES:B.MOTIFS),i=0;(function go(){if(my!==tq||tab!==t||!box.isConnected||i>=ks.length)return;thumb(i,ks[i]);i++;setTimeout(go,0)})()}
+  function thumb(i,k){var o=document.createElement('canvas'),x=o.getContext('2d'),d;o.width=300;o.height=225;
+    if(tab==='shape'){if(!ready(k))return;x.drawImage(B.paintBowl(one(k),.3),0,-29)}
+    else{d=one(st.d.shape);d.motif=k;if(!ready(d.shape)||(k!=='butterfly'&&!B.SHAPES[d.shape].fix))return;var c=B.paintBowl(d,.8),z=B.zoom(d.shape,k);o.className='sw';x.drawImage(c,z[0]*.8,z[1]*.8,z[2]*.8,z[3]*.8,0,0,300,225)}
+    box.children[i].replaceChildren(o)}
+  thumbHook=function(k){if(!box.isConnected)return;if(tab==='shape')thumb(Object.keys(B.SHAPES).indexOf(k),k);else if(tab==='motif'&&k===st.d.shape)thumbs()};
+  TB.forEach(function(b,i){b.onclick=function(){open(b.dataset.tab)};b.onkeydown=function(e){var g=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?2:0;if(g){var n=TB[(i+g)%3];open(n.dataset.tab);n.focus()}}});
+  name();open('shape')},
  3:function(){var k=ready('deep')?'deep':st.d.shape,c=k===st.d.shape&&st.d.color===B.SHAPES[k].color?'sage':B.SHAPES[k].color,d={shape:k,color:c};if(!demo||demo.k!==k+c)demo={k:k+c,bowl:B.paintBowl(d),fr:B.fracture(d,['א','ב','ג','ד','ה'],2)}
    demo.fr.seams.forEach(function(s){s.pts.forEach(function(p){p.v=0})});glint=.1;var S=demo.fr.seams,n=S.length;tween(5200,function(q){S.forEach(function(s,i){var t=(q*(n+2)-i)/3;s.pts.forEach(function(p,j){p.v=Math.max(0,Math.min(1,(t*1.2-j/s.pts.length)*4))})})})},
  4:function(){var box=$('chips'),inp=$('ownt'),add=$('own').querySelector('button');
@@ -316,7 +335,8 @@ var setup={
  7:function(){var txt=!st.skip&&clean(st.line);if(txt?st.mode==='quote':(st.mode==='line'||st.mode==='both'))st.mode=txt?'line':'quote';
    seg($('mode'),txt?{line:'מה שיצא לי',both:'גם הסדק',bowl:T('רק ה@')}:{quote:'עם משפט',bowl:T('רק ה@')},st.mode,function(k){st.mode=k;st.saved=false;make()});
    var img=document.createElement('img');img.className='cardimg';img.id='cimg';$('stage').appendChild(img);cv.hidden=true;
-   $('save').onclick=function(){if(!cardBlob)return;var a=document.createElement('a');a.href=cardUrl;a.download='kintsugi-2026.jpg';document.body.appendChild(a);a.click();a.remove();st.saved=true;$('sn').textContent='התמונה ירדה לטלפון. אם היא לא בגלריה, חפשי בהורדות.'};
+   var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+   $('save').onclick=function(){if(!cardBlob)return;var sf=new File([cardBlob],'kintsugi-2026.jpg',{type:'image/jpeg'});if(ios&&navigator.canShare&&navigator.canShare({files:[sf]})){$('sn').textContent='בחלון שנפתח בוחרים בשמירת התמונה. אפשר גם ללחוץ לחיצה ארוכה על התמונה.';navigator.share({files:[sf]}).then(function(){st.saved=true}).catch(function(){});return}var a=document.createElement('a');a.href=cardUrl;a.download='kintsugi-2026.jpg';document.body.appendChild(a);a.click();a.remove();st.saved=true;$('sn').textContent='התמונה ירדה לטלפון. אם היא לא בגלריה, חפשי בהורדות.'};
    var f=null;try{f=new File([new Blob(['x'],{type:'image/jpeg'})],'a.jpg',{type:'image/jpeg'})}catch(e){}
    if(!(f&&navigator.canShare&&navigator.canShare({files:[f]}))){$('share').hidden=true;$('acts').classList.add('one')}
    $('share').onclick=function(){if(!cardBlob)return;navigator.share({files:[new File([cardBlob],'kintsugi-2026.jpg',{type:'image/jpeg'})]}).then(function(){st.saved=true}).catch(function(){})};make()},
@@ -346,9 +366,11 @@ history.replaceState({s:0},'');
 repaint();show(0);
 /* הציורים נטענים ברקע, הקנקן ראשון. ציור שלא נטען מקבל עוד ניסיון, ואם גם הוא נכשל הכלי פשוט לא מוצג */
 function load(k,again){var S=B.SHAPES[k],im=new Image();
-  im.onload=function(){(im.decode?im.decode():Promise.resolve()).catch(function(){}).then(function(){S.im=im;var mine=k===st.d.shape;if(mine)repaint();if(st.step===1&&thumbHook)thumbHook(k);if(mine){draw();if(st.wait){st.wait=false;next()}}})};
+  im.onload=function(){(im.decode?im.decode():Promise.resolve()).catch(function(){}).then(function(){S.im=im;patch(k);var mine=k===st.d.shape;if(mine)repaint();if(st.step===1&&thumbHook)thumbHook(k);if(mine){draw();if(st.wait){st.wait=false;next()}}})};
   im.onerror=function(){if(!again)return setTimeout(function(){load(k,1)},900);if(Object.keys(B.SHAPES).length<2)return;delete B.SHAPES[k];if(st.d.shape===k)st.d=one(Object.keys(B.SHAPES)[0]);repaint();if(st.step===1)show(1);else draw()};
   im.src=S.src+(again?'?2':'')}
+/* הבסיס הנקי, לדוגמאות האחרות */
+function patch(k,again){var S=B.SHAPES[k],im=new Image();im.onload=function(){S.fix=im;if(k===st.d.shape&&pat!=='butterfly'){repaint();draw()}if(st.step===1&&thumbHook)thumbHook(k)};im.onerror=function(){if(!again)setTimeout(function(){patch(k,1)},900)};im.src=S.src.replace('.webp','-clean.webp')+(again?'?2':'')}
 Object.keys(B.SHAPES).forEach(function(k){load(k)});
 document.fonts&&document.fonts.load('800 40px Assistant','אבג').then(function(){document.fonts.load('500 40px Assistant','אבג 123')});
 })();
