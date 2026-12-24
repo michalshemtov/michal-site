@@ -112,7 +112,9 @@ form.querySelectorAll('.chips').forEach(function(g){g.addEventListener('click',f
   if(g.dataset.name==='type')who(t.dataset.v);
   if(g.dataset.name==='type')document.getElementById('bk-note-l').textContent=t.dataset.v==='other'?'במשפט אחד, במה מדובר?':'משפט אחד על מה שמביא אתכם (לא חובה)'})});
 var q=new URLSearchParams(location.search).get('t');if(q&&TYPES[q]){var pre=form.querySelector('[data-name=type] [data-v='+q+']');pre&&pre.click()}
-form.addEventListener('submit',function(e){e.preventDefault();
+/* המייל לא נשלח לגוגל: תג גוגל קורא שדות מייל בכל אירוע מילוי או שליחה של טופס. לכן עוצרים את change ואת submit ב-window לפני שהם מגיעים לתג, ומרוקנים את השדה לפני אירועי ההמרה. */
+window.addEventListener('change',function(e){if(e.target.form===form)e.stopImmediatePropagation()},true);
+window.addEventListener('submit',function(e){if(e.target!==form)return;e.preventDefault();e.stopImmediatePropagation();
   var name=document.getElementById('bk-name').value.trim(),phone=document.getElementById('bk-phone').value.trim(),email=document.getElementById('bk-email').value.trim(),note=document.getElementById('bk-note').value.trim(),err=document.getElementById('bk-err');
   var miss=[];if(!sel.type)miss.push('במה מדובר');if(!sel.place)miss.push('איפה');if(!sel.date)miss.push('יום');if(!sel.hour)miss.push('שעה');if(!name)miss.push('שם');if(!/^0?5\d[\d\s-]{7,9}$|^\+?972[\d\s-]{8,11}$/.test(phone))miss.push('טלפון נייד');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))miss.push('מייל');if(sel.type==='other'&&!note)miss.push('במה מדובר (במשפט אחד)');
   if(miss.length){err.textContent='חסר: '+miss.join(', ')+'.';err.hidden=false;return}err.hidden=true;
@@ -120,9 +122,10 @@ form.addEventListener('submit',function(e){e.preventDefault();
   url='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
   if(CAL&&!sent){sent=true;try{var fd=new URLSearchParams({a:'new',type:sel.type,place:sel.place,date:sel.iso,hour:sel.hour,name:name,note:note,phone:phone,email:email});
     if(!(navigator.sendBeacon&&navigator.sendBeacon(CAL,fd)))fetch(CAL,{method:'POST',mode:'no-cors',body:fd,keepalive:true})}catch(x){}}
+  document.getElementById('bk-email').value='';form.querySelectorAll('.mailcheck').forEach(function(m){m.remove()});
   if(!window.__bkConv&&window.gtag&&CONV){window.__bkConv=true;gtag('event','conversion',{send_to:CONV});gtag('event','generate_lead',{booking_type:sel.type,booking_place:sel.place})}
   form.hidden=true;var done=document.getElementById('bk-done');done.hidden=false;done.focus();
-  var w=window.open(url,'_blank');if(!w)window.location.href=url});
+  var w=window.open(url,'_blank');if(!w)window.location.href=url},true);
 document.getElementById('bk-again').addEventListener('click',function(e){e.preventDefault();if(url){var w=window.open(url,'_blank');if(!w)window.location.href=url}});
 })();
 </script>
