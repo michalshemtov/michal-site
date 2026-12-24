@@ -5,8 +5,8 @@ sitemap: false
 gift: הכלי שלי
 # המתנה של הקפסולה, סוף 2026. דף נסתר: לא בתפריט, לא במפת האתר ומוסתר מגוגל.
 # התאריך של הריטריטון נמשך לבד מ-_data/settings.yml (retreat.next_date).
-# הקריינות של מיכל: שמים בתיקייה הזו voice-1.mp3 (עצרי), voice-2.mp3 (קינצוגי), voice-3.mp3 (סיום), ומשנים ל-voice: true
-voice: false
+# הקריינות: voice-1.mp3 (עצרי), voice-2.mp3 (קינצוגי), voice-3.mp3 (סיום). כדי להוריד את הכפתור משנים ל-false. מחליפים קובץ? להעלות את המספר אחרי v= בקוד
+voice: true
 # המסך "מה יצא לך מהסדק הזה". כדי להוריד אותו לגמרי משנים ל-false
 crack_step: true
 ---
@@ -58,7 +58,7 @@ p{margin:0;text-wrap:pretty}
 .link{border:0;background:none;text-decoration:underline;text-underline-offset:4px;color:var(--soft);min-height:44px;padding:8px 4px;font-size:16.5px}
 .say{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;border:0;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--gold);border-radius:999px;padding:7px 20px 7px 8px;min-height:52px;font-weight:700}
 .say b{width:38px;height:38px;border-radius:50%;background:var(--gold);display:grid;place-items:center;flex:none}
-.say b::before{content:"";border-style:solid;border-width:8px 13px 8px 0;border-color:transparent #fff transparent transparent;margin-left:3px}
+.say b::before{content:"";border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff;margin-left:4px}
 .say[aria-pressed=true] b::before{border:0;width:13px;height:14px;border-inline:4.5px solid #fff;margin:0}
 .opts{display:grid;gap:12px}
 .opts div{display:grid;gap:5px}
@@ -283,10 +283,10 @@ cv.addEventListener('pointermove',function(e){if(!lastP||phase!=='glue')return;v
 /* ---------- הקראה ---------- */
 /* כפתור ההקשבה מופיע רק כשיש הקלטות אמיתיות (voice: true). אין הקראה של הטלפון */
 var audio=null,talking=null;
-function setupSay(){var b=panel.querySelector('.say');if(!VOICE||!b||b.dataset.ready)return;b.dataset.ready=1;b.hidden=false;label(b,false);b.onclick=function(){if(talking===b)hush();else speak(b)}}
-function label(b,on){b.setAttribute('aria-pressed',on);b.firstElementChild.textContent=on?'לעצור':'להקשיב'}
+function setupSay(){var b=panel.querySelector('.say');if(!VOICE||!b||b.dataset.ready)return;b.dataset.ready=1;b.hidden=false;label(b,false);b.onclick=function(){if(talking!==b)speak(b);else if(audio.paused){label(b,true);audio.play().catch(hush)}else{audio.pause();label(b,false,1)}}}
+function label(b,on,mid){b.setAttribute('aria-pressed',on);b.firstElementChild.textContent=on?'לעצור רגע':mid?'להמשיך להקשיב':'להקשיב'}
 function hush(){if(audio){audio.pause();audio=null}if(talking&&talking.isConnected)label(talking,false);talking=null}
-function speak(b){hush();talking=b;label(b,true);var end=function(){if(talking===b)hush()};audio=new Audio('voice-'+b.dataset.voice+'.mp3');audio.onended=end;audio.onerror=end;audio.play().catch(end)}
+function speak(b){hush();talking=b;label(b,true);var end=function(){if(talking===b)hush()};audio=new Audio('voice-'+b.dataset.voice+'.mp3?v=1');audio.onended=end;audio.onerror=end;audio.play().catch(end)}
 addEventListener('pagehide',hush);
 
 /* ---------- מסכים ---------- */
