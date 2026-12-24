@@ -209,6 +209,9 @@ function grow(d,g,ids){
     if(S.exits.some(function(z){return Math.abs(z[1]-e[1])>bh*.72&&Math.abs(z[0]-e[0])<bw*.17}))k+=5;return k}
   function vert(L){var a=L[0],b=L[L.length-1];S.cracks.length;return Math.abs(b[1]-a[1])>bh*.55&&Math.abs(b[0]-a[0])<bw*.12?4:0}
   function areas(P,two){var a=[],b=[];P.cells.forEach(function(p){(inside(two[0],p[0],p[1])?a:b).push(p)});return[a,b]}
+  /* שהזהב יגיע לכל הכלי: כמה מהגוף נשאר רחוק מכל סדק */
+  var reach=Math.sqrt(bw*bh)*.2,far=an.grid.filter(function(p,z){return z%5===0});function bare(L){var q=0,z,y,ok;for(z=0;z<far.length;z++){ok=1;for(y=0;y<L.length;y+=3)if(Math.abs(L[y][0]-far[z][0])<reach&&Math.abs(L[y][1]-far[z][1])<reach){ok=0;break}q+=ok}return q/(an.grid.length/5)}
+  S.cracks.forEach(function(c){far=far.filter(function(f){return minD(f,c.vis)>reach})});
   var first=S.rad.length<S.nr&&n<=S.nr;
   if(first){
     for(i=0;i<34;i++){
@@ -221,7 +224,7 @@ function grow(d,g,ids){
       if(n>2&&vis.some(function(p,z){return z>8&&z<vis.length-1&&minD(p,P.poly)<20}))k+=5;
       /* גם הקו הכולל, דרך נקודת המכה, לא נעשה ישר */
       S.cracks.forEach(function(o){var a=o.vis[o.vis.length-1],b=vis[vis.length-1],z=adiff(Math.atan2(a[1]-S.hub[1],a[0]-S.hub[0]),Math.atan2(b[1]-S.hub[1],b[0]-S.hub[0]));if(z>2.75)k+=(z-2.75)*16+2});
-      k+=flyCost(vis)+exitCost(w.exit)+vert(vis)+r()*1.2;
+      k+=flyCost(vis)+exitCost(w.exit)+vert(vis)+r()*1.2+bare(vis)*(n===1?7:11);
       if(!best||k<best.k)best={k:k,w:w,pi:pi,vis:vis,ang:ang}}
     if(best){var w=best.w,P=S.pieces[best.pi];S.rad.push(best.ang);S.exits.push(w.exit);
       if(n===1){S.cracks.push({full:w.pts,vis:best.vis,lvl:0,k:0})}
@@ -239,7 +242,7 @@ function grow(d,g,ids){
       var j0=nearest(V,w.hit),gap=Math.min(Math.abs(j0-vi),V.length-Math.abs(j0-vi));if(gap<9)continue;
       var jm=S.joints.concat([S.hub]).length?minD(st,S.joints.concat([S.hub])):1e9;if(jm<48)k+=(48-jm)/9;if(!w.exit){var j2=minD(V[j0],S.joints.concat([S.hub]));if(j2<44)k+=(44-j2)/9}
       if(vis.some(function(p,z){return z>6&&z<vis.length-6&&minD(p,V)<20}))k+=5;
-      k+=flyCost(vis)+exitCost(w.exit)+vert(vis)+r();if(best&&k>best.k)continue;
+      k+=flyCost(vis)+exitCost(w.exit)+vert(vis)+r()+bare(vis)*11;if(best&&k>best.k)continue;
       var L=[st].concat(w.pts),two=cutPoly(V,vi,j0,w.pts),ar=areas(P,two),sm=Math.min(ar[0].length,ar[1].length)/total;if(sm<.016)continue;
       k+=Math.abs(Math.log(sm/target))*1.5;
       if(!best||k<best.k)best={k:k,pi:pick.z,two:two,ar:ar,vis:[st].concat(vis),w:w,st:st,end:w.exit?null:V[j0]}}
