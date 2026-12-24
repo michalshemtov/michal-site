@@ -69,8 +69,8 @@ products:
     name: "ריטריטון | לפגוש אותך"
     single_price: 350          # מפגש בודד, בש"ח
     pack_price: 900            # חבילה של 3 מפגשים, בש"ח
-    next_date: "יום שני, 11.1.2027, 18:00-22:00"   # התאריך הבא, כמו שיופיע באתר. ריק = "התאריך הפנוי הבא יתעדכן בקרוב". לדוגמה: "יום ראשון, 18.1.2027, 18:00-22:00"
-    next_date_en: "Monday, January 11, 2027, 6:00-10:00 PM"   # אותו תאריך, לעמוד הריטריטון באנגלית. ריק = "The next available date will be announced soon"
+    next_date: "יום שני, 11.1.2027, 16:00-20:00"   # התאריך הבא, כמו שיופיע באתר. ריק = "התאריך הפנוי הבא יתעדכן בקרוב". לדוגמה: "יום ראשון, 18.1.2027, 18:00-22:00"
+    next_date_en: "Monday, January 11, 2027, 4:00-8:00 PM"   # אותו תאריך, לעמוד הריטריטון באנגלית. ריק = "The next available date will be announced soon"
     location: "אשכולות"
     waze: "https://waze.com/ul?ll=31.391171,34.904856&navigate=yes"
     buy_link: "https://secure.cardcom.solutions/EA/EA5/3O4NLV3LOkqTZqY2Qn5tAA/PaymentSP"
