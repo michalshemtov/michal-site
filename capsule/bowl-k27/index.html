@@ -258,7 +258,7 @@ function seamDone(s){buzz(12);var d=fr.seams.filter(function(q){return q.done}).
   [s.a,s.b].forEach(function(i){var c=fr.cells[i];if(c.text&&!c.told&&c.seams.every(function(q){return q.done})){c.told=true;cap(c.text)}});
   if(d===fr.seams.length)setTimeout(glued,350)}
 function glued(){if(phase!=='glue')return;phase='done';fr.cells.forEach(function(c){c.loose=0});buzz([20,60,30]);tween(1500,function(q){glint=ease(q)*.9});
-  $('gh').textContent=T('{מחוברת|מחובר}.');cap(T('השבר קיים, ורואים אותו. ועכשיו {היא חזקה|הוא חזק} יותר, יפה יותר, ויש {לה|לו} סיפור.'));$('auto').hidden=true;$('mt').hidden=true;$('gb').hidden=false;$('gb').textContent='להמשיך';$('gb').onclick=next}
+  $('gh').textContent=T('{מחוברת|מחובר}.');cap(T('השבר קיים, ורואים אותו. ועכשיו ה@ {חזקה|חזק} יותר, יפה יותר, ויש {לה|לו} סיפור.'));$('auto').hidden=true;$('mt').hidden=true;$('gb').hidden=false;$('gb').textContent='להמשיך';$('gb').onclick=next}
 
 /* ---------- אצבע על הסדק ---------- */
 var lastP=null;
