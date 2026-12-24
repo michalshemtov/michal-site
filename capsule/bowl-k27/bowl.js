@@ -12,8 +12,8 @@ var COLORS={
 };
 /* לכל כלי צורה משלו וגם מרקם משלו. n: השם, f: לשון נקבה. prof: רוחב הגוף מהשפה (0) ועד הבסיס (1). mz: איפה בגוף יושב הציור */
 var SHAPES={
-  /* ציור מוכן: src היא התמונה החתוכה. כשמגיע ציור לכלי נוסף, מחליפים את השורה שלו בשורה כזאת */
-  pitcher:{n:'קנקן',color:'rose',src:'kankan.webp'},
+  /* ציור מוכן: src היא התמונה החתוכה, fly הם הפרפרים שבציור (מרכז ורדיוס, ביחס לתמונה), כדי שסדק לא ירוץ על השוליים שלהם. כשמגיע ציור לכלי נוסף, מחליפים את השורה שלו בשורה כזאת */
+  pitcher:{n:'קנקן',color:'rose',src:'kankan.webp',fly:[[.578,.322,.058],[.186,.546,.064],[.584,.762,.064]]},
   jug:{color:'sage',n:'כד',tex:'hills',cx:470,cy:168,rx:138,ry:40,D:596,spout:1,mz:[.46,.86],mk:.86,prof:[[1,0],[.8,.09],[.8,.2],[1.3,.36],[1.8,.55],[1.82,.7],[1.4,.89],[.98,1]],
     parts:[{b:[[530,250],[800,110],[880,400],[655,535]],w:[46,36]}]},
   deep:{color:'peach',n:'קערה',f:1,tex:'drip',cx:500,cy:335,rx:395,ry:165,D:385,prof:[[1,0],[.985,.2],[.9,.48],[.7,.78],[.4,1]]},
@@ -189,51 +189,182 @@ function paintBowl(d,k){
   cv.geo=g;return cv;
 }
 
-/* ---------- שבירה: כל בחירה היא נקודה, וסביבה חתיכה ---------- */
-function seedsFor(d,words,shards){
-  var g=geometry(d.shape),s=g.s,out=[],key=d.shape+d.color+d.motif;
-  function put(id,named,dmin){var r=rng(key+'|'+id),best=null,bd=-1;for(var k=0;k<90;k++){var x=g.box[0]+r()*g.box[2],y=g.box[1]+r()*g.box[3];if(!g.has(x-48,y)||!g.has(x+48,y)||!g.has(x,y-34)||!g.has(x,y+38))continue;
-      var m=1e9;out.forEach(function(o){m=Math.min(m,Math.hypot(o.x-x,(o.y-y)*1.15))});if(m>=dmin){best=[x,y];break}if(m>bd){bd=m;best=[x,y]}}
-    out.push({x:best[0],y:best[1],text:named?id:null})}
-  put('__base',false,0);
-  words.forEach(function(w,i){put(w,true,i<5?250:i<9?200:165)});
-  for(var i=0;i<shards;i++)put('__s'+i+words.join('·'),false,115);
-  return out;
+/* ---------- שבירה ----------
+   מכה בנקודה שלא במרכז, ממנה יוצאים סדקים לא שווים, ואליהם מתחברים סדקים משניים. כל בחירה פותחת סדק אחד.
+   הידית נשברת לבד, במקום ובזווית משלה, ואף פעם לא בהמשך של סדק מהגוף. */
+var GQ=4,GW=W/GQ,GH=H/GQ;
+/* אנטומיה: מה גוף ומה ידית. ידית היא חלק דק שמחובר לגוף בשני מקומות */
+function anatomy(g){
+  if(g.an)return g.an;
+  var N=GW*GH,m=new Uint8Array(N),i,x,y,k,RAD=11;
+  for(y=0;y<GH;y++)for(x=0;x<GW;x++)m[y*GW+x]=g.has(x*GQ+2,y*GQ+2)?1:0;
+  function dist(on){var d=new Float32Array(N),a=1,b=1.414;for(i=0;i<N;i++)d[i]=on(i)?0:1e6;
+    for(y=1;y<GH;y++)for(x=1;x<GW-1;x++){i=y*GW+x;d[i]=Math.min(d[i],d[i-1]+a,d[i-GW]+a,d[i-GW-1]+b,d[i-GW+1]+b)}
+    for(y=GH-2;y>=0;y--)for(x=GW-2;x>0;x--){i=y*GW+x;d[i]=Math.min(d[i],d[i+1]+a,d[i+GW]+a,d[i+GW+1]+b,d[i+GW-1]+b)}return d}
+  var inn=dist(function(i){return!m[i]||i<GW||i>=N-GW}),op=dist(function(i){return inn[i]>RAD}),lab=new Int16Array(N),area=0,comps=[],handles=[];
+  for(i=0;i<N;i++){area+=m[i];if(m[i]&&op[i]>RAD+.7)lab[i]=-1}
+  function near(i){return[i-1,i+1,i-GW,i+GW]}
+  function flood(st,ok,put){var q=[st],o=[];put(st);while(q.length){var c=q.pop();o.push(c);near(c).forEach(function(n){if(n>=0&&n<N&&ok(n)){put(n);q.push(n)}})}return o}
+  for(i=0;i<N;i++)if(lab[i]===-1)comps.push(flood(i,function(n){return lab[n]===-1},function(n){lab[n]=comps.length+1}));
+  comps.forEach(function(c,ci){
+    var id=ci+1,ct={},cl=[];if(c.length>area*.012)c.forEach(function(i){near(i).forEach(function(n){if(m[n]&&!lab[n])ct[i]=1})});
+    var keys=Object.keys(ct).map(Number),left={};keys.forEach(function(k){left[k]=1});
+    while(keys.some(function(k){return left[k]})){var st=keys.filter(function(k){return left[k]})[0],q=[st],o=[];left[st]=0;while(q.length){var a=q.pop();o.push(a);keys.forEach(function(b){if(left[b]&&Math.abs(a%GW-b%GW)<4&&Math.abs((a/GW|0)-(b/GW|0))<4){left[b]=0;q.push(b)}})}cl.push(o)}
+    cl.sort(function(a,b){return b.length-a.length});
+    if(cl.length<2){c.forEach(function(i){lab[i]=0});return}
+    /* מרחק לאורך הידית, מחיבור לחיבור */
+    var A=cl[0],Z=cl[1],u=new Float32Array(N).fill(-1),q=A.slice(),h=0;A.forEach(function(i){u[i]=0});
+    while(h<q.length){var a=q[h++];near(a).forEach(function(n){if(lab[n]===id&&u[n]<0){u[n]=u[a]+1;q.push(n)}})}
+    var end=Math.min.apply(0,Z.map(function(i){return u[i]})),bins=[],nb=Math.max(8,Math.round(end/4));
+    c.forEach(function(i){if(u[i]<0||u[i]>end)return;var b=Math.min(nb-1,Math.floor(u[i]/end*nb)),o=bins[b]||(bins[b]=[0,0,0]);o[0]+=i%GW*GQ+2;o[1]+=(i/GW|0)*GQ+2;o[2]++});
+    var line=bins.filter(Boolean).map(function(o){return[o[0]/o[2],o[1]/o[2]]});for(k=0;k<3;k++)line=line.map(function(p,z){var a=line[Math.max(0,z-1)],b=line[Math.min(line.length-1,z+1)];return z&&z<line.length-1?[(a[0]+2*p[0]+b[0])/4,(a[1]+2*p[1]+b[1])/4]:p});
+    function cen(a){var x=0,y=0;a.forEach(function(i){x+=i%GW*GQ+2;y+=(i/GW|0)*GQ+2});return[x/a.length,y/a.length]}
+    /* מסכה רכה של הידית, קצת רחבה מהקו שלה כלפי חוץ */
+    var hc=mk(GW,GH),hx=hc.getContext('2d'),dd=hx.createImageData(GW,GH);for(i=0;i<N;i++){var on=lab[i]===id;if(!on&&!m[i])for(var dy=-2;dy<3&&!on;dy++)for(var dx=-2;dx<3;dx++)if(lab[i+dy*GW+dx]===id){on=true;break}if(on)dd.data[i*4+3]=255}hx.putImageData(dd,0,0);
+    handles.push({id:id,line:line,mask:hc,ends:[cen(A),cen(Z)],contact:A.concat(Z).map(function(i){return[i%GW*GQ+2,(i/GW|0)*GQ+2]})})});
+  function at(x,y){x=x/GQ|0;y=y/GQ|0;return x<0||y<0||x>=GW||y>=GH?-1:m[y*GW+x]?lab[y*GW+x]:-1}
+  var grid=[],bx=[1e9,1e9,-1e9,-1e9],sx=0,sy=0;for(y=8;y<H;y+=16)for(x=8;x<W;x+=16)if(at(x,y)===0){grid.push([x,y]);sx+=x;sy+=y;bx=[Math.min(bx[0],x),Math.min(bx[1],y),Math.max(bx[2],x),Math.max(bx[3],y)]}
+  return g.an={at:at,body:function(x,y){return at(x,y)===0},handles:handles,grid:grid,c:[sx/grid.length,sy/grid.length],box:bx};
+}
+function dst(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])}
+function minD(p,pts){var m=1e9;for(var i=0;i<pts.length;i++){var d=(p[0]-pts[i][0])*(p[0]-pts[i][0])+(p[1]-pts[i][1])*(p[1]-pts[i][1]);if(d<m)m=d}return Math.sqrt(m)}
+function adiff(a,b){var d=Math.abs(a-b)%6.2832;return d>Math.PI?6.2832-d:d}
+/* סדק: קטעים באורך לא אחיד, קשת קלה בכל קטע ושבירת כיוון ביניהם */
+function walk(r,an,st,ang,stop,max){
+  var p=[st[0],st[1]],base=ang,cur=ang,o=[],seg=0,arc=0,S=7,out=false,exit=null,len=0;
+  while(len<max){
+    if(seg<=0){seg=34+r()*r()*120;arc=(r()-.5)*.011*S;cur=base+(r()-.5)*1.25;if(len>60&&r()<.3)base+=(r()-.5)*.9}
+    if(out){var t=Math.atan2(p[1]-an.c[1],p[0]-an.c[0]);cur=t}
+    cur+=arc;p=[p[0]+Math.cos(cur)*S,p[1]+Math.sin(cur)*S];len+=S;seg-=S;
+    var q=[p[0]+(r()-.5)*1.9,p[1]+(r()-.5)*1.9],b=an.body(q[0],q[1]);
+    if(out&&b&&dst(q,exit)>22)return null;
+    if(!b&&!out){out=true;exit=q}
+    if(stop&&stop(q)){return{pts:o,hit:q,exit:exit,ang:ang}}
+    o.push(q);
+    if(q[0]<-55||q[1]<-55||q[0]>W+55||q[1]>H+55)return{pts:o,hit:q,exit:exit,ang:ang}}
+  return stop===null?{pts:o,exit:null,ang:ang}:null}
+function frame(){var o=[],a=-60,b=W+60,c=H+60,k;for(k=a;k<b;k+=10)o.push([k,a]);for(k=a;k<c;k+=10)o.push([b,k]);for(k=b;k>a;k-=10)o.push([k,c]);for(k=c;k>a;k-=10)o.push([a,k]);return o}
+function nearest(V,p){var b=0,m=1e9;for(var i=0;i<V.length;i++){var d=dst(V[i],p);if(d<m){m=d;b=i}}return b}
+function cutPoly(V,i,j,L){var A=[],B=[],k;for(k=i;;k=(k+1)%V.length){A.push(V[k]);if(k===j)break}for(k=j;;k=(k+1)%V.length){B.push(V[k]);if(k===i)break}return[A.concat(L.slice().reverse()),B.concat(L)]}
+var steps={};
+/* המצב אחרי k בחירות. כל בחירה מוסיפה סדק אחד ולא מזיזה את הקודמים */
+function grow(d,g,ids){
+  var key=d.shape+'|'+ids.join('|');if(steps[key])return steps[key];
+  var an=anatomy(g),n=ids.length,bx=an.box,bw=bx[2]-bx[0],bh=bx[3]-bx[1],flies=(g.s.fly||[]).map(function(f){return[g.at[0]+f[0]*g.at[2],g.at[1]+f[1]*g.at[3],f[2]*g.at[2]]});
+  if(!n){return steps[key]={pieces:[{poly:frame(),cells:an.grid}],cracks:[],exits:[],hub:null}}
+  var prev=grow(d,g,ids.slice(0,-1)),r=rng(key),S={pieces:prev.pieces.slice(),cracks:prev.cracks.slice(),exits:prev.exits.slice(),hub:prev.hub,rad:prev.rad,joints:(prev.joints||[]).slice()},total=an.grid.length,best=null,c,i;
+  if(!S.hub){for(i=0;i<60;i++){var side=r()<.5?-1:1,q=[an.c[0]+side*bw*(.1+r()*.17),an.c[1]+bh*(-.24+r()*.36)];if(!an.body(q[0],q[1])||![[60,0],[-60,0],[0,60],[0,-60]].every(function(o){return an.body(q[0]+o[0],q[1]+o[1])}))continue;var f=flies.length?Math.min.apply(0,flies.map(function(z){return dst(z,q)/z[2]})):9;if(!S.hub||f>1.5){S.hub=q;if(f>1.5)break}}S.rad=[];S.nr=r()<.55?3:4}
+  S.nr=S.nr||prev.nr;S.rad=(S.rad||[]).slice();
+  function flyCost(L){var k=0;flies.forEach(function(z){var m=1e9;L.forEach(function(p){m=Math.min(m,dst(p,z)/z[2])});if(m>.3&&m<1.12)k+=5;else if(m<=.3)k+=.8});return k}
+  function exitCost(e){if(!e)return 0;var k=0;an.handles.forEach(function(h){var m=minD(e,h.contact);if(m<95)k+=2+(95-m)/9});var m=S.exits.length?minD(e,S.exits):1e9;if(m<90)k+=(90-m)/14;
+    /* לא קו שיורד ישר מהשפה לבסיס */
+    if(S.exits.some(function(z){return Math.abs(z[1]-e[1])>bh*.72&&Math.abs(z[0]-e[0])<bw*.17}))k+=5;return k}
+  function vert(L){var a=L[0],b=L[L.length-1];S.cracks.length;return Math.abs(b[1]-a[1])>bh*.55&&Math.abs(b[0]-a[0])<bw*.12?4:0}
+  function areas(P,two){var a=[],b=[];P.cells.forEach(function(p){(inside(two[0],p[0],p[1])?a:b).push(p)});return[a,b]}
+  var first=S.rad.length<S.nr&&n<=S.nr;
+  if(first){
+    for(i=0;i<34;i++){
+      var ang=r()*6.283,k=0;S.rad.forEach(function(a){var z=adiff(a,ang);if(z<.85)k+=(0.85-z)*14;if(z>2.72)k+=(z-2.72)*14+1.5});
+      if(n===1&&Math.abs(Math.cos(ang))<.4)k+=2;if(k>7)continue;
+      var pi=-1;S.pieces.forEach(function(P,z){if(pi<0&&inside(P.poly,S.hub[0]+Math.cos(ang)*16,S.hub[1]+Math.sin(ang)*16))pi=z});if(pi<0)continue;
+      var P=S.pieces[pi],L1=n===2?S.cracks[0].full:null,w=walk(r,an,S.hub,ang,function(q){return!inside(P.poly,q[0],q[1])},1900);if(!w||!w.exit)continue;
+      if(L1&&w.pts.some(function(p,z){return z>7&&minD(p,L1)<34}))continue;
+      var vis=w.pts.filter(function(p){return an.body(p[0],p[1])});if(vis.length<9)continue;
+      if(n>2&&vis.some(function(p,z){return z>8&&z<vis.length-1&&minD(p,P.poly)<20}))k+=5;
+      /* גם הקו הכולל, דרך נקודת המכה, לא נעשה ישר */
+      S.cracks.forEach(function(o){var a=o.vis[o.vis.length-1],b=vis[vis.length-1],z=adiff(Math.atan2(a[1]-S.hub[1],a[0]-S.hub[0]),Math.atan2(b[1]-S.hub[1],b[0]-S.hub[0]));if(z>2.75)k+=(z-2.75)*16+2});
+      k+=flyCost(vis)+exitCost(w.exit)+vert(vis)+r()*1.2;
+      if(!best||k<best.k)best={k:k,w:w,pi:pi,vis:vis,ang:ang}}
+    if(best){var w=best.w,P=S.pieces[best.pi];S.rad.push(best.ang);S.exits.push(w.exit);
+      if(n===1){S.cracks.push({full:w.pts,vis:best.vis,lvl:0,k:0})}
+      else{var i0,j0,L;if(n===2){var a=S.cracks[0].full;i0=nearest(P.poly,a[a.length-1]);j0=nearest(P.poly,w.hit);L=a.slice().reverse().concat([S.hub],w.pts)}else{i0=nearest(P.poly,S.hub);j0=nearest(P.poly,w.hit);L=w.pts}
+        var two=cutPoly(P.poly,i0,j0,L),ar=areas(P,two);S.pieces.splice(best.pi,1,{poly:two[0],cells:ar[0]},{poly:two[1],cells:ar[1]});S.cracks.push({full:w.pts,vis:best.vis,lvl:0,k:n-1})}}
+  }else{
+    var target=[.035,.06,.1,.16,.24][Math.floor(r()*5)],order=S.pieces.map(function(P,z){return{z:z,a:P.cells.length/total}}).sort(function(a,b){return b.a-a.a});
+    for(i=0;i<46;i++){
+      var pick=r()<.72?order[0]:order[Math.min(order.length-1,1+Math.floor(r()*2))],P=S.pieces[pick.z],k=pick===order[0]?0:.6,V=P.poly;if(pick.a<.05)continue;
+      var cand=[];S.cracks.forEach(function(c,z){for(var y=4;y<c.vis.length-4;y++)cand.push(c.vis[y])});cand=cand.filter(function(p){return V.indexOf(p)>=0});if(!cand.length)continue;
+      var st=cand[Math.floor(r()*cand.length)],vi=V.indexOf(st),a=V[(vi+V.length-2)%V.length],b=V[(vi+2)%V.length],nn=Math.atan2(b[0]-a[0],-(b[1]-a[1]));
+      if(!inside(V,st[0]+Math.cos(nn)*14,st[1]+Math.sin(nn)*14))nn+=Math.PI;var ang=nn+(r()-.5)*1.5,x0=[st[0]+Math.cos(ang)*4,st[1]+Math.sin(ang)*4],go=0;
+      var w=walk(r,an,x0,ang,function(q){go++;return go>1&&!inside(V,q[0],q[1])},1500);if(!w||w.pts.length<8)continue;
+      var vis=w.pts.filter(function(p){return an.body(p[0],p[1])});if(vis.length<8)continue;
+      var j0=nearest(V,w.hit),gap=Math.min(Math.abs(j0-vi),V.length-Math.abs(j0-vi));if(gap<9)continue;
+      var jm=S.joints.concat([S.hub]).length?minD(st,S.joints.concat([S.hub])):1e9;if(jm<48)k+=(48-jm)/9;if(!w.exit){var j2=minD(V[j0],S.joints.concat([S.hub]));if(j2<44)k+=(44-j2)/9}
+      if(vis.some(function(p,z){return z>6&&z<vis.length-6&&minD(p,V)<20}))k+=5;
+      k+=flyCost(vis)+exitCost(w.exit)+vert(vis)+r();if(best&&k>best.k)continue;
+      var L=[st].concat(w.pts),two=cutPoly(V,vi,j0,w.pts),ar=areas(P,two),sm=Math.min(ar[0].length,ar[1].length)/total;if(sm<.016)continue;
+      k+=Math.abs(Math.log(sm/target))*1.5;
+      if(!best||k<best.k)best={k:k,pi:pick.z,two:two,ar:ar,vis:[st].concat(vis),w:w,st:st,end:w.exit?null:V[j0]}}
+    if(best){S.pieces.splice(best.pi,1,{poly:best.two[0],cells:best.ar[0]},{poly:best.two[1],cells:best.ar[1]});S.joints.push(best.st);if(best.end){S.joints.push(best.end);best.vis.push(best.end)}else S.exits.push(best.w.exit);S.cracks.push({full:best.w.pts,vis:best.vis,lvl:1,k:n-1})}
+  }
+  return steps[key]=S;
 }
 function fracture(d,words,shards){
-  var g=geometry(d.shape),seeds=seedsFor(d,words,shards),n=seeds.length,all=seeds.slice(),i,j,k;
-  var sd=hash(d.shape+d.color+d.motif),n1=noise2(sd%9973),n2=noise2(sd%7919+3);
-  /* על כלי עגול הסדקים מתעקלים עם הגוף ונעשים דקים לקראת השוליים */
-  var im=g.s.im,bx=g.box,mxx=bx[0]+bx[2]*.42,rr=bx[2]*.42,eye=bx[1]+bx[3]*.2;function rnd(x){var u=(x-mxx)/rr;return Math.max(0,1-u*u)}
-  function warp(p){var x=p[0],y=p[1];if(im)y+=.13*(y-eye)*rnd(x);return[x+n1(x/210,y/210)*24+n1(x/72,y/72)*10+n1(x/26,y/26)*4.2,y+n2(x/210,y/210)*24+n2(x/72,y/72)*10+n2(x/26,y/26)*4.2]}
-  for(i=0;i<14;i++){var a=i/14*Math.PI*2;all.push({x:500+2600*Math.cos(a),y:450+2600*Math.sin(a),ghost:1})}
-  var edges=[],cells=seeds.map(function(s,i){return{i:i,x:s.x,y:s.y,text:s.text,edges:[],seams:[]}});
-  for(i=0;i<n;i++)for(j=i+1;j<all.length;j++){
-    var A=all[i],B=all[j],mx=(A.x+B.x)/2,my=(A.y+B.y)/2,dx=-(B.y-A.y),dy=B.x-A.x,L=Math.hypot(dx,dy);dx/=L;dy/=L;
-    var t0=-9000,t1=9000;
-    for(k=0;k<all.length&&t0<t1;k++){if(k===i||k===j)continue;var C=all[k],nx=C.x-A.x,ny=C.y-A.y,cc=(C.x*C.x+C.y*C.y-A.x*A.x-A.y*A.y)/2,q=nx*dx+ny*dy,v=cc-(nx*mx+ny*my);
-      if(Math.abs(q)<1e-9){if(v<0)t1=t0-1}else if(q>0)t1=Math.min(t1,v/q);else t0=Math.max(t0,v/q)}
-    if(t1-t0<.5)continue;
-    var P=[mx+dx*t0,my+dy*t0],Q=[mx+dx*t1,my+dy*t1],len=t1-t0,m=Math.max(1,Math.min(260,Math.ceil(len/8))),line=[];
-    for(k=0;k<=m;k++)line.push(warp([P[0]+(Q[0]-P[0])*k/m,P[1]+(Q[1]-P[1])*k/m]));
-    var e={a:i,b:B.ghost?-1:j,line:line,mid:[(P[0]+Q[0])/2,(P[1]+Q[1])/2]};
-    cells[i].edges.push(e);if(!B.ghost)cells[j].edges.push(e);
-    /* הסדק יכול לחצות גם את הידית, אז כל קטע שעובר על הכלי מקבל זהב */
-    if(!B.ghost){var run=[],runs=[];line.forEach(function(p,z){if(g.has(p[0],p[1])){if(im&&!run.length&&z)run.push(line[z-1]);run.push(p)}else if(run.length){if(im)run.push(p);runs.push(run);run=[]}});if(run.length)runs.push(run);
-      runs.forEach(function(q,u){if(q.length<(im?4:3))return;var sm={a:i,b:j,pts:q.map(function(p){return{x:p[0],y:p[1],on:false,v:0}}),done:false,w:(.75+rng(sd+i*31+j+u*977)()*.6)*(im?.72+.34*Math.sqrt(rnd(q[q.length>>1][0])):1)};edges.push(sm);cells[i].seams.push(sm);cells[j].seams.push(sm)})}
-  }
-  cells.forEach(function(c){
-    var es=c.edges.map(function(e){var a=Math.atan2(e.mid[1]-c.y,e.mid[0]-c.x),l=e.line,p=l[0],q=l[l.length-1],cr=(p[0]-c.x)*(q[1]-c.y)-(p[1]-c.y)*(q[0]-c.x);return{a:a,l:cr>=0?l:l.slice().reverse()}}).sort(function(u,v){return u.a-v.a});
-    c.poly=[];es.forEach(function(e){c.poly=c.poly.concat(e.l)});
-  });
-  return{geo:g,cells:cells,seams:edges,seed:sd};
+  var g=geometry(d.shape),an=anatomy(g),sd=hash(d.shape+words.join('·')),r=rng(sd+shards*7),ids=words.slice(),i,k;
+  for(i=0;i<shards;i++)ids.push('__'+i);
+  var S=grow(d,g,ids),im=!!g.s.im,mxx=an.c[0],rr=(an.box[2]-an.box[0])/2+8;
+  function rnd(x){var u=(x-mxx)/rr;return Math.sqrt(Math.max(0,1-u*u))}
+  var cells=S.pieces.map(function(P,i){var x=0,y=0;P.cells.forEach(function(p){x+=p[0];y+=p[1]});var n=P.cells.length||1;return{i:i,x:x/n,y:y/n,n:P.cells.length,poly:P.poly,text:null,edges:[],seams:[],own:[]}}),seams=[];
+  function cellAt(x,y){for(var i=0;i<cells.length;i++)if(cells[i].poly&&inside(cells[i].poly,x,y))return i;return-1}
+  function seam(a,b,pts,w,o){if(pts.length<3)return;var s={a:a,b:b,pts:pts.map(function(p,z){return{x:p[0],y:p[1],on:false,v:0,w:o&&o.taper?Math.max(.28,1-.8*(o.rev?1-z/(pts.length-1):z/(pts.length-1))):1}}),done:false,w:w*(im?.74+.32*rnd(pts[pts.length>>1][0]):1),k:o?o.k:0,open:o&&o.open};seams.push(s);cells[a].seams.push(s);if(b!==a)cells[b].seams.push(s)}
+  /* סדקים קטנים שנעצרים באמצע */
+  var extra=[],want=shards?1+Math.floor(r()*2.6):0;
+  for(i=0;i<90&&extra.length<want;i++){var c=S.cracks[Math.floor(r()*S.cracks.length)],st=c.vis[5+Math.floor(r()*Math.max(1,c.vis.length-10))];if(!st||minD(st,S.joints.concat([S.hub]))<55)continue;
+    var ang=r()*6.283,w=walk(r,an,[st[0]+Math.cos(ang)*5,st[1]+Math.sin(ang)*5],ang,null,48+r()*88);if(!w||w.pts.length<6)continue;
+    var A=cellAt(w.pts[2][0],w.pts[2][1]);if(A<0||w.pts.some(function(p,z){return!an.body(p[0],p[1])||(z>3&&(minD(p,cells[A].poly)<17||!inside(cells[A].poly,p[0],p[1])))}))continue;
+    if((g.s.fly||[]).some(function(f){var z=[g.at[0]+f[0]*g.at[2],g.at[1]+f[1]*g.at[3]];return minD(z,w.pts)<f[2]*g.at[2]*1.2}))continue;
+    if(extra.some(function(e){return minD(st,e.pts)<120}))continue;extra.push({pts:[st].concat(w.pts),a:A})}
+  /* כל סדק מתחלק לקטעים לפי שתי החתיכות שהוא מפריד */
+  S.cracks.forEach(function(c,ci){
+    var v=c.vis,wd=c.lvl?.62+rng(sd+ci*31)()*.42:.98+rng(sd+ci*31)()*.34,runs=[],cur=null;if(c.lvl===0)v=[S.hub].concat(v);
+    if(cells.length===1){seam(0,0,v.concat(im&&S.exits[0]?[S.exits[0]]:[]),wd,{taper:1,rev:1,k:c.k,open:1});return}
+    v.forEach(function(p,z){var a=v[Math.max(0,z-1)],b=v[Math.min(v.length-1,z+1)],l=dst(a,b)||1,nx=-(b[1]-a[1])/l*6,ny=(b[0]-a[0])/l*6,L=cellAt(p[0]+nx,p[1]+ny),R=cellAt(p[0]-nx,p[1]-ny);
+      if(L<0||R<0||L===R){if(cur)cur.pts.push(p);else(runs.pend=runs.pend||[]).push(p);return}
+      var id=Math.min(L,R)+'-'+Math.max(L,R);if(!cur||cur.id!==id){var nw={id:id,a:L,b:R,pts:cur?[cur.pts[cur.pts.length-1]]:(runs.pend||[])};runs.push(nw);cur=nw}cur.pts.push(p)});
+    /* קטע זעיר נבלע בשכן שלו */
+    for(k=runs.length-1;k>=0;k--)if(runs[k].pts.length<5&&runs.length>1){var q=runs.splice(k,1)[0];if(k>0)runs[k-1].pts=runs[k-1].pts.concat(q.pts.slice(1));else runs[0].pts=q.pts.concat(runs[0].pts.slice(1))}
+    if(runs.length&&im){var last=runs[runs.length-1],e=last.pts[last.pts.length-1],z=c.full.indexOf(e);if(z>=0&&c.full[z+1]&&!an.body(c.full[z+1][0],c.full[z+1][1]))last.pts=last.pts.concat(c.full.slice(z+1,z+3))}
+    runs.forEach(function(q){seam(q.a,q.b,q.pts,wd,{k:c.k})})});
+  extra.forEach(function(e){seam(e.a,e.a,e.pts,.62,{taper:1,k:-1,open:1})});
+  /* הידיות */
+  var solid=cells.slice();
+  an.handles.forEach(function(h,hi){
+    var own=h.ends.map(function(e){var z=null,m=1e9;solid.forEach(function(c){S.pieces[c.i].cells.forEach(function(p){var q=dst(p,e);if(q<m){m=q;z=c}})});return z}),L=h.line,n=L.length,cuts=[];
+    if(!shards){own[0].own.push({h:h,poly:null});return}
+    var two=r()<.6,spots=[];
+    for(k=0;k<90;k++){var u=.14+r()*.72,z=Math.max(2,Math.min(n-3,Math.round(u*n))),p=L[z],t=Math.atan2(L[z+2][1]-L[z-2][1],L[z+2][0]-L[z-2][0]),tilt=(r()<.5?-1:1)*(.22+r()*.5),a=t+Math.PI/2+tilt,cost=r()*.7;
+      /* רחוק מההמשך של כל סדק שיוצא מהגוף לכיוון הידית, ולא באותו גובה שלו */
+      S.cracks.forEach(function(c){var v=c.vis,e=v[v.length-1],b=v[Math.max(0,v.length-9)],l=dst(e,b)||1,dx=(e[0]-b[0])/l,dy=(e[1]-b[1])/l,f=(p[0]-e[0])*dx+(p[1]-e[1])*dy,o=Math.abs((p[0]-e[0])*dy-(p[1]-e[1])*dx);if(f>0&&o<85){var al=Math.abs(Math.cos(a)*dx+Math.sin(a)*dy);cost+=(85-o)/12+(al>.8?6:0)}if((p[0]-an.c[0])*(e[0]-an.c[0])>0&&Math.abs(p[1]-e[1])<62)cost+=(62-Math.abs(p[1]-e[1]))/12});
+      spots.push({z:z,p:p,a:a,cost:cost})}
+    spots.sort(function(a,b){return a.cost-b.cost});cuts=[spots[0]];if(two){var s2=spots.filter(function(q){return Math.abs(q.z-cuts[0].z)>n*.24&&q.cost<2.2&&adiff(q.a,cuts[0].a)>.25})[0];if(s2)cuts.push(s2)}cuts.sort(function(a,b){return a.z-b.z});
+    cuts.forEach(function(c){var o=[],bend=(r()-.5)*15,b2=(r()-.5)*9,q;for(q=-56;q<=56;q+=7){var f=bend*Math.exp(-q*q/260)+b2*Math.sin(q/11)+(r()-.5)*1.6;o.push([c.p[0]+Math.cos(c.a)*q-Math.sin(c.a)*f,c.p[1]+Math.sin(c.a)*q+Math.cos(c.a)*f])}
+      var mid=8,lo=mid,hi=mid;while(lo>0&&an.at(o[lo-1][0],o[lo-1][1])===h.id)lo--;while(hi<16&&an.at(o[hi+1][0],o[hi+1][1])===h.id)hi++;c.line=o.slice(Math.max(0,lo-2),Math.min(17,hi+3));c.vis=o.slice(Math.max(0,lo-(im?1:0)),Math.min(17,hi+(im?2:1)))});
+    /* רצועות לאורך הידית, בין שבר לשבר */
+    var ids2=[own[0]];if(cuts.length>1){var fr={i:cells.length,poly:null,text:null,edges:[],seams:[],own:[],n:40},mz=L[(cuts[0].z+cuts[1].z)>>1];fr.x=mz[0];fr.y=mz[1];cells.push(fr);ids2.push(fr)}ids2.push(own[1]);
+    ids2.forEach(function(c,z){var from=z?cuts[z-1]:null,to=cuts[z]||null,a=from?from.z:0,b=to?to.z:n-1,A=[],B=[],HW=62;
+      function pt(q){var p=L[Math.max(0,Math.min(n-1,q))],e=L[Math.max(0,Math.min(n-1,q)-1)],f=L[Math.min(n-1,Math.max(0,q)+1)],l=dst(e,f)||1,tx=(f[0]-e[0])/l,ty=(f[1]-e[1])/l,x=p[0],y=p[1];if(q<0){x+=tx*q*16;y+=ty*q*16}if(q>n-1){x+=tx*(q-n+1)*16;y+=ty*(q-n+1)*16}return[[x-ty*HW,y+tx*HW],[x+ty*HW,y-tx*HW]]}
+      for(var q=from?a+2:-6;q<=(to?b-2:n+5);q++){var e=pt(q);A.push(e[0]);B.unshift(e[1])}
+      function side(c){return dst(c.line[0],pt(c.z)[0])<dst(c.line[0],pt(c.z)[1])?c.line:c.line.slice().reverse()}
+      c.own.push({h:h,poly:A.concat(to?side(to):[],B,from?side(from).slice().reverse():[])})});
+    cuts.forEach(function(c,z){seam(ids2[z].i,ids2[z+1].i,c.vis,.72+r()*.3,{k:-1,open:ids2[z]===ids2[z+1]})})});
+  /* לכל מילה חתיכה משלה, ליד הסדק שהיא פתחה */
+  var free=solid.slice();words.forEach(function(w,wi){var c=S.cracks[wi],m=1e9,b=null,mid=c&&c.vis[c.vis.length>>1];free.forEach(function(z){var q=mid?minD(mid,z.poly)*3+dst(mid,[z.x,z.y]):0;if(q<m){m=q;b=z}});if(b){b.text=w;free.splice(free.indexOf(b),1)}});
+  return{geo:g,an:an,cells:cells,seams:seams,seed:sd,last:words.length-1};
 }
 function buildSprites(fr,bowl){
-  var g=fr.geo,r=rng(fr.seed+fr.cells.length);
+  var r=rng(fr.seed+fr.cells.length),src=mk(W,H),sx=src.getContext('2d'),full=mk(W,H),fx=full.getContext('2d');sx.drawImage(bowl,0,0);
+  /* סדק שנעצר באמצע נראה כקו דק עד שהזהב מכסה אותו */
+  sx.save();sx.globalCompositeOperation='source-atop';sx.lineCap='round';sx.strokeStyle='rgba(84,52,42,.7)';fr.seams.forEach(function(s){if(!s.open)return;for(var i=1;i<s.pts.length;i++){var a=s.pts[i-1],b=s.pts[i];sx.lineWidth=2.8*b.w+.5;sx.beginPath();sx.moveTo(a.x,a.y);sx.lineTo(b.x,b.y);sx.stroke()}});sx.restore();
   fr.cells.forEach(function(c){
-    var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;c.poly.forEach(function(p){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});
+    /* המסכה: החתיכה בגוף, בלי הידיות, ועוד חלק הידית שמחובר אליה */
+    fx.setTransform(1,0,0,1,0,0);fx.globalCompositeOperation='source-over';fx.clearRect(0,0,W,H);fx.fillStyle='#000';
+    if(c.poly){poly(fx,c.poly);fx.fill();fx.globalCompositeOperation='destination-out';fr.an.handles.forEach(function(h){fx.drawImage(h.mask,0,0,W,H)})}
+    fx.globalCompositeOperation='lighter';c.own.forEach(function(o){fx.save();if(o.poly){poly(fx,o.poly);fx.clip()}fx.drawImage(o.h.mask,0,0,W,H);fx.restore()});
+    fx.globalCompositeOperation='source-in';fx.drawImage(src,0,0);
+    var x0=W,y0=H,x1=0,y1=0,ps=[];if(c.poly)ps=ps.concat(c.poly);c.own.forEach(function(o){ps=ps.concat(o.poly||o.h.line.reduce(function(a,p){return a.concat([[p[0]-60,p[1]-60],[p[0]+60,p[1]+60]])},[]))});
+    ps.forEach(function(p){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});
     x0=Math.max(0,Math.floor(x0)-2);y0=Math.max(0,Math.floor(y0)-2);x1=Math.min(W,Math.ceil(x1)+2);y1=Math.min(H,Math.ceil(y1)+2);
-    var cv=mk(x1-x0,y1-y0),x=cv.getContext('2d');x.translate(-x0,-y0);poly(x,c.poly);x.clip();x.drawImage(bowl,0,0);
+    var cv=mk(x1-x0,y1-y0);cv.getContext('2d').drawImage(full,-x0,-y0);
     var ed=mk(cv.width,cv.height),y=ed.getContext('2d');y.drawImage(cv,0,0);y.globalCompositeOperation='source-in';y.fillStyle='#c9ae93';y.fillRect(0,0,ed.width,ed.height);
     c.spr=cv;c.edge=ed;c.bx=x0;c.by=y0;
     var dx=c.x-500,dy=c.y-470,l=Math.hypot(dx,dy)||1;c.dx=dx/l;c.dy=dy/l;c.far=Math.min(1,l/330);c.rot=(r()-.5)*2;c.loose=1;
@@ -253,7 +384,7 @@ function strokeGold(ctx,fr,shift,thin){
   for(pass=0;pass<3;pass++){
     ctx.strokeStyle=pass===0?'rgba(112,70,18,.62)':pass===1?goldFill(ctx,shift||0):'rgba(255,249,220,.85)';
     fr.seams.forEach(function(sm){for(var i=1;i<sm.pts.length;i++){var a=sm.pts[i-1],b=sm.pts[i],v=Math.min(a.v,b.v);if(v<=.02)continue;
-      var wd=W0*sm.w*(1+.34*n(b.x/38,b.y/38))*(.35+.65*v);
+      var wd=W0*sm.w*b.w*(1+.4*n(b.x/46,b.y/46)+.2*n(b.x/15,b.y/15))*(.35+.65*v);
       if(pass===2&&n(b.x/30+9,b.y/30)<-.12)continue;
       ctx.lineWidth=pass===0?wd+3.4:pass===1?wd:wd*.2;var o=pass===2?-wd*.2:pass===0?1.2:0;
       ctx.beginPath();ctx.moveTo(a.x+o,a.y+o);ctx.lineTo(b.x+o,b.y+o);ctx.stroke()}});
@@ -263,9 +394,14 @@ function strokeGold(ctx,fr,shift,thin){
   fr.seams.forEach(function(sm,k){for(var i=3;i<sm.pts.length-2;i+=5){var p=sm.pts[i];if(p.v<.9)continue;var q=n(p.x/3+k,p.y/3);if(q>.35){ctx.beginPath();ctx.arc(p.x+n(i,k)*26,p.y+n(k,i)*26,1.3+q*2.6,0,7);ctx.fill()}}});
   ctx.restore();
 }
+/* בכלי מצויר הסדק נחתך בדיוק בשולי הכלי */
 function drawCracks(ctx,fr,prog){
+  if(!fr.geo.mask)return strokeCracks(ctx,fr,prog);
+  var K=1.4;if(!goldCv)goldCv=mk(W*K,H*K);var x=goldCv.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.clearRect(0,0,goldCv.width,goldCv.height);x.setTransform(K,0,0,K,0,0);
+  strokeCracks(x,fr,prog);x.globalCompositeOperation='destination-in';x.drawImage(fr.geo.mask,0,0,W,H);ctx.drawImage(goldCv,0,0,W,H)}
+function strokeCracks(ctx,fr,prog){
   ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
-  [['rgba(255,255,255,.65)',2.4,1.8],['rgba(74,45,36,.82)',3.1,0]].forEach(function(z){ctx.strokeStyle=z[0];ctx.lineWidth=z[1];fr.seams.forEach(function(sm){var m=Math.max(2,Math.ceil(sm.pts.length*(prog==null?1:prog)));ctx.beginPath();for(var i=0;i<m&&i<sm.pts.length;i++){var p=sm.pts[i];i?ctx.lineTo(p.x+z[2],p.y+z[2]):ctx.moveTo(p.x+z[2],p.y+z[2])}ctx.stroke()})});
+  [['rgba(255,255,255,.65)',2.4,1.8],['rgba(74,45,36,.82)',3.1,0]].forEach(function(z){ctx.strokeStyle=z[0];ctx.lineWidth=z[1];fr.seams.forEach(function(sm){var m=sm.k===fr.last?Math.max(2,Math.ceil(sm.pts.length*(prog==null?1:prog))):sm.pts.length;ctx.beginPath();for(var i=0;i<m&&i<sm.pts.length;i++){var p=sm.pts[i];i?ctx.lineTo(p.x+z[2],p.y+z[2]):ctx.moveTo(p.x+z[2],p.y+z[2])}ctx.stroke()})});
   ctx.restore();
 }
 function shadow(ctx,geo,a){var s=geo.s;ctx.save();ctx.translate(s.cx+16,geo.by+34);ctx.scale(1,.16);var R=Math.min(430,geo.fx*2.4),g=ctx.createRadialGradient(0,0,0,0,0,R);g.addColorStop(0,'rgba(96,62,44,'+.34*a+')');g.addColorStop(.5,'rgba(96,62,44,'+.17*a+')');g.addColorStop(1,'rgba(96,62,44,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,R,0,7);ctx.fill();ctx.restore()}
