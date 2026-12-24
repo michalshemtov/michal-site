@@ -274,15 +274,12 @@ cv.addEventListener('pointermove',function(e){if(!lastP||phase!=='glue')return;v
 ['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){lastP=null})});
 
 /* ---------- הקראה ---------- */
-var audio=null,talking=null,heVoice=null,SS=window.speechSynthesis;
-function findVoice(){if(!SS)return;heVoice=SS.getVoices().filter(function(v){return/^(he|iw)/i.test(v.lang)})[0]||null;setupSay()}
-if(SS){findVoice();SS.addEventListener&&SS.addEventListener('voiceschanged',findVoice)}
-function setupSay(){var b=panel.querySelector('.say');if(!b||b.dataset.ready)return;if(!VOICE&&(!heVoice||b.dataset.voice==='3'))return;b.dataset.ready=1;b.hidden=false;label(b,false);b.onclick=function(){if(talking===b)hush();else speak(b)}}
-function label(b,on){b.setAttribute('aria-pressed',on);b.firstElementChild.textContent=on?'לעצור':VOICE?'להקשיב לי':'להקשיב (הקראה של הטלפון)'}
-function hush(){if(audio){audio.pause();audio=null}if(SS)SS.cancel();if(talking&&talking.isConnected)label(talking,false);talking=null}
-function speak(b){hush();talking=b;label(b,true);var end=function(){if(talking===b)hush()};
-  if(VOICE){audio=new Audio('voice-'+b.dataset.voice+'.mp3');audio.onended=end;audio.onerror=end;audio.play().catch(end);return}
-  var q=[].map.call(panel.querySelectorAll('[data-read] p, p[data-read]'),function(p){return p.textContent});(function go(){if(talking!==b)return;if(!q.length)return end();var u=new SpeechSynthesisUtterance(q.shift());u.voice=heVoice;u.lang=heVoice.lang;u.rate=.95;u.onend=go;u.onerror=go;SS.speak(u)})()}
+/* כפתור ההקשבה מופיע רק כשיש הקלטות אמיתיות (voice: true). אין הקראה של הטלפון */
+var audio=null,talking=null;
+function setupSay(){var b=panel.querySelector('.say');if(!VOICE||!b||b.dataset.ready)return;b.dataset.ready=1;b.hidden=false;label(b,false);b.onclick=function(){if(talking===b)hush();else speak(b)}}
+function label(b,on){b.setAttribute('aria-pressed',on);b.firstElementChild.textContent=on?'לעצור':'להקשיב'}
+function hush(){if(audio){audio.pause();audio=null}if(talking&&talking.isConnected)label(talking,false);talking=null}
+function speak(b){hush();talking=b;label(b,true);var end=function(){if(talking===b)hush()};audio=new Audio('voice-'+b.dataset.voice+'.mp3');audio.onended=end;audio.onerror=end;audio.play().catch(end)}
 addEventListener('pagehide',hush);
 
 /* ---------- מסכים ---------- */
