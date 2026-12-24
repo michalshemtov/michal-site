@@ -20,7 +20,7 @@ description: "מפגש אינטימי לנשים, אירוע קפסולה: ער�
       <li>10 עד 15 משתתפות בלבד</li>
       <li>אווירה אינטימית ומושקעת, וגם יין ואוכל</li>
     </ul>
-    <p class="pull">{% if r.next_date != "" %}המפגש הבא: {{ r.next_date }}, {{ r.location }}{% else %}התאריך הפנוי הבא יתעדכן בקרוב.{% endif %} מספר המקומות מוגבל.</p>
+    <p class="pull">{% if r.next_date != "" %}המפגש הבא: {{ r.next_date }}, {{ r.location }}.{% else %}התאריך הפנוי הבא יתעדכן בקרוב.{% endif %} מספר המקומות מוגבל.</p>
     <a class="btn" href="{{ r.buy_link }}">לרכישה מאובטחת</a>
     </div>
     <figure class="rt-art"><img src="{{ '/assets/img/michal-retreat.jpg' | relative_url }}" alt="מיכל שם טוב מנחה מפגש ריטריטון" width="900" height="1125" fetchpriority="high"></figure>

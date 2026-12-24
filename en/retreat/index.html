@@ -22,7 +22,7 @@ description: "An intimate evening for women, a capsule event: a single evening i
       <li>An intimate, lovingly prepared atmosphere, with wine and food</li>
       <li>The evening is held in Hebrew</li>
     </ul>
-    <p class="pull">{% if r.next_date_en and r.next_date_en != "" %}Next evening: {{ r.next_date_en }}, Eshkolot{% else %}The next available date will be announced soon.{% endif %} Places are limited.</p>
+    <p class="pull">{% if r.next_date_en and r.next_date_en != "" %}Next evening: {{ r.next_date_en }}, Eshkolot.{% else %}The next available date will be announced soon.{% endif %} Places are limited.</p>
     <a class="btn" href="{{ r.buy_link }}">Secure checkout</a>
     </div>
     <figure class="rt-art"><img src="{{ '/assets/img/michal-retreat.jpg' | relative_url }}" alt="Michal Shem Tov leading a mini-retreat evening" width="900" height="1125" fetchpriority="high"></figure>
