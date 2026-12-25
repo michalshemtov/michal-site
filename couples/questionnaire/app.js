@@ -228,15 +228,21 @@ const TTS = (() => {
 })();
 
 // ===== קול הקריינית: קבצים מוקלטים, במקום הקול של הטלפון =====
-// רק במסלול שהוקלט במלואו (פנייה + בן או בת הזוג), כדי שלא יתחלפו שני קולות באמצע השאלון.
+// מסך הפתיחה ומסכי ההסבר (EX) מוקלטים לכולם. המשפטים עצמם רק במסלול שהוקלט במלואו (READY),
+// ובשאר המסלולים הם נשארים בינתיים בקול הטלפון. בתוך מסך אחד יש תמיד קול אחד.
 // כשעוד מסלול מוכן: להעלות את הקבצים לתיקייה /assets/audio/couples-dx/<מסלול>/ ולהוסיף אותו ל-READY.
-// עד שנבחרו הפנייה ובן או בת הזוג המסלול לא ידוע, ולכן מסך הפתיחה נשאר בקול הטלפון.
 const NR = (() => {
-  const READY = ['fm'], VER = 1, SP = [1, 1.2, 1.5, 1.75, 2], SKEY = 'nr-speed';
+  const READY = ['fm'], VER = 1, EX = /^(names|part\d|back|send|reveal-.+|feedback-.+)$/, SP = [1, 1.2, 1.5, 1.75, 2], SKEY = 'nr-speed';
   const audio = new Audio(); audio.preload = 'none';
   audio.preservesPitch = audio.webkitPreservesPitch = audio.mozPreservesPitch = true;
   let cur = null, sp = 1;
-  const on = () => !!S && READY.includes(S.g + S.pg);
+  // הקובץ של כפתור ההשמעה, או ריק כשאין הקלטה. מסך השמות זהה לבן ולבת הזוג, ולכן הוא מוכן עוד לפני הבחירה.
+  function file(nr){
+    if (nr === 'start') return nr;
+    if (!nr || !S || !/^[fm]$/.test(S.g)) return '';
+    const r = S.g + (S.pg || 'm');
+    return EX.test(nr) || (S.pg && READY.includes(r)) ? r + '/' + nr : '';
+  }
   function saved(){ try { const n = +localStorage.getItem(SKEY); if (SP.includes(n)) sp = n; } catch(e){} }
   function speed(){
     audio.defaultPlaybackRate = audio.playbackRate = sp;
@@ -246,23 +252,23 @@ const NR = (() => {
   // הקובץ לא נטען (למשל בלי אינטרנט): קוראים בקול הטלפון במקום שקט
   function fail(b){ if (cur !== b) return; stop(); TTS.toggle(b); }
   function toggle(b){
-    if (!on() || !b.dataset.nr) return false;
+    const f = file(b.dataset.nr); if (!f) return false;
     if (cur === b) { stop(); return true; }
     stop(); TTS.stop(); cur = b; TTS.mark(b, true);
-    audio.src = `/assets/audio/couples-dx/${S.g + S.pg}/${b.dataset.nr}.mp3?v=${VER}`; speed();
+    audio.src = `/assets/audio/couples-dx/${f}.mp3?v=${VER}`; speed();
     const p = audio.play();
     if (p) p.catch(e => { if (e.name === 'NotAllowedError') { if (cur === b) stop(); } else if (e.name !== 'AbortError') fail(b); });
     return true;
   }
   // שורת לחצני המהירות, ליד כפתור ההשמעה הראשון במסך
   function deco(){
-    const yes = on(), old = app.querySelector('.spd'), b = app.querySelector('[data-nr]');
-    document.body.classList.toggle('nron', yes);
-    if (!yes || !b) { if (old) old.remove(); return; }
+    const says = [...app.querySelectorAll('[data-say]')], b = says.find(x => file(x.dataset.nr)), old = app.querySelector('.spd');
+    document.body.classList.toggle('nron', !!b && says.every(x => file(x.dataset.nr)));
+    if (!b) { if (old) old.remove(); return; }
     if (old) return;
     const d = document.createElement('div'); d.className = 'spd'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'מהירות ההשמעה');
     d.innerHTML = SP.map(v => `<button type="button" data-sp="${v}" aria-label="${v === 1 ? 'מהירות רגילה' : 'מהירות כפול ' + v}">×${v}</button>`).join('');
-    const l = b.closest('label'); if (l) l.before(d); else (b.closest('.qrow,.lsn,.chhead') || b).after(d);
+    const l = b.closest('label'); if (l) l.before(d); else (b.closest('.qrow,.lsn,.chhead,.aarow') || b).after(d);
     speed();
   }
   function set(v){ sp = +v; try { localStorage.setItem(SKEY, sp); } catch(e){} speed(); }
@@ -292,7 +298,7 @@ const FS = ['טקסט רגיל', 'טקסט גדול', 'טקסט גדול מאו�
 let fs = 0; try { fs = +localStorage.getItem(KEY + '-fs') || 0; } catch(e){}
 function applyFs(){ if (fs) document.documentElement.dataset.fs = fs; else delete document.documentElement.dataset.fs;
   document.querySelectorAll('[data-aa]').forEach(b => { b.innerHTML = fs ? `Aa<small>${'+'.repeat(fs)}</small>` : 'Aa'; b.setAttribute('aria-label', 'גודל הטקסט: ' + FS[fs]); }); }
-function aaBtn(l){ return `<div class="aarow">${l ? listen() : ''}<button class="pill vc" data-voice aria-label="החלפת קול ההשמעה">קול</button><button class="pill aa" data-aa aria-label="גודל הטקסט">Aa</button></div>`; }
+function aaBtn(l){ return `<div class="aarow">${l ? listen('start') : ''}<button class="pill vc" data-voice aria-label="החלפת קול ההשמעה">קול</button><button class="pill aa" data-aa aria-label="גודל הטקסט">Aa</button></div>`; }
 document.addEventListener('click', e => {
   const v = e.target.closest('[data-voice]'); if (v) { const l = TTS.next(); if (l) toast(l); return; }
   const b = e.target.closest('[data-aa]'); if (!b) return;
@@ -765,7 +771,7 @@ app.addEventListener('click', e => {
   if (b.dataset.sp) return NR.set(b.dataset.sp);
   if (b.dataset.g) { S = fresh(b.dataset.g); g = S.g; return names(); }
   if (b.dataset.pg) {
-    S.pg = b.dataset.pg; $('#pghint').hidden = true; NR.stop(); TTS.stop(); NR.deco();
+    S.pg = b.dataset.pg; $('#pghint').hidden = true;
     document.querySelectorAll('[data-pg]').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
     return;
   }
