@@ -153,6 +153,11 @@ html{scroll-behavior:smooth}
 .aarow{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:-6px 0 8px}
 .aarow .say{margin-inline-end:auto}
 .vc{display:none}.tts2 .vc{display:inline-flex;align-items:center}
+/* קול הקריינית: לחצני מהירות. בחירת קול הטלפון לא רלוונטית שם */
+.nron .vc{display:none}
+.spd{display:flex;width:100%;max-width:272px;gap:2px;padding:2px;margin:8px 0 12px;border-radius:999px;border:1.5px solid var(--line)}
+.spd button{flex:1 1 0;min-width:0;min-height:44px;margin:0;padding:0 2px;border:0;border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:700;direction:ltr;cursor:pointer}
+.spd button[aria-pressed=true]{background:var(--bor);color:var(--onbor)}
 :root[data-fs="1"] #app,:root[data-fs="1"] .sheetbox{zoom:1.15}
 :root[data-fs="2"] #app,:root[data-fs="2"] .sheetbox{zoom:1.3}
-@media print{:root[data-fs] #app{zoom:1}.say,.aarow,.saynote{display:none!important}}
+@media print{:root[data-fs] #app{zoom:1}.say,.aarow,.saynote,.spd{display:none!important}}
