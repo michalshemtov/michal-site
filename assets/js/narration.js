@@ -50,7 +50,8 @@
     reset(); cur = b; b._i = 0; load(b);
   });
   // כשהאזור של הכפתור מוסתר (למשל אחרי שליחת טופס) אפשר לעצור עם narrationStop()
-  window.narrationStop = reset;
-  addEventListener("pagehide", reset);
+  // narrationStop(כפתור) עוצר רק אם הכפתור הזה מתנגן
+  window.narrationStop = function (b) { if (!b || b === cur) reset(); };
+  addEventListener("pagehide", function () { reset(); });
   addEventListener("pageshow", function () { saved(); speed(); });
 })();

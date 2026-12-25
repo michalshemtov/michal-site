@@ -18,6 +18,7 @@
         <div class="mm-step s-s"><span class="mm-tag">מיומנות</span><p class="mm-txt" data-s="1"></p></div>
         <div class="mm-step s-t"><span class="mm-tag">שינוי</span><p class="mm-txt" data-s="2"></p></div>
       </div>
+      <div id="mm-listen">{% include narration.html files="/assets/audio/home/home-07-1.mp3" label="להקשיב לצעד" v="1" %}</div>
       <p class="mm-nav"><button type="button" class="btn mm-next" id="mm-next">לצעד הבא</button></p>
       <div class="mm-end" id="mm-end" hidden>
         <p>זה היה רגע קטן, לא טיפול. בקליניקה הדרך הזאת מותאמת לאדם, ויש בה גם תרגול.</p>
@@ -45,7 +46,8 @@
 .s-m .mm-tag{background:#e3ecf5;color:#2f5577}.s-s .mm-tag{background:#e8eedb;color:#3f5a28}.s-t .mm-tag{background:#f6e4e7;color:#7a2236}
 .s-m.on{border-color:#a9c0d6}.s-s.on{border-color:#b6c79e}.s-t.on{border-color:#d9a9b2}
 .mm-txt{margin:0;line-height:1.6}
-.mm-nav{margin:18px 0 0}
+#mm-listen{margin-top:18px}
+.mm-nav{margin:14px 0 0}
 .mm-end{margin-top:18px}.mm-end p{margin:6px 0}
 .mm-links{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;align-items:center;margin-top:10px!important}
 @media (max-width:720px){.mm-steps{grid-template-columns:1fr;gap:10px}.mm-step{min-height:0}.mm-step:not(.on){display:none}.mm-line{display:none}}
@@ -54,28 +56,30 @@
 <script>
 (function(){
   var D={
-    no:{go:'{{ "/therapy/" | relative_url }}',goT:'לטיפול רגשי',s:[
+    no:{a:'07',go:'{{ "/therapy/" | relative_url }}',goT:'לטיפול רגשי',s:[
       'רגע לפני שיוצא ה"כן": מה עובר בראש? ואם חבר קרוב היה אומר "לא" באותו מצב, מה הייתי חושבת או חושב עליו?',
       'צעד קטן, לא "לא" גדול: במקום "כן" אוטומטי, לנסות פעם אחת השבוע "אני אחשוב על זה".',
       'לשים לב מה קורה בגוף אחרי. פחד זה בסדר, הוא חלק מהשינוי. רק אם הפחד גורם להימנע, חוזרים צעד אחורה.']},
-    fight:{go:'{{ "/couples/" | relative_url }}',goT:'לייעוץ זוגי',s:[
+    fight:{a:'08',go:'{{ "/couples/" | relative_url }}',goT:'לייעוץ זוגי',s:[
       'על מה הריב באמת? לא על הכלים בכיור, אלא על מה שהם אומרים לי. איזה סיפור עולה בראש ברגע הזה?',
       'צעד קטן: לפתוח במשפט על עצמי, לא על הצד השני. "כשזה קורה, עולה בי..."',
       'לשים לב אם הריב הבא נגמר קצת אחרת, אפילו במעט. זה כבר שינוי, וממנו ממשיכים.']},
-    kid:{go:'{{ "/parenting/" | relative_url }}',goT:'להדרכת הורים',s:[
+    kid:{a:'09',go:'{{ "/parenting/" | relative_url }}',goT:'להדרכת הורים',s:[
       'מה קורה בגוף רגע לפני הפיצוץ שלי? ומה אני מספרת או מספר לעצמי על עצמי כהורה באותו רגע?',
       'צעד קטן: קודם להרגיע את עצמי, ורק אחר כך את הילד. נשימה אחת ארוכה לפני המשפט הראשון.',
       'ואם זה קרה בכל זאת, לחזור אליו כשנרגעים ולתקן. תיקון אחרי פיצוץ הוא מיומנות בפני עצמה.']},
-    mind:{go:'{{ "/anxiety/" | relative_url }}',goT:'לרגע לנשום',s:[
+    mind:{a:'10',go:'{{ "/anxiety/" | relative_url }}',goT:'לרגע לנשום',s:[
       'לתת למחשבה שם: "הנה הסרט של מה יקרה אם". מה הסיכוי האמיתי שזה יקרה?',
       'צעד קטן: ארבע שניות פנימה, שש החוצה, שלוש פעמים. רק אחרי זה להחליט מה עושים.',
       'לשים לב שהמחשבה עדיין שם, אבל קצת פחות מנהלת. בשביל היום זה מספיק.']}
   };
   var chips=document.querySelectorAll('.mm-chip'),path=document.getElementById('mm-path'),next=document.getElementById('mm-next'),end=document.getElementById('mm-end'),go=document.getElementById('mm-go');
-  var steps=path.querySelectorAll('.mm-step'),txt=path.querySelectorAll('.mm-txt'),i=0;
-  function show(n){i=n;steps.forEach(function(s,k){s.classList.toggle('on',k<=n)});next.parentNode.hidden=n>=2;end.hidden=n<2}
+  var steps=path.querySelectorAll('.mm-step'),txt=path.querySelectorAll('.mm-txt'),i=0,key='no',nr=document.querySelector('#mm-listen .nr-btn');
+  /* ההקראה: כל לחיצה על "להקשיב לצעד" משמיעה את הצעד שפתוח עכשיו. אחרי הצעד השלישי בא גם משפט הסיום (home-11) */
+  function voice(){window.narrationStop&&narrationStop(nr);var u='{{ "/assets/audio/home/home-" | relative_url }}';nr.dataset.files=u+D[key].a+'-'+(i+1)+'.mp3'+(i===2?','+u+'11.mp3':'')}
+  function show(n){i=n;voice();steps.forEach(function(s,k){s.classList.toggle('on',k<=n)});next.parentNode.hidden=n>=2;end.hidden=n<2}
   chips.forEach(function(c){c.addEventListener('click',function(){
-    var d=D[c.dataset.k];chips.forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+    key=c.dataset.k;var d=D[key];chips.forEach(function(x){x.setAttribute('aria-pressed',x===c)});
     txt.forEach(function(t,k){t.textContent=d.s[k]});go.href=d.go;go.textContent=d.goT;
     path.hidden=false;show(0);
   })});
