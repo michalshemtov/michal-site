@@ -1,7 +1,8 @@
 {% comment %}
-  כפתור הקראה בקול הקריינית (קבצים מוקלטים, לא הקול של הטלפון).
+  כפתור הקראה בקול הקריינית (קבצים מוקלטים, לא הקול של הטלפון), ולידו לחצני מהירות.
   שימוש: {% include narration.html files="/assets/audio/clinic/clinic-01.mp3,/assets/audio/clinic/clinic-02.mp3" label="להקשיב לדף" v="1" %}
   הקבצים מתנגנים אחד אחרי השני. מחליפים הקלטה? להעלות את המספר ב-v.
+  המהירות מתחילה בקצב שהוקלט, והבחירה נשמרת בכל הדפים. את לחצני המהירות מוסיף assets/js/narration.js, ושם גם רשימת המהירויות.
 {% endcomment %}
-<button type="button" class="nr-btn" data-files="{{ include.files }}" data-v="{{ include.v | default: 1 }}" data-label="{{ include.label | default: 'להקשיב לדף' }}" aria-pressed="false"><span class="nr-ic" aria-hidden="true"></span><span class="nr-t">{{ include.label | default: 'להקשיב לדף' }}</span></button>
-<script src="{{ '/assets/js/narration.js' | relative_url }}?v=1" defer></script>
+<div class="nr"><button type="button" class="nr-btn" data-files="{{ include.files }}" data-v="{{ include.v | default: 1 }}" data-label="{{ include.label | default: 'להקשיב לדף' }}" aria-pressed="false"><span class="nr-ic" aria-hidden="true"></span><span class="nr-t">{{ include.label | default: 'להקשיב לדף' }}</span></button></div>
+<script src="{{ '/assets/js/narration.js' | relative_url }}?v=2" defer></script>
