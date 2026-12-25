@@ -14,6 +14,10 @@ description: "מפגש אינטימי לנשים, אירוע קפסולה: ער�
     <p class="eyebrow">ריטריטון לנשים | אירוע קפסולה</p>
     <h1>הגיע הזמן לפגוש אותך</h1>
     <p class="lead">ה"ריטריטון" הוא מפגש אינטימי לנשים, שמשלב חוויה מוקפדת מאוד. מרחב של שיחה, עומק, צחוק, כלים מעשיים ונוף יוצא דופן.</p>
+    {% comment %} קטע 07 אומר את התאריך והמקום. כשמשנים תאריך הוא יורד לבד, עד שמקליטים קטע חדש {% endcomment %}
+    {% assign rt_when = "" %}{% if r.next_date contains "11.1.2027" %}{% assign rt_when = ",/assets/audio/retreat/retreat-07.mp3" %}{% endif %}
+    {% capture rt_files %}/assets/audio/retreat/retreat-01.mp3,/assets/audio/retreat/retreat-02.mp3,/assets/audio/retreat/retreat-03.mp3,/assets/audio/retreat/retreat-04.mp3,/assets/audio/retreat/retreat-05.mp3,/assets/audio/retreat/retreat-06.mp3{{ rt_when }}{% endcapture %}
+    {% include narration.html files=rt_files label="להקשיב להזמנה" v="1" %}
     <ul class="checks">
       <li>אירוע קפסולה: ערב בודד במהדורה מוגבלת, שקורה כשהוא קורה. כל הקודמת זוכה</li>
       <li>4 שעות של מפגש איכותי ומהנה</li>
@@ -153,6 +157,7 @@ description: "מפגש אינטימי לנשים, אירוע קפסולה: ער�
 <section class="approach">
   <div class="wrap narrow">
     <h2>מדיניות הרשמה וביטול</h2>
+    {% include narration.html files="/assets/audio/retreat/retreat-08.mp3" label="להקשיב לתנאים" v="1" %}
     <ul class="checks">
       <li>ההרשמה מאושרת אחרי ביצוע התשלום.</li>
       <li>ביטול עד 7 ימים לפני המפגש: החזר כספי מלא.</li>
