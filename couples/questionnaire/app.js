@@ -228,11 +228,11 @@ const TTS = (() => {
 })();
 
 // ===== קול הקריינית: קבצים מוקלטים, במקום הקול של הטלפון =====
-// מסך הפתיחה ומסכי ההסבר (EX) מוקלטים לכולם. המשפטים עצמם רק במסלול שהוקלט במלואו (READY),
-// ובשאר המסלולים הם נשארים בינתיים בקול הטלפון. בתוך מסך אחד יש תמיד קול אחד.
-// כשעוד מסלול מוכן: להעלות את הקבצים לתיקייה /assets/audio/couples-dx/<מסלול>/ ולהוסיף אותו ל-READY.
+// הכול מוקלט בארבעת המסלולים (READY). מסך הפתיחה ומסכי ההסבר (EX) מוקלטים לכולם.
+// קובץ שלא נטען מוקרא בקול הטלפון. בתוך מסך אחד יש תמיד קול אחד.
+// קבצים ב-/assets/audio/couples-dx/<מסלול>/. כשמחליפים קובץ קיים: להעלות את VER ואת הגרסה של app.js.
 const NR = (() => {
-  const READY = ['fm'], VER = 1, EX = /^(names|part\d|back|send|reveal-.+|feedback-.+)$/, SP = [1, 1.2, 1.5, 1.75, 2], SKEY = 'nr-speed';
+  const READY = ['fm', 'mf', 'ff', 'mm'], VER = 1, EX = /^(names|part\d|back|send|reveal-.+|feedback-.+)$/, SP = [1, 1.2, 1.5, 1.75, 2], SKEY = 'nr-speed';
   const audio = new Audio(); audio.preload = 'none';
   audio.preservesPitch = audio.webkitPreservesPitch = audio.mozPreservesPitch = true;
   let cur = null, sp = 1;
