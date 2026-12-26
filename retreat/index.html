@@ -34,6 +34,26 @@ description: "מפגש אינטימי לנשים, אירוע קפסולה: ער�
   </div>
 </section>
 
+{% comment %} הסרטון של 11.1.2027. התאריך כתוב בתוכו, ולכן הוא יורד לבד כשמשנים את התאריך בהגדרות {% endcomment %}
+{% if rt_open %}<section class="rt-film">
+  <div class="wrap">
+    <div class="video-frame rt-vid">
+      <video src="{{ '/assets/video/retreat-secret.mp4' | relative_url }}" preload="none" playsinline aria-label="סרטון קצר על הריטריטון ב-11.1"></video>
+      <img class="yt-poster" src="{{ '/assets/video/retreat-secret.webp' | relative_url }}" alt="מיכל שם טוב מחייכת עם כוס יין ביד, ועל התמונה כתוב: מה קורה שם בפנים?" width="864" height="1080" loading="lazy" decoding="async">
+      <button type="button" class="yt-play" aria-label="לנגן את הסרטון עם קול"><svg class="yt-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/></svg><svg class="yt-tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var f=document.querySelector('.rt-vid'),v=f.querySelector('video');
+  f.querySelector('.yt-play').addEventListener('click',function(){f.classList.add('is-on');v.controls=true;v.focus();var p=v.play();if(p)p.catch(function(){})});
+  // הסרטון וההקראה של הדף לא מתנגנים ביחד
+  v.addEventListener('play',function(){if(window.narrationStop)narrationStop()});
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.nr-btn'))v.pause()});
+})();
+</script>
+{% endif %}
 <section>
   <div class="wrap narrow">
     <h2>חשבנו על הכול</h2>

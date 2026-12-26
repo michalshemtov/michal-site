@@ -132,6 +132,12 @@
 .lp-theme .video-frame{border-radius:12px;background:#e9d6c6}
 .lp-theme .video figcaption{text-align:center;color:var(--lp-muted);font-size:.95rem;margin-top:8px}
 .lp-theme .video-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start}
+/* retreat: הסרטון שמתחת לפתיח */
+.retreat-page .rt-film{padding:0 0 56px}
+.lp-theme .rt-vid{aspect-ratio:4/5;max-width:420px;margin-inline:auto;background:#17121c;box-shadow:0 18px 40px #59413220;--yt-acc:var(--acc)}
+.rt-vid .yt-play{width:100%;padding:20% 0 0;border:0;background:none;cursor:pointer}
+.rt-vid.is-on .yt-poster,.rt-vid.is-on .yt-play{display:none}
+
 /* retreat photo gallery */
 .lp-theme .rt-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 32px}
 .lp-theme .rt-gallery figure{margin:0;border-radius:12px;overflow:hidden;background:#efe6dc;box-shadow:0 4px 12px rgba(60,40,30,.08)}
