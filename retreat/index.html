@@ -5,6 +5,8 @@ title: "ריטריטון | לפגוש אותך"
 description: "מפגש אינטימי לנשים, אירוע קפסולה: ערב בודד במהדורה מוגבלת. ארבע שעות של שיחה, עומק, צחוק, כלים מעשיים ונוף מדברי. עד 15 משתתפות."
 ---
 {% assign r = site.data.settings.products.retreat %}
+{% comment %} הכותרת של המפגש הפותח של 2027. כשמשנים את התאריך בהגדרות היא יורדת לבד, וחוזרת הכותרת הקבועה {% endcomment %}
+{% assign rt_open = false %}{% if r.next_date contains "11.1.2027" %}{% assign rt_open = true %}{% endif %}
 
 <div class="retreat-page">
 <section class="hero rt-hero2">
@@ -12,7 +14,8 @@ description: "מפגש אינטימי לנשים, אירוע קפסולה: ער�
     <div class="rt-text">
     <img class="retreat-logo rt-logo-sm" src="{{ '/assets/img/retreat-logo.png' | relative_url }}" alt="ריטריטון, מיכל שם טוב" width="96">
     <p class="eyebrow">ריטריטון לנשים | אירוע קפסולה</p>
-    <h1>הגיע הזמן לפגוש אותך</h1>
+    <h1>{% if rt_open %}הפגישה הראשונה שלך ב-2027. איתך.{% else %}הגיע הזמן לפגוש אותך{% endif %}</h1>
+    {% if r.next_date != "" %}<p class="rt-when">{{ r.next_date }} · {{ r.single_price }} ₪</p>{% endif %}
     <p class="lead">ה"ריטריטון" הוא מפגש אינטימי לנשים, שמשלב חוויה מוקפדת מאוד. מרחב של שיחה, עומק, צחוק, כלים מעשיים ונוף יוצא דופן.</p>
     {% comment %} קטע 07 אומר את התאריך והמקום. כשמשנים תאריך הוא יורד לבד, עד שמקליטים קטע חדש {% endcomment %}
     {% assign rt_when = "" %}{% if r.next_date contains "11.1.2027" %}{% assign rt_when = ",/assets/audio/retreat/retreat-07.mp3" %}{% endif %}
@@ -24,7 +27,7 @@ description: "מפגש אינטימי לנשים, אירוע קפסולה: ער�
       <li>10 עד 15 משתתפות בלבד</li>
       <li>אווירה אינטימית ומושקעת, וגם יין ואוכל</li>
     </ul>
-    <p class="pull">{% if r.next_date != "" %}המפגש הבא: {{ r.next_date }}, {{ r.location }}.{% else %}התאריך הפנוי הבא יתעדכן בקרוב.{% endif %} מספר המקומות מוגבל.</p>
+    <p class="pull">{% if r.next_date != "" %}המפגש הבא: {{ r.next_date }}, {{ r.location_full }}.{% else %}התאריך הפנוי הבא יתעדכן בקרוב.{% endif %} מספר המקומות מוגבל.</p>
     <a class="btn" href="{{ r.buy_link }}">לרכישה מאובטחת</a>
     </div>
     <figure class="rt-art"><img src="{{ '/assets/img/michal-retreat.jpg' | relative_url }}" alt="מיכל שם טוב מנחה מפגש ריטריטון" width="900" height="1125" fetchpriority="high"></figure>
@@ -52,7 +55,7 @@ description: "מפגש אינטימי לנשים, אירוע קפסולה: ער�
 <section>
   <div class="wrap narrow">
     <h2>הנושא נשאר סוד עד הרגע האחרון</h2>
-    <p>הרעיון שמאחורי הסודיות די פשוט: את מקבלת מראש את רשימת הנושאים האפשריים, אבל נושא המפגש עצמו נחשף ממש לפני המפגש.</p>
+    <p>הרעיון שמאחורי הסודיות די פשוט: את הנושא מגלים רק בערב עצמו.</p>
     <p>כי חשוב לנו לרגש אותך, להתעדכן ולא להסתמך על משהו שבלוני. אנחנו רוקמים עבורך תכנים מגוונים שיפתיעו אותך.</p>
     <p>בחלק מהמפגשים נשלב גם "אירוח בהפתעה": סטנדאפ, סטיילינג, צילומי תדמית ועוד הפתעות. הכול כדי שתחווי חוויה שתישאר איתך.</p>
   </div>
@@ -106,7 +109,7 @@ description: "מפגש אינטימי לנשים, אירוע קפסולה: ער�
     <p>שקיעה מדברית, כוס יין, שיחות שמגיעות לעומק. נשים שמבינות, וזמן שסוף־סוף שייך לך.</p>
     <p class="pull">זה לא טיפול. זה לא עוד סדנה.</p>
     <p>זה ריטריטון שיגרום לך לחשוב אחרת, ופשוט להיות. עם עצמך, עם נשים אמיתיות, ועם הנוף הכי פוטוגני שיש.</p>
-    <p class="note">מיקום: {{ r.location }}. <a href="{{ r.waze }}">ניווט בוויז</a></p>
+    <p class="note">מיקום: {{ r.location_full }}. <a href="{{ r.waze }}">ניווט בוויז</a></p>
   </div>
 </section>
 

@@ -72,6 +72,7 @@ products:
     next_date: "יום שני, 11.1.2027, 16:00-20:00"   # התאריך הבא, כמו שיופיע באתר. ריק = "התאריך הפנוי הבא יתעדכן בקרוב". לדוגמה: "יום ראשון, 18.1.2027, 18:00-22:00"
     next_date_en: "Monday, January 11, 2027, 4:00-8:00 PM"   # אותו תאריך, לעמוד הריטריטון באנגלית. ריק = "The next available date will be announced soon"
     location: "אשכולות"
+    location_full: "אשכולות, ליד קיבוץ להב, בערך חצי שעה מבאר שבע"   # המיקום המלא, בעמוד הריטריטון
     waze: "https://waze.com/ul?ll=31.391171,34.904856&navigate=yes"
     buy_link: "https://secure.cardcom.solutions/EA/EA5/3O4NLV3LOkqTZqY2Qn5tAA/PaymentSP"
   lectures:
