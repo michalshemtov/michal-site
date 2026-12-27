@@ -902,7 +902,7 @@ window.kitDrawn=()=>drawn.map(({i,k})=>({deck:DECKS[i].id,k,type:DECKS[i].types[
 <script>
 {const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none"/></svg>';
-const VER='475d9600',VOICES='f',MISS=["l-a-q", "l-a-t", "l-a-d", "l-b-q", "l-b-t", "l-b-d", "l-c-q", "l-c-t", "l-c-d", "tip-q", "tip-t", "tip-d", "kit-welcome", "kit-box", "kit-how", "kit-who", "kit-ways", "kit-guide-self", "kit-guide-therapist", "kit-guide-couple", "kit-guide-group", "kit-safety"],SPEEDS=[1,1.2,1.5,.85],TY={'שאלה':'q','תרגיל':'t','דמיון':'d'};
+const VER='f37d3771',VOICES='f',MISS=[],SPEEDS=[1,1.2,1.5,.85],TY={'שאלה':'q','תרגיל':'t','דמיון':'d'};
 const bar=$('#ttsBar'),P=$('#ttsP'),X=$('#ttsX'),now=$('#ttsNow'),msg=$('#ttsMsg');
 const au=new Audio();au.preload='auto';
 let q=[],i=0,state='idle',cur=null,gap=0,wait=false,rate=1;
