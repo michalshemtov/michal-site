@@ -205,6 +205,12 @@ alt_lang_url: /journey/en/
 .ks .seg input{min-height:0;accent-color:var(--ink)}
 .ks .note{font-size:14px;color:var(--mute)}
 .ks .done{display:none}
+.ks .done [hidden]{display:none}
+.ks .wlbox{background:var(--paper);border-radius:22px;padding:clamp(20px,3vw,34px);display:grid;gap:14px;box-shadow:0 20px 50px -38px #5a4a3a}
+.ks .wlbox .rv-form{--rv-accent:var(--green);max-width:none;margin:0}
+.ks .wlbox[hidden]{display:none}
+.ks .wlbox h3{font-size:30px}
+.ks .wlbox form{padding:0;box-shadow:none;border-radius:0}
 .ks .done.on{display:grid}
 .ks .done h3{font-size:30px}
 .ks .wa{background:var(--wa);border-color:var(--wa);color:#fff}
@@ -609,12 +615,16 @@ body.tts-open{padding-bottom:96px}
   </div>
 </section>
 
+{% assign wl_form = site.data.settings.forms.rv.journey_waitlist %}{% assign wl_rv = false %}{% if site.data.settings.products.journey.print_waitlist and wl_form and wl_form != "" %}{% assign wl_rv = true %}{% endif %}
 <section class="band alt" id="order">
   <div class="wrap ord">
     <div>
       <h2>{% if site.data.settings.products.journey.print_waitlist %}רשימת המתנה לערכה המודפסת{% else %}הזמנה{% endif %}</h2>
       <span class="tri" aria-hidden="true" style="margin-top:10px"><i></i><i></i><i></i></span>
-      <div class="steps" style="--c:var(--green)">{% if site.data.settings.products.journey.print_waitlist %}
+      <div class="steps" style="--c:var(--green)">{% if wl_rv %}
+        <div><i></i><p><b>משאירים שם ומייל</b><span>בלי תשלום ובלי התחייבות.</span></p></div>
+        <div><i></i><p><b>מקבלים אישור במייל</b><span>המקום ברשימה נשמר לבד, מיד.</span></p></div>
+        <div><i></i><p><b>שומעים ראשונים</b><span>ברגע שהערכה המודפסת מוכנה, המייל יוצא לרשימה לפני כולם.</span></p></div>{% elsif site.data.settings.products.journey.print_waitlist %}
         <div><i></i><p><b>משאירים פרטים</b><span>שם וטלפון. בלי תשלום ובלי התחייבות.</span></p></div>
         <div><i></i><p><b>שולחים בוואטסאפ</b><span>ההודעה מוכנה, רק לוחצים ושולחים.</span></p></div>
         <div><i></i><p><b>שומעים ראשונים</b><span>ברגע שהערכה המודפסת מוכנה, מעדכנים אתכם לפני כולם.</span></p></div>{% else %}
@@ -623,7 +633,18 @@ body.tts-open{padding-bottom:96px}
         <div><i></i><p><b>חוזרים אליכם</b><span>לאישור, תשלום ותיאום משלוח או שליחת הגישה הדיגיטלית.</span></p></div>{% endif %}
       </div>
     </div>
-    <div>
+    <div>{% if wl_rv %}
+      <div class="wlbox" id="wlBox">
+        <p class="note">הערכה המודפסת בהפקה. משאירים שם ומייל, וההרשמה נשמרת.</p>
+        {% include rv-form.html key="journey_waitlist" button="להצטרף לרשימת ההמתנה" consent="כן, תשלחי לי מייל כשהקלפים המודפסים מוכנים, וגם תוכן ועדכונים. אפשר לבקש הסרה בכל רגע." %}
+      </div>
+      <div class="wlbox" id="wlThanks" role="status" tabindex="-1" hidden>
+        <h3>המקום שלך ברשימה שמור</h3>
+        <p>ברגע שהקלפים המודפסים מוכנים, המייל הראשון יוצא לרשימה הזו. עד אז, קלף אחד כבר מחכה כאן למעלה.</p>
+        <a class="btn b" href="#try" style="justify-self:start">לשלוף קלף</a>
+      </div>
+      <script>if(new URLSearchParams(location.search).has('thanks')){document.getElementById('wlBox').hidden=true;const t=document.getElementById('wlThanks');t.hidden=false;addEventListener('load',()=>{t.scrollIntoView({block:'center'});t.focus({preventScroll:true});history.replaceState(null,'',location.pathname+'#order')})}</script>
+      <div hidden>{% endif %}
       <form id="form" novalidate>
         <div class="seg" role="radiogroup" aria-label="סוג ערכה">
           <label><input type="radio" name="kit" value="digital" id="k-digital" checked> ערכה דיגיטלית</label>
@@ -655,7 +676,7 @@ body.tts-open{padding-bottom:96px}
         <a class="btn wa" id="dWa" href="#" target="_blank" rel="noopener" style="justify-self:start">שליחה בוואטסאפ</a>
         <p class="note">ההודעה תישלח רק אחרי הלחיצה. אפשר גם לכתוב ישירות למספר {{ site.data.settings.contact.phone }}.</p>
         <button class="btn ghost" id="back" style="justify-self:start">חזרה לטופס</button>
-      </div>
+      </div>{% if wl_rv %}</div>{% endif %}
     </div>
   </div>
 </section>
@@ -728,7 +749,7 @@ body.tts-open{padding-bottom:96px}
       <details><summary>צריך ניסיון טיפולי כדי להשתמש בקלפים?</summary><p>לא. הקלפים מתאימים לכל מי שרוצה לעצור ולהקשיב לעצמו. אנשי טיפול ומנחות קבוצות ימצאו בהם גם כלי עבודה עם מטופלים.</p></details>
       <details><summary>מה זה "נושא"?</summary><p>בכל חפיסה 12 נושאים, כמו גבולות, מסכות או חלומות, וסך הכול 36. כל נושא הוא שלישייה של קלפים: קלף מודעות, קלף מיומנות וקלף שינוי. אפשר לבחור נושא מראש, או לשלוף ולתת לנושא לבחור בכם. בכל חפיסה יש גם קלף פתיחה אחד, שטוב להתחיל איתו.</p></details>
       <details><summary>אילו דרכים יש לשלוף?</summary><p>הכי פשוט: קלף אחד. אפשר גם קלף מכל חפיסה: התעוררות, שחרור והגשמה, וכך עוברים את כל הדרך. בשליפת MAST נשארים בשלב אחד ושולפים ממנו קלף מודעות, קלף מיומנות וקלף שינוי, וכך עוברים את כל שלוש השכבות של MAST באותו נושא.</p></details>
-      {% if site.data.settings.products.journey.print_waitlist %}<details><summary>מתי אפשר לקבל את הערכה המודפסת?</summary><p>הערכה המודפסת בהפקה. נרשמים לרשימת ההמתנה בטופס ההזמנה, ונעדכן ברגע שהיא מוכנה. עד אז אין תשלום. בינתיים אפשר להתחיל מיד עם הערכה הדיגיטלית.</p></details>{% else %}<details><summary>מה קורה אם המהדורה המודפסת אזלה?</summary><p>משאירים פרטים בטופס ההזמנה, ונשלח הודעה ברגע שהמהדורה הבאה מגיעה. בינתיים אפשר להתחיל עם הערכה הדיגיטלית.</p></details>{% endif %}
+      {% if site.data.settings.products.journey.print_waitlist %}<details><summary>מתי אפשר לקבל את הערכה המודפסת?</summary><p>הערכה המודפסת בהפקה. נרשמים לרשימת ההמתנה {% if wl_rv %}בטופס למעלה, והמייל יוצא אליכם{% else %}בטופס ההזמנה, ונעדכן{% endif %} ברגע שהיא מוכנה. עד אז אין תשלום. בינתיים אפשר להתחיל מיד עם הערכה הדיגיטלית.</p></details>{% else %}<details><summary>מה קורה אם המהדורה המודפסת אזלה?</summary><p>משאירים פרטים בטופס ההזמנה, ונשלח הודעה ברגע שהמהדורה הבאה מגיעה. בינתיים אפשר להתחיל עם הערכה הדיגיטלית.</p></details>{% endif %}
       <details><summary>הקלפים מחליפים טיפול?</summary><p>לא. הקלפים מזמינים התבוננות ותרגול, והם לא תחליף לליווי מקצועי. אם עולה משהו כבד מדי, עוצרים, נושמים, וחוזרים לזה מאוחר יותר או עם מישהו שאפשר לסמוך עליו. במצב של מצוקה, פונים לגורם מקצועי.</p></details>
       <details><summary>איך משלמים?</summary><p>{% if site.data.settings.products.journey.print_waitlist %}לוחצים על "לרכישת הערכה הדיגיטלית" ועוברים ישר לדף תשלום מאובטח. מיד אחרי התשלום נפתחת הערכה. הערכה המודפסת עוד לא במכירה, ואפשר להירשם לרשימת ההמתנה שלה.{% else %}ממלאים את טופס ההזמנה ועוברים לדף תשלום מאובטח. את פרטי ההזמנה, כמו גרסת הקלפים והכתובת, שולחים לנו בוואטסאפ בלחיצה. הגישה הדיגיטלית נשלחת אחרי התשלום. את המשלוח של הערכה המודפסת מתאמים איתכם אחרי ההזמנה, והוא בתשלום נפרד לפי חברת המשלוחים.{% endif %}</p></details>
       <details><summary>אפשר לקנות ערכה במתנה?</summary><p>בהחלט. כתבו בהודעה שזו מתנה ולאיזו כתובת לשלוח, ונדאג לאריזה מתאימה.</p></details>
