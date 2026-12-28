@@ -427,6 +427,15 @@ header::after,footer::before{background:linear-gradient(to right,var(--blue) 0 3
 header .wrap .lang{order:-1}
 @media(max-width:520px){header .wrap{gap:8px}.lang{min-height:36px;padding:3px 10px;gap:5px;font-size:14px}.lang .bf{width:20px}.brand small{display:none}.brand .bf{width:34px}.brand b{font-size:16px}header .wrap{padding-inline:12px}nav .btn{padding:6px 14px;min-height:38px}}
 </style>
+<!--gold--><style>
+.card{box-shadow:0 .75px 0 #c4a75c,0 18px 36px -22px #5a4a3a99,0 1px 4px #5a4a3a26}
+.card::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:clamp(1px,.5cqw,1.5px);pointer-events:none;
+background:linear-gradient(115deg,#b3954a 0%,#d6bf78 14%,#ecdb9c 23%,#cfb56a 34%,#b89a50 47%,#d8c078 58%,#efdf9f 66%,#cdb268 76%,#b3954a 88%,#dcc886 100%) 0 0/260% 260%;
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.flipc.on .card::after{animation:foil 1.8s cubic-bezier(.3,.6,.3,1)}
+@keyframes foil{from{background-position:100% 100%}to{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.flipc.on .card::after{animation:none}}
+</style><!--/gold-->
 </head>
 <body>
 <header>
