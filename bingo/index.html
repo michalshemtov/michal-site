@@ -1,0 +1,56 @@
+---
+layout: null
+sitemap: false
+# "בינגו, זה אתם": דף ההרשמה למשחק. כיס נסתר: לא בתפריט, לא במפת האתר ומוסתר מגוגל. נבנה 28.12.2026.
+# הטופס: settings.forms.rv.bingo. כל עוד הוא ריק, ההרשמה נכנסת לרשימת "אתר - כלים חינמיים" (freetools).
+# אחרי ההרשמה: רב מסר מעביר לדף התודה /thanks/, ושם שורה אחת מעבירה את מי שהגיע מהבינגו ללוח (/bingo/play/).
+---
+{%- assign k = "bingo" -%}{%- unless site.data.settings.forms.rv.bingo and site.data.settings.forms.rv.bingo != "" -%}{%- assign k = "freetools" -%}{%- endunless -%}
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>בינגו, זה אתם | מיכל שם טוב</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="משחק לזוגות. כל אחד מקבל לוח על השני. קרה? לוחצים.">
+<meta property="og:title" content="בינגו, זה אתם"><meta property="og:description" content="משחק לזוגות. כל אחד מקבל לוח על השני. קרה? לוחצים.">
+<meta property="og:type" content="website"><meta property="og:url" content="{{ '/bingo/' | absolute_url }}"><meta property="og:locale" content="he_IL"><meta property="og:image" content="{{ '/bingo/og.jpg' | absolute_url }}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fffaf4">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="stylesheet" href="/bingo/bingo.css?v={{ site.time | date: '%s' }}">
+</head><body>
+<main class="app">
+<h1>בינגו, זה אתם</h1>
+<p class="lead">"עוד חמש דקות אני מוכנה."<br>פתח מקרר, הסתכל, סגר.<br>לכל בית יש את הקטעים הקבועים שלו. עכשיו זה משחק.</p>
+<div class="demo" aria-hidden="true"><i class="on">"איפה המפתחות?"</i><i class="on">קר לה. גם באוגוסט</i><i class="on lav">מילא דלק ולא אמר</i></div>
+<ol class="steps">
+<li>כל אחד מקבל לטלפון לוח <b>על השני</b>.</li>
+<li>קרה? לוחצים. שורה שלמה זה בינגו, והשני מכין קפה.</li>
+<li>ורגע, באמצע יש משבצת של <b>משהו טוב</b>. בלי לתפוס את השני עושה משהו טוב, אין בינגו.</li>
+</ol>
+<section class="card" id="join" aria-labelledby="jh">
+<h2 id="jh">נרשמים, והלוח נפתח</h2>
+<p>מדי פעם אשלח לכם גם כלים ומשחקים קטנים כאלה.</p>
+<div id="again" class="again" hidden><a class="btn" href="/bingo/play/">ללוח שלי</a></div>
+{% include rv-form.html key=k button="פותחים לוח" consent="כן, תשלחי לי במייל תוכן, כלים ועדכונים. אפשר להסיר את עצמכם בכל רגע." %}
+<p class="fine">השם והמייל נשמרים במערכת הדיוור שלי (רב מסר). מה שמסמנים בלוח נשאר רק בטלפון שלכם, ואני לא רואה אותו.</p>
+</section>
+</main>
+<footer>{% include foot-logo.html %}מיכל שם טוב | מטפלת רגשית ויועצת זוגית{% include foot-mast.html %}
+<p><a href="/privacy/">מדיניות פרטיות</a> · <a href="/accessibility/">הצהרת נגישות</a></p></footer>
+<script src="/assets/js/mailcheck.js?v={{ site.time | date: '%s' }}" defer></script>
+<script>
+(function(){
+var g=document.getElementById('again');
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function show(){if(get('bingo_go')||get('bingo_v1'))g.hidden=false}
+function mark(){try{localStorage.setItem('bingo_go',String(Date.now()))}catch(e){}}
+document.addEventListener('submit',function(e){if(e.target.closest&&e.target.closest('.rv-form'))mark()});
+document.addEventListener('click',function(e){
+  if(!e.target.closest||!e.target.closest('.rv-form .submitButton'))return;
+  var b=document.querySelector('.rv-form'),m=b.querySelector('input[name$="[1_Fixed]"]'),ok=[].some.call(b.querySelectorAll('input[name=confirm_registration]'),function(c){return c.checked});
+  if(m&&/.+@.+\..+/.test(m.value)&&ok)mark();
+});
+show();window.addEventListener('pageshow',show);
+})();
+</script>
+</body></html>

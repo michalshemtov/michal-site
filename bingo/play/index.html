@@ -1,0 +1,131 @@
+---
+layout: null
+sitemap: false
+# לוח המשחק "בינגו, זה אתם". מגיעים אליו אחרי הרשמה ב-/bingo/, או מקישור שבן/בת הזוג שלחו (?on=f / m / o = על מי הלוח).
+# להוסיף או לשנות משפטים: ברשימות P (המשפטים) ו-G (הדברים הטובים) בסקריפט. f = עליה, m = עליו, o = אחר, בלי לשון זכר או נקבה.
+# הסימונים נשמרים רק בטלפון (localStorage). שום דבר לא נשלח לשרת.
+---
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>בינגו, זה אתם | הלוח</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="הלוח מחכה. קרה? לוחצים.">
+<meta property="og:title" content="בינגו, זה אתם"><meta property="og:description" content="הלוח מחכה. קרה? לוחצים.">
+<meta property="og:type" content="website"><meta property="og:url" content="{{ '/bingo/play/' | absolute_url }}"><meta property="og:locale" content="he_IL"><meta property="og:image" content="{{ '/bingo/og.jpg' | absolute_url }}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fffaf4">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="stylesheet" href="/bingo/bingo.css?v={{ site.time | date: '%s' }}">
+</head><body>
+<main class="app">
+<h1>בינגו, זה אתם</h1>
+<section id="start" class="pick" hidden>
+<h2>על מי הלוח?</h2>
+<p>בוחרים את מי שגר איתכם, ומחכים שזה יקרה.</p>
+<div class="pick who">
+<button class="opt" data-w="f" style="background-image:url(/assets/img/home/wash-green-light.webp)">עליה</button>
+<button class="opt" data-w="m" style="background-image:url(/assets/img/home/wash-blue-light.webp)">עליו</button>
+<button class="opt" data-w="o" style="background-image:url(/assets/img/home/wash-green-light.webp)">אחר</button>
+</div>
+</section>
+<div id="game" class="app" style="padding:0" hidden>
+<p class="msg" id="msg" aria-live="polite" aria-atomic="true"></p>
+<div class="grid" id="grid" role="group" aria-label="לוח הבינגו"></div>
+<section class="card" id="panel" hidden></section>
+<section class="win" id="win" hidden>
+<h2 tabindex="-1" id="winh">בינגו!</h2>
+<p id="wint"></p>
+<a class="btn" id="winwa" target="_blank" rel="noopener">לשלוח "בינגו" בוואטסאפ</a>
+<button class="btn lite" type="button" id="winnew">לוח חדש</button>
+</section>
+<div class="acts"><button class="link" type="button" id="edit" aria-pressed="false">להחליף משבצת</button><button class="link" type="button" id="fresh">לוח חדש</button></div>
+<section class="card">
+<h2>עכשיו הלוח השני</h2>
+<p>כדי שזה יהיה הוגן, שולחים לצד השני לוח עליכם. מי אתם בלוח?</p>
+<div class="seg" role="group" aria-label="על מי הלוח שנשלח"><button type="button" data-me="f" aria-pressed="false">היא</button><button type="button" data-me="m" aria-pressed="false">הוא</button><button type="button" data-me="o" aria-pressed="false">אחר</button></div>
+<a class="btn" id="share" target="_blank" rel="noopener" hidden>לשלוח את הלוח בוואטסאפ</a>
+</section>
+<details><summary>איך משחקים</summary>
+<p>זה קרה? לוחצים. לחיצה נוספת מבטלת. שורה, טור או אלכסון זה בינגו, אבל רק אם מילאתם גם את המשבצת הסגולה באמצע, של משהו טוב. מי שמשלים שורה ראשון מקבל קפה מהצד השני.</p>
+<p style="margin-top:8px">משבצת לא מתאימה? מחליפים אותה, או כותבים משלכם. קטעים חמודים בלבד. מה שבאמת כואב לא נכנס ללוח, הוא מגיע לו שיחה.</p></details>
+<p class="fine">אהבתם? יש לי גם משחק קלפים לזוגות, <a href="/cards/">"על השולחן"</a>, עם טעימה בחינם.</p>
+</div>
+<p class="fine">משחק, לא טיפול. הסימונים נשארים רק בטלפון שלכם. אם משהו בבית מרגיש מפחיד או לא בטוח, אפשר לדבר עם ער"ן בכל שעה: <a href="tel:1201">1201</a>.</p>
+</main>
+<footer>{% include foot-logo.html %}מיכל שם טוב | מטפלת רגשית ויועצת זוגית{% include foot-mast.html %}
+<p><a href="/privacy/">מדיניות פרטיות</a> · <a href="/accessibility/">הצהרת נגישות</a></p></footer>
+<script>
+(function(){
+var P={
+f:['"עוד חמש דקות אני מוכנה"','קר לה. גם באוגוסט','"לא רעבה", ואכלה לי מהצלחת','"כלום". זה לא היה כלום','התחילה סרט ונרדמה','"ראית את הטלפון שלי?" הוא ביד שלה','סיפרה סיפור מהסוף להתחלה','"רק נכנסת לשנייה" לחנות','"אין לי מה ללבוש", מול ארון מלא','ארבע הודעות במקום אחת','"אני לא כועסת". נו','שאלה איפה לאכול ופסלה שלוש הצעות','הכינה תה ושכחה ממנו','דיברה אליי מחדר אחר','סיימה לי משפט','נפרדה בדלת, ונשארה עוד חצי שעה','קנתה "כי היה במבצע"','שרה במילים הלא נכונות','הזיזה רהיט. שוב','"מי זה?" באמצע הסרט','"יוצאים מוקדם הפעם". לא יצאנו מוקדם','צילמה את האוכל לפני שנגענו'],
+m:['"איפה המפתחות שלי?"','פתח מקרר, הסתכל, סגר','"אני לא ישן, רק עוצם עיניים"','"אני יודע את הדרך"','"מה? לא שמעתי"','חיפש ולא מצא. זה היה מולו','"כבר עושה את זה"','נעלם בשירותים עם הטלפון','"זה יחזיק עוד שנה"','תיקן משהו. נשאר בורג','"זה או זה?" "כן"','הסביר לי משהו שכבר ידעתי','כוס ליד הכיור. לא בתוכו','צחק מהבדיחה של עצמו','"אין בעיה", ושכח','דיבר אל הטלוויזיה','יצא לקנות חלב וחזר בלי חלב','מזגן על 18','נרדם שנייה אחרי "לילה טוב"','סיפור ששמעתי כבר שלוש פעמים','"עוד סיבוב אחד" בחיפוש חניה','"מי הזיז לי את זה?" הוא'],
+o:['"עוד חמש דקות"','"איפה הטלפון שלי?"','אור דולק בכל הבית','"מה אוכלים?" "מה שבא לך"','סיפור ששמעתי כבר שלוש פעמים','פרק בסדרה בלי לחכות לי','כוס חדשה לכל שתייה','כביסה שגרה על הכיסא','שיר במילים הלא נכונות','שינה באמצע הסרט','"אין בעיה", ונשכח','שיחה איתי מחדר אחר','מלחמת המזגן','"רק שנייה" של חצי שעה','חיפוש אחרי משהו שהיה ביד','קנייה "כי היה במבצע"','השלט נעלם. שוב','"יוצאים מוקדם הפעם". לא יצאנו מוקדם','"מי זה?" באמצע הסרט','כוס ליד הכיור. לא בתוכו','"מה? לא שמעתי"','מקרר נפתח, נבדק, נסגר']};
+var G={
+f:['הביאה לי מים בלי שביקשתי','הצחיקה אותי באמצע היום','זכרה משהו שסיפרתי','לקחה ממני משימה בלי להגיד','שאלה איך היה, והקשיבה','חיבקה אותי סתם ככה'],
+m:['מילא דלק ולא אמר','הצחיק אותי באמצע היום','זכר משהו שסיפרתי','לקח ממני משימה בלי להגיד','שאל איך היה, והקשיב','חיבק אותי סתם ככה'],
+o:['קפה הגיע אליי בלי שביקשתי','צחקנו באמצע היום','משהו שסיפרתי לא נשכח','משימה שלי נעשתה בלי להגיד','שאלה איך היה לי, והקשבה','חיבוק סתם ככה']};
+var B=['sky','rose','sage','apricot','','apricot','sage','rose','sky'];
+var L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+var KEY='bingo_v1',S=null,editing=false,me='',$=function(i){return document.getElementById(i)};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));return s&&P[s.w]&&s.t&&s.t.length===9&&s.m&&s.m.length===9?s:null}catch(e){return null}}
+function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function deal(w){var last=S&&S.w===w?S.t:[],pool=mix(P[w].filter(function(t){return last.indexOf(t)<0}));var t=mix(pool.slice(0,8));t.splice(4,0,'');S={w:w,t:t,m:[0,0,0,0,0,0,0,0,0],good:'',won:0};save();setEdit(false);closePanel();show()}
+function wa(t){return 'https://wa.me/?text='+encodeURIComponent(t)}
+function line(){return L.some(function(l){return l.every(function(i){return i===4||S.m[i]})})}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function show(){
+ $('start').hidden=!!S;$('game').hidden=!S;if(!S)return;
+ var g=$('grid');
+ if(!g.children.length)for(var i=0;i<9;i++)(function(i){var b=el('button','sq'+(i===4?' mid':''));b.type='button';if(i!==4)b.style.setProperty('--b','url(/bingo/'+B[i]+'.webp)');b.onclick=function(){tap(i)};g.appendChild(b)})(i);
+ for(var j=0;j<9;j++){var b=g.children[j];b.textContent=j===4?(S.good||'משהו טוב שתפסתי'):S.t[j];b.setAttribute('aria-pressed',S.m[j]?'true':'false')}
+ status();
+}
+function status(){
+ var bingo=line()&&S.m[4],n=S.m.filter(Boolean).length,m=$('msg');
+ m.textContent=editing?'איזו משבצת מחליפים?':bingo?'יש שורה, ויש משהו טוב.':line()?'יש שורה! חסר רק דבר טוב אחד, באמצע.':S.m[4]&&n===1?'תפסת רגע טוב. שווה להגיד אותו בקול.':n?'יפה, ממשיכים לחכות.':'קרה? לוחצים.';
+ $('win').hidden=!bingo;
+ if(bingo){$('wint').textContent='הקפה על הצד השני. ומה שתפסת, "'+S.good+'", מגיע לו להיאמר בקול.';
+  $('winwa').href=wa('בינגו! השלמתי שורה, הקפה עליך.\nותפסתי גם משהו טוב: '+S.good+'.');
+  if(!S.won){S.won=1;save();var w=$('win');w.classList.remove('pop');void w.offsetWidth;w.classList.add('pop');$('winh').focus({preventScroll:true});w.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})}}
+ else if(S.won){S.won=0;save()}
+}
+function tap(i){
+ if(editing){if(i!==4&&!S.m[i])swap(i);return}
+ if(i===4&&!S.m[4]){good();return}
+ S.m[i]=S.m[i]?0:1;if(i===4)S.good='';save();closePanel();show();
+}
+function closePanel(){$('panel').hidden=true;$('panel').textContent=''}
+function panel(title,opts,ph,done,i){
+ var p=$('panel');p.textContent='';p.hidden=false;
+ var h=el('h2','',title);h.tabIndex=-1;h.style.outline='none';p.appendChild(h);
+ opts.forEach(function(t){var b=el('button','opt',t);b.type='button';b.onclick=function(){done(t)};p.appendChild(b)});
+ var f=el('form','own'),n=el('input'),b=el('button','','זה');n.type='text';n.maxLength=42;n.placeholder=ph;n.setAttribute('aria-label',ph);n.setAttribute('aria-describedby','perr');n.autocomplete='off';b.type='submit';
+ var e=el('p','err');e.id='perr';e.setAttribute('aria-live','polite');
+ n.oninput=function(){e.textContent=''};
+ f.onsubmit=function(v){v.preventDefault();var t=n.value.trim();if(!t){e.textContent='כותבים כאן משהו קצר, או בוחרים מלמעלה.';n.focus();return}done(t)};
+ f.append(n,b);p.append(f,e);
+ var x=el('button','link','לא עכשיו');x.type='button';x.onclick=function(){closePanel();setEdit(false);status();$('grid').children[i].focus()};p.appendChild(x);
+ h.focus({preventScroll:true});p.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function good(){panel('מה תפסת?',mix(G[S.w]).slice(0,4),'משהו אחר, במילים שלי',function(t){S.m[4]=1;S.good=t;save();closePanel();show();if($('win').hidden)$('grid').children[4].focus()},4)}
+function swap(i){panel('במקום "'+S.t[i].replace(/^"|"$/g,'')+'"',mix(P[S.w].filter(function(t){return S.t.indexOf(t)<0})).slice(0,3),'הקטע הקבוע אצלנו',function(t){S.t[i]=t;save();closePanel();setEdit(false);show();$('grid').children[i].focus()},i)}
+function setEdit(v){editing=v;$('grid').classList.toggle('edit',v);$('edit').setAttribute('aria-pressed',v);$('edit').textContent=v?'סיימתי להחליף':'להחליף משבצת'}
+$('edit').onclick=function(){setEdit(!editing);closePanel();status()};
+function fresh(){
+ if(S.m.some(Boolean)&&!S.won){var p=$('panel');p.textContent='';p.hidden=false;var h=el('h2','','להתחיל מחדש?');var t=el('p','','הסימונים בלוח הזה יימחקו.');
+  var y=el('button','btn','כן, לוח חדש'),n=el('button','link','להישאר עם הלוח הזה');y.type=n.type='button';y.onclick=function(){deal(S.w);$('msg').scrollIntoView({block:'center'})};n.onclick=closePanel;p.append(h,t,y,n);p.scrollIntoView({behavior:'smooth',block:'nearest'});y.focus({preventScroll:true})}
+ else{deal(S.w);$('msg').scrollIntoView({block:'center'})}
+}
+$('fresh').onclick=fresh;$('winnew').onclick=fresh;
+document.querySelectorAll('.who [data-w]').forEach(function(b){b.onclick=function(){deal(b.dataset.w);scrollTo(0,0);$('grid').children[0].focus({preventScroll:true})}});
+document.querySelectorAll('[data-me]').forEach(function(b){b.onclick=function(){me=b.dataset.me;
+ document.querySelectorAll('[data-me]').forEach(function(o){o.setAttribute('aria-pressed',o===b)});
+ var s=$('share');s.hidden=false;s.href=wa('הכנתי לך לוח בינגו. עליי.\nקרה? לוחצים. מי שמשלים שורה קודם, השני מכין קפה.\n'+location.origin+'/bingo/play/?on='+me)}});
+S=load();
+var on=new URLSearchParams(location.search).get('on');
+if(!S&&P[on])deal(on);else show();
+if(on){try{history.replaceState(null,'',location.pathname)}catch(e){}}
+})();
+</script>
+</body></html>
