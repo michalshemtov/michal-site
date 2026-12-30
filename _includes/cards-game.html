@@ -217,4 +217,5 @@ $("draw").onclick=draw;$("topics").onclick=table;$("back").onclick=()=>{if(hist.
 const h=location.hash.slice(1); if(DECKS[h]) start(h);
 addEventListener("hashchange",()=>{const k=location.hash.slice(1); if(DECKS[k]&&k!==T) start(k);});
 }
-</script></body></html>{% endraw %}
+</script><script src="/assets/js/a11y.js" defer></script>
+</body></html>{% endraw %}
