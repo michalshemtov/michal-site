@@ -12,7 +12,10 @@
    'html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}'+
    'html.a11y-still .sd-wait path{stroke-dashoffset:0!important}'+
    'html.a11y-big input,html.a11y-big textarea,html.a11y-big select{max-width:100%;min-width:0}html.a11y-big .ido-bar,html.a11y-big .header-inner{flex-wrap:wrap}'+
+   'html.a11y-big :is(p,li,summary,footer) :not(button,button *),html.a11y-big :is(p,summary){white-space:normal!important}'+
+   'html.a11y-big :is(.mast,summary,.stack,.table,.chapters-x) *,html.a11y-big a[href^="mailto:"]{overflow-wrap:anywhere;min-width:0}html.a11y-big .mast>*{min-width:0}'+
    '#a11y{position:fixed;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:55;font-family:"Assistant",Arial,sans-serif;line-height:1.3;color:#302823;transition:bottom .2s}'+
+   '#a11y.a11y-left{right:auto;left:10px}#a11y.a11y-left #a11y-p{right:auto;left:0}'+
    '#a11y *{box-sizing:border-box}'+
    '#a11y button{font:inherit;color:inherit;cursor:pointer;margin:0}'+
    '#a11y :focus-visible{outline:3px solid #574a69;outline-offset:2px}'+
@@ -74,7 +77,7 @@
   }
   var tm;function later(){clearTimeout(tm);tm=setTimeout(paint,150)}
   var mo=new MutationObserver(function(r){if(r.some(function(x){return !box.contains(x.target)}))later()});
-  var lastW=innerWidth;addEventListener('resize',function(){place();if(innerWidth!==lastW){lastW=innerWidth;if(S.z||S.c)later()}});
+  var lastW=innerWidth;addEventListener('resize',function(){place();side();if(innerWidth!==lastW){lastW=innerWidth;if(S.z||S.c)later()}});
 
   function ui(){
     H.classList.toggle('a11y-still',!!S.m);H.classList.toggle('a11y-big',!!S.z);
@@ -97,6 +100,9 @@
 
   /* אם יש פס קנייה או פס הקראה בתחתית, הכפתור יושב מעליו */
   function place(){var h=0;d.querySelectorAll('.ido-bar,.tts-bar').forEach(function(x){var r=x.getBoundingClientRect();if(r.height&&r.top<innerHeight&&getComputedStyle(x).visibility!=='hidden')h=Math.max(h,innerHeight-r.top)});box.style.bottom=h?(h+12)+'px':''}
+  /* בכלים החינמיים כפתור ההקראה כבר יושב בפינה הימנית, אז עוברים לשמאלית */
+  function side(){var l=d.querySelector('.lsn-btn');if(!l)return;var r=l.getBoundingClientRect();if(r.width)box.classList.toggle('a11y-left',r.left+r.width/2>innerWidth/2)}
+  side();addEventListener('load',side);new MutationObserver(function(r,o){if(d.querySelector('.lsn-btn')){side();o.disconnect()}}).observe(d.body,{childList:true});
   place();addEventListener('load',place);addEventListener('scroll',place,{passive:true});
   /* הפס מחליק פנימה, אז מודדים שוב כשהוא סיים לזוז */
   d.addEventListener('transitionend',function(e){if(e.target.matches&&e.target.matches('.ido-bar,.tts-bar'))place()});
