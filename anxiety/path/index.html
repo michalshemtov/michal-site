@@ -75,11 +75,17 @@ video{width:100%;border-radius:14px;background:#faf6f1;display:block;margin:10px
 .ladder{padding:0}.ladder .n{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#f1ddd0;font-weight:800;color:var(--wine)}
 .ladder .t{flex:1}.ladder button{border:0;background:none;color:var(--soft);font-size:20px;min-width:40px;min-height:40px}
 .ladder li.first{border:2px solid var(--wine)}
+.gsw{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:8px max(5vw,14px) 12px}
+.gsw span{font-weight:700;color:var(--wine);font-size:15px}
+.gsw button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--wine);background:var(--paper);color:var(--wine);font-weight:700;font-size:15px}
+.gsw button.on{background:var(--wine);color:#fff}
+@media (max-width:420px){.gsw{gap:6px}.gsw span{flex-basis:100%;text-align:center}.gsw button{padding:0 12px}}
 .next{display:flex;justify-content:space-between;gap:10px;margin:22px 0 6px}
 .next a{text-decoration:none}
 .mast{font-size:14px;color:var(--soft);margin-top:4px}.mast a{color:var(--wine);font-weight:700}
 </style></head><body>
 <header><div class="brand">מיכל שם טוב · מטפלת רגשית</div><h1>רגע לנשום</h1><p class="sub">מסלול של 7 ימים. מעזרה ראשונה למיומנות שנשארת.</p></header>
+<div class="gsw noprint" role="group" aria-label="איך לפנות אליי"><span>לפנות אליי:</span><button type="button" data-gs="f" aria-pressed="false">בלשון נקבה</button><button type="button" data-gs="m" aria-pressed="false">בלשון זכר</button><button type="button" data-gs="p" aria-pressed="false">ברבים</button></div>
 <nav class="days" aria-label="ימי המסלול"><a href="?d=1">1</a><a href="?d=2">2</a><a href="?d=3">3</a><a href="?d=4">4</a><a href="?d=5">5</a><a href="?d=6">6</a><a href="?d=7">7</a></nav>
 <main>
 
@@ -121,7 +127,7 @@ video{width:100%;border-radius:14px;background:#faf6f1;display:block;margin:10px
 <label style="display:block;margin-top:10px">ועוד משהו משלי:<input type="text" id="av-own"></label></div>
 <p>ועכשיו הגוף. בפעם הבאה שזה עולה, שמים יד על המקום שבו זה הכי מורגש: חזה, גרון, בטן, ידיים. לא מנסים להזיז את זה. רק אומרים: "זה פה".</p>
 <div class="lvl"><div><b>השאיפה:</b> לזהות שלושה דברים שאני עושה כדי שהחרדה תיגמר, ולשים לב מתי עשיתי אותם היום.</div><div><b>צעד קטן:</b> לזהות אחד.</div></div>
-<p>שימו לב: היום לא מפסיקים כלום. רק רואים. את המיומנויות מתחילים מחר.</p>
+<p><span data-g="שימי|שים|שימו">שימו</span> לב: היום לא מפסיקים כלום. רק רואים. את המיומנויות מתחילים מחר.</p>
 </section>
 
 <section id="d3"><span class="stage s2">מיומנות</span>
@@ -133,7 +139,7 @@ video{width:100%;border-radius:14px;background:#faf6f1;display:block;margin:10px
 <h3>כשאין סבלנות לספור: אנחה כפולה</h3>
 <video controls playsinline preload="metadata" poster="/assets/video/anxiety-sigh.jpg" src="/assets/video/anxiety-sigh.mp4"></video>
 <div class="lvl"><div><b>השאיפה:</b> חמש דקות ביום, באותה שעה, גם ביום טוב.</div><div><b>צעד קטן:</b> הסרטון פעם אחת היום, ברגע רגוע.</div></div>
-<div class="box"><h3>סימון יומי</h3><p>מסמנים כל יום שתרגלתם. רואים את הרצף.</p><div class="chips" id="br"></div></div>
+<div class="box"><h3>סימון יומי</h3><p>מסמנים כל יום <span data-g="שתרגלת|שתרגלת|שתרגלתם">שתרגלתם</span>. רואים את הרצף.</p><div class="chips" id="br"></div></div>
 </section>
 
 <section id="d4"><span class="stage s2">מיומנות</span>
@@ -205,6 +211,10 @@ if(d<7)n.href='?d='+(d+1);else n.style.visibility='hidden';
 var K='rln_path_',ls={get:function(k,f){try{return JSON.parse(localStorage.getItem(K+k))||f}catch(e){return f}},set:function(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function bindRange(id,out){var r=document.getElementById(id),o=document.getElementById(out);if(r&&o)r.oninput=function(){o.textContent=r.value}}
+// איך לפנות: אותה בחירה כמו ב-/anxiety/sos/. עד שבוחרים, הניסוח ברבים
+var gd=null;try{gd=JSON.parse(localStorage.getItem('rln_gender'))}catch(e){}
+function applyG(){document.querySelectorAll('[data-g]').forEach(function(e){e.textContent=e.dataset.g.split('|')[gd==='f'?0:gd==='m'?1:2]});document.querySelectorAll('[data-gs]').forEach(function(b){var on=b.dataset.gs===gd;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+document.querySelectorAll('[data-gs]').forEach(function(b){b.onclick=function(){gd=b.dataset.gs;try{localStorage.setItem('rln_gender',JSON.stringify(gd))}catch(e){}applyG()}});applyG();
 // day1 diary
 bindRange('tr-level','tr-v');
 function drawTr(){var l=ls.get('tr',[]);document.getElementById('tr-log').innerHTML=l.map(function(x){return '<li><b>'+esc(x.l)+'/10</b> · '+esc(x.w)+(x.t?' · "'+esc(x.t)+'"':'')+(x.b?' · '+esc(x.b):'')+'<br><span class="note">'+esc(x.d)+'</span></li>'}).reverse().join('')}
