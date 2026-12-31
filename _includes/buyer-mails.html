@@ -1,0 +1,40 @@
+{% comment %}
+הרשמה לסדרת המיילים מתוך מוצר שנקנה (שלושה מיילים: יום 2, 6, 12). הטופס הוא טופס רב מסר, דרך rv-form.html.
+שימוש: {% include buyer-mails.html key="mails_table" %}
+  key     מפתח מתוך settings.forms.rv. כל עוד הוא ריק, שום דבר לא מוצג.
+  accent  אופציונלי. צבע הכפתור והכותרת
+עמוד התודה שמוגדר בטופס ברב מסר: אותו דף עם ?news=1
+{% endcomment %}
+{% assign bm_src = site.data.settings.forms.rv[include.key] %}
+{% if bm_src and bm_src != "" %}
+<style>
+.bmails{--bm:{{ include.accent | default: '#7a2e3a' }};max-width:520px;margin:26px auto 0;padding:20px 20px 16px;border-radius:18px;background:#fff;border:1px solid #e6ddd2;text-align:start}
+.bmails h2{margin:0 0 6px;font-size:22px;line-height:1.2;color:var(--bm);text-align:start}
+.bmails p{margin:0 0 8px}
+.bmails .rv-form{--rv-accent:var(--bm);margin-inline:auto}
+.bmails h2{font-weight:800}
+.bmails form{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;margin:0!important}
+.bmails .rv-privacy a{color:#7b6a61}
+#bmThanks:focus{outline:none}
+.bmails[hidden]{display:none!important}
+@media print{.bmails{display:none!important}}
+</style>
+<div class="bmails noprint" id="bmForm">
+  <h2>שאמשיך איתכם קצת?</h2>
+  <p>שלושה מיילים בשבועיים: טיפ אחד לשימוש, מתנה אחת והצעה אחת. ואז אני עוצרת.</p>
+  {% include rv-form.html key=include.key button="כן, לשלוח לי" consent="אפשר לשלוח לי למייל גם רעיונות, מתנות והצעות ממיכל שם טוב. אפשר להסיר את עצמי בכל רגע." %}
+</div>
+<div class="bmails noprint" id="bmThanks" role="status" tabindex="-1" hidden>
+  <h2>נרשמתם.</h2>
+  <p>המייל הראשון יגיע בעוד יומיים, בערב. עד אז, הכל כבר אצלכם כאן.</p>
+</div>
+<script>
+(function(){
+  if(!new URLSearchParams(location.search).has('news')) return;
+  var t=document.getElementById('bmThanks'),m=document.querySelector('main');
+  document.getElementById('bmForm').hidden=true; t.hidden=false;
+  if(m) m.insertBefore(t,m.firstChild);
+  addEventListener('load',function(){t.scrollIntoView({block:'center'});t.focus({preventScroll:true})});
+})();
+</script>
+{% endif %}

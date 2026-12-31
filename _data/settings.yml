@@ -246,6 +246,12 @@ forms:
     crisis: "https://form2.ravpage.co.il/4cfea0302e58e7d8347f8a90c922b9216B2A4D36"   # טופס "לצאת מהמשבר - הרשמה מראש (אתר)" > רשימה "לצאת מהמשבר - הרשמה מראש". תודה: /crisis/?thanks=1
     bingo: ""   # טופס "בינגו - הרשמה (אתר)" > רשימה "בינגו, זה אתם". תודה: /bingo/play/. ריק = ההרשמה נכנסת לרשימת "כלים חינמיים"
     journey_waitlist: "https://form2.ravpage.co.il/264ed236677bc8e72891fcb772f647506B336AB6"   # טופס "הקלפים המודפסים - רשימת המתנה (אתר)" > רשימה "הקלפים המודפסים - רשימת המתנה". תודה: /journey/?thanks=1. ריק = הטופס הישן שנשלח בוואטסאפ
+    # סדרות המיילים לקונים (_includes/buyer-mails.html). ריק = הטופס לא מוצג במוצר. תודה: אותו דף עם ?news=1
+    mails_table: "https://form2.ravpage.co.il/88bf4ab56d513fb824f987dfd4303f236B3601B6"   # טופס "סדרה א" > רשימה "סדרה א". תודה: /cards/play/?news=1
+    mails_b: "https://form2.ravpage.co.il/936289150164236acffab43b620d84786B360275"   # טופס "סדרה ב" > רשימה "סדרה ב". תודה: /anxiety/sos/?news=1
+    mails_c: "https://form2.ravpage.co.il/c85a3c408b09dc867e450c2e39aabc9c6B3602C6"   # טופס "סדרה ג" > רשימה "סדרה ג". תודה: /family/kit/?news=1
+    mails_cards: "https://form2.ravpage.co.il/a9f908e02e42d40bbb1aee23dfec595a6B36030D"   # טופס "סדרה ד" > רשימה "סדרה ד". תודה: /journey/kit/b84d38ceab/?news=1
+    mails_toolkit: "https://form2.ravpage.co.il/24421d8524b0789236342dfd59be1af16B36035C"   # טופס "סדרה ה" > רשימה "סדרה ה". תודה: /toolkit/mails/?news=1
   # מכאן והלאה: טפסים של רב מסר הישן (subscribe.responder.co.il). לא בשימוש יותר באתר.
   action: "https://subscribe.responder.co.il"
   therapy: "2899655"     # רשימה: אתר - פניות לטיפול וייעוץ
