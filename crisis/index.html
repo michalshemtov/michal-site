@@ -204,7 +204,7 @@ const gets=(h,a)=>`<h2>${h}</h2><ul class="lz-gets">${a.filter(Boolean).map(x=>`
 const book=(v,txt)=>`<button type="button" class="lz-cta" data-book="${v}">${txt}</button>`;
 /* צעדים שכבר אפשר לקנות. המחיר והקישור בקובץ ההגדרות */
 const OPEN={% if sa.buy_link != "" %}{'self-again':{price:'{{ sa.price }}',regular:'{{ sa.regular_price }}',until:'{{ sa.launch_until }}',buy:'{{ sa.buy_link }}',
- gets:['חמש מצגות חיות, אחת לכל תחנה: לוחצים, משחקים ומגלים','תרגול בטלפון, בלי דפים להדפיס, בגרסה לאישה או בגרסה לגבר','כלים לרגע קשה, כמו לחצן עצירה והזאב שמאכילים','כרטיס אישי עם מה שעבד לך','גישה לכל החיים']}}{% else %}{}{% endif %};
+ gets:['חמישה סרטונים קצרים איתי, אחד לכל תחנה','חמש מצגות חיות, אחת לכל תחנה: לוחצים, משחקים ומגלים','תרגול בטלפון, בלי דפים להדפיס, בגרסה לאישה או בגרסה לגבר','כלים לרגע קשה, כמו לחצן עצירה והזאב שמאכילים','כרטיס אישי עם מה שעבד לך','גישה לכל החיים']}}{% else %}{}{% endif %};
 const pay=o=>`<div class="lz-pay"><p class="lz-price"><b>${o.price} ₪</b>${o.until?`<span>מחיר השקה עד ${o.until}${o.regular?`. אחר כך המחיר הרגיל, ${o.regular} ₪`:''}</span>`:''}</p><a class="lz-cta" href="${o.buy}">לרכישה ולהתחיל</a><p>תשלום מאובטח. מיד אחריו מגיע מייל עם הכניסה לקורס. לא רואים אותו? לבדוק בקידומי מכירות, בעדכונים ובספאם.</p></div>`;
 /* הפס הצף: מחיר בכל מסך. מה שפתוח מוביל לתשלום, מה שלא פתוח מוביל להרשמה */
 const PRICE={step:['צעד','{{ sa.price }}','{{ sa.regular_price }}'],track:['מסלול','{{ cr.track_price }}','{{ cr.track_regular }}'],journey:['המסע השלם','{{ cr.journey_price }}','{{ cr.journey_regular }}']},UNTIL='{{ sa.launch_until }}';
