@@ -64,6 +64,7 @@ details p{margin:8px 0 0}
 .say.on{background:var(--rose);color:var(--bg)}
 .saynote{font-size:14px;color:var(--soft);text-align:center;margin-top:6px}
 .saybig{display:flex;justify-content:center;margin:0 0 12px}
+.nr{--acc:var(--rose);--nude-2:var(--line);justify-content:center}
 </style>
 <style>
 
@@ -162,11 +163,12 @@ main.wide{max-width:680px}
 <div id="play" hidden>
 <p class="turn" id="turn"></p>
 <div class="dcard" id="dcard"></div>
-<div class="saybig"><button type="button" class="say" id="say" aria-pressed="false" aria-label="השמעת הקלף"><svg class="pl1" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg><span class="plt">השמעת הקלף</span><span class="stt">עצירה</span></button></div>
+<div class="nr" id="nar" hidden><button type="button" class="nr-btn" data-files="" data-v="1" data-label="השמעת הקלף" aria-pressed="false"><span class="nr-ic" aria-hidden="true"></span><span class="nr-t">השמעת הקלף</span></button></div>
+<div class="saybig" id="tel"><button type="button" class="say" id="say" aria-pressed="false" aria-label="השמעת הקלף"><svg class="pl1" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg><span class="plt">השמעת הקלף</span><span class="stt">עצירה</span></button></div>
 <div class="row"><button class="btn" id="draw">עוד קלף</button><button class="btn alt" id="back">הקודם</button><button class="btn alt" id="topics">לכל הנושאים</button></div>
 <p class="note" id="left"></p>
 </div>
-<details><summary>איך משחקים</summary><p><b>כל קלף הוא תרגול קטן בשיטת <a href="/mast/" lang="en" dir="ltr" style="color:var(--green)">MAST</a></b>: מודעות · מיומנות · שינוי.<br><small><span lang="en" dir="ltr"><b>M</b>eta-Cognitive <b>A</b>wareness · <b>S</b>kills · <b>T</b>ransformation</span></small><br> השאלה מעוררת <b>מודעות</b> למה שקורה בפנים, ההקשבה בלי לתקן היא <b>מיומנות</b>, והמשימות לזוג הופכות את זה ל<b>שינוי</b> קטן בבית.</p><p>כל אחד בתורו שולף קלף וקורא בקול. מי שעונה, עונה בכנות. מי שמקשיב לא מתקן ולא מתווכח, רק שואל: "ומה עוד?".</p><p>מותר להעביר קלף. כל צבע הוא נושא: אפשר לפתוח נושא אחד בערב, או לערבב את כל הקלפים.</p><p>כפתור ההשמעה מקריא את הקלף בקול של הטלפון. אם לא שומעים כלום, בודקים שהטלפון לא על שקט.</p><p>זה משחק לשיחה זוגית, לא טיפול. אם ריב אצלכם מרגיש מפחיד או לא בטוח, אפשר לדבר עם ער"ן בכל שעה: <a href="tel:1201" style="color:var(--green);font-weight:800">1201</a>.</p></details>
+<details><summary>איך משחקים</summary><div class="nr"><button type="button" class="nr-btn" data-files="/assets/audio/cards/how.mp3" data-v="1" data-label="להקשיב להסבר" aria-pressed="false"><span class="nr-ic" aria-hidden="true"></span><span class="nr-t">להקשיב להסבר</span></button></div><p><b>כל קלף הוא תרגול קטן בשיטת <a href="/mast/" lang="en" dir="ltr" style="color:var(--green)">MAST</a></b>: מודעות · מיומנות · שינוי.<br><small><span lang="en" dir="ltr"><b>M</b>eta-Cognitive <b>A</b>wareness · <b>S</b>kills · <b>T</b>ransformation</span></small><br> השאלה מעוררת <b>מודעות</b> למה שקורה בפנים, ההקשבה בלי לתקן היא <b>מיומנות</b>, והמשימות לזוג הופכות את זה ל<b>שינוי</b> קטן בבית.</p><p>כל אחד בתורו שולף קלף וקורא בקול. מי שעונה, עונה בכנות. מי שמקשיב לא מתקן ולא מתווכח, רק שואל: "ומה עוד?".</p><p>מותר להעביר קלף. כל צבע הוא נושא: אפשר לפתוח נושא אחד בערב, או לערבב את כל הקלפים.</p><p>כפתור ההשמעה מקריא את הקלף. אם לא שומעים כלום, בודקים שהטלפון לא על שקט.</p><p>זה משחק לשיחה זוגית, לא טיפול. אם ריב אצלכם מרגיש מפחיד או לא בטוח, אפשר לדבר עם ער"ן בכל שעה: <a href="tel:1201" style="color:var(--green);font-weight:800">1201</a>.</p></details>
 {% endraw %}{% if page.url == "/cards/play/" %}{% include buyer-mails.html key="mails_table" accent="#1f4a3b" %}{% endif %}{% raw %}
 </div>
 </main>
@@ -194,11 +196,17 @@ let T=null, DECK=null, cat=-1, seen=new Set(), hist=[], turn=0, last="", pending
 let P=st.get("players",[{n:"",g:""},{n:"",g:""}]);
 const G=(s,g)=>String(s).replace(/\{([^|{}]*)\|([^|{}]*)\}/g,(m,f,mm)=>g==="m"?mm:f);
 const TASK="משימה לזוג";
+/* הקלפים המוקלטים בקול הקריינית: assets/audio/cards/<חפיסה>-<נושא>-<קלף>, הסיומת f בלשון נקבה, בלי סיומת במשימות לזוג.
+   SAME: ארבעה קלפים שבהם שומעים גם מי ששואל (עושה, רואה); כשאישה שואלת אישה יש להם הקלטה נפרדת, ff.
+   לשון זכר עוד לא הוקלטה, ולכן היא נשארת בקול של הטלפון. כשתוקלט: להוסיף "m" ל-REC. */
+const REC=["f"],SAME=["begin-05-1","begin-10-1","years-03-7","years-06-2"];
+function voiceOf(c,q){const k=T+"-"+String(c+1).padStart(2,"0")+"-"+(q+1);if(DECK[c][0]===TASK)return k;const g=P[turn].g;if(!REC.includes(g))return "";return k+"-"+(SAME.includes(k)&&P[1-turn].g===g?g+g:g);}
+function quiet(){TTS.stop();if(window.narrationStop)window.narrationStop();}
 const pname=i=>P[i].n||(P[i].g==="m"?"בן זוג ":"בת זוג ")+(i+1);
 function ready(){return P[0].g&&P[1].g;}
 function renderWho(){document.querySelectorAll("#who .pl").forEach(el=>{const i=+el.dataset.p;el.querySelector("input").value=P[i].n;el.querySelectorAll("[data-g]").forEach(b=>{const on=P[i].g===b.dataset.g;b.classList.toggle("sel",on);b.setAttribute("aria-pressed",on);});});$("go").disabled=!ready();$("gonote").hidden=ready();}
 document.querySelectorAll("#who .pl").forEach(el=>{const i=+el.dataset.p;el.querySelector("input").oninput=e=>{P[i].n=e.target.value.trim();st.set("players",P);};el.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{P[i].g=b.dataset.g;st.set("players",P);renderWho();});});
-function askWho(t){pending=t;TTS.stop();$("choose").hidden=true;$("game").hidden=true;$("who").hidden=false;$("sub").textContent="רגע לפני שמתחילים.";renderWho();}
+function askWho(t){pending=t;quiet();$("choose").hidden=true;$("game").hidden=true;$("who").hidden=false;$("sub").textContent="רגע לפני שמתחילים.";renderWho();}
 $("go").onclick=()=>{if(!ready())return;$("who").hidden=true;const t=pending||T;pending=null;if(t===T&&DECK){$("game").hidden=false;const h=hist[hist.length-1];if(h)show(h[0],h[1]);}else start(t);};
 function pool(){const o=[];DECK.forEach((c,ci)=>{if(cat===-1||cat===ci)c[2].forEach((q,qi)=>o.push([ci,qi]));});return o;}
 const topicDone=i=>DECK[i][2].every((q,qi)=>seen.has(i+"-"+qi));
@@ -206,11 +214,11 @@ function renderCats(){const n=DECK.length,rot=[-1.2,.8,-.6,1.3,.7,-1];
 $("cats").innerHTML=DECK.map((c,i)=>`<button type="button" data-c="${i}" class="${topicDone(i)?"done":""}" style="--t:${c[1]};--w:${c[3]};--r:${rot[i%6]}deg" aria-label="${esc(c[0]+(c[4]?", "+c[4]:""))}"><span class="art"><i></i></span><span class="nm">${esc(c[0])}</span></button>`).join("")+`<button type="button" data-c="-1" class="all${n%4===0?" wide":""}" style="--t:#1f4a3b;--w:#c9d3ae"><span class="art"><i></i></span><span class="nm">כל הקלפים ביחד</span></button>`;
 $("cats").querySelectorAll("button").forEach(b=>b.onclick=()=>{if($("cats").querySelector(".open"))return;const go=()=>{cat=+b.dataset.c;hist=[];$("table").hidden=true;$("play").hidden=false;document.querySelector("main").classList.remove("wide");draw();scrollTo({top:0});};
 if(matchMedia("(prefers-reduced-motion:reduce)").matches)return go();b.classList.add("open");setTimeout(go,230);});}
-function table(){TTS.stop();hist=[];$("play").hidden=true;$("table").hidden=false;document.querySelector("main").classList.add("wide");renderCats();scrollTo({top:0});}
-function show(c,q){TTS.stop();const isTask=DECK[c][0]===TASK;$("turn").innerHTML=isTask?"משימה לשניכם":`שאלה ל${esc(pname(turn))} <button type="button" id="swap">להחליף</button>`;const sw=$("swap");if(sw)sw.onclick=()=>{turn=1-turn;show(c,q);};const d=$("dcard");d.style.setProperty("--cc",DECK[c][1]);d.classList.remove("flip");void d.offsetWidth;d.classList.add("flip");d.style.setProperty("--w",DECK[c][3]);d.innerHTML=`<div class="wash"></div><div class="band" style="background:${DECK[c][1]}"></div><div class="ct" style="color:${DECK[c][1]}">${esc(DECK[c][0])}</div><div class="qq">${esc(G(DECK[c][2][q],isTask?"f":P[turn].g))}</div><div class="bb"><b>על השולחן</b> · רגע לשניים</div>`;}
+function table(){quiet();hist=[];$("play").hidden=true;$("table").hidden=false;document.querySelector("main").classList.add("wide");renderCats();scrollTo({top:0});}
+function show(c,q){quiet();const v=voiceOf(c,q);$("nar").hidden=!v;$("tel").hidden=!!v;if(v)$("nar").querySelector(".nr-btn").dataset.files="/assets/audio/cards/"+v+".mp3";const isTask=DECK[c][0]===TASK;$("turn").innerHTML=isTask?"משימה לשניכם":`שאלה ל${esc(pname(turn))} <button type="button" id="swap">להחליף</button>`;const sw=$("swap");if(sw)sw.onclick=()=>{turn=1-turn;show(c,q);};const d=$("dcard");d.style.setProperty("--cc",DECK[c][1]);d.classList.remove("flip");void d.offsetWidth;d.classList.add("flip");d.style.setProperty("--w",DECK[c][3]);d.innerHTML=`<div class="wash"></div><div class="band" style="background:${DECK[c][1]}"></div><div class="ct" style="color:${DECK[c][1]}">${esc(DECK[c][0])}</div><div class="qq">${esc(G(DECK[c][2][q],isTask?"f":P[turn].g))}</div><div class="bb"><b>על השולחן</b> · רגע לשניים</div>`;}
 function draw(){if(last&&last!==TASK)turn=1-turn;let p=pool();let fresh=p.filter(([c,q])=>!seen.has(c+"-"+q));if(!fresh.length){p.forEach(([c,q])=>seen.delete(c+"-"+q));fresh=p;}const [c,q]=fresh[Math.floor(Math.random()*fresh.length)];seen.add(c+"-"+q);st.set("seen2-"+T,[...seen]);last=DECK[c][0];hist.push([c,q,turn]);show(c,q);$("left").textContent=`נשארו ${fresh.length-1} קלפים שעוד לא יצאו`;$("back").disabled=hist.length<2;}
 function start(t){if(!ready())return askWho(t);T=t;turn=0;last="";DECK=DECKS[t].d;cat=-1;hist=[];seen=new Set(st.get("seen2-"+t,[]));$("choose").hidden=true;$("game").hidden=false;$("tname").textContent=DECKS[t].n;$("sub").textContent="שולפים קלף, עונים בכנות, והשני רק מקשיב.";if(location.hash!=="#"+t)history.replaceState(null,"","#"+t);document.body.classList.add("ingame");table();}
-function choose(){TTS.stop();document.body.classList.remove("ingame");document.querySelector("main").classList.remove("wide");$("who").hidden=true;$("choose").hidden=false;$("game").hidden=true;$("sub").textContent="באיזה שלב אתם? לכל שלב יש חפיסה משלו.";history.replaceState(null,"",location.pathname);}
+function choose(){quiet();document.body.classList.remove("ingame");document.querySelector("main").classList.remove("wide");$("who").hidden=true;$("choose").hidden=false;$("game").hidden=true;$("sub").textContent="באיזה שלב אתם? לכל שלב יש חפיסה משלו.";history.replaceState(null,"",location.pathname);}
 document.querySelectorAll(".trk").forEach(b=>b.onclick=()=>start(b.dataset.t));
 $("switch").onclick=choose;$("who2").onclick=()=>askWho(T);
 $("say").onclick=()=>TTS.toggle($("say"),$("dcard").querySelector(".qq").textContent);
@@ -218,5 +226,5 @@ $("draw").onclick=draw;$("topics").onclick=table;$("back").onclick=()=>{if(hist.
 const h=location.hash.slice(1); if(DECKS[h]) start(h);
 addEventListener("hashchange",()=>{const k=location.hash.slice(1); if(DECKS[k]&&k!==T) start(k);});
 }
-</script><script src="/assets/js/a11y.js" defer></script>
+</script><script src="/assets/js/narration.js?v=3" defer></script><script src="/assets/js/a11y.js" defer></script>
 </body></html>{% endraw %}
